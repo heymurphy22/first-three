@@ -1,72 +1,78 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="First Three — the first three headlines from World News Tonight.">
-  <title>First Three | The Nightly News Briefing</title>
+  <title>First Three | The Evening Briefing</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
-<body>
+
+<body data-theme="standard">
 
   <header class="header">
     <div class="header-inner">
       <a href="index.html" class="brand">
         <span class="brand-mark">3</span>
-        <span>FIRST THREE</span>
+        FIRST THREE
       </a>
-      <span class="header-label">THE NIGHTLY NEWS BRIEFING</span>
+
+      <button class="theme-toggle" id="theme-toggle" type="button">
+        <span id="theme-icon">✳</span>
+        <span id="theme-label">Holiday edition</span>
+      </button>
     </div>
   </header>
 
   <main class="container">
 
     <section class="intro">
-      <div class="eyebrow">
-        <span class="live-dot"></span>
-        NIGHTLY BROADCAST COVERAGE
-      </div>
+      <p class="eyebrow">THE EVENING BRIEFING</p>
 
-      <h1>The first three.<br><span>Nothing more.</span></h1>
+      <h1>The first three.<br>
+        <span>The stories that matter.</span>
+      </h1>
 
       <p class="intro-text">
-        A concise look at the first three stories featured
-        on ABC's World News Tonight with David Muir.
+        A focused look at the opening headlines of
+        World News Tonight with David Muir.
       </p>
 
       <div class="broadcast-info">
-        <span id="current-date">TODAY</span>
-        <span class="info-divider">/</span>
+        <span id="current-date"></span>
         <span>WORLD NEWS TONIGHT</span>
       </div>
     </section>
 
     <section class="stories-section">
+
       <div class="section-heading">
         <div>
           <p class="section-kicker">THE EVENING EDITION</p>
           <h2>Tonight's Headlines</h2>
         </div>
-        <span class="edition-label">3 STORIES</span>
+        <span class="edition-label">01 — 03</span>
       </div>
 
-      <div id="stories" class="stories-grid">
-        <!-- Stories are inserted by script.js -->
-      </div>
+      <div id="stories" class="stories-grid"></div>
 
       <div class="update-info">
         <span>LAST UPDATED</span>
         <span id="last-updated">Awaiting broadcast</span>
       </div>
+
     </section>
 
     <section class="about">
       <h3>Three stories. One briefing.</h3>
       <p>
-        First Three independently presents the opening headlines
-        of World News Tonight. We aim to make the leading stories
-        of the evening easy to find, understand, and follow.
+        First Three is an independent news briefing
+        highlighting the opening stories of the evening's
+        broadcast. Original reporting remains the property
+        of its respective publishers.
       </p>
     </section>
 
@@ -75,7 +81,7 @@
   <footer class="footer">
     <div class="footer-inner">
       <span class="footer-brand">FIRST THREE</span>
-      <span>Independent news briefing · Not affiliated with ABC News</span>
+      <span>Independent publication · Not affiliated with ABC News</span>
       <span>© <span id="year"></span> First Three</span>
     </div>
   </footer>
