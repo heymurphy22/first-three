@@ -578,3 +578,25 @@ a:not(.brand):hover {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* FIRST THREE PUBLICATION TIMESTAMP */
+
+.publication-timestamp {
+  margin-top: 7px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #99958b;
+  opacity: 0.9;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .publication-timestamp {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+}
+
