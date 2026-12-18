@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://heymurphy22.github.io/first-three/sitemap.xml
