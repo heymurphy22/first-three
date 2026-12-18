@@ -23,7 +23,7 @@ permissions:
 
 concurrency:
   group: first-three-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   update-and-deploy:
