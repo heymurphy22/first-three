@@ -42,6 +42,7 @@ function renderStories() {
 
   stories.forEach((story, index) => {
     const article = document.createElement("article");
+
     article.className = index === 0
       ? "story lead-story"
       : "story secondary-story";
@@ -82,30 +83,12 @@ function renderStories() {
       createTextElement("p", "story-description", story.description)
     );
 
-    if (story.source) {
-      try {
-        const sourceURL = new URL(story.source);
-
-        if (["https:", "http:"].includes(sourceURL.protocol)) {
-          const link = document.createElement("a");
-          link.href = sourceURL.href;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.textContent = "Read more";
-          link.className = "story-link";
-          content.appendChild(link);
-        }
-      } catch {
-        // Ignore invalid source links.
-      }
-    }
-
     article.appendChild(content);
     storiesContainer.appendChild(article);
   });
 }
 
-// Create falling snowflakes.
+// Falling snowflakes
 function createSnowfall() {
   const snowfall = document.getElementById("snowfall");
 
@@ -113,39 +96,65 @@ function createSnowfall() {
     return;
   }
 
-  const snowflakeCount = 32;
-
-  for (let i = 0; i < snowflakeCount; i++) {
+  for (let i = 0; i < 40; i++) {
     const flake = document.createElement("span");
 
     flake.className = "snowflake";
     flake.textContent = Math.random() > 0.5 ? "❄" : "•";
-
     flake.style.left = Math.random() * 100 + "%";
-    flake.style.fontSize = (Math.random() * 12 + 8) + "px";
-    flake.style.animationDuration = (Math.random() * 12 + 9) + "s";
+    flake.style.fontSize = (Math.random() * 12 + 7) + "px";
+    flake.style.animationDuration = (Math.random() * 12 + 10) + "s";
     flake.style.animationDelay = (-Math.random() * 20) + "s";
 
     snowfall.appendChild(flake);
   }
 }
 
-// Make snowmen melt when tapped.
-function activateSnowmen() {
-  const snowmen = document.querySelectorAll(".snowman");
+// Randomly floating snowmen
+function createSnowmen() {
+  const container = document.getElementById("snowmen");
+  const count = 7;
 
-  snowmen.forEach((snowman) => {
+  for (let i = 0; i < count; i++) {
+    const snowman = document.createElement("button");
+
+    snowman.className = "floating-snowman";
+    snowman.type = "button";
+    snowman.textContent = "☃️";
+    snowman.setAttribute("aria-label", "Melt this snowman");
+
+    // Random position around the screen.
+    snowman.style.left = (5 + Math.random() * 88) + "%";
+    snowman.style.top = (8 + Math.random() * 78) + "%";
+
+    // Random size and animation timing.
+    snowman.style.fontSize = (25 + Math.random() * 15) + "px";
+    snowman.style.animationDelay = (-Math.random() * 4) + "s";
+
     snowman.addEventListener("click", () => {
-      if (snowman.classList.contains("melted")) return;
+      if (snowman.classList.contains("melting")) return;
 
-      snowman.classList.add("melted");
+      const puddle = document.createElement("span");
+      puddle.className = "snowman-puddle";
+      puddle.textContent = "💧";
+      puddle.style.left = snowman.style.left;
+      puddle.style.top = snowman.style.top;
+
+      container.appendChild(puddle);
+
+      snowman.classList.add("melting");
       snowman.disabled = true;
-      snowman.setAttribute("aria-label", "This snowman has melted");
+
+      setTimeout(() => {
+        snowman.remove();
+      }, 850);
     });
-  });
+
+    container.appendChild(snowman);
+  }
 }
 
-// Set the date and footer year.
+// Date and year
 const now = new Date();
 
 document.getElementById("current-date").textContent =
@@ -158,6 +167,7 @@ document.getElementById("current-date").textContent =
 
 document.getElementById("year").textContent = now.getFullYear();
 
+// Start everything
 renderStories();
 createSnowfall();
-activateSnowmen();
+createSnowmen();
