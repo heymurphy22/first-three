@@ -194,6 +194,63 @@
     })();
   </script>
 
+  <!-- FIRST THREE WELCOME MESSAGE -->
+<div class="welcome-overlay" id="welcome-overlay">
+  <div
+    class="welcome-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="welcome-title"
+    aria-describedby="welcome-message"
+  >
+    <div class="welcome-star">✦</div>
+
+    <p class="welcome-label">A MESSAGE FROM THE TEAM</p>
+
+    <h2 id="welcome-title">A Note to Our Readers</h2>
+
+    <div class="welcome-divider"></div>
+
+    <div class="welcome-message" id="welcome-message">
+      <p>Friends,</p>
+
+      <p>
+        Thank you for supporting First Three. This is a work in progress
+        and is not yet complete. We apologize for any bugs or issues
+        you may encounter as we continue improving the site.
+      </p>
+
+      <p>
+        Thank you,<br>
+        <strong>Murphy &amp; The Team</strong>
+      </p>
+    </div>
+
+    <button class="welcome-button" id="welcome-close" type="button">
+      CONTINUE TO FIRST THREE <span>→</span>
+    </button>
+
+    <p class="welcome-footer">FIRST THREE · THE DAILY EDITION</p>
+  </div>
+</div>
   <script src="script.js"></script>
+  <script>
+  // FIRST THREE WELCOME MESSAGE
+  (function () {
+    const overlay = document.getElementById("welcome-overlay");
+    const closeButton = document.getElementById("welcome-close");
+
+    if (!overlay || !closeButton) return;
+
+    document.body.classList.add("welcome-open");
+
+    closeButton.addEventListener("click", function () {
+      overlay.classList.add("welcome-hidden");
+      document.body.classList.remove("welcome-open");
+    });
+
+    closeButton.focus();
+  })();
+</script>
 </body>
 </html>
