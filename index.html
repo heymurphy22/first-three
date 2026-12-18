@@ -4,14 +4,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#173b30">
+  <meta name="theme-color" content="#123d30">
   <meta name="description" content="Three headlines. One place.">
-  <title>First Three | The Stories That Matter</title>
+  <title>First Three</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+
+  <!-- Floating winter effects -->
   <div id="snowfall" aria-hidden="true"></div>
+  <div id="snowmen" aria-label="Interactive floating snowmen"></div>
 
   <header class="site-header">
     <div class="header-inner">
@@ -24,6 +27,7 @@
   </header>
 
   <main class="container">
+
     <section class="intro">
       <p class="eyebrow">THE NEWS, IN ORDER</p>
       <h1>The first three.<br><span>The stories that matter.</span></h1>
@@ -38,29 +42,13 @@
       </div>
     </section>
 
-    <section class="snowman-section" aria-label="Interactive snowmen">
-      <p class="snowman-caption">A LITTLE WINTER MAGIC</p>
-      <div class="snowman-row">
-        <button class="snowman" aria-label="Melt the first snowman">
-          <span class="snowman-emoji">☃️</span>
-        </button>
-        <button class="snowman" aria-label="Melt the second snowman">
-          <span class="snowman-emoji">☃️</span>
-        </button>
-        <button class="snowman" aria-label="Melt the third snowman">
-          <span class="snowman-emoji">☃️</span>
-        </button>
-      </div>
-      <p class="snowman-hint">Go ahead. Tap a snowman.</p>
-    </section>
-
     <section class="stories-section">
       <div class="section-heading">
         <h2>THE HEADLINES</h2>
         <span class="section-note">01 — 03</span>
       </div>
 
-      <div id="stories" aria-live="polite">
+      <div id="stories">
         <article class="story lead-story">
           <div class="story-image-placeholder">01</div>
           <div class="story-content">
@@ -75,13 +63,17 @@
         <article class="story secondary-story">
           <p class="story-category">SECOND STORY</p>
           <h2>Your second headline will appear here.</h2>
-          <p class="story-description">The second leading story from the broadcast.</p>
+          <p class="story-description">
+            The second leading story from the broadcast.
+          </p>
         </article>
 
         <article class="story secondary-story">
           <p class="story-category">THIRD STORY</p>
           <h2>Your third headline will appear here.</h2>
-          <p class="story-description">The third leading story from the broadcast.</p>
+          <p class="story-description">
+            The third leading story from the broadcast.
+          </p>
         </article>
       </div>
     </section>
@@ -94,6 +86,7 @@
         three leading stories featured in a nightly news broadcast.
       </p>
     </section>
+
   </main>
 
   <footer class="site-footer">
