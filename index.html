@@ -4,87 +4,94 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="First Three — the first three headlines from World News Tonight.">
-  <title>First Three | The Evening Briefing</title>
+  <meta name="theme-color" content="#173b30">
+  <meta name="description" content="The first three stories from the broadcast. Three headlines. One place.">
+  <title>First Three | The Stories That Matter</title>
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
 </head>
 
-<body data-theme="standard">
-
-  <header class="header">
+<body>
+  <header class="site-header">
     <div class="header-inner">
-      <a href="index.html" class="brand">
+      <a class="brand" href="#">
         <span class="brand-mark">3</span>
-        FIRST THREE
+        <span class="brand-name">FIRST THREE</span>
       </a>
-
-      <button class="theme-toggle" id="theme-toggle" type="button">
-        <span id="theme-icon">✳</span>
-        <span id="theme-label">Holiday edition</span>
-      </button>
+      <span class="edition-label">THE DAILY EDITION</span>
     </div>
   </header>
 
   <main class="container">
-
     <section class="intro">
-      <p class="eyebrow">THE EVENING BRIEFING</p>
-
-      <h1>The first three.<br>
-        <span>The stories that matter.</span>
-      </h1>
-
-      <p class="intro-text">
-        A focused look at the opening headlines of
-        World News Tonight with David Muir.
+      <p class="eyebrow">THE NEWS, IN ORDER</p>
+      <h1>The first three.<br><span>The stories that matter.</span></h1>
+      <p class="intro-description">
+        Three leading stories from the latest broadcast.
+        Nothing more. Nothing less.
       </p>
-
-      <div class="broadcast-info">
+      <div class="date-line">
         <span id="current-date"></span>
-        <span>WORLD NEWS TONIGHT</span>
+        <span class="date-divider">/</span>
+        <span>FIRST THREE EDITION</span>
       </div>
     </section>
 
     <section class="stories-section">
-
       <div class="section-heading">
-        <div>
-          <p class="section-kicker">THE EVENING EDITION</p>
-          <h2>Tonight's Headlines</h2>
-        </div>
-        <span class="edition-label">01 — 03</span>
+        <h2>THE HEADLINES</h2>
+        <span class="section-note">01 — 03</span>
       </div>
 
-      <div id="stories" class="stories-grid"></div>
+      <div id="stories" aria-live="polite">
+        <article class="story lead-story">
+          <div class="story-image-placeholder">
+            <span>01</span>
+          </div>
+          <div class="story-content">
+            <p class="story-category">LEAD STORY</p>
+            <h2>Tonight's first story will appear here.</h2>
+            <p class="story-description">
+              The leading headline from the broadcast will be published here.
+            </p>
+          </div>
+        </article>
 
-      <div class="update-info">
-        <span>LAST UPDATED</span>
-        <span id="last-updated">Awaiting broadcast</span>
+        <article class="story secondary-story">
+          <p class="story-category">SECOND STORY</p>
+          <h2>Your second headline will appear here.</h2>
+          <p class="story-description">
+            The second leading story from the broadcast.
+          </p>
+        </article>
+
+        <article class="story secondary-story">
+          <p class="story-category">THIRD STORY</p>
+          <h2>Your third headline will appear here.</h2>
+          <p class="story-description">
+            The third leading story from the broadcast.
+          </p>
+        </article>
       </div>
-
     </section>
 
-    <section class="about">
-      <h3>Three stories. One briefing.</h3>
+    <section class="about-section">
+      <p class="eyebrow">ABOUT FIRST THREE</p>
+      <h2>Less noise.<br>More perspective.</h2>
       <p>
-        First Three is an independent news briefing
-        highlighting the opening stories of the evening's
-        broadcast. Original reporting remains the property
-        of its respective publishers.
+        First Three is an independent news project focused on the
+        three leading stories featured in a nightly news broadcast.
       </p>
     </section>
-
   </main>
 
-  <footer class="footer">
+  <footer class="site-footer">
     <div class="footer-inner">
       <span class="footer-brand">FIRST THREE</span>
-      <span>Independent publication · Not affiliated with ABC News</span>
+      <span>Independent publication. Not affiliated with ABC News.</span>
       <span>© <span id="year"></span> First Three</span>
     </div>
   </footer>
 
+  <script src="script.js"></script>
 </body>
 </html>
