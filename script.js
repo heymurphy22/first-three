@@ -3,7 +3,6 @@
 // FIRST THREE — AUTOMATIC DAILY EDITION
 // ============================================
 
-const FALLBACK_LABEL = "FIRST THREE";
 let currentEdition = null;
 
 // ============================================
@@ -164,9 +163,20 @@ function updateDate() {
 }
 
 function updateTimestamp(data) {
-  const timestampElement = document.getElementById("publication-timestamp");
+  const dateElement = document.getElementById("current-date");
 
-  if (!timestampElement) return;
+  if (!dateElement) return;
+
+  // Create the timestamp automatically if it doesn't exist.
+  let timestampElement = document.getElementById("publication-timestamp");
+
+  if (!timestampElement) {
+    timestampElement = document.createElement("div");
+    timestampElement.id = "publication-timestamp";
+    timestampElement.className = "publication-timestamp";
+
+    dateElement.insertAdjacentElement("afterend", timestampElement);
+  }
 
   if (!data.updated_at) {
     timestampElement.textContent = "EDITION PUBLISHED";
