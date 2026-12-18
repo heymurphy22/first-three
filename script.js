@@ -1,121 +1,147 @@
 
+// FIRST THREE — WEBSITE CONTENT
+
 const stories = [
   {
-    category: "LEAD STORY",
+    category: "01 / LEAD STORY",
     headline: "Tonight's first story will appear here.",
-    description: "The leading headline from the broadcast.",
+    description: "The leading headline from the broadcast will be featured here.",
     image: "",
     source: ""
   },
   {
-    category: "SECOND STORY",
+    category: "02 / SECOND STORY",
     headline: "Your second headline will appear here.",
     description: "The second leading story from the broadcast.",
     source: ""
   },
   {
-    category: "THIRD STORY",
+    category: "03 / THIRD STORY",
     headline: "Your third headline will appear here.",
     description: "The third leading story from the broadcast.",
     source: ""
   }
 ];
 
-const storiesContainer = document.getElementById("stories");
-
-function createTextElement(tag, className, content) {
-  const element = document.createElement(tag);
-  element.className = className;
-  element.textContent = content;
-  return element;
-}
-
-function createPlaceholder() {
-  const placeholder = document.createElement("div");
-  placeholder.className = "story-image-placeholder";
-  placeholder.textContent = "01";
-  return placeholder;
+function isSafeUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:";
+  } catch {
+    return false;
+  }
 }
 
 function renderStories() {
-  storiesContainer.replaceChildren();
+  const container = document.getElementById("stories");
+  container.replaceChildren();
 
-  stories.forEach((story, index) => {
-    const article = document.createElement("article");
+  stories.slice(0, 3).forEach((story, index) => {
+    const card = document.createElement("article");
+    card.className = index === 0
+      ? "story-card lead-card"
+      : "story-card secondary-card";
 
-    article.className = index === 0
-      ? "story lead-story"
-      : "story secondary-story";
-
-    if (index === 0 && story.image) {
-      try {
-        const imageURL = new URL(story.image);
-
-        if (["https:", "http:"].includes(imageURL.protocol)) {
-          const image = document.createElement("img");
-          image.className = "lead-image";
-          image.alt = story.headline;
-          image.loading = "lazy";
-          image.src = imageURL.href;
-          article.appendChild(image);
-        } else {
-          article.appendChild(createPlaceholder());
-        }
-      } catch {
-        article.appendChild(createPlaceholder());
+    if (index === 0) {
+      if (story.image && isSafeUrl(story.image)) {
+        const image = document.createElement("img");
+        image.src = story.image;
+        image.alt = "Lead story photograph";
+        image.className = "lead-image-placeholder";
+        image.style.width = "100%";
+        image.style.height = "270px";
+        image.style.objectFit = "cover";
+        card.appendChild(image);
+      } else {
+        const placeholder = document.createElement("div");
+        placeholder.className = "lead-image-placeholder";
+        placeholder.textContent = "THE LEAD STORY";
+        card.appendChild(placeholder);
       }
-    } else if (index === 0) {
-      article.appendChild(createPlaceholder());
     }
 
     const content = document.createElement("div");
-    content.className = index === 0 ? "story-content" : "";
+    content.className = "story-content";
 
-    content.appendChild(
-      createTextElement("p", "story-category", story.category)
-    );
+    const category = document.createElement("p");
+    category.className = "story-category";
+    category.textContent = story.category;
 
-    content.appendChild(
-      createTextElement("h2", "", story.headline)
-    );
+    const headline = document.createElement("h2");
+    headline.textContent = story.headline;
 
-    content.appendChild(
-      createTextElement("p", "story-description", story.description)
-    );
+    const description = document.createElement("p");
+    description.className = "story-description";
+    description.textContent = story.description;
 
-    article.appendChild(content);
-    storiesContainer.appendChild(article);
+    content.append(category, headline, description);
+
+    if (story.source && isSafeUrl(story.source)) {
+      const link = document.createElement("a");
+      link.href = story.source;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "READ MORE ↗";
+      link.style.display = "inline-block";
+      link.style.marginTop = "16px";
+      link.style.color = "#a52f3b";
+      link.style.fontSize = "10px";
+      link.style.fontWeight = "800";
+      link.style.letterSpacing = "1px";
+      content.appendChild(link);
+    }
+
+    card.appendChild(content);
+    container.appendChild(card);
   });
 }
 
-// Falling snowflakes
+// CURRENT DATE AND YEAR
+
+function updateDate() {
+  const now = new Date();
+
+  const dateElement = document.getElementById("current-date");
+  const yearElement = document.getElementById("footer-year");
+
+  dateElement.textContent = now.toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric"
+  }).toUpperCase();
+
+  yearElement.textContent = "© " + now.getFullYear() + " FIRST THREE";
+}
+
+// FALLING SNOW
+
 function createSnowfall() {
-  const snowfall = document.getElementById("snowfall");
+  const container = document.getElementById("snowfall");
+  const snowflakeCount = 45;
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return;
-  }
+  for (let i = 0; i < snowflakeCount; i++) {
+    const snowflake = document.createElement("span");
 
-  for (let i = 0; i < 40; i++) {
-    const flake = document.createElement("span");
+    snowflake.className = "snowflake";
+    snowflake.textContent = Math.random() > 0.5 ? "❄" : "•";
 
-    flake.className = "snowflake";
-    flake.textContent = Math.random() > 0.5 ? "❄" : "•";
-    flake.style.left = Math.random() * 100 + "%";
-    flake.style.fontSize = (Math.random() * 12 + 7) + "px";
-    flake.style.animationDuration = (Math.random() * 12 + 10) + "s";
-    flake.style.animationDelay = (-Math.random() * 20) + "s";
+    snowflake.style.left = Math.random() * 100 + "%";
+    snowflake.style.fontSize = (7 + Math.random() * 13) + "px";
+    snowflake.style.animationDuration = (9 + Math.random() * 15) + "s";
+    snowflake.style.animationDelay = (-Math.random() * 20) + "s";
+    snowflake.style.opacity = (0.3 + Math.random() * 0.6).toString();
 
-    snowfall.appendChild(flake);
+    container.appendChild(snowflake);
   }
 }
 
-// Randomly floating snowmen
+// INTERACTIVE SNOWMEN
+
 function createSnowmen() {
   const container = document.getElementById("snowmen");
-  const count = 7;
 
-  for (let i = 0; i < count; i++) {
+  function spawnSnowman() {
     const snowman = document.createElement("button");
 
     snowman.className = "floating-snowman";
@@ -123,51 +149,53 @@ function createSnowmen() {
     snowman.textContent = "☃️";
     snowman.setAttribute("aria-label", "Melt this snowman");
 
-    // Random position around the screen.
-    snowman.style.left = (5 + Math.random() * 88) + "%";
-    snowman.style.top = (8 + Math.random() * 78) + "%";
+    const left = 5 + Math.random() * 88;
+    const top = 10 + Math.random() * 78;
 
-    // Random size and animation timing.
+    snowman.style.left = left + "%";
+    snowman.style.top = top + "%";
     snowman.style.fontSize = (25 + Math.random() * 15) + "px";
     snowman.style.animationDelay = (-Math.random() * 4) + "s";
 
     snowman.addEventListener("click", () => {
       if (snowman.classList.contains("melting")) return;
 
+      // Create a puddle that stays on screen
       const puddle = document.createElement("span");
       puddle.className = "snowman-puddle";
       puddle.textContent = "💧";
-      puddle.style.left = snowman.style.left;
-      puddle.style.top = snowman.style.top;
+      puddle.style.left = left + "%";
+      puddle.style.top = top + "%";
 
       container.appendChild(puddle);
 
+      // Melt the snowman
       snowman.classList.add("melting");
       snowman.disabled = true;
 
       setTimeout(() => {
         snowman.remove();
+
+        // Spawn a replacement after four seconds
+        setTimeout(() => {
+          spawnSnowman();
+        }, 4000);
+
       }, 850);
     });
 
     container.appendChild(snowman);
   }
+
+  // Start with seven snowmen
+  for (let i = 0; i < 7; i++) {
+    spawnSnowman();
+  }
 }
 
-// Date and year
-const now = new Date();
+// START EVERYTHING
 
-document.getElementById("current-date").textContent =
-  now.toLocaleDateString("en-US", {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-    year: "numeric"
-  }).toUpperCase();
-
-document.getElementById("year").textContent = now.getFullYear();
-
-// Start everything
 renderStories();
+updateDate();
 createSnowfall();
 createSnowmen();
