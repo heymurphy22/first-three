@@ -5,12 +5,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#173b30">
-  <meta name="description" content="The first three stories from the broadcast. Three headlines. One place.">
+  <meta name="description" content="Three headlines. One place.">
   <title>First Three | The Stories That Matter</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+  <div id="snowfall" aria-hidden="true"></div>
+
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#">
@@ -36,6 +38,22 @@
       </div>
     </section>
 
+    <section class="snowman-section" aria-label="Interactive snowmen">
+      <p class="snowman-caption">A LITTLE WINTER MAGIC</p>
+      <div class="snowman-row">
+        <button class="snowman" aria-label="Melt the first snowman">
+          <span class="snowman-emoji">☃️</span>
+        </button>
+        <button class="snowman" aria-label="Melt the second snowman">
+          <span class="snowman-emoji">☃️</span>
+        </button>
+        <button class="snowman" aria-label="Melt the third snowman">
+          <span class="snowman-emoji">☃️</span>
+        </button>
+      </div>
+      <p class="snowman-hint">Go ahead. Tap a snowman.</p>
+    </section>
+
     <section class="stories-section">
       <div class="section-heading">
         <h2>THE HEADLINES</h2>
@@ -44,9 +62,7 @@
 
       <div id="stories" aria-live="polite">
         <article class="story lead-story">
-          <div class="story-image-placeholder">
-            <span>01</span>
-          </div>
+          <div class="story-image-placeholder">01</div>
           <div class="story-content">
             <p class="story-category">LEAD STORY</p>
             <h2>Tonight's first story will appear here.</h2>
@@ -59,17 +75,13 @@
         <article class="story secondary-story">
           <p class="story-category">SECOND STORY</p>
           <h2>Your second headline will appear here.</h2>
-          <p class="story-description">
-            The second leading story from the broadcast.
-          </p>
+          <p class="story-description">The second leading story from the broadcast.</p>
         </article>
 
         <article class="story secondary-story">
           <p class="story-category">THIRD STORY</p>
           <h2>Your third headline will appear here.</h2>
-          <p class="story-description">
-            The third leading story from the broadcast.
-          </p>
+          <p class="story-description">The third leading story from the broadcast.</p>
         </article>
       </div>
     </section>
