@@ -1,34 +1,71 @@
 
-// FIRST THREE — AUTOMATIC NEWS EDITION
+// ============================================
+// FIRST THREE — AUTOMATIC DAILY EDITION
+// ============================================
 
-const ABC_URL =
-  "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875";
+const FALLBACK_LABEL = "FIRST THREE";
+let currentEdition = null;
 
-const fallbackStories = [
-  {
-    category: "01 / LEAD STORY",
-    headline: "Tonight's first story will appear here.",
-    description: "The leading headline from the broadcast will be featured here.",
-    image: "",
-    source: ABC_URL
-  },
-  {
-    category: "02 / SECOND STORY",
-    headline: "Your second headline will appear here.",
-    description: "The second leading story from the broadcast.",
-    source: ABC_URL
-  },
-  {
-    category: "03 / THIRD STORY",
-    headline: "Your third headline will appear here.",
-    description: "The third leading story from the broadcast.",
-    source: ABC_URL
-  }
-];
+// ============================================
+// STORY DISPLAY
+// ============================================
+
+function createFallbackImage() {
+  const fallback = document.createElement("div");
+  fallback.className = "lead-image-placeholder fallback-art";
+
+  fallback.innerHTML = `
+    <div class="fallback-inner">
+      <div class="fallback-topline">THE DAILY EDITION</div>
+      <div class="fallback-number">01</div>
+      <div class="fallback-title">FIRST THREE</div>
+      <div class="fallback-subtitle">THE LEAD STORY</div>
+      <div class="fallback-bottomline">
+        THREE STORIES. ONE CLEAR PICTURE.
+      </div>
+    </div>
+  `;
+
+  fallback.style.cssText = `
+    width: 100%;
+    min-height: 270px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #f7f3e9;
+    background:
+      radial-gradient(circle at 50% 40%, rgba(189,155,93,.24), transparent 42%),
+      linear-gradient(135deg, #123d30, #285b45 65%, #102b23);
+    overflow: hidden;
+  `;
+
+  const inner = fallback.querySelector(".fallback-inner");
+  inner.style.cssText = `
+    padding: 35px 20px;
+    width: 100%;
+    position: relative;
+  `;
+
+  const styles = {
+    ".fallback-topline": "font:700 10px 'DM Sans',sans-serif;letter-spacing:4px;color:#e5d8bd;",
+    ".fallback-number": "font:600 76px 'Playfair Display',serif;color:rgba(247,243,233,.16);line-height:1.1;margin:12px 0;",
+    ".fallback-title": "font:700 29px 'Playfair Display',serif;letter-spacing:5px;color:#f7f3e9;",
+    ".fallback-subtitle": "font:700 10px 'DM Sans',sans-serif;letter-spacing:4px;color:#e5d8bd;margin-top:13px;",
+    ".fallback-bottomline": "font:500 8px 'DM Sans',sans-serif;letter-spacing:2px;color:rgba(247,243,233,.65);margin-top:30px;"
+  };
+
+  Object.entries(styles).forEach(([selector, style]) => {
+    const element = fallback.querySelector(selector);
+    if (element) element.style.cssText = style;
+  });
+
+  return fallback;
+}
 
 function isSafeUrl(value) {
   try {
-    const url = new URL(value);
+    const url = new URL(value, window.location.href);
     return url.protocol === "https:" || url.protocol === "http:";
   } catch {
     return false;
@@ -37,7 +74,10 @@ function isSafeUrl(value) {
 
 function renderStories(stories) {
   const container = document.getElementById("stories");
-  if (!container) return;
+
+  if (!container || !Array.isArray(stories) || stories.length === 0) {
+    return;
+  }
 
   container.replaceChildren();
 
@@ -48,33 +88,41 @@ function renderStories(stories) {
       ? "story-card lead-card"
       : "story-card secondary-card";
 
+    // LEAD STORY IMAGE
     if (index === 0) {
       if (story.image && isSafeUrl(story.image)) {
         const image = document.createElement("img");
+
         image.src = story.image;
-        image.alt = "Lead story photograph";
+        image.alt = "Photograph accompanying the lead story";
         image.className = "lead-image-placeholder";
         image.style.width = "100%";
-        image.style.height = "270px";
+        image.style.height = "auto";
+        image.style.minHeight = "205px";
+        image.style.maxHeight = "430px";
         image.style.objectFit = "cover";
+        image.style.display = "block";
+
+        image.onerror = () => {
+          image.replaceWith(createFallbackImage());
+        };
+
         card.appendChild(image);
       } else {
-        const placeholder = document.createElement("div");
-        placeholder.className = "lead-image-placeholder";
-        placeholder.textContent = "THE LEAD STORY";
-        card.appendChild(placeholder);
+        card.appendChild(createFallbackImage());
       }
     }
 
+    // STORY TEXT
     const content = document.createElement("div");
     content.className = "story-content";
 
     const category = document.createElement("p");
     category.className = "story-category";
-    category.textContent = story.category;
+    category.textContent = story.category || `0${index + 1} / STORY`;
 
     const headline = document.createElement("h2");
-    headline.textContent = story.headline;
+    headline.textContent = story.headline || "Story unavailable.";
 
     const description = document.createElement("p");
     description.className = "story-description";
@@ -84,16 +132,18 @@ function renderStories(stories) {
 
     if (story.source && isSafeUrl(story.source)) {
       const link = document.createElement("a");
+
       link.href = story.source;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.textContent = "VIEW ABC EPISODE ↗";
+      link.textContent = "READ MORE ↗";
       link.style.display = "inline-block";
       link.style.marginTop = "16px";
       link.style.color = "#a52f3b";
       link.style.fontSize = "10px";
       link.style.fontWeight = "800";
       link.style.letterSpacing = "1px";
+
       content.appendChild(link);
     }
 
@@ -102,26 +152,37 @@ function renderStories(stories) {
   });
 }
 
-// LOAD THE AUTOMATIC EDITION
+// ============================================
+// LOAD AUTOMATIC NEWS
+// ============================================
 
 async function loadNews() {
   try {
     const response = await fetch(
-      "./news.json?updated=" + Date.now(),
+      `news.json?v=${Date.now()}`,
       { cache: "no-store" }
     );
 
     if (!response.ok) {
-      throw new Error("News file not available.");
+      throw new Error("News file could not be loaded.");
     }
 
     const data = await response.json();
 
-    if (!Array.isArray(data.stories) || data.stories.length < 3) {
-      throw new Error("The news file does not contain three stories.");
+    if (!data.stories || data.stories.length < 3) {
+      throw new Error("The edition does not contain three stories.");
     }
 
-    renderStories(data.stories);
+    const editionKey = JSON.stringify({
+      date: data.date,
+      headlines: data.stories.map(story => story.headline),
+      image: data.stories[0].image || ""
+    });
+
+    if (editionKey !== currentEdition) {
+      renderStories(data.stories);
+      currentEdition = editionKey;
+    }
 
     const dateElement = document.getElementById("current-date");
 
@@ -129,50 +190,58 @@ async function loadNews() {
       dateElement.textContent = data.display_date.toUpperCase();
     }
 
-    console.log("First Three edition loaded:", data.display_date);
+    console.log("First Three edition loaded:", data.date);
 
   } catch (error) {
-    console.log("Using the previous edition or placeholder stories:", error);
+    console.error("First Three update:", error);
 
-    // Keep existing content visible if an update is unavailable.
-    if (!document.querySelector("#stories .story-card")) {
-      renderStories(fallbackStories);
+    // Keep the existing edition if a temporary fetch fails.
+    if (!currentEdition) {
+      renderStories([
+        {
+          category: "01 / LEAD STORY",
+          headline: "Tonight's first story will appear here.",
+          description: "The next edition will appear when ABC publishes its headlines.",
+          image: ""
+        },
+        {
+          category: "02 / SECOND STORY",
+          headline: "Your second headline will appear here.",
+          description: "The second leading story from the broadcast."
+        },
+        {
+          category: "03 / THIRD STORY",
+          headline: "Your third headline will appear here.",
+          description: "The third leading story from the broadcast."
+        }
+      ]);
     }
   }
 }
 
+// ============================================
 // DATE AND FOOTER
+// ============================================
 
 function updateDate() {
   const now = new Date();
   const yearElement = document.getElementById("footer-year");
 
   if (yearElement) {
-    yearElement.textContent =
-      "© " + now.getFullYear() + " FIRST THREE";
-  }
-
-  const dateElement = document.getElementById("current-date");
-
-  if (dateElement && !dateElement.textContent.trim()) {
-    dateElement.textContent = now.toLocaleDateString("en-US", {
-      weekday: "long",
-      month: "long",
-      day: "numeric",
-      year: "numeric"
-    }).toUpperCase();
+    yearElement.textContent = "© " + now.getFullYear() + " FIRST THREE";
   }
 }
 
+// ============================================
 // FALLING SNOW
+// ============================================
 
 function createSnowfall() {
   const container = document.getElementById("snowfall");
-  if (!container) return;
 
-  const snowflakeCount = 45;
+  if (!container || container.children.length > 0) return;
 
-  for (let i = 0; i < snowflakeCount; i++) {
+  for (let i = 0; i < 45; i++) {
     const snowflake = document.createElement("span");
 
     snowflake.className = "snowflake";
@@ -187,11 +256,14 @@ function createSnowfall() {
   }
 }
 
+// ============================================
 // INTERACTIVE SNOWMEN
+// ============================================
 
 function createSnowmen() {
   const container = document.getElementById("snowmen");
-  if (!container) return;
+
+  if (!container || container.children.length > 0) return;
 
   function spawnSnowman() {
     const snowman = document.createElement("button");
@@ -213,6 +285,7 @@ function createSnowmen() {
       if (snowman.classList.contains("melting")) return;
 
       const puddle = document.createElement("span");
+
       puddle.className = "snowman-puddle";
       puddle.textContent = "💧";
       puddle.style.left = left + "%";
@@ -226,9 +299,7 @@ function createSnowmen() {
       setTimeout(() => {
         snowman.remove();
 
-        setTimeout(() => {
-          spawnSnowman();
-        }, 4000);
+        setTimeout(spawnSnowman, 4000);
       }, 850);
     });
 
@@ -240,12 +311,19 @@ function createSnowmen() {
   }
 }
 
-// START EVERYTHING
+// ============================================
+// START WEBSITE
+// ============================================
 
-updateDate();
-createSnowfall();
-createSnowmen();
-loadNews();
+async function startFirstThree() {
+  updateDate();
+  createSnowfall();
+  createSnowmen();
 
-// Check for new content while someone has the website open.
-setInterval(loadNews, 60 * 1000);
+  await loadNews();
+
+  // Check for a new edition every minute.
+  setInterval(loadNews, 60 * 1000);
+}
+
+startFirstThree();
