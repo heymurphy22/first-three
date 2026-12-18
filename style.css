@@ -579,7 +579,9 @@ a:not(.brand):hover {
   }
 }
 
-/* FIRST THREE PUBLICATION TIMESTAMP */
+/* ============================================
+   FIRST THREE — PUBLICATION TIMESTAMP
+   ============================================ */
 
 .publication-timestamp {
   margin-top: 7px;
@@ -599,4 +601,7 @@ a:not(.brand):hover {
     letter-spacing: 1px;
   }
 }
+
+
+
 
