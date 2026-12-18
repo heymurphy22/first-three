@@ -30,6 +30,13 @@ function createTextElement(tag, className, content) {
   return element;
 }
 
+function createPlaceholder() {
+  const placeholder = document.createElement("div");
+  placeholder.className = "story-image-placeholder";
+  placeholder.textContent = "01";
+  return placeholder;
+}
+
 function renderStories() {
   storiesContainer.replaceChildren();
 
@@ -40,14 +47,14 @@ function renderStories() {
       : "story secondary-story";
 
     if (index === 0 && story.image) {
-      const image = document.createElement("img");
-      image.className = "lead-image";
-      image.alt = story.headline;
-      image.loading = "lazy";
-
       try {
         const imageURL = new URL(story.image);
-        if (imageURL.protocol === "https:" || imageURL.protocol === "http:") {
+
+        if (["https:", "http:"].includes(imageURL.protocol)) {
+          const image = document.createElement("img");
+          image.className = "lead-image";
+          image.alt = story.headline;
+          image.loading = "lazy";
           image.src = imageURL.href;
           article.appendChild(image);
         } else {
@@ -78,7 +85,8 @@ function renderStories() {
     if (story.source) {
       try {
         const sourceURL = new URL(story.source);
-        if (sourceURL.protocol === "https:" || sourceURL.protocol === "http:") {
+
+        if (["https:", "http:"].includes(sourceURL.protocol)) {
           const link = document.createElement("a");
           link.href = sourceURL.href;
           link.target = "_blank";
@@ -97,13 +105,47 @@ function renderStories() {
   });
 }
 
-function createPlaceholder() {
-  const placeholder = document.createElement("div");
-  placeholder.className = "story-image-placeholder";
-  placeholder.textContent = "01";
-  return placeholder;
+// Create falling snowflakes.
+function createSnowfall() {
+  const snowfall = document.getElementById("snowfall");
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  const snowflakeCount = 32;
+
+  for (let i = 0; i < snowflakeCount; i++) {
+    const flake = document.createElement("span");
+
+    flake.className = "snowflake";
+    flake.textContent = Math.random() > 0.5 ? "❄" : "•";
+
+    flake.style.left = Math.random() * 100 + "%";
+    flake.style.fontSize = (Math.random() * 12 + 8) + "px";
+    flake.style.animationDuration = (Math.random() * 12 + 9) + "s";
+    flake.style.animationDelay = (-Math.random() * 20) + "s";
+
+    snowfall.appendChild(flake);
+  }
 }
 
+// Make snowmen melt when tapped.
+function activateSnowmen() {
+  const snowmen = document.querySelectorAll(".snowman");
+
+  snowmen.forEach((snowman) => {
+    snowman.addEventListener("click", () => {
+      if (snowman.classList.contains("melted")) return;
+
+      snowman.classList.add("melted");
+      snowman.disabled = true;
+      snowman.setAttribute("aria-label", "This snowman has melted");
+    });
+  });
+}
+
+// Set the date and footer year.
 const now = new Date();
 
 document.getElementById("current-date").textContent =
@@ -117,3 +159,5 @@ document.getElementById("current-date").textContent =
 document.getElementById("year").textContent = now.getFullYear();
 
 renderStories();
+createSnowfall();
+activateSnowmen();
