@@ -1,53 +1,43 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
-
 :root {
-  --background: #ffffff;
+  --background: #f5f3ec;
   --surface: #ffffff;
-  --text: #192723;
-  --muted: #77817c;
-  --accent: #25483b;
-  --accent-soft: #edf2ee;
-  --border: #e9ece9;
-  --gold: #b49a67;
-  --red: #a34247;
-  --header: #ffffff;
-}
-
-body[data-theme="holiday"] {
-  --background: #f5f5f0;
-  --surface: #ffffff;
-  --text: #193126;
-  --muted: #758279;
-  --accent: #24523b;
-  --accent-soft: #eaf0e9;
-  --border: #e1e7df;
-  --header: #173328;
+  --green: #173b30;
+  --green-light: #315b49;
+  --red: #a3423c;
+  --gold: #b99758;
+  --text: #202923;
+  --muted: #777b72;
+  --border: #e4e0d5;
 }
 
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--text);
-  font-family: 'DM Sans', sans-serif;
-  min-height: 100vh;
-  transition: background .25s, color .25s;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.6;
 }
 
-.header {
-  background: var(--header);
-  border-bottom: 1px solid var(--border);
+.site-header {
+  background: var(--green);
+  color: white;
+  border-bottom: 3px solid var(--gold);
 }
 
 .header-inner {
-  max-width: 1050px;
+  max-width: 1100px;
   margin: auto;
-  padding: 21px 25px;
+  padding: 18px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -56,279 +46,254 @@ body {
 .brand {
   display: flex;
   align-items: center;
-  gap: 11px;
-  color: var(--text);
+  gap: 12px;
+  color: white;
   text-decoration: none;
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: 2px;
 }
 
 .brand-mark {
-  width: 35px;
-  height: 35px;
+  width: 39px;
+  height: 39px;
   display: grid;
   place-items: center;
-  background: var(--accent);
-  color: white;
-  border-radius: 7px;
-  font-size: 20px;
+  border: 1px solid var(--gold);
+  color: #e6d1a1;
+  font-size: 25px;
+  font-weight: bold;
 }
 
-body[data-theme="holiday"] .brand {
-  color: white;
+.brand-name {
+  font-family: Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 3px;
 }
 
-.theme-toggle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  border: 1px solid var(--border);
-  padding: 10px 13px;
-  border-radius: 30px;
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
+.edition-label {
+  color: #d9d8ca;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
 }
 
 .container {
-  max-width: 850px;
+  max-width: 900px;
   margin: auto;
-  padding: 65px 25px 80px;
+  padding: 0 25px;
+}
+
+.intro {
+  padding: 75px 0 42px;
+  border-bottom: 1px solid var(--border);
 }
 
 .eyebrow,
-.section-kicker {
+.story-category {
+  color: var(--red);
+  font-family: Arial, sans-serif;
   font-size: 10px;
-  font-weight: 800;
+  font-weight: bold;
   letter-spacing: 2px;
-  color: var(--accent);
 }
 
 .intro h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(43px, 8vw, 69px);
-  line-height: 1.13;
-  letter-spacing: -1.8px;
-  margin: 24px 0 18px;
+  margin-top: 17px;
+  color: var(--green);
+  font-size: clamp(43px, 8vw, 72px);
+  line-height: 1.05;
+  letter-spacing: -2.5px;
 }
 
 .intro h1 span {
-  color: var(--accent);
+  color: var(--text);
+  font-style: italic;
+  font-weight: normal;
 }
 
-.intro-text {
-  max-width: 520px;
+.intro-description {
+  max-width: 440px;
+  margin-top: 23px;
   color: var(--muted);
-  font-size: 15px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
   line-height: 1.8;
 }
 
-.broadcast-info {
+.date-line {
   display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
-  margin-top: 25px;
+  gap: 12px;
+  align-items: center;
+  margin-top: 30px;
   color: var(--muted);
+  font-family: Arial, sans-serif;
   font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
+}
+
+.date-divider {
+  color: var(--gold);
 }
 
 .stories-section {
-  margin-top: 75px;
+  padding: 42px 0 65px;
 }
 
 .section-heading {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: end;
-  margin-bottom: 23px;
+  padding-bottom: 16px;
+  margin-bottom: 25px;
+  border-bottom: 2px solid var(--green);
 }
 
 .section-heading h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 30px;
-  margin-top: 8px;
+  color: var(--green);
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
 }
 
-.edition-label {
-  border: 1px solid var(--border);
-  padding: 8px 12px;
-  border-radius: 30px;
-  font-size: 10px;
+.section-note {
   color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 11px;
 }
 
-.stories-grid {
-  display: grid;
-  gap: 17px;
-}
-
-.story-card {
+.story {
   background: var(--surface);
+  margin-bottom: 18px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+}
+
+.lead-story {
   overflow: hidden;
 }
 
+.story-image-placeholder {
+  min-height: 270px;
+  display: grid;
+  place-items: center;
+  background: var(--green);
+  color: #d8c69d;
+  font-size: 65px;
+  font-style: italic;
+}
+
 .lead-image {
-  display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  max-height: 390px;
   object-fit: cover;
-  background: var(--accent-soft);
+  display: block;
 }
 
-.lead-image[hidden] {
-  display: none;
+.story-content {
+  padding: 27px 30px 30px;
 }
 
-.story-body {
-  padding: 23px;
-}
-
-.story-number {
-  font-family: 'Playfair Display', serif;
-  font-size: 34px;
-  color: var(--gold);
-}
-
-.story-category {
-  color: var(--accent);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 1.7px;
-  margin-bottom: 9px;
-}
-
-.story-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 25px;
-  line-height: 1.4;
-  margin-bottom: 9px;
+.story h2 {
+  color: var(--green);
+  font-size: clamp(23px, 4vw, 34px);
+  line-height: 1.2;
+  margin-top: 10px;
 }
 
 .story-description {
+  margin-top: 12px;
   color: var(--muted);
+  font-family: Arial, sans-serif;
   font-size: 13px;
   line-height: 1.8;
 }
 
-.story-link {
-  display: inline-block;
-  color: var(--accent);
-  font-size: 11px;
-  font-weight: 700;
-  margin-top: 15px;
-  text-decoration: none;
+.secondary-story {
+  padding: 25px 30px 28px;
 }
 
-.story-link:hover {
-  text-decoration: underline;
+.secondary-story h2 {
+  font-size: clamp(21px, 3vw, 27px);
 }
 
-.update-info {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 20px;
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 1px;
-}
-
-.about {
-  margin-top: 70px;
-  padding: 26px;
-  background: var(--accent-soft);
-  border-radius: 10px;
-}
-
-.about h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 21px;
-  margin-bottom: 10px;
-}
-
-.about p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.footer {
-  background: var(--header);
+.about-section {
+  padding: 45px 0 65px;
   border-top: 1px solid var(--border);
-  padding: 27px 24px;
+}
+
+.about-section h2 {
+  margin-top: 14px;
+  color: var(--green);
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+.about-section > p:last-child {
+  max-width: 500px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.site-footer {
+  background: var(--green);
+  color: #d9dfd9;
+  border-top: 3px solid var(--gold);
 }
 
 .footer-inner {
-  max-width: 1050px;
+  max-width: 1100px;
   margin: auto;
+  padding: 25px;
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  color: var(--muted);
+  gap: 15px;
+  flex-wrap: wrap;
+  font-family: Arial, sans-serif;
   font-size: 10px;
 }
 
 .footer-brand {
-  color: var(--text);
-  font-weight: 800;
+  color: white;
+  font-weight: bold;
   letter-spacing: 2px;
-}
-
-body[data-theme="holiday"] .header {
-  border-bottom: 2px solid var(--gold);
-}
-
-body[data-theme="holiday"] .brand-mark {
-  background: var(--gold);
-  color: var(--header);
-}
-
-body[data-theme="holiday"] .theme-toggle {
-  background: #294b3c;
-  color: #f0dfb6;
-  border-color: #496653;
 }
 
 @media (max-width: 600px) {
   .header-inner {
-    padding: 17px;
+    padding: 15px 18px;
   }
 
-  .brand {
+  .brand-name {
     font-size: 14px;
+    letter-spacing: 2px;
   }
 
-  .theme-toggle {
-    font-size: 10px;
-    padding: 9px 10px;
+  .edition-label {
+    font-size: 8px;
+    letter-spacing: 1px;
   }
 
   .container {
-    padding: 45px 18px 60px;
+    padding: 0 18px;
   }
 
-  .stories-section {
-    margin-top: 58px;
+  .intro {
+    padding-top: 55px;
   }
 
-  .story-body {
-    padding: 19px;
+  .story-image-placeholder {
+    min-height: 210px;
   }
 
-  .story-title {
-    font-size: 21px;
+  .story-content,
+  .secondary-story {
+    padding: 22px;
   }
 
   .footer-inner {
     flex-direction: column;
+    align-items: flex-start;
   }
 }
