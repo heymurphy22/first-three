@@ -1,25 +1,28 @@
 
-// FIRST THREE — WEBSITE CONTENT
+// FIRST THREE — AUTOMATIC NEWS EDITION
 
-const stories = [
+const ABC_URL =
+  "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875";
+
+const fallbackStories = [
   {
     category: "01 / LEAD STORY",
     headline: "Tonight's first story will appear here.",
     description: "The leading headline from the broadcast will be featured here.",
     image: "",
-    source: ""
+    source: ABC_URL
   },
   {
     category: "02 / SECOND STORY",
     headline: "Your second headline will appear here.",
     description: "The second leading story from the broadcast.",
-    source: ""
+    source: ABC_URL
   },
   {
     category: "03 / THIRD STORY",
     headline: "Your third headline will appear here.",
     description: "The third leading story from the broadcast.",
-    source: ""
+    source: ABC_URL
   }
 ];
 
@@ -32,12 +35,15 @@ function isSafeUrl(value) {
   }
 }
 
-function renderStories() {
+function renderStories(stories) {
   const container = document.getElementById("stories");
+  if (!container) return;
+
   container.replaceChildren();
 
   stories.slice(0, 3).forEach((story, index) => {
     const card = document.createElement("article");
+
     card.className = index === 0
       ? "story-card lead-card"
       : "story-card secondary-card";
@@ -72,7 +78,7 @@ function renderStories() {
 
     const description = document.createElement("p");
     description.className = "story-description";
-    description.textContent = story.description;
+    description.textContent = story.description || "";
 
     content.append(category, headline, description);
 
@@ -81,7 +87,7 @@ function renderStories() {
       link.href = story.source;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.textContent = "READ MORE ↗";
+      link.textContent = "VIEW ABC EPISODE ↗";
       link.style.display = "inline-block";
       link.style.marginTop = "16px";
       link.style.color = "#a52f3b";
@@ -96,28 +102,74 @@ function renderStories() {
   });
 }
 
-// CURRENT DATE AND YEAR
+// LOAD THE AUTOMATIC EDITION
+
+async function loadNews() {
+  try {
+    const response = await fetch(
+      "./news.json?updated=" + Date.now(),
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+      throw new Error("News file not available.");
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data.stories) || data.stories.length < 3) {
+      throw new Error("The news file does not contain three stories.");
+    }
+
+    renderStories(data.stories);
+
+    const dateElement = document.getElementById("current-date");
+
+    if (dateElement && data.display_date) {
+      dateElement.textContent = data.display_date.toUpperCase();
+    }
+
+    console.log("First Three edition loaded:", data.display_date);
+
+  } catch (error) {
+    console.log("Using the previous edition or placeholder stories:", error);
+
+    // Keep existing content visible if an update is unavailable.
+    if (!document.querySelector("#stories .story-card")) {
+      renderStories(fallbackStories);
+    }
+  }
+}
+
+// DATE AND FOOTER
 
 function updateDate() {
   const now = new Date();
-
-  const dateElement = document.getElementById("current-date");
   const yearElement = document.getElementById("footer-year");
 
-  dateElement.textContent = now.toLocaleDateString("en-US", {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-    year: "numeric"
-  }).toUpperCase();
+  if (yearElement) {
+    yearElement.textContent =
+      "© " + now.getFullYear() + " FIRST THREE";
+  }
 
-  yearElement.textContent = "© " + now.getFullYear() + " FIRST THREE";
+  const dateElement = document.getElementById("current-date");
+
+  if (dateElement && !dateElement.textContent.trim()) {
+    dateElement.textContent = now.toLocaleDateString("en-US", {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      year: "numeric"
+    }).toUpperCase();
+  }
 }
 
 // FALLING SNOW
 
 function createSnowfall() {
   const container = document.getElementById("snowfall");
+  if (!container) return;
+
   const snowflakeCount = 45;
 
   for (let i = 0; i < snowflakeCount; i++) {
@@ -125,7 +177,6 @@ function createSnowfall() {
 
     snowflake.className = "snowflake";
     snowflake.textContent = Math.random() > 0.5 ? "❄" : "•";
-
     snowflake.style.left = Math.random() * 100 + "%";
     snowflake.style.fontSize = (7 + Math.random() * 13) + "px";
     snowflake.style.animationDuration = (9 + Math.random() * 15) + "s";
@@ -140,6 +191,7 @@ function createSnowfall() {
 
 function createSnowmen() {
   const container = document.getElementById("snowmen");
+  if (!container) return;
 
   function spawnSnowman() {
     const snowman = document.createElement("button");
@@ -160,7 +212,6 @@ function createSnowmen() {
     snowman.addEventListener("click", () => {
       if (snowman.classList.contains("melting")) return;
 
-      // Create a puddle that stays on screen
       const puddle = document.createElement("span");
       puddle.className = "snowman-puddle";
       puddle.textContent = "💧";
@@ -169,25 +220,21 @@ function createSnowmen() {
 
       container.appendChild(puddle);
 
-      // Melt the snowman
       snowman.classList.add("melting");
       snowman.disabled = true;
 
       setTimeout(() => {
         snowman.remove();
 
-        // Spawn a replacement after four seconds
         setTimeout(() => {
           spawnSnowman();
         }, 4000);
-
       }, 850);
     });
 
     container.appendChild(snowman);
   }
 
-  // Start with seven snowmen
   for (let i = 0; i < 7; i++) {
     spawnSnowman();
   }
@@ -195,7 +242,10 @@ function createSnowmen() {
 
 // START EVERYTHING
 
-renderStories();
 updateDate();
 createSnowfall();
 createSnowmen();
+loadNews();
+
+// Check for new content while someone has the website open.
+setInterval(loadNews, 60 * 1000);
