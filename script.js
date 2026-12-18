@@ -1,71 +1,108 @@
 
 const stories = [
   {
-    number: "01",
     category: "LEAD STORY",
-    headline: "Your first headline will appear here.",
-    description: "The leading story from tonight's broadcast.",
+    headline: "Tonight's first story will appear here.",
+    description: "The leading headline from the broadcast.",
     image: "",
     source: ""
   },
   {
-    number: "02",
-    category: "NATIONAL",
+    category: "SECOND STORY",
     headline: "Your second headline will appear here.",
-    description: "The second story from tonight's broadcast.",
-    image: "",
+    description: "The second leading story from the broadcast.",
     source: ""
   },
   {
-    number: "03",
-    category: "WORLD",
+    category: "THIRD STORY",
     headline: "Your third headline will appear here.",
-    description: "The third story from tonight's broadcast.",
-    image: "",
+    description: "The third leading story from the broadcast.",
     source: ""
   }
 ];
 
 const storiesContainer = document.getElementById("stories");
 
-storiesContainer.innerHTML = stories.map((story, index) => `
-  <article class="story-card">
+function createTextElement(tag, className, content) {
+  const element = document.createElement(tag);
+  element.className = className;
+  element.textContent = content;
+  return element;
+}
 
-    ${index === 0 && story.image ? `
-      <img
-        class="lead-image"
-        src="${story.image}"
-        alt="Photograph illustrating the lead story"
-      >
-    ` : ""}
+function renderStories() {
+  storiesContainer.replaceChildren();
 
-    <div class="story-body">
+  stories.forEach((story, index) => {
+    const article = document.createElement("article");
+    article.className = index === 0
+      ? "story lead-story"
+      : "story secondary-story";
 
-      <p class="story-category">
-        ${story.number} / ${story.category}
-      </p>
+    if (index === 0 && story.image) {
+      const image = document.createElement("img");
+      image.className = "lead-image";
+      image.alt = story.headline;
+      image.loading = "lazy";
 
-      <h3 class="story-title">${story.headline}</h3>
+      try {
+        const imageURL = new URL(story.image);
+        if (imageURL.protocol === "https:" || imageURL.protocol === "http:") {
+          image.src = imageURL.href;
+          article.appendChild(image);
+        } else {
+          article.appendChild(createPlaceholder());
+        }
+      } catch {
+        article.appendChild(createPlaceholder());
+      }
+    } else if (index === 0) {
+      article.appendChild(createPlaceholder());
+    }
 
-      <p class="story-description">
-        ${story.description}
-      </p>
+    const content = document.createElement("div");
+    content.className = index === 0 ? "story-content" : "";
 
-      ${story.source ? `
-        <a class="story-link"
-           href="${story.source}"
-           target="_blank"
-           rel="noopener noreferrer">
-          READ ORIGINAL REPORT ↗
-        </a>
-      ` : ""}
+    content.appendChild(
+      createTextElement("p", "story-category", story.category)
+    );
 
-    </div>
-  </article>
-`).join("");
+    content.appendChild(
+      createTextElement("h2", "", story.headline)
+    );
 
+    content.appendChild(
+      createTextElement("p", "story-description", story.description)
+    );
 
-// DATE
+    if (story.source) {
+      try {
+        const sourceURL = new URL(story.source);
+        if (sourceURL.protocol === "https:" || sourceURL.protocol === "http:") {
+          const link = document.createElement("a");
+          link.href = sourceURL.href;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Read more";
+          link.className = "story-link";
+          content.appendChild(link);
+        }
+      } catch {
+        // Ignore invalid source links.
+      }
+    }
+
+    article.appendChild(content);
+    storiesContainer.appendChild(article);
+  });
+}
+
+function createPlaceholder() {
+  const placeholder = document.createElement("div");
+  placeholder.className = "story-image-placeholder";
+  placeholder.textContent = "01";
+  return placeholder;
+}
 
 const now = new Date();
 
@@ -77,52 +114,6 @@ document.getElementById("current-date").textContent =
     year: "numeric"
   }).toUpperCase();
 
-document.getElementById("year").textContent =
-  now.getFullYear();
+document.getElementById("year").textContent = now.getFullYear();
 
-
-// MANUAL THEME SWITCHER
-
-const toggle = document.getElementById("theme-toggle");
-const themeLabel = document.getElementById("theme-label");
-const themeIcon = document.getElementById("theme-icon");
-
-function applyTheme(theme) {
-  document.body.dataset.theme = theme;
-
-  const holiday = theme === "holiday";
-
-  themeLabel.textContent = holiday
-    ? "Standard edition"
-    : "Holiday edition";
-
-  themeIcon.textContent = holiday ? "☀" : "✳";
-
-  document.querySelector('meta[name="theme-color"]')
-    .setAttribute("content", holiday ? "#173328" : "#ffffff");
-}
-
-let savedTheme = "standard";
-
-try {
-  savedTheme = localStorage.getItem("first-three-theme") || "standard";
-} catch (error) {
-  console.log("Theme preference unavailable.");
-}
-
-applyTheme(savedTheme);
-
-toggle.addEventListener("click", () => {
-  const newTheme =
-    document.body.dataset.theme === "holiday"
-      ? "standard"
-      : "holiday";
-
-  applyTheme(newTheme);
-
-  try {
-    localStorage.setItem("first-three-theme", newTheme);
-  } catch (error) {
-    console.log("Theme preference could not be saved.");
-  }
-});
+renderStories();
