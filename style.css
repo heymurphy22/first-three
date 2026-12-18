@@ -26,12 +26,41 @@ body {
   color: var(--text);
   font-family: Georgia, "Times New Roman", serif;
   line-height: 1.6;
+  overflow-x: hidden;
+}
+
+#snowfall {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.snowflake {
+  position: absolute;
+  top: -20px;
+  color: #aebfca;
+  opacity: 0.65;
+  user-select: none;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(45px, 110vh, 0) rotate(360deg);
+  }
 }
 
 .site-header {
   background: var(--green);
   color: white;
   border-bottom: 3px solid var(--gold);
+  position: relative;
+  z-index: 2;
 }
 
 .header-inner {
@@ -80,6 +109,8 @@ body {
   max-width: 900px;
   margin: auto;
   padding: 0 25px;
+  position: relative;
+  z-index: 1;
 }
 
 .intro {
@@ -132,6 +163,78 @@ body {
 
 .date-divider {
   color: var(--gold);
+}
+
+/* Interactive snowmen */
+
+.snowman-section {
+  padding: 27px 0 30px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.snowman-caption {
+  color: var(--green-light);
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.snowman-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 35px;
+  margin: 13px 0 5px;
+}
+
+.snowman {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 5px;
+  font-size: 39px;
+  transition: transform 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.snowman:active {
+  transform: scale(0.9);
+}
+
+.snowman-emoji {
+  display: inline-block;
+  transition: opacity 0.6s ease, transform 0.8s ease;
+}
+
+.snowman.melted .snowman-emoji {
+  opacity: 0;
+  transform: translateY(25px) scaleY(0.1);
+}
+
+.snowman.melted::after {
+  content: "💧";
+  font-size: 29px;
+  display: inline-block;
+  animation: puddle 0.7s ease forwards;
+}
+
+@keyframes puddle {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.snowman-hint {
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 10px;
 }
 
 .stories-section {
@@ -206,6 +309,15 @@ body {
   line-height: 1.8;
 }
 
+.story-link {
+  display: inline-block;
+  margin-top: 15px;
+  color: var(--red);
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  text-decoration: none;
+}
+
 .secondary-story {
   padding: 25px 30px 28px;
 }
@@ -239,6 +351,8 @@ body {
   background: var(--green);
   color: #d9dfd9;
   border-top: 3px solid var(--gold);
+  position: relative;
+  z-index: 2;
 }
 
 .footer-inner {
@@ -292,8 +406,30 @@ body {
     padding: 22px;
   }
 
+  .snowman-row {
+    gap: 23px;
+  }
+
+  .snowman {
+    font-size: 34px;
+  }
+
   .footer-inner {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
