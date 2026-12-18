@@ -4,61 +4,132 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#123d30">
-  <meta name="description" content="First Three — the first three leading stories from tonight's news.">
-  <title>First Three — The Daily Edition</title>
 
+  <title>First Three | Daily News Briefing & Top Three Stories</title>
+
+  <meta name="description" content="Start with what matters. First Three is an independent daily news briefing featuring the first three leading stories from ABC World News Tonight with David Muir.">
+
+  <meta name="keywords" content="First Three, daily news briefing, top news stories, evening news, ABC World News Tonight, news headlines, daily news">
+
+  <meta name="author" content="First Three">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#123d30">
+
+  <link rel="canonical" href="https://heymurphy22.github.io/first-three/">
+
+  <!-- FAVICON -->
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+
+  <!-- SOCIAL SHARING -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="First Three | The Daily Edition">
+  <meta property="og:description" content="Three stories. One clear picture. An independent daily briefing of the evening's leading news.">
+  <meta property="og:url" content="https://heymurphy22.github.io/first-three/">
+  <meta property="og:site_name" content="First Three">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="First Three | The Daily Edition">
+  <meta name="twitter:description" content="Three stories. One clear picture. Your daily news briefing.">
+
+  <!-- FONTS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+  <!-- WEBSITE STYLE -->
   <link rel="stylesheet" href="style.css">
+
+  <!-- WEBSITE STRUCTURED DATA -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "First Three",
+    "url": "https://heymurphy22.github.io/first-three/",
+    "description": "An independent daily news briefing featuring three leading stories from the evening news."
+  }
+  </script>
 </head>
+
 <body>
+
   <div id="snowfall" aria-hidden="true"></div>
   <div id="snowmen" aria-label="Interactive floating snowmen"></div>
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#" aria-label="First Three home">
-        <span class="brand-mark">3</span>
+
+      <a class="brand" href="./" aria-label="First Three home">
+        <img
+          src="favicon.png"
+          alt="First Three logo"
+          class="brand-logo"
+          width="43"
+          height="43"
+        >
         <span class="brand-name">FIRST THREE</span>
       </a>
+
       <span class="edition-label">THE DAILY EDITION</span>
+
     </div>
+
     <div class="header-rule"></div>
   </header>
 
   <main>
+
     <section class="intro">
-      <p class="eyebrow"><span class="eyebrow-star">✦</span> THE STORIES THAT MATTER</p>
-      <h1>Three stories.<br><span>One clear picture.</span></h1>
+
+      <p class="eyebrow">
+        <span class="eyebrow-star">✦</span>
+        THE STORIES THAT MATTER
+      </p>
+
+      <h1>
+        Three stories.<br>
+        <span>One clear picture.</span>
+      </h1>
+
       <p class="intro-description">
         A look at the first three leading stories from
         <em>ABC World News Tonight with David Muir.</em>
       </p>
+
       <div class="edition-date">
         <span class="date-line"></span>
         <span id="current-date">THE DAILY BRIEFING</span>
         <span class="date-line"></span>
       </div>
+
+      <div id="publication-timestamp" class="publication-timestamp">
+        EDITION PUBLISHED
+      </div>
+
     </section>
 
     <section class="stories-section" aria-label="Today's top three stories">
+
       <div class="section-heading">
         <span class="section-kicker">TONIGHT'S BROADCAST</span>
         <span class="section-decoration">❄</span>
       </div>
 
       <div id="stories" class="stories">
+
         <article class="story-card lead-card">
           <div class="lead-image-placeholder">
             <span>THE LEAD STORY</span>
           </div>
+
           <div class="story-content">
             <p class="story-category">01 / LEAD STORY</p>
             <h2>Tonight's first story will appear here.</h2>
-            <p class="story-description">The leading headline from the broadcast will be featured here.</p>
+            <p class="story-description">
+              The leading headline from the broadcast will be featured here.
+            </p>
           </div>
         </article>
 
@@ -66,7 +137,9 @@
           <div class="story-content">
             <p class="story-category">02 / SECOND STORY</p>
             <h2>Your second headline will appear here.</h2>
-            <p class="story-description">The second leading story from the broadcast.</p>
+            <p class="story-description">
+              The second leading story from the broadcast.
+            </p>
           </div>
         </article>
 
@@ -74,34 +147,41 @@
           <div class="story-content">
             <p class="story-category">03 / THIRD STORY</p>
             <h2>Your third headline will appear here.</h2>
-            <p class="story-description">The third leading story from the broadcast.</p>
+            <p class="story-description">
+              The third leading story from the broadcast.
+            </p>
           </div>
         </article>
+
       </div>
     </section>
 
     <section class="about-section">
       <span class="about-star">✳</span>
       <p class="about-label">ABOUT FIRST THREE</p>
+
       <h2>The news, without the noise.</h2>
+
       <p>
         First Three highlights the opening three stories of the evening's broadcast.
         Independent project. Not affiliated with or endorsed by ABC News.
       </p>
     </section>
+
   </main>
 
   <footer class="site-footer">
+
     <div class="footer-brand">✦ FIRST THREE ✦</div>
+
     <p>THE DAILY EDITION</p>
     <p class="footer-small">An independent news briefing.</p>
+
     <span id="footer-year"></span>
+
   </footer>
 
   <script src="script.js"></script>
 
-  <div id="publication-timestamp" class="publication-timestamp">
-  EDITION PUBLISHED
-</div>
 </body>
 </html>
