@@ -36,30 +36,30 @@ body {
   position: relative;
 }
 
-/* Decorative Christmas details along the sides */
+/* Desktop Christmas decorations */
 body::before,
 body::after {
   position: fixed;
   top: 12%;
   z-index: 1;
-  width: 58px;
+  width: 90px;
   height: 76vh;
   pointer-events: none;
   white-space: pre-wrap;
-  line-height: 3.3;
-  font-size: 24px;
+  line-height: 3.8;
+  font-size: 27px;
   text-align: center;
-  opacity: .42;
+  opacity: .48;
   content: "✦\A ❧\A ❄\A ✧\A ❄\A ❧\A ✦";
 }
 
 body::before {
-  left: 0;
+  left: 1%;
   color: var(--green-light);
 }
 
 body::after {
-  right: 0;
+  right: 1%;
   color: var(--red);
 }
 
@@ -73,9 +73,9 @@ body::after {
 }
 
 .header-inner {
-  max-width: 1100px;
+  max-width: 1400px;
   margin: auto;
-  padding: 20px 28px;
+  padding: 24px 55px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -84,7 +84,7 @@ body::after {
 .brand {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 13px;
   color: white;
   text-decoration: none;
 }
@@ -92,24 +92,24 @@ body::after {
 .brand-mark {
   display: grid;
   place-items: center;
-  width: 35px;
-  height: 35px;
+  width: 42px;
+  height: 42px;
   border: 1px solid var(--gold);
   border-radius: 50%;
   color: #f2d9a3;
   font-family: "Playfair Display", serif;
-  font-size: 23px;
+  font-size: 27px;
 }
 
 .brand-name {
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 800;
   letter-spacing: 3px;
 }
 
 .edition-label {
   color: #e5d8bd;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
 }
@@ -119,26 +119,27 @@ body::after {
   background: rgba(255,255,255,.15);
 }
 
-/* Main introduction */
+/* Main layout */
 main {
   position: relative;
   z-index: 2;
-  max-width: 920px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 0 28px;
+  padding: 0 35px;
 }
 
+/* Introduction */
 .intro {
   text-align: center;
-  padding: 76px 10px 48px;
+  padding: 100px 10px 65px;
 }
 
 .eyebrow {
   color: var(--red);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 3px;
-  margin: 0 0 20px;
+  margin: 0 0 22px;
 }
 
 .eyebrow-star {
@@ -150,7 +151,7 @@ main {
   margin: 0;
   color: var(--green);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(48px, 8vw, 76px);
+  font-size: clamp(65px, 7vw, 100px);
   font-weight: 600;
   line-height: 1.04;
   letter-spacing: -2px;
@@ -162,59 +163,60 @@ main {
 }
 
 .intro-description {
-  max-width: 490px;
-  margin: 23px auto 30px;
+  max-width: 570px;
+  margin: 27px auto 34px;
   color: #686b61;
-  font-size: 14px;
-  line-height: 1.8;
+  font-size: 16px;
+  line-height: 1.9;
 }
 
 .edition-date {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 15px;
-  color: var(--green);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-.date-line {
-  width: 38px;
-  height: 1px;
-  background: var(--gold);
-}
-
-/* Story section */
-.stories-section {
-  padding: 18px 0 65px;
-}
-
-.section-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 17px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border);
-}
-
-.section-kicker {
+  gap: 18px;
   color: var(--green);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 2px;
 }
 
+.date-line {
+  width: 55px;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* Stories */
+.stories-section {
+  padding: 20px 0 85px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-kicker {
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
 .section-decoration {
   color: var(--red);
-  font-size: 19px;
+  font-size: 21px;
 }
 
 .stories {
   display: grid;
-  gap: 17px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
 }
 
 .story-card {
@@ -222,73 +224,75 @@ main {
   overflow: hidden;
   background: var(--paper);
   border: 1px solid var(--border);
-  box-shadow: 0 8px 24px rgba(48, 42, 29, .045);
+  box-shadow: 0 10px 30px rgba(48, 42, 29, .055);
+  min-width: 0;
 }
 
 .lead-card {
-  border-top: 4px solid var(--red);
+  grid-column: 1 / -1;
+  border-top: 5px solid var(--red);
 }
 
 .lead-image-placeholder {
-  min-height: 270px;
+  min-height: 430px;
   display: grid;
   place-items: center;
   background:
     linear-gradient(135deg, rgba(18,61,48,.94), rgba(40,91,69,.84)),
     var(--green);
   color: rgba(255,255,255,.75);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 3px;
 }
 
 .story-content {
-  padding: 26px 30px 29px;
+  padding: 34px 40px 38px;
 }
 
 .story-category {
-  margin: 0 0 12px;
+  margin: 0 0 15px;
   color: var(--red);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 2px;
 }
 
 .story-content h2 {
   margin: 0;
-  max-width: 740px;
+  max-width: 850px;
   color: var(--green);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(25px, 4vw, 37px);
+  font-size: clamp(30px, 3.5vw, 45px);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.18;
 }
 
 .story-description {
-  margin: 13px 0 0;
-  max-width: 650px;
+  margin: 17px 0 0;
+  max-width: 750px;
   color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
+  font-size: 14px;
+  line-height: 1.9;
 }
 
 .secondary-card {
-  border-left: 4px solid var(--green);
+  border-top: 4px solid var(--green);
 }
 
 .secondary-card .story-content {
-  padding: 25px 30px;
+  padding: 31px;
 }
 
 .secondary-card .story-content h2 {
-  font-size: clamp(23px, 3.5vw, 30px);
+  font-size: clamp(25px, 2.4vw, 33px);
 }
 
 /* About */
 .about-section {
   position: relative;
-  margin: 0 0 75px;
-  padding: 38px 35px;
+  margin: 0 0 90px;
+  padding: 50px 40px;
   text-align: center;
   background: #eee9dc;
   border: 1px solid #e2d7c2;
@@ -296,38 +300,38 @@ main {
 
 .about-star {
   color: var(--red);
-  font-size: 25px;
+  font-size: 28px;
 }
 
 .about-label {
-  margin: 10px 0;
+  margin: 12px 0;
   color: var(--red);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 2px;
 }
 
 .about-section h2 {
-  margin: 8px 0 12px;
+  margin: 10px 0 15px;
   color: var(--green);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 29px;
+  font-size: 37px;
   font-weight: 600;
 }
 
 .about-section > p:last-child {
-  max-width: 520px;
+  max-width: 580px;
   margin: auto;
   color: #6d6c62;
-  font-size: 12px;
-  line-height: 1.8;
+  font-size: 13px;
+  line-height: 1.9;
 }
 
 /* Footer */
 .site-footer {
   position: relative;
   z-index: 5;
-  padding: 36px 20px 28px;
+  padding: 45px 20px 32px;
   text-align: center;
   color: white;
   background: var(--green);
@@ -337,33 +341,33 @@ main {
 .footer-brand {
   color: #f0d9a7;
   font-family: "Playfair Display", serif;
-  font-size: 19px;
+  font-size: 22px;
   letter-spacing: 3px;
 }
 
 .site-footer p {
-  margin: 9px 0;
+  margin: 11px 0;
   color: #e1d8c7;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
 }
 
 .site-footer .footer-small {
   color: #b9c7bd;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 400;
   letter-spacing: .5px;
 }
 
 #footer-year {
   display: block;
-  margin-top: 17px;
+  margin-top: 20px;
   color: #b9c7bd;
   font-size: 10px;
 }
 
-/* Falling snow */
+/* Snowfall */
 #snowfall {
   position: fixed;
   inset: 0;
@@ -390,7 +394,7 @@ main {
   }
 }
 
-/* Floating snowmen and permanent puddles */
+/* Snowmen */
 #snowmen {
   position: fixed;
   inset: 0;
@@ -471,7 +475,29 @@ main {
   }
 }
 
-/* Mobile layout */
+/* Tablet */
+@media (max-width: 900px) {
+  main {
+    max-width: 850px;
+    padding: 0 25px;
+  }
+
+  .intro {
+    padding-top: 80px;
+  }
+
+  .lead-image-placeholder {
+    min-height: 340px;
+  }
+
+  body::before,
+  body::after {
+    width: 45px;
+    font-size: 19px;
+  }
+}
+
+/* Mobile */
 @media (max-width: 600px) {
   .header-inner {
     padding: 17px 18px;
@@ -504,6 +530,15 @@ main {
     font-size: 13px;
   }
 
+  .stories {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .lead-card {
+    grid-column: auto;
+  }
+
   .lead-image-placeholder {
     min-height: 205px;
   }
@@ -512,13 +547,25 @@ main {
     padding: 22px 20px 24px;
   }
 
+  .story-content h2 {
+    font-size: 27px;
+  }
+
   .secondary-card .story-content {
     padding: 22px 20px;
+  }
+
+  .secondary-card .story-content h2 {
+    font-size: 25px;
   }
 
   .about-section {
     padding: 31px 22px;
     margin-bottom: 55px;
+  }
+
+  .about-section h2 {
+    font-size: 28px;
   }
 
   body::before,
