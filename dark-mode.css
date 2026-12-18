@@ -1,0 +1,368 @@
+/* ==========================================
+   FIRST THREE — MIDNIGHT DARK MODE
+   ========================================== */
+
+/* Theme toggle — works in both themes */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 30px;
+  background: rgba(255,255,255,.10);
+  color: #f5e9cf;
+  font-family: "DM Sans", sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .2s ease, border-color .2s ease,
+              transform .2s ease, color .2s ease;
+}
+
+.theme-toggle:hover {
+  background: rgba(255,255,255,.2);
+  transform: translateY(-1px);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid #d2b16e;
+  outline-offset: 4px;
+}
+
+.theme-icon {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.theme-text {
+  line-height: 1;
+}
+
+/* Smooth theme transitions */
+
+body,
+.site-header,
+.site-footer,
+.story-card,
+.section-heading,
+.about-section,
+.intro h1,
+.intro h1 span,
+.intro-description,
+.edition-date,
+.section-kicker,
+.story-content h2,
+.story-description,
+.story-category,
+.publication-timestamp {
+  transition:
+    background-color .25s ease,
+    color .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+}
+
+/* ==========================================
+   MIDNIGHT COLOR PALETTE
+   ========================================== */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --green: #d9d2c3;
+  --green-light: #c5b99f;
+  --red: #d5ad75;
+  --gold: #c7a66b;
+  --cream: #101114;
+  --ink: #f0eee9;
+  --muted: #a3a5ad;
+
+  --glass: rgba(31, 33, 39, .92);
+  --glass-strong: rgba(37, 39, 46, .96);
+  --glass-border: rgba(255, 255, 255, .09);
+  --glass-shadow: 0 12px 40px rgba(0, 0, 0, .25);
+}
+
+/* Main background */
+
+html[data-theme="dark"] body {
+  color: #f0eee9;
+
+  background:
+    radial-gradient(
+      circle at 10% 15%,
+      rgba(197,166,107,.07),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 90% 30%,
+      rgba(255,255,255,.025),
+      transparent 28%
+    ),
+    linear-gradient(
+      135deg,
+      #101114,
+      #15171c 55%,
+      #101114
+    );
+}
+
+/* Decorative Christmas details */
+
+html[data-theme="dark"] body::before {
+  color: #c7a66b;
+  opacity: .12;
+}
+
+html[data-theme="dark"] body::after {
+  color: #d5ad75;
+  opacity: .10;
+}
+
+/* Header */
+
+html[data-theme="dark"] .site-header {
+  background: rgba(16, 17, 20, .94);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 8px 30px rgba(0,0,0,.3);
+}
+
+html[data-theme="dark"] .brand {
+  color: #f2f0eb;
+}
+
+html[data-theme="dark"] .brand-mark {
+  background: rgba(255,255,255,.04);
+  border-color: rgba(199,166,107,.5);
+  color: #d5b77f;
+}
+
+html[data-theme="dark"] .brand-name {
+  color: #f2f0eb;
+}
+
+html[data-theme="dark"] .edition-label {
+  color: #a9a7a0;
+}
+
+html[data-theme="dark"] .header-rule {
+  background: rgba(255,255,255,.08);
+}
+
+html[data-theme="dark"] .theme-toggle {
+  background: rgba(255,255,255,.06);
+  border-color: rgba(199,166,107,.35);
+  color: #d9c49b;
+}
+
+html[data-theme="dark"] .theme-toggle:hover {
+  background: rgba(199,166,107,.13);
+  border-color: rgba(199,166,107,.65);
+}
+
+/* Introduction */
+
+html[data-theme="dark"] .eyebrow {
+  color: #d5ad75;
+}
+
+html[data-theme="dark"] .eyebrow-star {
+  color: #c7a66b;
+}
+
+html[data-theme="dark"] .intro h1 {
+  color: #f0eee9;
+}
+
+html[data-theme="dark"] .intro h1 span {
+  color: #d5ad75;
+}
+
+html[data-theme="dark"] .intro-description {
+  color: #a9a9ad;
+}
+
+html[data-theme="dark"] .edition-date {
+  color: #d9c49b;
+}
+
+html[data-theme="dark"] .date-line {
+  background: #8e744b;
+}
+
+/* Stories heading */
+
+html[data-theme="dark"] .section-heading {
+  background: rgba(31,33,39,.85);
+  border-color: rgba(255,255,255,.08);
+  box-shadow: 0 10px 30px rgba(0,0,0,.2);
+}
+
+html[data-theme="dark"] .section-kicker {
+  color: #d9c49b;
+}
+
+html[data-theme="dark"] .section-decoration {
+  color: #d5ad75;
+}
+
+/* Story cards */
+
+html[data-theme="dark"] .story-card {
+  background: rgba(29,31,37,.96);
+  border-color: rgba(255,255,255,.08);
+  box-shadow: 0 12px 35px rgba(0,0,0,.22);
+}
+
+html[data-theme="dark"] .story-card:hover {
+  box-shadow: 0 18px 45px rgba(0,0,0,.4);
+}
+
+html[data-theme="dark"] .lead-card {
+  border-top-color: rgba(199,166,107,.8);
+}
+
+html[data-theme="dark"] .secondary-card {
+  border-top-color: rgba(199,166,107,.45);
+}
+
+html[data-theme="dark"] .story-category {
+  color: #d5ad75;
+}
+
+html[data-theme="dark"] .story-content h2 {
+  color: #f0eee9;
+}
+
+html[data-theme="dark"] .story-description {
+  color: #a5a6ad;
+}
+
+html[data-theme="dark"] .story-content a {
+  color: #d5ad75 !important;
+}
+
+/* Lead image remains visible in both themes */
+
+html[data-theme="dark"] .lead-image-placeholder {
+  border-color: rgba(255,255,255,.08);
+}
+
+/* About section */
+
+html[data-theme="dark"] .about-section {
+  background: rgba(29,31,37,.78);
+  border-color: rgba(255,255,255,.08);
+  box-shadow: 0 12px 35px rgba(0,0,0,.2);
+}
+
+html[data-theme="dark"] .about-star {
+  color: #d5ad75;
+}
+
+html[data-theme="dark"] .about-label {
+  color: #d5ad75;
+}
+
+html[data-theme="dark"] .about-section h2 {
+  color: #f0eee9;
+}
+
+html[data-theme="dark"] .about-section > p:last-child {
+  color: #a5a6ad;
+}
+
+/* Footer */
+
+html[data-theme="dark"] .site-footer {
+  background: rgba(12,13,16,.98);
+  border-top-color: rgba(199,166,107,.25);
+}
+
+html[data-theme="dark"] .footer-brand {
+  color: #d5b77f;
+}
+
+html[data-theme="dark"] .site-footer p {
+  color: #b8b4aa;
+}
+
+html[data-theme="dark"] .site-footer .footer-small {
+  color: #85858b;
+}
+
+html[data-theme="dark"] #footer-year {
+  color: #85858b;
+}
+
+/* Publication timestamp */
+
+html[data-theme="dark"] .publication-timestamp {
+  color: #898a91;
+}
+
+/* Snowfall stays visible but more subtle */
+
+html[data-theme="dark"] .snowflake {
+  color: #d7dce5;
+  text-shadow: 0 0 7px rgba(255,255,255,.25);
+  opacity: .35;
+}
+
+/* Snowmen remain interactive */
+
+html[data-theme="dark"] .floating-snowman {
+  filter: drop-shadow(0 3px 5px rgba(255,255,255,.12));
+}
+
+/* ==========================================
+   MOBILE ADJUSTMENTS
+   ========================================== */
+
+@media (max-width: 600px) {
+  .theme-toggle {
+    gap: 5px;
+    padding: 9px 10px;
+    font-size: 8px;
+    letter-spacing: .7px;
+  }
+
+  .theme-icon {
+    font-size: 15px;
+  }
+
+  .header-inner {
+    gap: 8px;
+  }
+
+  .edition-label {
+    display: none;
+  }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .site-header,
+  .site-footer,
+  .story-card,
+  .section-heading,
+  .about-section,
+  .intro h1,
+  .intro h1 span,
+  .intro-description,
+  .edition-date,
+  .section-kicker,
+  .story-content h2,
+  .story-description,
+  .story-category,
+  .publication-timestamp {
+    transition: none !important;
+  }
+}
