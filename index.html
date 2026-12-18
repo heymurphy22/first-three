@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#123d30">
   <meta name="description" content="First Three — the first three leading stories from tonight's news.">
+
   <title>First Three — The Daily Edition</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +16,7 @@
   <link rel="stylesheet" href="dark-mode.css">
 
   <script>
-    // Apply the saved theme before the page appears.
+    // Apply saved theme before the page appears.
     (function () {
       try {
         if (localStorage.getItem("firstThreeTheme") === "dark") {
@@ -26,14 +27,223 @@
       }
     })();
   </script>
+
+  <style>
+    /* ==========================================
+       FIRST THREE — WELCOME POPUP
+       ========================================== */
+
+    .welcome-overlay {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 99999 !important;
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(10, 17, 14, 0.78);
+      backdrop-filter: blur(9px);
+      -webkit-backdrop-filter: blur(9px);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .welcome-overlay.welcome-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .welcome-modal {
+      position: relative;
+      width: 100%;
+      max-width: 470px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 42px 38px 32px;
+      text-align: center;
+      border-radius: 20px;
+      background: #f8f5ec;
+      border: 1px solid rgba(189, 155, 93, 0.5);
+      box-shadow: 0 25px 90px rgba(0, 0, 0, 0.35);
+      animation: welcome-appear 0.4s ease both;
+    }
+
+    @keyframes welcome-appear {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .welcome-star {
+      color: #bd9b5d;
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .welcome-label {
+      margin: 0;
+      color: #a52f3b;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+    }
+
+    .welcome-modal h2 {
+      margin: 13px 0 17px;
+      color: #123d30;
+      font-family: "Playfair Display", serif;
+      font-size: 33px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .welcome-divider {
+      width: 55px;
+      height: 2px;
+      margin: 0 auto 25px;
+      background: #bd9b5d;
+    }
+
+    .welcome-message {
+      text-align: left;
+      color: #55584f;
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    .welcome-message p {
+      margin: 0 0 16px;
+    }
+
+    .welcome-message strong {
+      color: #123d30;
+      font-weight: 800;
+    }
+
+    .welcome-button {
+      display: block;
+      width: 100%;
+      margin-top: 20px;
+      padding: 16px 18px;
+      border: none;
+      border-radius: 8px;
+      background: #123d30;
+      color: white;
+      font-family: "DM Sans", sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .welcome-button:hover {
+      background: #285b45;
+      transform: translateY(-2px);
+    }
+
+    .welcome-button span {
+      margin-left: 8px;
+      font-size: 15px;
+    }
+
+    .welcome-footer {
+      margin: 22px 0 0;
+      color: #999487;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    body.welcome-open {
+      overflow: hidden !important;
+    }
+
+    /* Dark mode popup */
+
+    html[data-theme="dark"] .welcome-modal {
+      background: #1d1f25;
+      border-color: rgba(199, 166, 107, 0.4);
+    }
+
+    html[data-theme="dark"] .welcome-modal h2 {
+      color: #f0eee9;
+    }
+
+    html[data-theme="dark"] .welcome-message {
+      color: #c2c2c8;
+    }
+
+    html[data-theme="dark"] .welcome-message strong {
+      color: #d5ad75;
+    }
+
+    html[data-theme="dark"] .welcome-label {
+      color: #d5ad75;
+    }
+
+    html[data-theme="dark"] .welcome-button {
+      background: #c7a66b;
+      color: #101114;
+    }
+
+    html[data-theme="dark"] .welcome-button:hover {
+      background: #d9bb83;
+    }
+
+    html[data-theme="dark"] .welcome-footer {
+      color: #92939b;
+    }
+
+    /* Mobile layout */
+
+    @media (max-width: 500px) {
+      .welcome-modal {
+        padding: 34px 25px 27px;
+      }
+
+      .welcome-modal h2 {
+        font-size: 29px;
+      }
+
+      .welcome-message {
+        font-size: 13px;
+      }
+    }
+
+    @media (max-height: 600px) {
+      .welcome-modal {
+        padding-top: 24px;
+        padding-bottom: 22px;
+      }
+
+      .welcome-star {
+        margin-bottom: 5px;
+      }
+
+      .welcome-divider {
+        margin-bottom: 15px;
+      }
+    }
+  </style>
 </head>
 
 <body>
+
   <div id="snowfall" aria-hidden="true"></div>
   <div id="snowmen" aria-label="Interactive floating snowmen"></div>
 
   <header class="site-header">
     <div class="header-inner">
+
       <a class="brand" href="#" aria-label="First Three home">
         <span class="brand-mark">3</span>
         <span class="brand-name">FIRST THREE</span>
@@ -51,13 +261,16 @@
         <span class="theme-icon" aria-hidden="true">☾</span>
         <span class="theme-text">DARK MODE</span>
       </button>
+
     </div>
 
     <div class="header-rule"></div>
   </header>
 
   <main>
+
     <section class="intro">
+
       <p class="eyebrow">
         <span class="eyebrow-star">✦</span>
         THE STORIES THAT MATTER
@@ -75,15 +288,18 @@
         <span id="current-date">THE DAILY BRIEFING</span>
         <span class="date-line"></span>
       </div>
+
     </section>
 
     <section class="stories-section" aria-label="Today's top three stories">
+
       <div class="section-heading">
         <span class="section-kicker">TONIGHT'S BROADCAST</span>
         <span class="section-decoration">❄</span>
       </div>
 
       <div id="stories" class="stories">
+
         <article class="story-card lead-card">
           <div class="lead-image-placeholder">
             <span>THE LEAD STORY</span>
@@ -117,10 +333,12 @@
             </p>
           </div>
         </article>
+
       </div>
     </section>
 
     <section class="about-section">
+
       <span class="about-star">✳</span>
       <p class="about-label">ABOUT FIRST THREE</p>
       <h2>The news, without the noise.</h2>
@@ -129,22 +347,86 @@
         First Three highlights the opening three stories of the evening's broadcast.
         Independent project. Not affiliated with or endorsed by ABC News.
       </p>
+
     </section>
+
   </main>
 
   <footer class="site-footer">
+
     <div class="footer-brand">✦ FIRST THREE ✦</div>
     <p>THE DAILY EDITION</p>
     <p class="footer-small">An independent news briefing.</p>
     <span id="footer-year"></span>
+
   </footer>
 
   <div id="publication-timestamp" class="publication-timestamp">
     EDITION PUBLISHED
   </div>
 
+  <!-- ==========================================
+       WELCOME POPUP
+       ========================================== -->
+
+  <div
+    class="welcome-overlay"
+    id="welcome-overlay"
+    role="presentation"
+  >
+
+    <div
+      class="welcome-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="welcome-title"
+      aria-describedby="welcome-message"
+    >
+
+      <div class="welcome-star" aria-hidden="true">✦</div>
+
+      <p class="welcome-label">A MESSAGE FROM THE TEAM</p>
+
+      <h2 id="welcome-title">A Note to Our Readers</h2>
+
+      <div class="welcome-divider"></div>
+
+      <div class="welcome-message" id="welcome-message">
+
+        <p>Friends,</p>
+
+        <p>
+          Thank you for supporting First Three. This is a work in progress
+          and is not yet complete. We apologize for any bugs you encounter
+          as we continue improving the site.
+        </p>
+
+        <p>
+          Thank you,<br>
+          <strong>Murphy &amp; The Team</strong>
+        </p>
+
+      </div>
+
+      <button
+        class="welcome-button"
+        id="welcome-close"
+        type="button"
+      >
+        CONTINUE TO FIRST THREE <span>→</span>
+      </button>
+
+      <p class="welcome-footer">
+        FIRST THREE · THE DAILY EDITION
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- DARK MODE FUNCTIONALITY -->
+
   <script>
-    // Manual dark mode toggle.
     (function () {
       const button = document.getElementById("theme-toggle");
       const icon = button.querySelector(".theme-icon");
@@ -177,11 +459,13 @@
 
         if (isDark) {
           document.documentElement.removeAttribute("data-theme");
+
           try {
             localStorage.setItem("firstThreeTheme", "light");
           } catch (error) {}
         } else {
           document.documentElement.setAttribute("data-theme", "dark");
+
           try {
             localStorage.setItem("firstThreeTheme", "dark");
           } catch (error) {}
@@ -194,63 +478,40 @@
     })();
   </script>
 
-  <!-- FIRST THREE WELCOME MESSAGE -->
-<div class="welcome-overlay" id="welcome-overlay">
-  <div
-    class="welcome-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="welcome-title"
-    aria-describedby="welcome-message"
-  >
-    <div class="welcome-star">✦</div>
+  <!-- NEWS FUNCTIONALITY -->
 
-    <p class="welcome-label">A MESSAGE FROM THE TEAM</p>
-
-    <h2 id="welcome-title">A Note to Our Readers</h2>
-
-    <div class="welcome-divider"></div>
-
-    <div class="welcome-message" id="welcome-message">
-      <p>Friends,</p>
-
-      <p>
-        Thank you for supporting First Three. This is a work in progress
-        and is not yet complete. We apologize for any bugs or issues
-        you may encounter as we continue improving the site.
-      </p>
-
-      <p>
-        Thank you,<br>
-        <strong>Murphy &amp; The Team</strong>
-      </p>
-    </div>
-
-    <button class="welcome-button" id="welcome-close" type="button">
-      CONTINUE TO FIRST THREE <span>→</span>
-    </button>
-
-    <p class="welcome-footer">FIRST THREE · THE DAILY EDITION</p>
-  </div>
-</div>
   <script src="script.js"></script>
+
+  <!-- WELCOME POPUP FUNCTIONALITY -->
+
   <script>
-  // FIRST THREE WELCOME MESSAGE
-  (function () {
-    const overlay = document.getElementById("welcome-overlay");
-    const closeButton = document.getElementById("welcome-close");
+    (function () {
+      const overlay = document.getElementById("welcome-overlay");
+      const closeButton = document.getElementById("welcome-close");
 
-    if (!overlay || !closeButton) return;
+      if (!overlay || !closeButton) return;
 
-    document.body.classList.add("welcome-open");
+      // Show the popup whenever the page loads.
+      document.body.classList.add("welcome-open");
 
-    closeButton.addEventListener("click", function () {
-      overlay.classList.add("welcome-hidden");
-      document.body.classList.remove("welcome-open");
-    });
+      // Close the popup when the button is clicked.
+      function closeWelcome() {
+        overlay.classList.add("welcome-hidden");
+        document.body.classList.remove("welcome-open");
+      }
 
-    closeButton.focus();
-  })();
-</script>
+      closeButton.addEventListener("click", closeWelcome);
+
+      // Allow visitors to close it with Escape.
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          closeWelcome();
+        }
+      });
+
+      closeButton.focus();
+    })();
+  </script>
+
 </body>
 </html>
