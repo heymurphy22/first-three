@@ -640,5 +640,182 @@ a:not(.brand):hover {
   }
 }
 
+/* ==========================================
+   FIRST THREE — WELCOME MESSAGE
+   ========================================== */
 
+.welcome-open {
+  overflow: hidden;
+}
+
+.welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 17, 14, .72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .25s ease, visibility .25s ease;
+}
+
+.welcome-overlay.welcome-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-modal {
+  width: 100%;
+  max-width: 490px;
+  padding: 42px 38px 32px;
+  text-align: center;
+  border-radius: 22px;
+  background: #f8f5ec;
+  border: 1px solid rgba(189,155,93,.45);
+  box-shadow: 0 25px 90px rgba(0,0,0,.3);
+  animation: welcome-appear .4s ease both;
+}
+
+@keyframes welcome-appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.welcome-star {
+  color: #bd9b5d;
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.welcome-label {
+  color: #a52f3b;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.welcome-modal h2 {
+  margin: 13px 0 17px;
+  color: #123d30;
+  font-family: "Playfair Display", serif;
+  font-size: 34px;
+  font-weight: 600;
+}
+
+.welcome-divider {
+  width: 55px;
+  height: 2px;
+  margin: 0 auto 25px;
+  background: #bd9b5d;
+}
+
+.welcome-message {
+  text-align: left;
+  color: #55584f;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.welcome-message p {
+  margin: 0 0 16px;
+}
+
+.welcome-message strong {
+  color: #123d30;
+  font-weight: 800;
+}
+
+.welcome-button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 16px 18px;
+  border: 0;
+  border-radius: 9px;
+  background: #123d30;
+  color: #fff;
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.welcome-button:hover {
+  background: #285b45;
+  transform: translateY(-2px);
+}
+
+.welcome-button span {
+  margin-left: 8px;
+  font-size: 15px;
+}
+
+.welcome-footer {
+  margin: 23px 0 0;
+  color: #999487;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* Midnight dark mode */
+
+html[data-theme="dark"] .welcome-modal {
+  background: #1d1f25;
+  border-color: rgba(199,166,107,.35);
+}
+
+html[data-theme="dark"] .welcome-modal h2 {
+  color: #f0eee9;
+}
+
+html[data-theme="dark"] .welcome-message {
+  color: #b9bac0;
+}
+
+html[data-theme="dark"] .welcome-message strong {
+  color: #d5ad75;
+}
+
+html[data-theme="dark"] .welcome-button {
+  background: #c7a66b;
+  color: #101114;
+}
+
+html[data-theme="dark"] .welcome-button:hover {
+  background: #d9bb83;
+}
+
+html[data-theme="dark"] .welcome-label {
+  color: #d5ad75;
+}
+
+/* Mobile */
+
+@media (max-width: 500px) {
+  .welcome-modal {
+    padding: 35px 25px 27px;
+  }
+
+  .welcome-modal h2 {
+    font-size: 29px;
+  }
+
+  .welcome-message {
+    font-size: 13px;
+  }
+}
 
