@@ -1,14 +1,15 @@
 
 :root {
-  --background: #f5f3ec;
+  --background: #f7f4ec;
   --surface: #ffffff;
-  --green: #173b30;
-  --green-light: #315b49;
-  --red: #a3423c;
-  --gold: #b99758;
-  --text: #202923;
-  --muted: #777b72;
-  --border: #e4e0d5;
+  --green: #123d30;
+  --green-light: #245c45;
+  --red: #a52f36;
+  --red-light: #c34b4b;
+  --gold: #c5a365;
+  --text: #252a25;
+  --muted: #777a73;
+  --border: #e6e0d5;
 }
 
 * {
@@ -29,6 +30,8 @@ body {
   overflow-x: hidden;
 }
 
+/* Falling snow layer */
+
 #snowfall {
   position: fixed;
   inset: 0;
@@ -39,26 +42,123 @@ body {
 
 .snowflake {
   position: absolute;
-  top: -20px;
-  color: #aebfca;
-  opacity: 0.65;
+  top: -30px;
+  color: #b5c7d0;
+  opacity: 0.7;
   user-select: none;
   animation: snowfall linear infinite;
+  text-shadow: 0 0 5px white;
 }
 
 @keyframes snowfall {
   0% {
-    transform: translate3d(0, -10px, 0) rotate(0deg);
+    transform: translate3d(0, -30px, 0) rotate(0deg);
   }
+
+  50% {
+    transform: translate3d(30px, 50vh, 0) rotate(180deg);
+  }
+
   100% {
-    transform: translate3d(45px, 110vh, 0) rotate(360deg);
+    transform: translate3d(-20px, 110vh, 0) rotate(360deg);
   }
 }
+
+/* Floating snowmen layer */
+
+#snowmen {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 30;
+}
+
+.floating-snowman {
+  position: absolute;
+  pointer-events: auto;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 34px;
+  line-height: 1;
+  padding: 8px;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.12));
+  animation: snowman-float 4s ease-in-out infinite;
+  transition: opacity 0.5s ease, transform 0.7s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.floating-snowman:nth-child(even) {
+  animation-delay: -2s;
+}
+
+.floating-snowman:hover {
+  transform: scale(1.2);
+}
+
+.floating-snowman:focus-visible {
+  outline: 2px solid var(--gold);
+  border-radius: 50%;
+}
+
+@keyframes snowman-float {
+  0%, 100% {
+    margin-top: 0;
+  }
+
+  50% {
+    margin-top: -12px;
+  }
+}
+
+.floating-snowman.melting {
+  animation: melt-away 0.8s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes melt-away {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  60% {
+    transform: scale(0.8, 0.3) translateY(15px);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(0.1, 0.1) translateY(30px);
+    opacity: 0;
+  }
+}
+
+.snowman-puddle {
+  position: absolute;
+  pointer-events: none;
+  font-size: 25px;
+  animation: puddle-appear 0.6s ease forwards;
+}
+
+@keyframes puddle-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+
+  to {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+}
+
+/* Header */
 
 .site-header {
   background: var(--green);
   color: white;
-  border-bottom: 3px solid var(--gold);
+  border-bottom: 4px solid var(--red);
   position: relative;
   z-index: 2;
 }
@@ -99,11 +199,13 @@ body {
 }
 
 .edition-label {
-  color: #d9d8ca;
+  color: #e2ddd0;
   font-family: Arial, sans-serif;
   font-size: 10px;
   letter-spacing: 2px;
 }
+
+/* Main content */
 
 .container {
   max-width: 900px;
@@ -162,80 +264,10 @@ body {
 }
 
 .date-divider {
-  color: var(--gold);
+  color: var(--red);
 }
 
-/* Interactive snowmen */
-
-.snowman-section {
-  padding: 27px 0 30px;
-  text-align: center;
-  border-bottom: 1px solid var(--border);
-}
-
-.snowman-caption {
-  color: var(--green-light);
-  font-family: Arial, sans-serif;
-  font-size: 9px;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-.snowman-row {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 35px;
-  margin: 13px 0 5px;
-}
-
-.snowman {
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  padding: 5px;
-  font-size: 39px;
-  transition: transform 0.2s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.snowman:active {
-  transform: scale(0.9);
-}
-
-.snowman-emoji {
-  display: inline-block;
-  transition: opacity 0.6s ease, transform 0.8s ease;
-}
-
-.snowman.melted .snowman-emoji {
-  opacity: 0;
-  transform: translateY(25px) scaleY(0.1);
-}
-
-.snowman.melted::after {
-  content: "💧";
-  font-size: 29px;
-  display: inline-block;
-  animation: puddle 0.7s ease forwards;
-}
-
-@keyframes puddle {
-  0% {
-    opacity: 0;
-    transform: scale(0.2);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.snowman-hint {
-  color: var(--muted);
-  font-family: Arial, sans-serif;
-  font-size: 10px;
-}
+/* Stories */
 
 .stories-section {
   padding: 42px 0 65px;
@@ -278,7 +310,7 @@ body {
   display: grid;
   place-items: center;
   background: var(--green);
-  color: #d8c69d;
+  color: #e6d1a1;
   font-size: 65px;
   font-style: italic;
 }
@@ -309,15 +341,6 @@ body {
   line-height: 1.8;
 }
 
-.story-link {
-  display: inline-block;
-  margin-top: 15px;
-  color: var(--red);
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  text-decoration: none;
-}
-
 .secondary-story {
   padding: 25px 30px 28px;
 }
@@ -325,6 +348,8 @@ body {
 .secondary-story h2 {
   font-size: clamp(21px, 3vw, 27px);
 }
+
+/* About and footer */
 
 .about-section {
   padding: 45px 0 65px;
@@ -349,8 +374,8 @@ body {
 
 .site-footer {
   background: var(--green);
-  color: #d9dfd9;
-  border-top: 3px solid var(--gold);
+  color: #e2ddd0;
+  border-top: 4px solid var(--red);
   position: relative;
   z-index: 2;
 }
@@ -373,6 +398,8 @@ body {
   font-weight: bold;
   letter-spacing: 2px;
 }
+
+/* Mobile */
 
 @media (max-width: 600px) {
   .header-inner {
@@ -406,12 +433,9 @@ body {
     padding: 22px;
   }
 
-  .snowman-row {
-    gap: 23px;
-  }
-
-  .snowman {
-    font-size: 34px;
+  .floating-snowman {
+    font-size: 27px;
+    padding: 5px;
   }
 
   .footer-inner {
@@ -420,16 +444,21 @@ body {
   }
 }
 
+/* Accessibility */
+
 @media (prefers-reduced-motion: reduce) {
   .snowflake {
     display: none;
+  }
+
+  .floating-snowman {
+    animation: none;
   }
 
   *,
   *::before,
   *::after {
     scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
 }
