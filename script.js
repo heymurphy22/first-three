@@ -1,37 +1,72 @@
 
+
 const stories = [
   {
     number: "01",
-    category: "FIRST STORY",
+    category: "LEAD STORY",
     headline: "Your first headline will appear here.",
-    description: "Waiting for verified broadcast information."
+    description: "The leading story from tonight's broadcast.",
+    image: "",
+    source: ""
   },
   {
     number: "02",
-    category: "SECOND STORY",
+    category: "NATIONAL",
     headline: "Your second headline will appear here.",
-    description: "Waiting for verified broadcast information."
+    description: "The second story from tonight's broadcast.",
+    image: "",
+    source: ""
   },
   {
     number: "03",
-    category: "THIRD STORY",
+    category: "WORLD",
     headline: "Your third headline will appear here.",
-    description: "Waiting for verified broadcast information."
+    description: "The third story from tonight's broadcast.",
+    image: "",
+    source: ""
   }
 ];
 
 const storiesContainer = document.getElementById("stories");
 
-storiesContainer.innerHTML = stories.map(story => `
+storiesContainer.innerHTML = stories.map((story, index) => `
   <article class="story-card">
-    <div class="story-number">${story.number}</div>
-    <div class="story-content">
-      <p class="story-category">${story.category}</p>
+
+    ${index === 0 && story.image ? `
+      <img
+        class="lead-image"
+        src="${story.image}"
+        alt="Photograph illustrating the lead story"
+      >
+    ` : ""}
+
+    <div class="story-body">
+
+      <p class="story-category">
+        ${story.number} / ${story.category}
+      </p>
+
       <h3 class="story-title">${story.headline}</h3>
-      <p class="story-description">${story.description}</p>
+
+      <p class="story-description">
+        ${story.description}
+      </p>
+
+      ${story.source ? `
+        <a class="story-link"
+           href="${story.source}"
+           target="_blank"
+           rel="noopener noreferrer">
+          READ ORIGINAL REPORT ↗
+        </a>
+      ` : ""}
+
     </div>
   </article>
 `).join("");
+
+
+// DATE
 
 const now = new Date();
 
@@ -45,3 +80,50 @@ document.getElementById("current-date").textContent =
 
 document.getElementById("year").textContent =
   now.getFullYear();
+
+
+// MANUAL THEME SWITCHER
+
+const toggle = document.getElementById("theme-toggle");
+const themeLabel = document.getElementById("theme-label");
+const themeIcon = document.getElementById("theme-icon");
+
+function applyTheme(theme) {
+  document.body.dataset.theme = theme;
+
+  const holiday = theme === "holiday";
+
+  themeLabel.textContent = holiday
+    ? "Standard edition"
+    : "Holiday edition";
+
+  themeIcon.textContent = holiday ? "☀" : "✳";
+
+  document.querySelector('meta[name="theme-color"]')
+    .setAttribute("content", holiday ? "#173328" : "#ffffff");
+}
+
+let savedTheme = "standard";
+
+try {
+  savedTheme = localStorage.getItem("first-three-theme") || "standard";
+} catch (error) {
+  console.log("Theme preference unavailable.");
+}
+
+applyTheme(savedTheme);
+
+toggle.addEventListener("click", () => {
+  const newTheme =
+    document.body.dataset.theme === "holiday"
+      ? "standard"
+      : "holiday";
+
+  applyTheme(newTheme);
+
+  try {
+    localStorage.setItem("first-three-theme", newTheme);
+  } catch (error) {
+    console.log("Theme preference could not be saved.");
+  }
+});
