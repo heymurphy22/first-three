@@ -1,4 +1,3 @@
-
 import json
 import re
 from datetime import datetime, timezone
@@ -19,12 +18,16 @@ HEADERS = {
 
 
 def get_page(url):
-    response = requests.get(url, headers=HEADERS, timeout=30)
+    response = requests.get(
+        url,
+        headers=HEADERS,
+        timeout=30
+    )
     response.raise_for_status()
     return BeautifulSoup(response.text, "html.parser")
 
 
-def get_latest_episode():
+def get_latest_episode(today):
     soup = get_page(ABC_URL)
     text = soup.get_text(" ", strip=True)
 
@@ -34,42 +37,60 @@ def get_latest_episode():
         r"(.*?)\s+TV-PG\b"
     )
 
-    match = re.search(pattern, text)
+    matches = list(re.finditer(pattern, text))
 
-    if not match:
-        raise RuntimeError("Could not find the latest ABC episode.")
+    for match in matches:
+        episode_date = datetime.strptime(
+            match.group(1),
+            "%b %d, %Y"
+        ).date()
 
-    episode_date = datetime.strptime(
-        match.group(1), "%b %d, %Y"
-    ).date()
+        if episode_date != today:
+            continue
 
-    headlines = [
-        item.strip().rstrip(".")
-        for item in match.group(2).split(";")
-        if item.strip()
-    ]
+        headlines = [
+            item.strip().rstrip(".")
+            for item in match.group(2).split(";")
+            if item.strip()
+        ]
 
-    if len(headlines) < 3:
-        raise RuntimeError("ABC has not published three headlines yet.")
+        if len(headlines) < 3:
+            print("Today's episode is listed, but three headlines are not available yet.")
+            return None
 
-    episode_url = None
+        episode_url = None
 
-    for link in soup.select('a[href*="/episode/"]'):
-        href = link.get("href", "")
-        if href:
-            episode_url = urljoin(ABC_URL, href)
-            break
+        for link in soup.select('a[href*="/episode/"]'):
+            href = link.get("href", "")
+            link_text = link.get_text(" ", strip=True)
 
-    if not episode_url:
-        raise RuntimeError("Could not find the ABC episode page.")
+            if (
+                headlines[0][:30].lower() in link_text.lower()
+                or match.group(1) in link_text
+            ):
+                episode_url = urljoin(ABC_URL, href)
+                break
 
-    return episode_date, headlines[:3], episode_url
+        if not episode_url:
+            for link in soup.select('a[href*="/episode/"]'):
+                href = link.get("href", "")
+                if href:
+                    episode_url = urljoin(ABC_URL, href)
+                    break
+
+        if not episode_url:
+            print("Today's episode was found, but its page link is unavailable.")
+            return None
+
+        return episode_date, headlines[:3], episode_url
+
+    print(f"ABC has not published an episode dated {today} yet.")
+    return None
 
 
 def get_episode_image(episode_url):
     soup = get_page(episode_url)
 
-    # Try the official episode's social-sharing image first.
     image_candidates = [
         soup.find("meta", property="og:image"),
         soup.find("meta", attrs={"name": "twitter:image"}),
@@ -78,20 +99,27 @@ def get_episode_image(episode_url):
 
     for tag in image_candidates:
         if tag and tag.get("content"):
-            image_url = urljoin(episode_url, tag["content"].strip())
+            image_url = urljoin(
+                episode_url,
+                tag["content"].strip()
+            )
+
             parsed = urlparse(image_url)
 
             if (
                 parsed.scheme == "https"
-                and parsed.netloc
                 and parsed.netloc.endswith(
-                    ("abc.com", "abcnews.com", "go.com",
-                     "disneyplus.com", "watchdisneyfe.com")
+                    (
+                        "abc.com",
+                        "abcnews.com",
+                        "go.com",
+                        "disneyplus.com",
+                        "watchdisneyfe.com"
+                    )
                 )
             ):
                 return image_url
 
-    # Try structured episode data if social metadata is unavailable.
     for tag in soup.find_all("script", type="application/ld+json"):
         try:
             data = json.loads(tag.string or tag.get_text())
@@ -118,7 +146,6 @@ def get_episode_image(episode_url):
 
                 if (
                     parsed.scheme == "https"
-                    and parsed.netloc
                     and parsed.netloc.endswith(
                         ("abc.com", "abcnews.com", "go.com")
                     )
@@ -129,12 +156,15 @@ def get_episode_image(episode_url):
 
 
 def main():
-    episode_date, headlines, episode_url = get_latest_episode()
     today = datetime.now(EASTERN).date()
 
-    if episode_date > today:
-        print("ABC listing is dated in the future. Skipping.")
+    episode = get_latest_episode(today)
+
+    if episode is None:
+        print("Keeping the previous edition. Will check again later.")
         return
+
+    episode_date, headlines, episode_url = episode
 
     existing = None
 
@@ -147,27 +177,29 @@ def main():
             existing = None
 
     if existing:
-        old_date = datetime.strptime(
-            existing["date"], "%Y-%m-%d"
-        ).date()
+        try:
+            old_date = datetime.strptime(
+                existing["date"],
+                "%Y-%m-%d"
+            ).date()
 
-        if episode_date < old_date:
-            print("Found an older episode. Keeping current edition.")
-            return
+            if episode_date < old_date:
+                print("Older episode found. Keeping current edition.")
+                return
+
+        except (KeyError, ValueError):
+            pass
 
     old_image = ""
 
     if existing and existing.get("stories"):
         old_image = existing["stories"][0].get("image", "")
 
-    # If ABC has not published the image yet, preserve the old one.
     try:
         lead_image = get_episode_image(episode_url) or old_image
     except Exception as error:
         print(f"Could not retrieve episode image: {error}")
         lead_image = old_image
-
-    stories = []
 
     labels = [
         "01 / LEAD STORY",
@@ -180,6 +212,8 @@ def main():
         "The second leading story from tonight's broadcast.",
         "The third leading story from tonight's broadcast.",
     ]
+
+    stories = []
 
     for index, headline in enumerate(headlines):
         stories.append({
@@ -200,7 +234,7 @@ def main():
 
     OUTPUT.write_text(
         json.dumps(data, indent=2, ensure_ascii=False),
-        encoding="utf-8",
+        encoding="utf-8"
     )
 
     print(f"Published edition for {data['display_date']}")
