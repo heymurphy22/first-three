@@ -7,7 +7,7 @@ const FALLBACK_LABEL = "FIRST THREE";
 let currentEdition = null;
 
 // ============================================
-// STORY DISPLAY
+// FALLBACK LEAD IMAGE
 // ============================================
 
 function createFallbackImage() {
@@ -41,11 +41,7 @@ function createFallbackImage() {
   `;
 
   const inner = fallback.querySelector(".fallback-inner");
-  inner.style.cssText = `
-    padding: 35px 20px;
-    width: 100%;
-    position: relative;
-  `;
+  inner.style.cssText = "padding:35px 20px;width:100%;position:relative;";
 
   const styles = {
     ".fallback-topline": "font:700 10px 'DM Sans',sans-serif;letter-spacing:4px;color:#e5d8bd;",
@@ -62,6 +58,10 @@ function createFallbackImage() {
 
   return fallback;
 }
+
+// ============================================
+// STORY DISPLAY
+// ============================================
 
 function isSafeUrl(value) {
   try {
@@ -88,7 +88,6 @@ function renderStories(stories) {
       ? "story-card lead-card"
       : "story-card secondary-card";
 
-    // LEAD STORY IMAGE
     if (index === 0) {
       if (story.image && isSafeUrl(story.image)) {
         const image = document.createElement("img");
@@ -113,7 +112,6 @@ function renderStories(stories) {
       }
     }
 
-    // STORY TEXT
     const content = document.createElement("div");
     content.className = "story-content";
 
@@ -150,6 +148,43 @@ function renderStories(stories) {
     card.appendChild(content);
     container.appendChild(card);
   });
+}
+
+// ============================================
+// DATE AND PUBLICATION TIMESTAMP
+// ============================================
+
+function updateDate() {
+  const now = new Date();
+  const yearElement = document.getElementById("footer-year");
+
+  if (yearElement) {
+    yearElement.textContent = "© " + now.getFullYear() + " FIRST THREE";
+  }
+}
+
+function updateTimestamp(data) {
+  const timestampElement = document.getElementById("publication-timestamp");
+
+  if (!timestampElement) return;
+
+  if (!data.updated_at) {
+    timestampElement.textContent = "EDITION PUBLISHED";
+    return;
+  }
+
+  const published = new Date(data.updated_at);
+
+  if (isNaN(published.getTime())) return;
+
+  const formatted = new Intl.DateTimeFormat("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: "America/New_York",
+    timeZoneName: "short"
+  }).format(published);
+
+  timestampElement.textContent = `LAST UPDATED · ${formatted}`;
 }
 
 // ============================================
@@ -190,12 +225,13 @@ async function loadNews() {
       dateElement.textContent = data.display_date.toUpperCase();
     }
 
+    updateTimestamp(data);
+
     console.log("First Three edition loaded:", data.date);
 
   } catch (error) {
     console.error("First Three update:", error);
 
-    // Keep the existing edition if a temporary fetch fails.
     if (!currentEdition) {
       renderStories([
         {
@@ -216,19 +252,6 @@ async function loadNews() {
         }
       ]);
     }
-  }
-}
-
-// ============================================
-// DATE AND FOOTER
-// ============================================
-
-function updateDate() {
-  const now = new Date();
-  const yearElement = document.getElementById("footer-year");
-
-  if (yearElement) {
-    yearElement.textContent = "© " + now.getFullYear() + " FIRST THREE";
   }
 }
 
@@ -298,7 +321,6 @@ function createSnowmen() {
 
       setTimeout(() => {
         snowman.remove();
-
         setTimeout(spawnSnowman, 4000);
       }, 850);
     });
@@ -322,7 +344,7 @@ async function startFirstThree() {
 
   await loadNews();
 
-  // Check for a new edition every minute.
+  // Check for new editions every minute.
   setInterval(loadNews, 60 * 1000);
 }
 
