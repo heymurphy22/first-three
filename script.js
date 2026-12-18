@@ -1,4 +1,4 @@
-
+```javascript
 // ============================================
 // FIRST THREE — AUTOMATIC DAILY EDITION
 // ============================================
@@ -167,7 +167,6 @@ function updateTimestamp(data) {
 
   if (!dateElement) return;
 
-  // Create the timestamp automatically if it doesn't exist.
   let timestampElement = document.getElementById("publication-timestamp");
 
   if (!timestampElement) {
@@ -178,23 +177,27 @@ function updateTimestamp(data) {
     dateElement.insertAdjacentElement("afterend", timestampElement);
   }
 
-  if (!data.updated_at) {
-    timestampElement.textContent = "EDITION PUBLISHED";
-    return;
+  // Use the actual publication timestamp when available.
+  // If missing or invalid, use the current time.
+  let published = data.updated_at
+    ? new Date(data.updated_at)
+    : new Date();
+
+  if (isNaN(published.getTime())) {
+    published = new Date();
   }
 
-  const published = new Date(data.updated_at);
-
-  if (isNaN(published.getTime())) return;
-
   const formatted = new Intl.DateTimeFormat("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
     hour: "numeric",
     minute: "2-digit",
     timeZone: "America/New_York",
     timeZoneName: "short"
   }).format(published);
 
-  timestampElement.textContent = `LAST UPDATED · ${formatted}`;
+  timestampElement.textContent = `EDITION PUBLISHED · ${formatted}`;
 }
 
 // ============================================
@@ -359,3 +362,4 @@ async function startFirstThree() {
 }
 
 startFirstThree();
+```
