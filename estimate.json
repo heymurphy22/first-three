@@ -1,27 +1,27 @@
 {
   "date": "2026-12-19",
-  "estimated_at": "2026-12-19T02:11:00.628040-05:00",
+  "estimated_at": "2026-12-19T18:38:23.325554-05:00",
   "stories": [
     {
       "category": "01 / LEAD STORY",
-      "headline": "Luigi Mangione sentenced to 35 years for killing of UnitedHealthcare CEO",
-      "description": "After admitting to stalking and killing UnitedHealthcare CEO Brian Thompson, Luigi Mangione will learn on Friday whether he could spend the rest of his life in prison.",
-      "source": "https://abcnews.com/US/luigi-mangione-sentenced-killing-unitedhealthcare-ceo/story?id=139006090",
-      "image": "https://i.abcnewsfe.com/a/940057eb-073a-44bb-a63b-69198098c71a/luigi-crying-rt-jt-261218_1797633529606_hpMain_16x9.jpg?w=1600"
+      "headline": "4 arrested in connection with fatal shooting of teen camping with friends",
+      "description": "The victim, 19-year-old Carey Washington \"Wash\" Vinson, was camping with friends when he was struck by gunfire near the Blackwater River in Florida.",
+      "source": "https://abcnews.com/US/3-arrested1-sought-connection-fatal-shooting-teen-camping/story?id=139054581",
+      "image": "https://i.abcnewsfe.com/a/c337004d-03f9-4f03-8060-2d732e3e2030/campground-shooting-ht-jt-261219_1797700512556_hpMain_16x9.jpg?w=1600"
     },
     {
       "category": "02 / SECOND STORY",
-      "headline": "Pentagon ramps up military planning for potential operation targeting Cuba: Officials",
-      "description": "High-level Pentagon officials held a meeting this week to review and update plans related to a potential military operation targeting Cuba, two U.S. officials said.",
-      "source": "https://abcnews.com/International/pentagon-ramps-military-planning-potential-operation-targeting-cuba/story?id=139050930",
-      "image": "https://i.abcnewsfe.com/a/249e6783-c326-4044-825c-c5ef56d2cf94/AP25126688657113_1797641805368_hpMain_16x9.jpg?w=1600"
+      "headline": "Woman who went missing ahead of family cruise found dead in retention pond",
+      "description": "Nancy Keck, 76, was found dead inside her vehicle in a retention pond near Lake Monroe on Friday, days after she was last seen, police said.",
+      "source": "https://abcnews.com/US/woman-missing-ahead-family-cruise-found-dead-florida/story?id=139064944",
+      "image": "https://i.abcnewsfe.com/a/d3bafcc4-6a24-4d2c-96e9-64a83dd559af/nancy-keck-ht-jt-261219_1797710793451_hpMain_16x9.jpg?w=1600"
     },
     {
       "category": "03 / THIRD STORY",
-      "headline": "Epstein victims sue under new law; Rep. Garcia demands additional records",
-      "description": "Garcia is demanding more Epstein records, including documents involving Trump.",
-      "source": "https://abcnews.com/Politics/epstein-victims-sue-new-law-rep-garcia-demands/story?id=139040339",
-      "image": "https://i.abcnewsfe.com/a/c83698b9-fec5-44c1-8cd9-ec33802e725a/robert-garcia-gty-jt-261218_1797623538078_hpMain_16x9.jpg?w=1600"
+      "headline": "Romanian president blames Russia for drone attacks on 3 ships in Black Sea",
+      "description": "There were drone attacks on three commercial vessels in the Black Sea.",
+      "source": "https://abcnews.com/International/wireStory/romanian-president-blames-russia-drone-attacks-3-ships-139059914",
+      "image": "https://i.abcnewsfe.com/a/b13e830b-0e61-43f8-ad30-e4ca34571409/wirestory_1f1bd3bebc6cd421f1bbafe7d17d3b2b_16x9.jpg?w=1600"
     }
   ]
 }
