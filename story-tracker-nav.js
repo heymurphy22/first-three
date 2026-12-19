@@ -1,7 +1,6 @@
 /* ============================================
-   FIRST THREE — FIXED SHARED HEADER
-   One consistent header across all pages.
-   Gold navigation. No layout shifting.
+   FIRST THREE — RESPONSIVE SHARED NAVIGATION
+   Gold buttons, consistent desktop and mobile.
    ============================================ */
 
 (function () {
@@ -11,34 +10,25 @@
   if (!header) return;
 
   const themeButton = document.getElementById("theme-toggle");
-
-  // Find or create the shared navigation container.
   let actions = header.querySelector(".header-actions");
 
   if (!actions) {
     actions = document.createElement("nav");
     actions.className = "header-actions";
     actions.setAttribute("aria-label", "Main navigation");
-
-    if (themeButton && themeButton.parentElement === header) {
-      header.insertBefore(actions, themeButton);
-    } else {
-      header.appendChild(actions);
-    }
+    header.appendChild(actions);
   }
 
-  // Remove the previous navigation links, not the theme button.
-  actions.querySelectorAll("a").forEach(link => link.remove());
+  // Rebuild navigation while preserving the theme button.
+  actions.querySelectorAll("a.site-nav-button").forEach(link => link.remove());
 
-  // Standard navigation order on every page.
   const links = [
     { label: "HOME", href: "index.html" },
     { label: "STORY TRACKER", href: "story-tracker.html" },
     { label: "ARCHIVE", href: "archive.html" }
   ];
 
-  let currentPage = window.location.pathname.split("/").pop();
-  if (!currentPage) currentPage = "index.html";
+  let currentPage = location.pathname.split("/").pop() || "index.html";
 
   links.forEach(item => {
     const link = document.createElement("a");
@@ -47,116 +37,70 @@
     link.textContent = item.label;
     link.className = "site-nav-button";
 
-    if (
-      currentPage === item.href ||
-      (currentPage === "" && item.href === "index.html")
-    ) {
+    if (currentPage === item.href) {
       link.setAttribute("aria-current", "page");
     }
 
     actions.appendChild(link);
   });
 
-  // Always keep the theme button last.
-  if (themeButton) {
+  if (themeButton && themeButton.parentElement !== actions) {
     actions.appendChild(themeButton);
   }
 
-  // Remove an earlier copy of this stylesheet if the script runs again.
-  const oldStyle = document.getElementById("first-three-fixed-header");
+  const oldStyle = document.getElementById("first-three-responsive-nav");
   if (oldStyle) oldStyle.remove();
 
   const style = document.createElement("style");
-  style.id = "first-three-fixed-header";
+  style.id = "first-three-responsive-nav";
 
   style.textContent = `
-    /* =====================================
-       HEADER — SAME SIZE ON EVERY PAGE
-       ===================================== */
 
-    .site-header,
-    header {
-      box-sizing: border-box !important;
-      width: 100% !important;
-    }
+    /* DESKTOP HEADER */
 
     .header-inner {
-      box-sizing: border-box !important;
-      width: 100% !important;
-      max-width: 1200px !important;
-      height: 88px !important;
-      min-height: 88px !important;
-      margin: 0 auto !important;
-      padding: 0 28px !important;
-
       display: flex !important;
-      flex-direction: row !important;
       align-items: center !important;
-      justify-content: flex-start !important;
       flex-wrap: nowrap !important;
-      gap: 14px !important;
+      gap: 12px !important;
     }
 
-    .header-inner > .brand {
-      flex: 0 0 auto !important;
-      margin: 0 !important;
+    .header-inner .brand {
+      flex-shrink: 0 !important;
+    }
+
+    .header-inner .edition-label {
       white-space: nowrap !important;
     }
-
-    .header-inner > .edition-label {
-      flex: 0 0 auto !important;
-      margin: 0 0 0 auto !important;
-      white-space: nowrap !important;
-    }
-
-    /* =====================================
-       NAVIGATION POSITION
-       ===================================== */
 
     .header-inner .header-actions {
-      box-sizing: border-box !important;
       display: flex !important;
-      flex: 0 0 auto !important;
-      flex-direction: row !important;
       align-items: center !important;
       justify-content: flex-end !important;
       flex-wrap: nowrap !important;
-
       gap: 7px !important;
-      margin: 0 0 0 auto !important;
-      padding: 0 !important;
-
-      position: relative !important;
-      transform: none !important;
+      flex-shrink: 0 !important;
+      margin-left: auto !important;
+      min-width: 0 !important;
     }
 
-    .header-inner > .edition-label + .header-actions {
-      margin-left: 14px !important;
-    }
-
-    /* =====================================
-       GOLD BUTTON DESIGN
-       ===================================== */
+    /* GOLD BUTTONS */
 
     .header-inner .site-nav-button,
     .header-inner .header-actions #theme-toggle,
     .header-inner .header-actions .theme-toggle {
       box-sizing: border-box !important;
-
       display: inline-flex !important;
-      flex: 0 0 108px !important;
-
       align-items: center !important;
       justify-content: center !important;
 
       width: 108px !important;
       min-width: 108px !important;
       max-width: 108px !important;
-
       height: 38px !important;
       min-height: 38px !important;
-      max-height: 38px !important;
 
+      flex: 0 0 108px !important;
       margin: 0 !important;
       padding: 0 6px !important;
 
@@ -164,20 +108,18 @@
       border-radius: 6px !important;
 
       color: #e2c58f !important;
-      background: rgba(199, 166, 107, .10) !important;
+      background: rgba(199,166,107,.10) !important;
 
       font-family: "DM Sans", sans-serif !important;
       font-size: 9px !important;
       font-weight: 800 !important;
       letter-spacing: .55px !important;
       line-height: 1 !important;
-
       text-align: center !important;
       text-decoration: none !important;
       white-space: nowrap !important;
 
       cursor: pointer !important;
-
       transform: none !important;
       box-shadow: none !important;
 
@@ -187,113 +129,227 @@
         color .18s ease !important;
     }
 
-    /* Gold hover without moving the buttons. */
     .header-inner .site-nav-button:hover,
-    .header-inner .header-actions #theme-toggle:hover,
-    .header-inner .header-actions .theme-toggle:hover {
+    .header-inner .header-actions #theme-toggle:hover {
       color: #f5dfb5 !important;
-      background: rgba(199, 166, 107, .24) !important;
+      background: rgba(199,166,107,.24) !important;
       border-color: #e2c58f !important;
       transform: none !important;
     }
 
-    /* Highlight the current page. */
     .header-inner .site-nav-button[aria-current="page"] {
       color: #f5dfb5 !important;
-      background: rgba(199, 166, 107, .24) !important;
+      background: rgba(199,166,107,.24) !important;
       border-color: #e2c58f !important;
     }
 
-    .header-inner #theme-toggle .theme-icon {
-      font-size: 14px !important;
-      line-height: 1 !important;
-    }
+    /* TABLET */
 
-    .header-inner #theme-toggle .theme-text {
-      font-size: 9px !important;
-      line-height: 1 !important;
-      white-space: nowrap !important;
-    }
-
-    /* =====================================
-       MOBILE — FIXED, COMPACT HEADER
-       ===================================== */
-
-    @media (max-width: 700px) {
+    @media (max-width: 900px) {
       .header-inner {
-        height: 76px !important;
-        min-height: 76px !important;
-        padding: 0 10px !important;
+        padding-left: 18px !important;
+        padding-right: 18px !important;
         gap: 8px !important;
       }
 
-      .header-inner > .edition-label {
+      .header-inner .brand {
+        gap: 7px !important;
+      }
+
+      .header-inner .brand-name {
+        font-size: 12px !important;
+        letter-spacing: 1.5px !important;
+      }
+
+      .header-inner .header-actions {
+        gap: 5px !important;
+      }
+
+      .header-inner .site-nav-button,
+      .header-inner .header-actions #theme-toggle {
+        width: 88px !important;
+        min-width: 88px !important;
+        max-width: 88px !important;
+        flex: 0 0 88px !important;
+        font-size: 8px !important;
+      }
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 700px) {
+      .header-inner {
+        width: 100% !important;
+        min-height: 68px !important;
+        height: 68px !important;
+        padding: 0 10px !important;
+        gap: 6px !important;
+        justify-content: space-between !important;
+      }
+
+      .header-inner .edition-label {
         display: none !important;
       }
 
-      .header-inner > .brand {
-        gap: 5px !important;
+      .header-inner .brand {
         flex: 0 0 auto !important;
+        gap: 5px !important;
       }
 
       .header-inner .brand-mark {
         width: 32px !important;
-        min-width: 32px !important;
         height: 32px !important;
-        min-height: 32px !important;
-        font-size: 20px !important;
+        min-width: 32px !important;
+        font-size: 19px !important;
       }
 
       .header-inner .brand-name {
         font-size: 9px !important;
-        letter-spacing: .7px !important;
+        letter-spacing: .5px !important;
       }
 
       .header-inner .header-actions {
+        flex: 0 1 auto !important;
+        min-width: 0 !important;
         gap: 4px !important;
         margin-left: auto !important;
       }
 
       .header-inner .site-nav-button,
-      .header-inner .header-actions #theme-toggle,
-      .header-inner .header-actions .theme-toggle {
-        flex: 0 0 66px !important;
-        width: 66px !important;
-        min-width: 66px !important;
-        max-width: 66px !important;
-
+      .header-inner .header-actions #theme-toggle {
         height: 34px !important;
         min-height: 34px !important;
         max-height: 34px !important;
-
-        padding: 0 2px !important;
-        font-size: 6.5px !important;
+        padding: 0 3px !important;
+        font-size: 7px !important;
         letter-spacing: .1px !important;
       }
 
+      .header-inner .site-nav-button:nth-of-type(1) {
+        width: 58px !important;
+        min-width: 58px !important;
+        max-width: 58px !important;
+        flex: 0 0 58px !important;
+      }
+
+      .header-inner .site-nav-button:nth-of-type(2) {
+        width: 82px !important;
+        min-width: 82px !important;
+        max-width: 82px !important;
+        flex: 0 0 82px !important;
+      }
+
+      .header-inner .site-nav-button:nth-of-type(3) {
+        width: 60px !important;
+        min-width: 60px !important;
+        max-width: 60px !important;
+        flex: 0 0 60px !important;
+      }
+
+      .header-inner .header-actions #theme-toggle {
+        width: 76px !important;
+        min-width: 76px !important;
+        max-width: 76px !important;
+        flex: 0 0 76px !important;
+      }
+
       .header-inner #theme-toggle .theme-icon {
-        font-size: 11px !important;
+        font-size: 12px !important;
       }
 
       .header-inner #theme-toggle .theme-text {
-        font-size: 6.5px !important;
+        font-size: 7px !important;
       }
     }
 
-    @media (max-width: 430px) {
+    /* SMALL PHONES */
+
+    @media (max-width: 390px) {
+      .header-inner {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+        gap: 4px !important;
+      }
+
       .header-inner .brand-name {
         display: none !important;
       }
 
-      .header-inner {
-        gap: 6px !important;
-        padding-left: 8px !important;
-        padding-right: 8px !important;
+      .header-inner .header-actions {
+        gap: 3px !important;
+      }
+
+      .header-inner .site-nav-button:nth-of-type(1) {
+        width: 52px !important;
+        min-width: 52px !important;
+        max-width: 52px !important;
+        flex-basis: 52px !important;
+      }
+
+      .header-inner .site-nav-button:nth-of-type(2) {
+        width: 73px !important;
+        min-width: 73px !important;
+        max-width: 73px !important;
+        flex-basis: 73px !important;
+      }
+
+      .header-inner .site-nav-button:nth-of-type(3) {
+        width: 53px !important;
+        min-width: 53px !important;
+        max-width: 53px !important;
+        flex-basis: 53px !important;
+      }
+
+      .header-inner .header-actions #theme-toggle {
+        width: 66px !important;
+        min-width: 66px !important;
+        max-width: 66px !important;
+        flex-basis: 66px !important;
       }
     }
+
+    /* VERY SMALL PHONES */
+
+    @media (max-width: 340px) {
+      .header-inner {
+        padding-left: 5px !important;
+        padding-right: 5px !important;
+      }
+
+      .header-inner .site-nav-button:nth-of-type(1) {
+        width: 45px !important;
+        min-width: 45px !important;
+        max-width: 45px !important;
+        flex-basis: 45px !important;
+      }
+
+      .header-inner .site-nav-button:nth-of-type(2) {
+        width: 65px !important;
+        min-width: 65px !important;
+        max-width: 65px !important;
+        flex-basis: 65px !important;
+        font-size: 6px !important;
+      }
+
+      .header-inner .site-nav-button:nth-of-type(3) {
+        width: 48px !important;
+        min-width: 48px !important;
+        max-width: 48px !important;
+        flex-basis: 48px !important;
+      }
+
+      .header-inner .header-actions #theme-toggle {
+        width: 61px !important;
+        min-width: 61px !important;
+        max-width: 61px !important;
+        flex-basis: 61px !important;
+        font-size: 6px !important;
+      }
+    }
+
   `;
 
   document.head.appendChild(style);
 
-  console.log("FIRST THREE: FIXED SHARED HEADER INITIALIZED");
+  console.log("FIRST THREE: RESPONSIVE GOLD NAVIGATION READY");
 })();
