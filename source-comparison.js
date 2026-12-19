@@ -11,12 +11,12 @@
 
   style.textContent = `
     .source-comparison {
-      margin-top: 20px;
+      margin-top: 16px;
       border-top: 1px solid var(--border);
     }
 
     .source-comparison > summary {
-      padding: 17px 0 0;
+      padding: 14px 0 0;
       color: var(--green);
       font-size: 10px;
       font-weight: 800;
@@ -26,22 +26,19 @@
     }
 
     .comparison-content {
-      padding: 17px 0 0;
+      padding: 8px 0 0;
     }
 
     .comparison-intro {
-      margin: 0 0 13px;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.7;
+      display: none;
     }
 
     .comparison-source {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 14px 0;
+      gap: 10px;
+      padding: 10px 0;
       border-top: 1px solid var(--border);
     }
 
@@ -51,35 +48,35 @@
     }
 
     .comparison-source-name {
-      margin: 0 0 5px;
+      margin: 0 0 3px;
       color: var(--green);
       font-size: 9px;
       font-weight: 800;
-      letter-spacing: 1.1px;
+      letter-spacing: 1px;
     }
 
     .comparison-headline {
       margin: 0;
       color: var(--ink);
       font-family: "Playfair Display", serif;
-      font-size: 15px;
-      line-height: 1.4;
+      font-size: 14px;
+      line-height: 1.35;
       overflow-wrap: anywhere;
     }
 
     .comparison-date {
       display: block;
-      margin-top: 6px;
+      margin-top: 4px;
       color: var(--muted);
       font-size: 9px;
     }
 
     .comparison-status {
       display: inline-block;
-      margin-top: 5px;
+      margin-top: 2px;
       color: var(--muted);
       font-size: 9px;
-      line-height: 1.5;
+      line-height: 1.4;
     }
 
     .comparison-link {
@@ -87,7 +84,7 @@
       color: var(--red);
       font-size: 9px;
       font-weight: 800;
-      letter-spacing: 1px;
+      letter-spacing: .8px;
       text-decoration: none;
       white-space: nowrap;
     }
@@ -97,15 +94,15 @@
     }
 
     .comparison-disclaimer {
-      margin: 13px 0 0;
+      margin: 8px 0 0;
       color: var(--muted);
-      font-size: 9px;
-      line-height: 1.7;
+      font-size: 8px;
+      line-height: 1.4;
     }
 
     @media (max-width: 480px) {
       .comparison-source {
-        align-items: flex-start;
+        gap: 7px;
       }
 
       .comparison-link {
@@ -133,9 +130,8 @@
   function safeUrl(value) {
     try {
       const url = new URL(value);
-
       return ["http:", "https:"].includes(url.protocol);
-    } catch (error) {
+    } catch {
       return false;
     }
   }
@@ -144,7 +140,6 @@
     if (!value) return "";
 
     const date = new Date(value);
-
     if (Number.isNaN(date.getTime())) return "";
 
     return date.toLocaleString("en-US", {
@@ -159,9 +154,9 @@
   function findComparison(story) {
     const target = normalizeHeadline(story.headline);
 
-    return comparisonStories.find(item => {
-      return normalizeHeadline(item.headline) === target;
-    });
+    return comparisonStories.find(item =>
+      normalizeHeadline(item.headline) === target
+    );
   }
 
   function createElement(tag, className, text) {
@@ -179,39 +174,14 @@
       "source-comparison"
     );
 
-    const summary = createElement(
-      "summary",
-      "",
-      "COMPARE COVERAGE"
+    comparison.appendChild(
+      createElement("summary", "", "COMPARE COVERAGE")
     );
-
-    comparison.appendChild(summary);
 
     const content = createElement(
       "div",
       "comparison-content"
     );
-
-    content.appendChild(
-      createElement(
-        "p",
-        "comparison-intro",
-        "See how other newsrooms are reporting this story. Only matching article headlines are displayed."
-      )
-    );
-
-    if (!comparisonStories.length) {
-      content.appendChild(
-        createElement(
-          "p",
-          "comparison-status",
-          "Comparison data is not available yet. Please check again after the next update."
-        )
-      );
-
-      comparison.appendChild(content);
-      return comparison;
-    }
 
     const matchedStory = findComparison(story);
 
@@ -220,7 +190,7 @@
         createElement(
           "p",
           "comparison-status",
-          "No comparison results are available for this story yet."
+          "Comparison data unavailable."
         )
       );
 
@@ -263,24 +233,18 @@
             createElement(
               "span",
               "comparison-date",
-              "PUBLISHED " + date
+              date
             )
           );
         }
-      } else if (source.status === "unverified") {
-        info.appendChild(
-          createElement(
-            "span",
-            "comparison-status",
-            "Coverage could not be verified. Try searching this outlet."
-          )
-        );
       } else {
         info.appendChild(
           createElement(
             "span",
             "comparison-status",
-            "No matching article found in this search."
+            source.status === "unverified"
+              ? "Coverage could not be verified."
+              : "No matching article found."
           )
         );
       }
@@ -294,9 +258,7 @@
         const link = createElement(
           "a",
           "comparison-link",
-          source.status === "matched"
-            ? "READ ARTICLE ↗"
-            : "SEARCH ↗"
+          source.status === "matched" ? "READ ↗" : "SEARCH ↗"
         );
 
         link.href = destination;
@@ -312,27 +274,16 @@
       content.appendChild(row);
     });
 
-    content.appendChild(
-      createElement(
-        "p",
-        "comparison-disclaimer",
-        "Articles are discovered through Google News RSS. A missing result does not prove that an outlet has not covered the story. Headlines and links belong to their respective publishers."
-      )
-    );
-
     comparison.appendChild(content);
 
     return comparison;
   }
 
   function addComparisonToCards() {
-    const cards = document.querySelectorAll(".story-card");
-
-    cards.forEach(card => {
+    document.querySelectorAll(".story-card").forEach(card => {
       if (card.querySelector(".source-comparison")) return;
 
       const title = card.querySelector(".story-title");
-
       if (!title) return;
 
       const comparison = renderComparison({
@@ -342,10 +293,7 @@
       const timeline = card.querySelector(".timeline");
 
       if (timeline) {
-        timeline.insertAdjacentElement(
-          "afterend",
-          comparison
-        );
+        timeline.insertAdjacentElement("afterend", comparison);
       } else {
         card.querySelector(".story-card-inner")
           ?.appendChild(comparison);
@@ -380,7 +328,6 @@
     }
   }
 
-  // Wait for Story Tracker cards to exist.
   const observer = new MutationObserver(() => {
     if (document.querySelector(".story-card")) {
       addComparisonToCards();
@@ -393,5 +340,4 @@
   });
 
   loadComparisons();
-
 })();
