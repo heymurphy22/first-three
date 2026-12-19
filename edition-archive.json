@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-19T17:39:54.604369-05:00",
+  "updated_at": "2026-12-19T17:41:52.225592-05:00",
   "total_editions": 1,
   "editions": [
     {
@@ -9,7 +9,7 @@
       "edition_type": "estimate",
       "edition_label": "ABC NEWS TOP STORIES",
       "updated_at": "2026-12-19T22:36:39.685312+00:00",
-      "archived_at": "2026-12-19T17:39:54.604346-05:00",
+      "archived_at": "2026-12-19T17:41:52.225568-05:00",
       "source_url": "",
       "accuracy": {
         "percentage": 100,
