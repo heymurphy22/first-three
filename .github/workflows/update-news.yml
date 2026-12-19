@@ -1,3 +1,4 @@
+
 name: Update First Three
 
 on:
@@ -81,7 +82,7 @@ jobs:
               git fetch origin main
 
               if ! git rebase -X theirs origin/main; then
-                echo "Rebase failed. Aborting to protect repository history."
+                echo "Rebase failed. Aborting."
                 git rebase --abort || true
                 exit 1
               fi
@@ -92,7 +93,7 @@ jobs:
                 break
               fi
 
-              echo "Push rejected. Fetching the latest main branch and retrying."
+              echo "Push rejected. Retrying."
               sleep 3
             done
 
