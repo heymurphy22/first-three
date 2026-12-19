@@ -21,11 +21,11 @@
   }
 
   const links = [
-    ["HOME", "index.html"],
-    ["STORY TRACKER", "story-tracker.html"],
-    ["ARCHIVE", "archive.html"],
-    ["ANALYTICS", "analytics.html"]
-  ];
+  ["HOME", "index.html"],
+  ["STORY TRACKER", "story-tracker.html"],
+  ["ARCHIVE", "archive.html"],
+  ["ANALYTICS", "analytics.html"]
+];
 
   const currentPage =
     location.pathname.split("/").pop() || "index.html";
