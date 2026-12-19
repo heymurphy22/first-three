@@ -57,21 +57,45 @@ jobs:
         run: python .github/scripts/update_edition_archive.py
 
       - name: Save website data
+        shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add estimate.json story-tracker.json edition-archive.json
 
-          if ! git diff --cached --quiet; then
+          if git diff --cached --quiet; then
+            echo "No new edition data to save."
+          else
             git commit -m "Save First Three estimate"
 
-            # Preserve generated JSON when syncing with main.
-            git pull --rebase -X theirs origin main
+            pushed=false
 
-            git push origin HEAD:main
-          else
-            echo "No new edition data to save."
+            for attempt in 1 2 3 4 5; do
+              echo "Push attempt $attempt"
+
+              git fetch origin main
+
+              if ! git rebase -X theirs origin/main; then
+                git rebase --abort || true
+                echo "Rebase failed."
+                exit 1
+              fi
+
+              if git push origin HEAD:main; then
+                pushed=true
+                echo "Website data successfully saved."
+                break
+              fi
+
+              echo "Push rejected. Retrying with latest remote changes..."
+              sleep 3
+            done
+
+            if [ "$pushed" != "true" ]; then
+              echo "Could not push after five attempts."
+              exit 1
+            fi
           fi
 
       - name: Configure GitHub Pages
