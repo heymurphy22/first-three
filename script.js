@@ -1,4 +1,3 @@
-```javascript
 // ============================================
 // FIRST THREE — COMPLETE WEBSITE SCRIPT
 // ============================================
@@ -6,14 +5,14 @@
 let currentEdition = null;
 
 // ============================================
-// CHRISTMAS EFFECTS — STYLING
+// CHRISTMAS EFFECT STYLES
 // ============================================
 
 function installChristmasStyles() {
-  if (document.getElementById("first-three-effects")) return;
+  if (document.getElementById("first-three-christmas-styles")) return;
 
   const style = document.createElement("style");
-  style.id = "first-three-effects";
+  style.id = "first-three-christmas-styles";
 
   style.textContent = `
     #snowfall {
@@ -21,27 +20,28 @@ function installChristmasStyles() {
       inset: 0 !important;
       width: 100% !important;
       height: 100% !important;
-      z-index: 900 !important;
       overflow: hidden !important;
       pointer-events: none !important;
+      z-index: 20 !important;
     }
 
     .snowflake {
       position: absolute !important;
-      top: -30px !important;
-      display: block !important;
-      color: #ffffff !important;
-      text-shadow: 0 0 3px #285b45, 0 0 7px rgba(18,61,48,.5) !important;
-      pointer-events: none !important;
-      animation-name: first-three-snowfall !important;
-      animation-timing-function: linear !important;
-      animation-iteration-count: infinite !important;
-      will-change: transform !important;
+      top: -30px;
+      color: #b7c9d4;
+      pointer-events: none;
+      user-select: none;
+      animation: first-three-snowfall linear infinite;
+      text-shadow: 0 0 5px rgba(255,255,255,.5);
     }
 
     @keyframes first-three-snowfall {
-      from { transform: translate3d(0,-5vh,0) rotate(0deg); }
-      to { transform: translate3d(45px,110vh,0) rotate(360deg); }
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+      }
+      100% {
+        transform: translate3d(35px, 110vh, 0) rotate(360deg);
+      }
     }
 
     #snowmen {
@@ -49,79 +49,98 @@ function installChristmasStyles() {
       inset: 0 !important;
       width: 100% !important;
       height: 100% !important;
-      z-index: 901 !important;
-      overflow: hidden !important;
       pointer-events: none !important;
+      overflow: hidden !important;
+      z-index: 30 !important;
     }
 
     .floating-snowman {
       position: absolute !important;
       display: block !important;
       padding: 0 !important;
-      border: 0 !important;
+      margin: 0 !important;
+      border: none !important;
+      outline: none !important;
       background: transparent !important;
+      box-shadow: none !important;
       cursor: pointer !important;
       pointer-events: auto !important;
       line-height: 1 !important;
-      filter: drop-shadow(0 3px 5px rgba(0,0,0,.25)) !important;
-      animation: first-three-snowman-float 4s ease-in-out infinite !important;
+      opacity: 1;
+      user-select: none;
       -webkit-tap-highlight-color: transparent;
+      animation: first-three-float 3.5s ease-in-out infinite;
+      transition: opacity .2s ease;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,.15));
     }
 
-    @keyframes first-three-snowman-float {
-      0%, 100% { transform: translateY(0) rotate(-6deg); }
-      50% { transform: translateY(-16px) rotate(6deg); }
+    .floating-snowman:hover {
+      transform: scale(1.2);
+    }
+
+    @keyframes first-three-float {
+      0%, 100% {
+        translate: 0 0;
+      }
+      50% {
+        translate: 0 -12px;
+      }
     }
 
     .floating-snowman.melting {
-      animation: first-three-melt 1.2s ease-in forwards !important;
       pointer-events: none !important;
+      animation: first-three-melt 1.5s ease-in forwards !important;
     }
 
     @keyframes first-three-melt {
       0% {
-        transform: translateY(0) scale(1);
         opacity: 1;
+        transform: translateY(0) scale(1);
         filter: blur(0);
       }
-      30% {
-        transform: translateY(8px) scale(.9,.7);
-        opacity: .9;
-      }
-      65% {
-        transform: translateY(25px) scale(.8,.25);
-        opacity: .5;
-        filter: blur(1px);
+      45% {
+        opacity: .8;
+        transform: translateY(12px) scale(.9, .75);
       }
       100% {
-        transform: translateY(38px) scale(.7,0);
         opacity: 0;
-        filter: blur(3px);
+        transform: translateY(55px) scale(.25, 0);
+        filter: blur(4px);
       }
     }
 
     .snowman-puddle {
       position: absolute !important;
-      font-size: 27px !important;
+      display: block !important;
       pointer-events: none !important;
-      transform: translate(-50%,-50%);
-      animation: first-three-puddle .5s ease-out both;
+      font-size: 23px !important;
+      line-height: 1 !important;
+      transform: translate(-50%, -50%);
+      animation: first-three-puddle 2s ease-out forwards;
+      z-index: 31 !important;
     }
 
     @keyframes first-three-puddle {
-      from {
-        opacity: 0;
-        transform: translate(-50%,-50%) scale(.2);
-      }
-      to {
+      0% {
         opacity: 1;
-        transform: translate(-50%,-50%) scale(1);
+        transform: translate(-50%, -50%) scale(.6);
+      }
+      35% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.15);
+      }
+      75% {
+        opacity: .8;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(.7);
       }
     }
 
-    @media (max-width: 600px) {
-      .floating-snowman {
-        font-size: 29px !important;
+    @media (prefers-reduced-motion: reduce) {
+      .snowflake {
+        animation-duration: 30s !important;
       }
     }
   `;
@@ -287,16 +306,16 @@ function updateDate() {
 }
 
 function updateTimestamp(data) {
+  const dateElement = document.getElementById("current-date");
+
+  if (!dateElement) return;
+
   let timestampElement = document.getElementById("publication-timestamp");
 
   if (!timestampElement) {
-    const dateElement = document.getElementById("current-date");
-    if (!dateElement) return;
-
     timestampElement = document.createElement("div");
     timestampElement.id = "publication-timestamp";
     timestampElement.className = "publication-timestamp";
-
     dateElement.insertAdjacentElement("afterend", timestampElement);
   }
 
@@ -313,16 +332,13 @@ function updateTimestamp(data) {
   }
 
   const formatted = new Intl.DateTimeFormat("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
     hour: "numeric",
     minute: "2-digit",
     timeZone: "America/New_York",
     timeZoneName: "short"
   }).format(published);
 
-  timestampElement.textContent = `EDITION PUBLISHED · ${formatted}`;
+  timestampElement.textContent = `LAST UPDATED · ${formatted}`;
 }
 
 // ============================================
@@ -401,27 +417,26 @@ function createSnowfall() {
   const container = document.getElementById("snowfall");
 
   if (!container) {
-    console.error("First Three: Snowfall container is missing.");
+    console.warn("Snowfall container not found.");
     return;
   }
 
   container.replaceChildren();
 
-  for (let i = 0; i < 55; i++) {
+  // Fewer, more subtle snowflakes.
+  for (let i = 0; i < 24; i++) {
     const snowflake = document.createElement("span");
 
     snowflake.className = "snowflake";
     snowflake.textContent = Math.random() > 0.5 ? "❄" : "•";
     snowflake.style.left = Math.random() * 100 + "%";
-    snowflake.style.fontSize = (9 + Math.random() * 13) + "px";
-    snowflake.style.animationDuration = (10 + Math.random() * 16) + "s";
+    snowflake.style.fontSize = (7 + Math.random() * 12) + "px";
+    snowflake.style.animationDuration = (12 + Math.random() * 17) + "s";
     snowflake.style.animationDelay = (-Math.random() * 25) + "s";
-    snowflake.style.opacity = (0.45 + Math.random() * 0.5).toString();
+    snowflake.style.opacity = (0.25 + Math.random() * 0.45).toString();
 
     container.appendChild(snowflake);
   }
-
-  console.log("First Three: Snowfall activated.");
 }
 
 // ============================================
@@ -432,31 +447,40 @@ function createSnowmen() {
   const container = document.getElementById("snowmen");
 
   if (!container) {
-    console.error("First Three: Snowmen container is missing.");
+    console.warn("Snowman container not found.");
     return;
   }
 
   container.replaceChildren();
 
+  let activeSnowmen = 0;
+  const maximumSnowmen = 2;
+
   function spawnSnowman() {
+    if (activeSnowmen >= maximumSnowmen) return;
+
+    activeSnowmen++;
+
     const snowman = document.createElement("button");
 
     snowman.className = "floating-snowman";
     snowman.type = "button";
     snowman.textContent = "☃️";
-    snowman.setAttribute("aria-label", "Melt this snowman");
+    snowman.setAttribute("aria-label", "Click to melt this snowman");
 
     const left = 5 + Math.random() * 88;
-    const top = 10 + Math.random() * 78;
+    const top = 12 + Math.random() * 72;
 
     snowman.style.left = left + "%";
     snowman.style.top = top + "%";
-    snowman.style.fontSize = (27 + Math.random() * 15) + "px";
-    snowman.style.animationDelay = (-Math.random() * 4) + "s";
+    snowman.style.fontSize = (27 + Math.random() * 12) + "px";
 
     snowman.addEventListener("click", () => {
       if (snowman.classList.contains("melting")) return;
 
+      snowman.disabled = true;
+
+      // Create the water droplet.
       const puddle = document.createElement("span");
 
       puddle.className = "snowman-puddle";
@@ -466,33 +490,38 @@ function createSnowmen() {
 
       container.appendChild(puddle);
 
+      // Melt the snowman downward.
       snowman.classList.add("melting");
-      snowman.disabled = true;
 
-      // Remove snowman after its 1.2-second melting animation.
+      // Remove the snowman after the melt animation.
       setTimeout(() => {
         snowman.remove();
+        activeSnowmen = Math.max(0, activeSnowmen - 1);
+      }, 1500);
 
-        // Water droplet disappears 2 seconds after the click.
-        setTimeout(() => {
-          puddle.remove();
-        }, 800);
+      // Remove the water emoji exactly 2 seconds after clicking.
+      setTimeout(() => {
+        puddle.remove();
+      }, 2000);
 
-        // Slowly replace the snowman.
-        setTimeout(spawnSnowman, 12000);
-
-      }, 1200);
+      // Replace the snowman after a quiet interval.
+      setTimeout(() => {
+        spawnSnowman();
+      }, 18000 + Math.random() * 10000);
     });
 
     container.appendChild(snowman);
   }
 
-  // Only three snowmen appear at a time.
-  for (let i = 0; i < 3; i++) {
-    spawnSnowman();
-  }
+  // Start with only one snowman.
+  spawnSnowman();
 
-  console.log("First Three: Interactive snowmen activated.");
+  // Occasionally introduce another snowman.
+  setInterval(() => {
+    if (activeSnowmen < maximumSnowmen) {
+      spawnSnowman();
+    }
+  }, 22000);
 }
 
 // ============================================
@@ -511,11 +540,8 @@ async function startFirstThree() {
 
   // Check for new editions every minute.
   setInterval(loadNews, 60 * 1000);
+
+  console.log("First Three successfully initialized.");
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", startFirstThree);
-} else {
-  startFirstThree();
-}
-```
+startFirstThree();
