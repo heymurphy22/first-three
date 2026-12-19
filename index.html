@@ -15,15 +15,19 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="dark-mode.css">
 
+  <!-- Apply saved theme and popup preference before rendering. -->
   <script>
-    // Apply saved theme before the page appears.
     (function () {
       try {
         if (localStorage.getItem("firstThreeTheme") === "dark") {
           document.documentElement.setAttribute("data-theme", "dark");
         }
+
+        if (localStorage.getItem("firstThreeWelcomeDismissed") === "true") {
+          document.documentElement.classList.add("welcome-dismissed");
+        }
       } catch (error) {
-        console.warn("Theme preference unavailable.");
+        console.warn("FIRST THREE: Saved preferences unavailable.");
       }
     })();
   </script>
@@ -54,6 +58,11 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
+    }
+
+    /* Prevent the popup from flashing for returning visitors. */
+    html.welcome-dismissed .welcome-overlay {
+      display: none !important;
     }
 
     .welcome-modal {
@@ -243,7 +252,6 @@
 
   <header class="site-header">
     <div class="header-inner">
-
       <a class="brand" href="#" aria-label="First Three home">
         <span class="brand-mark">3</span>
         <span class="brand-name">FIRST THREE</span>
@@ -261,7 +269,6 @@
         <span class="theme-icon" aria-hidden="true">☾</span>
         <span class="theme-text">DARK MODE</span>
       </button>
-
     </div>
 
     <div class="header-rule"></div>
@@ -338,7 +345,6 @@
     </section>
 
     <section class="about-section">
-
       <span class="about-star">✳</span>
       <p class="about-label">ABOUT FIRST THREE</p>
       <h2>The news, without the noise.</h2>
@@ -347,18 +353,15 @@
         First Three highlights the opening three stories of the evening's broadcast.
         Independent project. Not affiliated with or endorsed by ABC News.
       </p>
-
     </section>
 
   </main>
 
   <footer class="site-footer">
-
     <div class="footer-brand">✦ FIRST THREE ✦</div>
     <p>THE DAILY EDITION</p>
     <p class="footer-small">An independent news briefing.</p>
     <span id="footer-year"></span>
-
   </footer>
 
   <div id="publication-timestamp" class="publication-timestamp">
@@ -374,7 +377,6 @@
     id="welcome-overlay"
     role="presentation"
   >
-
     <div
       class="welcome-modal"
       role="dialog"
@@ -421,14 +423,17 @@
       </p>
 
     </div>
-
   </div>
 
   <!-- DARK MODE FUNCTIONALITY -->
 
   <script>
     (function () {
+      "use strict";
+
       const button = document.getElementById("theme-toggle");
+      if (!button) return;
+
       const icon = button.querySelector(".theme-icon");
       const label = button.querySelector(".theme-text");
       const metaTheme = document.querySelector('meta[name="theme-color"]');
@@ -447,10 +452,12 @@
 
         button.setAttribute("aria-pressed", String(isDark));
 
-        metaTheme.setAttribute(
-          "content",
-          isDark ? "#101114" : "#123d30"
-        );
+        if (metaTheme) {
+          metaTheme.setAttribute(
+            "content",
+            isDark ? "#101114" : "#123d30"
+          );
+        }
       }
 
       button.addEventListener("click", function () {
@@ -487,33 +494,63 @@
 
   <script>
     (function () {
+      "use strict";
+
       const overlay = document.getElementById("welcome-overlay");
       const closeButton = document.getElementById("welcome-close");
 
       if (!overlay || !closeButton) return;
 
-      // Show the popup whenever the page loads.
-      document.body.classList.add("welcome-open");
+      const STORAGE_KEY = "firstThreeWelcomeDismissed";
 
-      // Close the popup when the button is clicked.
+      function saveDismissal() {
+        try {
+          localStorage.setItem(STORAGE_KEY, "true");
+        } catch (error) {
+          console.warn("FIRST THREE: Could not save popup preference.");
+        }
+      }
+
       function closeWelcome() {
         overlay.classList.add("welcome-hidden");
+        document.documentElement.classList.add("welcome-dismissed");
         document.body.classList.remove("welcome-open");
+
+        saveDismissal();
       }
+
+      let alreadyDismissed = false;
+
+      try {
+        alreadyDismissed = localStorage.getItem(STORAGE_KEY) === "true";
+      } catch (error) {
+        console.warn("FIRST THREE: Could not read popup preference.");
+      }
+
+      if (alreadyDismissed) {
+        overlay.classList.add("welcome-hidden");
+        document.documentElement.classList.add("welcome-dismissed");
+        document.body.classList.remove("welcome-open");
+        return;
+      }
+
+      document.body.classList.add("welcome-open");
 
       closeButton.addEventListener("click", closeWelcome);
 
-      // Allow visitors to close it with Escape.
       document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") {
+        if (
+          event.key === "Escape" &&
+          !overlay.classList.contains("welcome-hidden")
+        ) {
           closeWelcome();
         }
       });
 
       closeButton.focus();
+
     })();
   </script>
 
-<script src="theme.js"></script>
 </body>
 </html>
