@@ -1,4 +1,3 @@
-```python
 import json
 import re
 import difflib
@@ -496,4 +495,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-```
