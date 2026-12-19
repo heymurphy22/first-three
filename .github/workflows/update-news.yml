@@ -53,23 +53,24 @@ jobs:
       - name: Update Story Tracker
         run: python .github/scripts/update_story_tracker.py
 
-      - name: Save edition and tracker history
+      - name: Update Source Comparison
+        run: python .github/scripts/update_source_comparison.py
+
+      - name: Save edition, tracker, and comparison
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add estimate.json story-tracker.json
+          git add estimate.json story-tracker.json source-comparison.json
 
           if ! git diff --cached --quiet; then
             git commit -m "Save First Three estimate"
 
-            # Synchronize with the latest GitHub changes.
             git pull --rebase origin main
 
-            # Push the updated files.
             git push origin HEAD:main
           else
-            echo "No new estimate or tracker changes."
+            echo "No new edition, tracker, or comparison changes."
           fi
 
       - name: Configure GitHub Pages
