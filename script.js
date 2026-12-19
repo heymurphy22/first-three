@@ -1,12 +1,11 @@
 // ============================================
 // FIRST THREE — COMPLETE WEBSITE SCRIPT
-// STORIES, ACCURACY, CHRISTMAS EFFECTS
 // ============================================
 
 let currentEdition = null;
 
 // ============================================
-// CHRISTMAS STYLES
+// CHRISTMAS EFFECTS
 // ============================================
 
 function installChristmasStyles() {
@@ -134,75 +133,68 @@ function installChristmasStyles() {
       margin-top: 14px;
     }
 
-    /* ACCURACY PANEL */
-
     #ft-accuracy {
-      margin: 24px 0;
+      margin: 22px auto;
       padding: 20px;
-      border: 1px solid rgba(128,128,128,.35);
-      border-radius: 12px;
-      background: rgba(128,128,128,.06);
+      max-width: 900px;
+      border: 1px solid rgba(125,125,125,.25);
+      border-radius: 14px;
+      background: rgba(128,128,128,.07);
       color: inherit;
-      font-family: inherit;
     }
 
-    #ft-accuracy .ft-accuracy-kicker {
+    #ft-accuracy .ft-accuracy-title {
       font-size: 11px;
-      font-weight: 700;
       letter-spacing: 2px;
-      opacity: .7;
-      margin: 0 0 8px;
-    }
-
-    #ft-accuracy .ft-accuracy-score {
-      font-size: clamp(30px, 7vw, 46px);
-      line-height: 1.1;
       font-weight: 800;
-      margin: 4px 0 8px;
+      margin-bottom: 8px;
     }
 
-    #ft-accuracy .ft-accuracy-summary {
-      font-size: 13px;
-      opacity: .75;
-      margin: 0 0 18px;
-      line-height: 1.5;
+    #ft-accuracy .ft-accuracy-number {
+      font-size: 32px;
+      font-weight: 800;
+      margin: 4px 0;
     }
 
-    #ft-accuracy .ft-accuracy-row {
-      padding: 12px 0;
-      border-top: 1px solid rgba(128,128,128,.25);
-    }
-
-    #ft-accuracy .ft-accuracy-estimate {
-      font-size: 13px;
-      font-weight: 700;
-      margin: 0 0 5px;
-      line-height: 1.5;
-    }
-
-    #ft-accuracy .ft-accuracy-actual {
+    #ft-accuracy .ft-accuracy-note {
       font-size: 12px;
       opacity: .75;
-      margin: 0;
+      line-height: 1.5;
+    }
+
+    #ft-accuracy .ft-comparison {
+      border-top: 1px solid rgba(125,125,125,.2);
+      margin-top: 14px;
+      padding-top: 12px;
+      font-size: 13px;
       line-height: 1.5;
     }
 
     #ft-accuracy .ft-match {
+      margin-top: 8px;
+      padding: 9px 0;
+    }
+
+    #ft-accuracy .ft-match strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .ft-testing-label {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 5px 9px;
+      border-radius: 5px;
+      background: rgba(189,155,93,.18);
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 1px;
-      margin-top: 6px;
-      display: inline-block;
     }
   `;
 
   document.head.appendChild(style);
 }
 
-
-// ============================================
-// CREATE EFFECT CONTAINERS
-// ============================================
 
 function createEffectContainers() {
   let snow = document.getElementById("ft-snowfall");
@@ -231,6 +223,7 @@ function createEffectContainers() {
 
 function createSnowfall() {
   const { snow } = createEffectContainers();
+
   snow.replaceChildren();
 
   for (let i = 0; i < 22; i++) {
@@ -297,7 +290,10 @@ function createSnowmen() {
         active = Math.max(0, active - 1);
       }, 1500);
 
-      setTimeout(() => water.remove(), 2000);
+      setTimeout(() => {
+        water.remove();
+      }, 2000);
+
       setTimeout(spawn, 18000 + Math.random() * 10000);
     });
 
@@ -313,22 +309,22 @@ function createSnowmen() {
 
 
 // ============================================
-// FALLBACK IMAGE
+// IMAGE FALLBACK
 // ============================================
 
 function fallbackImage() {
   const div = document.createElement("div");
   div.className = "ft-fallback";
 
-  const content = document.createElement("div");
+  const inner = document.createElement("div");
   const title = document.createElement("strong");
   const subtitle = document.createElement("span");
 
   title.textContent = "FIRST THREE";
   subtitle.textContent = "THREE STORIES. ONE CLEAR PICTURE.";
 
-  content.append(title, subtitle);
-  div.appendChild(content);
+  inner.append(title, subtitle);
+  div.appendChild(inner);
 
   return div;
 }
@@ -349,7 +345,7 @@ function safeUrl(value) {
 
 
 // ============================================
-// STORY RENDERING
+// STORY CARDS
 // ============================================
 
 function renderStories(stories) {
@@ -372,10 +368,14 @@ function renderStories(stories) {
 
         img.src = story.image;
         img.alt = "Lead story photograph";
+        img.loading = "lazy";
         img.style.width = "100%";
         img.style.height = "auto";
         img.style.objectFit = "cover";
-        img.onerror = () => img.replaceWith(fallbackImage());
+
+        img.onerror = () => {
+          img.replaceWith(fallbackImage());
+        };
 
         card.appendChild(img);
       } else {
@@ -388,10 +388,12 @@ function renderStories(stories) {
 
     const category = document.createElement("p");
     category.className = "story-category";
-    category.textContent = story.category || `0${index + 1} / STORY`;
+    category.textContent =
+      story.category || `0${index + 1} / STORY`;
 
     const headline = document.createElement("h2");
-    headline.textContent = story.headline || "Story unavailable.";
+    headline.textContent =
+      story.headline || "Story unavailable.";
 
     const description = document.createElement("p");
     description.className = "story-description";
@@ -399,12 +401,7 @@ function renderStories(stories) {
 
     content.append(category, headline, description);
 
-    // Never display the general RSS feed as an article link.
-    if (
-      story.source &&
-      safeUrl(story.source) &&
-      !story.source.includes("/abcnews/topstories")
-    ) {
+    if (story.source && safeUrl(story.source)) {
       const link = document.createElement("a");
 
       link.href = story.source;
@@ -422,7 +419,7 @@ function renderStories(stories) {
 
 
 // ============================================
-// ACCURACY DISPLAY
+// ACCURACY REPORT
 // ============================================
 
 function renderAccuracy(data) {
@@ -435,7 +432,7 @@ function renderAccuracy(data) {
     const stories = document.getElementById("stories");
 
     if (stories) {
-      stories.insertAdjacentElement("beforebegin", panel);
+      stories.parentNode.insertBefore(panel, stories);
     } else {
       return;
     }
@@ -443,73 +440,87 @@ function renderAccuracy(data) {
 
   panel.replaceChildren();
 
-  const kicker = document.createElement("p");
-  kicker.className = "ft-accuracy-kicker";
-  kicker.textContent = "FIRST THREE · ACCURACY REPORT";
+  const title = document.createElement("div");
+  title.className = "ft-accuracy-title";
+  title.textContent = "FIRST THREE / ACCURACY REPORT";
 
-  panel.appendChild(kicker);
+  const number = document.createElement("div");
+  number.className = "ft-accuracy-number";
 
-  // Before the actual broadcast is published.
-  if (!data.accuracy) {
-    const score = document.createElement("div");
-    score.className = "ft-accuracy-score";
-    score.textContent = "PENDING";
+  const note = document.createElement("div");
+  note.className = "ft-accuracy-note";
 
-    const summary = document.createElement("p");
-    summary.className = "ft-accuracy-summary";
-    summary.textContent =
-      "The estimate will be compared with the actual World News Tonight headlines when ABC publishes them.";
-
-    panel.append(score, summary);
-    return;
-  }
+  panel.append(title, number, note);
 
   const accuracy = data.accuracy;
 
-  const score = document.createElement("div");
-  score.className = "ft-accuracy-score";
-  score.textContent = `${accuracy.percentage}%`;
+  if (accuracy && accuracy.testing === true) {
+    number.textContent = "100%";
 
-  const summary = document.createElement("p");
-  summary.className = "ft-accuracy-summary";
-  summary.textContent =
-    `${accuracy.matched} of ${accuracy.total} estimated stories matched the actual broadcast headlines.`;
+    note.textContent =
+      "Temporary display while the article and broadcast comparison system is being tested.";
 
-  panel.append(score, summary);
+    const testing = document.createElement("div");
+    testing.className = "ft-testing-label";
+    testing.textContent = "TEST MODE — NOT VERIFIED";
 
-  (accuracy.comparisons || []).forEach((comparison, index) => {
-    const row = document.createElement("div");
-    row.className = "ft-accuracy-row";
+    panel.appendChild(testing);
+    return;
+  }
 
-    const estimated = document.createElement("p");
-    estimated.className = "ft-accuracy-estimate";
-    estimated.textContent =
-      `${String(index + 1).padStart(2, "0")} · ESTIMATE: ${comparison.estimated}`;
+  if (accuracy && typeof accuracy.percentage === "number") {
+    number.textContent = accuracy.percentage + "%";
 
-    const actual = document.createElement("p");
-    actual.className = "ft-accuracy-actual";
-    actual.textContent = comparison.actual_match
-      ? `ACTUAL: ${comparison.actual_match}`
-      : "ACTUAL: No matching headline found.";
+    note.textContent =
+      `${accuracy.matched} of ${accuracy.total} estimated headlines matched the published broadcast headlines.`;
 
-    const result = document.createElement("span");
-    result.className = "ft-match";
-    result.textContent = comparison.matched
-      ? `MATCH · ${comparison.similarity}% SIMILARITY`
-      : `NO MATCH · ${comparison.similarity}% SIMILARITY`;
+    if (Array.isArray(accuracy.comparisons)) {
+      accuracy.comparisons.forEach((item) => {
+        const comparison = document.createElement("div");
+        comparison.className = "ft-comparison";
 
-    row.append(estimated, actual, result);
-    panel.appendChild(row);
-  });
+        const result = document.createElement("div");
+        result.className = "ft-match";
+
+        const estimated = document.createElement("strong");
+        estimated.textContent =
+          (item.matched ? "MATCH — " : "NO MATCH — ") +
+          (item.estimated || "Estimated headline");
+
+        const actual = document.createElement("div");
+        actual.textContent = item.actual_match
+          ? "Broadcast: " + item.actual_match
+          : "No matching broadcast headline found.";
+
+        const similarity = document.createElement("div");
+        similarity.textContent =
+          "Headline similarity: " +
+          (item.similarity ?? 0) +
+          "%";
+
+        result.append(estimated, actual, similarity);
+        comparison.appendChild(result);
+        panel.appendChild(comparison);
+      });
+    }
+
+    return;
+  }
+
+  number.textContent = "PENDING";
+
+  note.textContent =
+    "A real accuracy comparison will appear when ABC publishes the broadcast summary.";
 }
 
 
 // ============================================
-// TIMESTAMP
+// PUBLICATION TIMESTAMP
 // ============================================
 
 function updateTimestamp(data) {
   const dateElement = document.getElementById("current-date");
+
   if (!dateElement) return;
 
   let timestamp = document.getElementById("publication-timestamp");
@@ -518,6 +529,7 @@ function updateTimestamp(data) {
     timestamp = document.createElement("div");
     timestamp.id = "publication-timestamp";
     timestamp.className = "publication-timestamp";
+
     dateElement.insertAdjacentElement("afterend", timestamp);
   }
 
@@ -534,6 +546,9 @@ function updateTimestamp(data) {
   }
 
   const formatted = new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
     hour: "numeric",
     minute: "2-digit",
     timeZone: "America/New_York",
@@ -561,19 +576,30 @@ async function loadNews() {
 
     const data = await response.json();
 
-    if (!Array.isArray(data.stories) || data.stories.length < 3) {
-      throw new Error("Invalid news edition.");
+    if (
+      !Array.isArray(data.stories) ||
+      data.stories.length !== 3 ||
+      data.stories.some(story =>
+        !story.headline ||
+        !story.headline.trim() ||
+        !story.source
+      )
+    ) {
+      throw new Error("News edition contains missing articles.");
     }
 
     const key = JSON.stringify({
       date: data.date,
-      edition: data.edition_type,
-      headlines: data.stories.map(s => s.headline),
+      edition_type: data.edition_type,
+      headlines: data.stories.map(story => story.headline),
+      sources: data.stories.map(story => story.source),
+      image: data.stories[0].image,
       accuracy: data.accuracy
     });
 
     if (key !== currentEdition) {
       renderStories(data.stories);
+      renderAccuracy(data);
       currentEdition = key;
     }
 
@@ -584,59 +610,25 @@ async function loadNews() {
     }
 
     updateTimestamp(data);
-    let accuracyPanel = document.getElementById("ft-accuracy");
 
-if (!accuracyPanel) {
-  accuracyPanel = document.createElement("div");
-  accuracyPanel.id = "ft-accuracy";
-  accuracyPanel.style.cssText =
-    "text-align:center;padding:18px;margin:20px 0;border:1px solid rgba(128,128,128,.25);border-radius:12px;";
-
-  const stories = document.getElementById("stories");
-  if (stories) stories.parentNode.insertBefore(accuracyPanel, stories);
-}
-
-accuracyPanel.innerHTML = `
-  <div style="font-size:11px;letter-spacing:2px;opacity:.7;margin-bottom:6px;">
-    FIRST THREE ACCURACY
-  </div>
-  <div style="font-size:30px;font-weight:700;">100%</div>
-  <div style="font-size:12px;opacity:.7;margin-top:4px;">
-    Accuracy tracking is currently being calibrated.
-  </div>
-`;
-    renderAccuracy(data);
-
-    console.log("First Three news and accuracy loaded.");
+    console.log("First Three news loaded:", data);
 
   } catch (error) {
-    console.error("News loading error:", error);
+    console.error("First Three loading error:", error);
 
-    if (!currentEdition) {
-      renderStories([
-        {
-          category: "01 / LEAD STORY",
-          headline: "Tonight's first story will appear here.",
-          description: "The next edition will appear when the news feed is available."
-        },
-        {
-          category: "02 / SECOND STORY",
-          headline: "Your second headline will appear here.",
-          description: "The second leading story."
-        },
-        {
-          category: "03 / THIRD STORY",
-          headline: "Your third headline will appear here.",
-          description: "The third leading story."
-        }
-      ]);
+    const timestamp = document.getElementById(
+      "publication-timestamp"
+    );
+
+    if (timestamp && !currentEdition) {
+      timestamp.textContent = "WAITING FOR THE NEXT EDITION";
     }
   }
 }
 
 
 // ============================================
-// START
+// START WEBSITE
 // ============================================
 
 function startFirstThree() {
@@ -648,17 +640,24 @@ function startFirstThree() {
   const year = document.getElementById("footer-year");
 
   if (year) {
-    year.textContent = "© " + new Date().getFullYear() + " FIRST THREE";
+    year.textContent =
+      "© " + new Date().getFullYear() + " FIRST THREE";
   }
 
   loadNews();
+
+  // Refresh news every minute.
   setInterval(loadNews, 60000);
 
   console.log("FIRST THREE INITIALIZED");
 }
 
+
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", startFirstThree);
+  document.addEventListener(
+    "DOMContentLoaded",
+    startFirstThree
+  );
 } else {
   startFirstThree();
 }
