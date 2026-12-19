@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-18",
+  "estimated_at": "2026-12-18T19:19:06.463369-05:00",
+  "stories": [
+    {
+      "headline": "Luigi Mangione sentenced to 35 years for killing of UnitedHealthcare CEO",
+      "description": "After admitting to stalking and killing UnitedHealthcare CEO Brian Thompson, Luigi Mangione will learn on Friday whether he could spend the rest of his life in prison.",
+      "source": "https://abcnews.com/US/luigi-mangione-sentenced-killing-unitedhealthcare-ceo/story?id=139006090",
+      "image": "https://s.abcnews.com/images/US/luigi-crying-rt-jt-261218_1797633529606_hpMain_4x3t_384.jpg"
+    },
+    {
+      "headline": "LIVE:  ABC News Live",
+      "description": "24/7 coverage of breaking news and live events",
+      "source": "https://abcnews.com/video/41463246/",
+      "image": "https://s.abcnews.com/images/Live/abc_news_live-abc-ml-250210_1739199021469_hpMain_4x3t_384.jpg"
+    },
+    {
+      "headline": "Soldier who placed Polymarket bets on Maduro raid convicted of wire fraud",
+      "description": "The U.S. special forces soldier who was accused of using classified information about the Maduro raid to win $400,000 on Polymarket was convicted of wire fraud.",
+      "source": "https://abcnews.com/US/soldier-polymarket-bets-maduro-raid-convicted-wire-fraud/story?id=139022648",
+      "image": "https://s.abcnews.com/images/US/Gannon-Van-Dyke-4-rt-gmh-261216_1797454188807_hpMain_4x3t_384.jpg"
+    }
+  ]
+}
