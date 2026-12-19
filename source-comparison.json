@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "updated_at": "2026-12-19T10:37:46.075047-05:00",
+  "version": 2,
+  "updated_at": "2026-12-19T10:39:55.914043-05:00",
   "stories": [
     {
       "headline": "Luigi Mangione sentenced to 35 years for killing of UnitedHealthcare CEO",
@@ -12,34 +12,37 @@
           "headline": "",
           "link": "",
           "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Aabcnews.go.com+%22Luigi+Mangione+sentenced+to+35+years+for+killing+of+UnitedHealthcare+CEO%22&hl=en-US&gl=US&ceid=US%3Aen"
+          "search_url": "https://news.google.com/search?q=site%3Aabcnews.go.com+Luigi+Mangione+sentenced+to+35+years+for+killing+of+UnitedHealthcare+CEO&hl=en-US&gl=US&ceid=US%3Aen"
         },
         {
           "name": "ASSOCIATED PRESS",
           "domain": "apnews.com",
-          "status": "not_found",
-          "headline": "",
-          "link": "",
-          "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Aapnews.com+%22Luigi+Mangione+sentenced+to+35+years+for+killing+of+UnitedHealthcare+CEO%22&hl=en-US&gl=US&ceid=US%3Aen"
+          "status": "matched",
+          "headline": "Luigi Mangione gets more than 35 years in prison in the killing of UnitedHealthcare's Brian Thompson - AP News",
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNNV9lX3NQZFhmcF9RY1Exa1JTNGNManZvZ1FzTG9QYllNb09LZmFONDNTSnJNcEVTZ0pWY29sekFObF9oUHZtaU5FVTJmZkVKRXVFMlFsUFdIdXFmYVhCQnRCajM4eEkwS2pXNVRxMmF0cUJCb2doblNiQ01oUHJYLU1EbUpoQkU2ZXh1ZEZVN2ZkVVd0ZktPT1llX2xINXM3bm9WSENkalJzdw?oc=5",
+          "published_at": "2026-12-19T03:46:00+00:00",
+          "search_url": "https://news.google.com/search?q=site%3Aapnews.com+Luigi+Mangione+sentenced+to+35+years+for+killing+of+UnitedHealthcare+CEO&hl=en-US&gl=US&ceid=US%3Aen",
+          "match_score": 0.714
         },
         {
           "name": "REUTERS",
           "domain": "reuters.com",
-          "status": "not_found",
-          "headline": "",
-          "link": "",
-          "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Areuters.com+%22Luigi+Mangione+sentenced+to+35+years+for+killing+of+UnitedHealthcare+CEO%22&hl=en-US&gl=US&ceid=US%3Aen"
+          "status": "matched",
+          "headline": "Luigi Mangione sentenced to 35 years in prison for killing health insurance CEO - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPaWtlN1NXWjhtUVFUOUpmamFHSXV5LUpYZVB3RVQ3OFlaZl9JQW9FSnBoVTIwcC1MUVRLbGF3b2d6UDlhakE2bFVuanc0UDJmdjNWSUFTbWZGOTUtaElEYmh3YkNYWjlEb1JNdzVZaVlfMXE2VlpqRnRRaTRQMGNYYTdUZlZCTGctMm9uX0tDLXNlZG5OcjJZaFNaVjdvY1RJWkFlWWVWRFJyMGo4Q0ZN?oc=5",
+          "published_at": "2026-12-19T12:29:46+00:00",
+          "search_url": "https://news.google.com/search?q=site%3Areuters.com+Luigi+Mangione+sentenced+to+35+years+for+killing+of+UnitedHealthcare+CEO&hl=en-US&gl=US&ceid=US%3Aen",
+          "match_score": 0.857
         },
         {
           "name": "CBS NEWS",
           "domain": "cbsnews.com",
-          "status": "not_found",
-          "headline": "",
-          "link": "",
-          "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+%22Luigi+Mangione+sentenced+to+35+years+for+killing+of+UnitedHealthcare+CEO%22&hl=en-US&gl=US&ceid=US%3Aen"
+          "status": "matched",
+          "headline": "Luigi Mangione sentenced to 35 years in prison on federal charges in killing of UnitedHealthcare CEO Brian Thompson - CBS News",
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxON2syRmhyOXh2OUROSURlNXd0Q3ZnYklGWVRwdkk1dVQ3MkFxcEFJbl9aR1llSlZJbEFrZktnNHRBbld6QjBOLWxIUmRISEp2V2E3bHpJWkFiSC01SGFrS19DUFlOejNmQnR2SEpFeHpTODRLeHlfLXBsN01nRzhoSXhqdFFXRHJKeDYzdE9VeHpQci15U0VKN2g4NTFRR2tlTWpMSzA4U3ZzY1NKVVZuUFRYYnQ1dXM?oc=5",
+          "published_at": "2026-12-18T11:46:00+00:00",
+          "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+Luigi+Mangione+sentenced+to+35+years+for+killing+of+UnitedHealthcare+CEO&hl=en-US&gl=US&ceid=US%3Aen",
+          "match_score": 1.0
         }
       ]
     },
@@ -53,34 +56,37 @@
           "headline": "",
           "link": "",
           "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Aabcnews.go.com+%22Pentagon+ramps+up+military+planning+for+potential+operation+targeting+Cuba%3A+Officials%22&hl=en-US&gl=US&ceid=US%3Aen"
+          "search_url": "https://news.google.com/search?q=site%3Aabcnews.go.com+Pentagon+ramps+up+military+planning+for+potential+operation+targeting+Cuba%3A+Officials&hl=en-US&gl=US&ceid=US%3Aen"
         },
         {
           "name": "ASSOCIATED PRESS",
           "domain": "apnews.com",
-          "status": "not_found",
-          "headline": "",
-          "link": "",
-          "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Aapnews.com+%22Pentagon+ramps+up+military+planning+for+potential+operation+targeting+Cuba%3A+Officials%22&hl=en-US&gl=US&ceid=US%3Aen"
+          "status": "matched",
+          "headline": "Rubio defends new US sanctions on Cuba, targeting military-run conglomerate GAESA - AP News",
+          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPQktEQ21OcEtQWGg1RWVCclBFLVNVZEJfN2RUbEZjcWFiNU9aeXFRUC14dHVMbFp2ZlhuNGt0Z2VmOWRHU0laZ3VGY2ZfSW5EZ3hna1c3d21LdnpPMzJ3RDcyeDVxTU1GM0tIRERfVUtCT0dQemRnWURpWDd0Nk9acDFRaDh4N2c3VjBhNFJGbHc4UkZPWmVablpn?oc=5",
+          "published_at": "2026-05-08T07:00:00+00:00",
+          "search_url": "https://news.google.com/search?q=site%3Aapnews.com+Pentagon+ramps+up+military+planning+for+potential+operation+targeting+Cuba%3A+Officials&hl=en-US&gl=US&ceid=US%3Aen",
+          "match_score": 0.375
         },
         {
           "name": "REUTERS",
           "domain": "reuters.com",
-          "status": "not_found",
-          "headline": "",
-          "link": "",
-          "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Areuters.com+%22Pentagon+ramps+up+military+planning+for+potential+operation+targeting+Cuba%3A+Officials%22&hl=en-US&gl=US&ceid=US%3Aen"
+          "status": "matched",
+          "headline": "Trump threatens military operation against Colombia, after Venezuela raid - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPNk8yMGJ3NlJGcEppeHhGbm9Zek9lY1NnT2ZtLWNQODlacXQ5SFVUUVNObXAtM0hiUTY2YVBoVmM2OFFvQldSY29JcFI1SW5DSUZMOUtwNmtQQVA4Y1VCUGhZMjhCalFtYi1TMURkZk1QM0k4ZElJOTA1V1k5Q1k1b3VGYnFCSzJkZHo2cVp2RjVEYVhQT3ZpaXA0dUV2Z0ZkMzVpTzdpbTFlOThaTnpFRk1lbVpaRnJy?oc=5",
+          "published_at": "2026-01-05T08:00:00+00:00",
+          "search_url": "https://news.google.com/search?q=site%3Areuters.com+Pentagon+ramps+up+military+planning+for+potential+operation+targeting+Cuba%3A+Officials&hl=en-US&gl=US&ceid=US%3Aen",
+          "match_score": 0.273
         },
         {
           "name": "CBS NEWS",
           "domain": "cbsnews.com",
-          "status": "not_found",
-          "headline": "",
-          "link": "",
-          "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+%22Pentagon+ramps+up+military+planning+for+potential+operation+targeting+Cuba%3A+Officials%22&hl=en-US&gl=US&ceid=US%3Aen"
+          "status": "matched",
+          "headline": "U.S. military lays groundwork for potential action around Cuba - CBS News",
+          "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9XWW9yYTViRDBhclpsTm5RTldOUU5PdW9KRnZMV2xrS05vRVZ1MDNqSGMya1ZkV2h0eElpUDMzbk1OOG9KaWp1WXczMVBIMmRQN3ZNUG8tcmRWbEVQMUNaT0xiWFZ6djRzV3dqdXhiLS0tN1N2TlpicFNrenY?oc=5",
+          "published_at": "2026-09-26T07:00:00+00:00",
+          "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+Pentagon+ramps+up+military+planning+for+potential+operation+targeting+Cuba%3A+Officials&hl=en-US&gl=US&ceid=US%3Aen",
+          "match_score": 0.402
         }
       ]
     },
@@ -94,25 +100,27 @@
           "headline": "",
           "link": "",
           "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Aabcnews.go.com+%22Epstein+victims+sue+under+new+law%3B+Rep.+Garcia+demands+additional+records%22&hl=en-US&gl=US&ceid=US%3Aen"
+          "search_url": "https://news.google.com/search?q=site%3Aabcnews.go.com+Epstein+victims+sue+under+new+law%3B+Rep.+Garcia+demands+additional+records&hl=en-US&gl=US&ceid=US%3Aen"
         },
         {
           "name": "ASSOCIATED PRESS",
           "domain": "apnews.com",
-          "status": "not_found",
-          "headline": "",
-          "link": "",
-          "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Aapnews.com+%22Epstein+victims+sue+under+new+law%3B+Rep.+Garcia+demands+additional+records%22&hl=en-US&gl=US&ceid=US%3Aen"
+          "status": "matched",
+          "headline": "Epstein records bill becomes law as a united Congress swiftly overrides Trump’s veto - AP News",
+          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxONHowcEdEVG9hWWF2NHRxcEdzTGlhXzl4Zi1aMXF4bkJHWGp3OGI4Z3l2LWdaaWpaNDdhUXNaU2RjVFJTem5pWXJWVVVMRVVxaExDWEtfY2szQWtua1NMWlhjeUNlS0JwUWJUMmlobXpXZU4taGR4SkJLNHI2M0VWY2R6dGtJS3otVzhVamhTWDVmLVpzVTlkWjlLekpMVkxjQ2ZoUQ?oc=5",
+          "published_at": "2026-12-17T20:41:00+00:00",
+          "search_url": "https://news.google.com/search?q=site%3Aapnews.com+Epstein+victims+sue+under+new+law%3B+Rep.+Garcia+demands+additional+records&hl=en-US&gl=US&ceid=US%3Aen",
+          "match_score": 0.333
         },
         {
           "name": "REUTERS",
           "domain": "reuters.com",
-          "status": "not_found",
-          "headline": "",
-          "link": "",
-          "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Areuters.com+%22Epstein+victims+sue+under+new+law%3B+Rep.+Garcia+demands+additional+records%22&hl=en-US&gl=US&ceid=US%3Aen"
+          "status": "matched",
+          "headline": "Jeffrey Epstein victims demand new deposition of JPMorgan CEO Dimon - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNa19LeHY3dmJXNnJXYkVfS0ZyZjZnYkdkQ0xqUU5TSHJZM0Y1QktYR2dqVFpNNkM1ejJ5YnM2WlJ4UjhzSU84dXliNjBUT1o4aGtXMjdyWW1BZ1lPc0RBdUJCaHg0VW5fdEtHdFk3cVZoUEhTZnI1aFhKdGVTVTFjXzJPMFpyOTR2U1dkUjY5YmhlZVgxa1pkTHBQbjVQSUdneTRfTFY4UVNYdw?oc=5",
+          "published_at": "2023-06-09T07:00:00+00:00",
+          "search_url": "https://news.google.com/search?q=site%3Areuters.com+Epstein+victims+sue+under+new+law%3B+Rep.+Garcia+demands+additional+records&hl=en-US&gl=US&ceid=US%3Aen",
+          "match_score": 0.259
         },
         {
           "name": "CBS NEWS",
@@ -121,7 +129,7 @@
           "headline": "",
           "link": "",
           "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+%22Epstein+victims+sue+under+new+law%3B+Rep.+Garcia+demands+additional+records%22&hl=en-US&gl=US&ceid=US%3Aen"
+          "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+Epstein+victims+sue+under+new+law%3B+Rep.+Garcia+demands+additional+records&hl=en-US&gl=US&ceid=US%3Aen"
         }
       ]
     }
