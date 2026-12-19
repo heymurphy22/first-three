@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-19T10:50:14.628582-05:00",
+  "updated_at": "2026-12-19T10:51:34.096675-05:00",
   "stories": [
     {
       "headline": "Luigi Mangione sentenced to 35 years for killing of UnitedHealthcare CEO",
@@ -87,21 +87,21 @@
           "name": "REUTERS",
           "domain": "reuters.com",
           "status": "matched",
-          "headline": "EEOC sues for records on law firm fellowship program - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPelVTc2hVYlBUd3l3LXVTd21BZXZxcHVOdGlHeTZ6VU5uRXF6Q1FwcjhTSnhOVFBsdm1BSzZVSUJsM1BDaUVuZzFLRVM2N09IMmpZaDVFVl9fR3hqenh4a2VlNGdna19Xc3hQLUhwTUU4QjFPUkxCQ1NWclE1SHlDMFR2SUdVMUFOWDR0a3U1UTJhMHlyWGdtMTJHR1FEVmc?oc=5",
-          "published_at": "2026-11-17T08:00:00+00:00",
+          "headline": "US House Oversight chair vows hearings with Epstein victims after Melania Trump's speech - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOc0ZsQ3B3b3BqcUVMOTFNNHlvRmEzX2dFUHB1aTQyb2VlV1J1WllKUU9yc1ZycXpKOW0xVllhcXg3Yl9DQ29vSGltaGllWFdsTV9HMGRYNXFsVkMzd2dSVGs0eHNqVWFyMjlUTF8zd3lPY1pxM0xJZkxwS3JlSzIySTZuLXdrZC1HSXNLMW8yS0NOVTVIM250X3R5amd1MHMzSmd3THNjTXV1TjZYbzd3TnFPQlJ4Q1VkaXdQZ2RVUlk3NE0?oc=5",
+          "published_at": "2026-04-10T07:00:00+00:00",
           "search_url": "https://news.google.com/search?q=site%3Areuters.com+Epstein+victims+sue+under+new+law%3B+Rep.+Garcia+demands+additional+records&hl=en-US&gl=US&ceid=US%3Aen",
-          "match_score": 0.277
+          "match_score": 0.271
         },
         {
           "name": "CBS NEWS",
           "domain": "cbsnews.com",
           "status": "matched",
-          "headline": "Senate approves new Epstein files bill to compel DOJ to release more records - CBS News",
-          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQckJFMW9rWWptVl9EczhKOUNnLXg4c3ZzeGdrX1RsZldHR242LWhrSlYwS255VmVVaXZBblo2MnhBcTBJUmhTcTR0UzNvYy1RSWowaEhMYWZSdVFEank1U194bVpCRU9DcGpUSkNmSVZGMk9DRnlOSDYySkJ3NjZobENvWkUxOGlO?oc=5",
-          "published_at": "2026-12-02T08:00:00+00:00",
+          "headline": "Rep. Marjorie Taylor Greene on the Epstein files - CBS News",
+          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA1N3AyS3ZaQWNRN1hndmI2MmJ4djJiRWZmbDYzUEhnTFVPVzhUUDBHZld4YldscDBSeU9BNGtCaTZjVlJ6bS1MRXpwTVNYeUpxYmJqc0Y5bE5UVG05MFMxRERuU1V2TklrOW1LV180eWg0TldpY3c?oc=5",
+          "published_at": "2025-12-05T08:00:00+00:00",
           "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+Epstein+victims+sue+under+new+law%3B+Rep.+Garcia+demands+additional+records&hl=en-US&gl=US&ceid=US%3Aen",
-          "match_score": 0.275
+          "match_score": 0.276
         }
       ]
     }
