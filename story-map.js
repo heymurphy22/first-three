@@ -1,12 +1,12 @@
 /* ============================================
-   FIRST THREE — GLOBAL STORY MAP
-   Editorial Intelligence Map
+   FIRST THREE — STORY MAP
+   BLACK & GOLD EDITION
    ============================================ */
 
 (function () {
   "use strict";
 
-  const DATA_URL = "story-tracker.json";
+  const TRACKER_URL = "story-tracker.json";
 
   const LEAFLET_CSS =
     "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
@@ -14,32 +14,35 @@
   const LEAFLET_JS =
     "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
 
-  let map = null;
-  let markers = [];
-
-  const knownLocations = [
+  const locations = [
     { name: "New York City", aliases: ["new york city", "new york", "manhattan", "nyc"], lat: 40.7831, lng: -73.9712 },
     { name: "Washington, D.C.", aliases: ["washington dc", "washington, d.c.", "washington, dc"], lat: 38.9072, lng: -77.0369 },
-    { name: "Arlington, Virginia", aliases: ["the pentagon", "arlington, virginia", "arlington"], lat: 38.8719, lng: -77.0563 },
-    { name: "Cuba", aliases: ["cuba"], lat: 21.5218, lng: -77.7812 },
     { name: "Los Angeles", aliases: ["los angeles"], lat: 34.0522, lng: -118.2437 },
     { name: "Chicago", aliases: ["chicago"], lat: 41.8781, lng: -87.6298 },
     { name: "Miami", aliases: ["miami"], lat: 25.7617, lng: -80.1918 },
     { name: "Boston", aliases: ["boston"], lat: 42.3601, lng: -71.0589 },
     { name: "Houston", aliases: ["houston"], lat: 29.7604, lng: -95.3698 },
     { name: "San Francisco", aliases: ["san francisco"], lat: 37.7749, lng: -122.4194 },
+    { name: "Arlington, Virginia", aliases: ["the pentagon", "arlington, virginia", "arlington"], lat: 38.8719, lng: -77.0563 },
+    { name: "Cuba", aliases: ["cuba"], lat: 21.5218, lng: -77.7812 },
+    { name: "Mexico City", aliases: ["mexico city"], lat: 19.4326, lng: -99.1332 },
+    { name: "Canada", aliases: ["canada"], lat: 56.1304, lng: -106.3468 },
+    { name: "Brazil", aliases: ["brazil"], lat: -14.235, lng: -51.9253 },
     { name: "London", aliases: ["london"], lat: 51.5072, lng: -0.1276 },
     { name: "Paris", aliases: ["paris"], lat: 48.8566, lng: 2.3522 },
     { name: "Berlin", aliases: ["berlin"], lat: 52.52, lng: 13.405 },
     { name: "Rome", aliases: ["rome"], lat: 41.9028, lng: 12.4964 },
     { name: "Kyiv", aliases: ["kyiv", "kiev"], lat: 50.4501, lng: 30.5234 },
     { name: "Moscow", aliases: ["moscow"], lat: 55.7558, lng: 37.6173 },
+    { name: "Russia", aliases: ["russia"], lat: 61.524, lng: 105.3188 },
+    { name: "Ukraine", aliases: ["ukraine"], lat: 48.3794, lng: 31.1656 },
     { name: "Jerusalem", aliases: ["jerusalem"], lat: 31.7683, lng: 35.2137 },
-    { name: "Gaza", aliases: ["gaza"], lat: 31.3547, lng: 34.3088 },
+    { name: "Gaza Strip", aliases: ["gaza"], lat: 31.3547, lng: 34.3088 },
     { name: "Israel", aliases: ["israel"], lat: 31.0461, lng: 34.8516 },
     { name: "Iran", aliases: ["iran"], lat: 32.4279, lng: 53.688 },
     { name: "Tehran", aliases: ["tehran"], lat: 35.6892, lng: 51.389 },
     { name: "Beijing", aliases: ["beijing"], lat: 39.9042, lng: 116.4074 },
+    { name: "China", aliases: ["china"], lat: 35.8617, lng: 104.1954 },
     { name: "Tokyo", aliases: ["tokyo"], lat: 35.6762, lng: 139.6503 },
     { name: "Seoul", aliases: ["seoul"], lat: 37.5665, lng: 126.978 },
     { name: "Taiwan", aliases: ["taiwan"], lat: 23.6978, lng: 120.9605 },
@@ -47,397 +50,218 @@
     { name: "Pakistan", aliases: ["pakistan"], lat: 30.3753, lng: 69.3451 },
     { name: "Sudan", aliases: ["sudan"], lat: 12.8628, lng: 30.2176 },
     { name: "South Africa", aliases: ["south africa"], lat: -30.5595, lng: 22.9375 },
-    { name: "Australia", aliases: ["australia"], lat: -25.2744, lng: 133.7751 },
-    { name: "Canada", aliases: ["canada"], lat: 56.1304, lng: -106.3468 },
-    { name: "Mexico City", aliases: ["mexico city"], lat: 19.4326, lng: -99.1332 },
-    { name: "Brazil", aliases: ["brazil"], lat: -14.235, lng: -51.9253 },
-    { name: "Ukraine", aliases: ["ukraine"], lat: 48.3794, lng: 31.1656 },
-    { name: "Russia", aliases: ["russia"], lat: 61.524, lng: 105.3188 },
-    { name: "China", aliases: ["china"], lat: 35.8617, lng: 104.1954 }
+    { name: "Australia", aliases: ["australia"], lat: -25.2744, lng: 133.7751 }
   ];
 
-  /* ----------------------------------------
-     DESIGN
-  ---------------------------------------- */
-
   function addStyles() {
-    if (document.getElementById("ft-map-design")) return;
+    if (document.getElementById("story-map-styles")) return;
 
     const style = document.createElement("style");
-    style.id = "ft-map-design";
+    style.id = "story-map-styles";
 
     style.textContent = `
-      .ft-map-shell {
-        position: relative;
-        margin: 25px 0 35px;
+      .story-map-section {
+        margin: 0 0 35px;
+        padding: 0;
         overflow: hidden;
-        color: #f4f6fa;
-        background: #101925;
-        border: 1px solid #293647;
+        color: #f1eee6;
+        background: #101114;
+        border: 1px solid rgba(199,166,107,.35);
         border-radius: 15px;
-        box-shadow: 0 18px 50px rgba(0,0,0,.15);
+        box-shadow: 0 15px 45px rgba(0,0,0,.22);
       }
 
-      .ft-map-top {
-        position: relative;
-        padding: 23px 24px 19px;
-        background:
-          radial-gradient(ellipse at 90% 0%, rgba(184,45,58,.2), transparent 48%),
-          linear-gradient(120deg, #101925, #182637);
-        border-bottom: 1px solid #2a3848;
-      }
-
-      .ft-map-eyebrow {
+      .story-map-heading {
         display: flex;
         align-items: center;
-        gap: 8px;
-        color: #e36b72;
-        font-size: 9px;
-        font-weight: 900;
-        letter-spacing: 2.3px;
-        text-transform: uppercase;
-      }
-
-      .ft-map-live-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: #e0525d;
-        box-shadow: 0 0 10px rgba(224,82,93,.8);
-        animation: ftPulse 1.8s infinite;
-      }
-
-      @keyframes ftPulse {
-        0%, 100% { opacity: 1; }
-        50% { opacity: .35; }
-      }
-
-      .ft-map-title-row {
-        display: flex;
-        align-items: flex-end;
         justify-content: space-between;
-        gap: 15px;
         flex-wrap: wrap;
-        margin-top: 13px;
+        gap: 12px;
+        padding: 24px 24px 9px;
+        background:
+          radial-gradient(circle at 90% 0%, rgba(199,166,107,.13), transparent 45%),
+          #101114;
       }
 
-      .ft-map-title {
-        margin: 0;
-        color: #fff;
-        font-family: Georgia, "Times New Roman", serif;
-        font-size: clamp(25px, 4vw, 37px);
-        font-weight: 500;
-        letter-spacing: -.8px;
-        line-height: 1.1;
+      .story-map-heading strong {
+        color: #c7a66b;
+        font-family: "DM Sans", sans-serif;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 2.5px;
       }
 
-      .ft-map-subtitle {
-        max-width: 490px;
-        margin: 9px 0 0;
-        color: #aebac8;
-        font-size: 11px;
-        line-height: 1.7;
-      }
-
-      .ft-map-stats {
-        display: flex;
-        gap: 9px;
-      }
-
-      .ft-map-stat {
-        min-width: 76px;
-        padding: 9px 12px;
-        border: 1px solid #344356;
-        border-radius: 7px;
-        background: rgba(255,255,255,.035);
-        text-align: center;
-      }
-
-      .ft-map-stat strong {
-        display: block;
-        color: #fff;
-        font-family: Georgia, serif;
-        font-size: 21px;
-        font-weight: 500;
-      }
-
-      .ft-map-stat span {
-        display: block;
-        margin-top: 3px;
-        color: #91a0b2;
-        font-size: 8px;
+      .story-map-count {
+        color: #c7a66b;
+        font-size: 9px;
         font-weight: 800;
         letter-spacing: 1px;
       }
 
-      .ft-map-toolbar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        padding: 11px 17px;
-        background: #131f2d;
-        border-bottom: 1px solid #293647;
-      }
-
-      .ft-map-toolbar-label {
-        color: #9eacbc;
-        font-size: 9px;
-        font-weight: 800;
-        letter-spacing: 1.4px;
-      }
-
-      .ft-map-toolbar button {
-        padding: 7px 11px;
-        border: 1px solid #3a4b5e;
-        border-radius: 5px;
-        color: #e5eaf0;
-        background: #1c2a3a;
-        font-size: 9px;
-        font-weight: 800;
-        letter-spacing: .6px;
-        cursor: pointer;
-      }
-
-      .ft-map-toolbar button:hover {
-        background: #293b50;
+      .story-map-description {
+        margin: 0;
+        padding: 0 24px 19px;
+        color: #a5a6ae;
+        background: #101114;
+        font-size: 12px;
+        line-height: 1.7;
       }
 
       #first-three-map {
         width: 100%;
-        height: 465px;
-        background: #111b28;
+        height: 460px;
+        overflow: hidden;
+        border-top: 1px solid rgba(199,166,107,.25);
+        border-bottom: 1px solid rgba(199,166,107,.25);
+        background: #101114;
         z-index: 1;
       }
 
-      .ft-map-footer {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 10px;
-        padding: 12px 17px;
-        background: #131f2d;
-        border-top: 1px solid #293647;
+      /* Black-and-gold treatment for standard OSM map tiles. */
+      #first-three-map .leaflet-tile-pane {
+        filter: grayscale(1) brightness(.48) sepia(.72)
+          saturate(1.7) hue-rotate(5deg);
       }
 
-      .ft-map-legend {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 15px;
+      #first-three-map .leaflet-overlay-pane,
+      #first-three-map .leaflet-marker-pane,
+      #first-three-map .leaflet-popup-pane,
+      #first-three-map .leaflet-control-container {
+        filter: none;
       }
 
-      .ft-map-legend-item {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        color: #aebac8;
-        font-size: 9px;
-      }
-
-      .ft-map-legend-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #e0525d;
-        box-shadow: 0 0 9px rgba(224,82,93,.7);
-      }
-
-      .ft-map-credit {
-        color: #738396;
-        font-size: 8px;
-      }
-
-      .ft-map-stories {
-        padding: 19px 20px 21px;
-        background: #101925;
-        border-top: 1px solid #293647;
-      }
-
-      .ft-map-stories-heading {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        margin-bottom: 13px;
-      }
-
-      .ft-map-stories-heading strong {
-        color: #e7edf4;
-        font-size: 9px;
-        letter-spacing: 1.7px;
-      }
-
-      .ft-map-stories-heading span {
-        color: #8191a4;
-        font-size: 9px;
-      }
-
-      .ft-map-story-list {
+      .story-map-empty {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-        gap: 9px;
-      }
-
-      .ft-map-story {
-        display: block;
-        width: 100%;
-        padding: 13px;
-        border: 1px solid #2a394a;
-        border-radius: 7px;
-        color: #fff;
-        background: #172434;
-        text-align: left;
-        cursor: pointer;
-        transition: border-color .2s, background .2s, transform .2s;
-      }
-
-      .ft-map-story:hover {
-        border-color: #b94350;
-        background: #1c2c3e;
-        transform: translateY(-2px);
-      }
-
-      .ft-map-story-location {
-        display: block;
-        margin-bottom: 7px;
-        color: #e36b72;
-        font-size: 8px;
-        font-weight: 900;
-        letter-spacing: 1.2px;
-        text-transform: uppercase;
-      }
-
-      .ft-map-story-title {
-        display: block;
-        color: #f0f3f7;
-        font-family: Georgia, "Times New Roman", serif;
-        font-size: 13px;
-        line-height: 1.45;
-      }
-
-      .ft-map-story-action {
-        display: block;
-        margin-top: 9px;
-        color: #8e9db0;
-        font-size: 8px;
-        font-weight: 800;
-        letter-spacing: 1px;
-      }
-
-      .ft-map-empty {
-        padding: 50px 20px;
-        color: #aebac8;
+        min-height: 180px;
+        place-items: center;
+        padding: 25px;
+        color: #c7a66b;
+        background: #101114;
         text-align: center;
         font-size: 12px;
         line-height: 1.8;
       }
 
-      .ft-map-marker {
-        position: relative;
-        width: 22px;
-        height: 22px;
-        border: 2px solid #fff;
-        border-radius: 50%;
-        background: #d74350;
-        box-shadow: 0 0 0 5px rgba(215,67,80,.2),
-                    0 0 18px rgba(215,67,80,.7);
-      }
-
-      .ft-map-marker::after {
-        position: absolute;
-        top: 5px;
-        left: 5px;
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: white;
-        content: "";
-      }
-
-      .ft-map-popup {
+      .story-map-popup {
         min-width: 190px;
-        max-width: 255px;
+        max-width: 260px;
         font-family: Arial, sans-serif;
       }
 
-      .ft-map-popup-location {
+      .story-map-popup strong {
+        display: block;
         margin-bottom: 7px;
-        color: #b33b48;
+        color: #171717;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+
+      .story-map-popup .popup-location {
+        margin-bottom: 7px;
+        color: #9a783f;
         font-size: 10px;
-        font-weight: 900;
+        font-weight: 800;
         letter-spacing: .8px;
         text-transform: uppercase;
       }
 
-      .ft-map-popup-title {
-        margin-bottom: 7px;
-        color: #172434;
-        font-family: Georgia, serif;
-        font-size: 14px;
-        font-weight: 700;
-        line-height: 1.4;
-      }
-
-      .ft-map-popup-context {
-        margin-bottom: 9px;
-        color: #5c6773;
-        font-size: 10px;
+      .story-map-popup p {
+        margin: 0 0 9px;
+        color: #555;
+        font-size: 11px;
         line-height: 1.5;
       }
 
-      .ft-map-popup a {
-        color: #b33b48;
-        font-size: 9px;
+      .story-map-popup a {
+        color: #96733b;
+        font-size: 10px;
         font-weight: 900;
         text-decoration: none;
       }
 
-      .ft-map-shell .leaflet-container {
-        font-family: Arial, sans-serif;
+      .story-map-legend {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 15px;
+        margin: 0;
+        padding: 14px 20px;
+        color: #a5a6ae;
+        background: #15161a;
+        font-size: 9px;
       }
 
-      .ft-map-shell .leaflet-popup-content-wrapper,
-      .ft-map-shell .leaflet-popup-tip {
-        background: #f7f8fa;
+      .story-map-legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
       }
 
-      .ft-map-shell .leaflet-popup-content {
-        margin: 13px 15px;
+      .story-map-dot {
+        width: 9px;
+        height: 9px;
+        border: 1px solid #f0d69c;
+        border-radius: 50%;
+        background: #c7a66b;
+        box-shadow: 0 0 9px rgba(199,166,107,.65);
       }
 
-      .ft-map-shell .leaflet-control-zoom a {
-        color: #263648;
+      .story-map-note {
+        margin: 0;
+        padding: 0 20px 17px;
+        color: #777982;
+        background: #15161a;
+        font-size: 9px;
+        line-height: 1.7;
+      }
+
+      .story-map-marker {
+        width: 19px;
+        height: 19px;
+        border: 2px solid #f4dfb2;
+        border-radius: 50%;
+        background: #c7a66b;
+        box-shadow:
+          0 0 0 5px rgba(199,166,107,.18),
+          0 0 18px rgba(199,166,107,.8);
+      }
+
+      .story-map-section .leaflet-control-zoom a {
+        color: #c7a66b;
+        background: #17181c;
+        border-color: #51442e;
+      }
+
+      .story-map-section .leaflet-control-attribution {
+        color: #aaa;
+        background: rgba(16,17,20,.85);
+        font-size: 8px;
+      }
+
+      .story-map-section .leaflet-control-attribution a {
+        color: #c7a66b;
+      }
+
+      .story-map-section .leaflet-popup-content-wrapper,
+      .story-map-section .leaflet-popup-tip {
+        background: #f5f0e5;
       }
 
       @media (max-width: 600px) {
-        .ft-map-top {
-          padding: 19px 16px;
+        .story-map-heading {
+          padding: 19px 16px 9px;
         }
 
-        .ft-map-title-row {
-          align-items: flex-start;
-        }
-
-        .ft-map-stats {
-          width: 100%;
-        }
-
-        .ft-map-stat {
-          flex: 1;
+        .story-map-description {
+          padding: 0 16px 15px;
         }
 
         #first-three-map {
-          height: 365px;
+          height: 350px;
         }
 
-        .ft-map-stories {
-          padding: 16px;
-        }
-
-        .ft-map-story-list {
-          grid-template-columns: 1fr;
+        .story-map-section {
+          border-radius: 11px;
         }
       }
     `;
@@ -445,115 +269,64 @@
     document.head.appendChild(style);
   }
 
-  /* ----------------------------------------
-     PAGE STRUCTURE
-  ---------------------------------------- */
-
-  function createElement(tag, className, text) {
-    const element = document.createElement(tag);
-    if (className) element.className = className;
-    if (text !== undefined) element.textContent = text;
-    return element;
-  }
-
   function createMapSection() {
     const existing = document.getElementById("story-map");
     if (existing) return existing;
 
-    const shell = createElement("section", "ft-map-shell");
-    shell.id = "story-map";
+    const section = document.createElement("section");
+    section.className = "story-map-section";
+    section.id = "story-map";
 
-    const top = createElement("div", "ft-map-top");
+    const heading = document.createElement("div");
+    heading.className = "story-map-heading";
 
-    const eyebrow = createElement("div", "ft-map-eyebrow");
-    eyebrow.appendChild(createElement("span", "ft-map-live-dot"));
-    eyebrow.appendChild(document.createTextNode(" FIRST THREE  /  GLOBAL COVERAGE"));
+    const title = document.createElement("strong");
+    title.textContent = "FIRST THREE  /  GLOBAL COVERAGE";
 
-    const titleRow = createElement("div", "ft-map-title-row");
-    const titleBlock = document.createElement("div");
+    const count = document.createElement("span");
+    count.className = "story-map-count";
+    count.id = "story-map-count";
+    count.textContent = "LOADING LOCATIONS";
 
-    titleBlock.appendChild(
-      createElement("h2", "ft-map-title", "The World Behind the Headlines")
-    );
+    heading.append(title, count);
 
-    titleBlock.appendChild(
-      createElement(
-        "p",
-        "ft-map-subtitle",
-        "A geographic look at the places shaping today's biggest stories."
-      )
-    );
+    const description = document.createElement("p");
+    description.className = "story-map-description";
+    description.textContent =
+      "The world behind the headlines. Explore the locations connected to the stories we're following.";
 
-    const stats = createElement("div", "ft-map-stats");
+    const map = document.createElement("div");
+    map.id = "first-three-map";
+    map.setAttribute("role", "application");
+    map.setAttribute("aria-label", "Interactive map of First Three story locations");
 
-    const locationStat = createElement("div", "ft-map-stat");
-    locationStat.appendChild(createElement("strong", "", "—"));
-    locationStat.lastChild.id = "ft-map-location-count";
-    locationStat.appendChild(createElement("span", "", "LOCATIONS"));
+    const legend = document.createElement("div");
+    legend.className = "story-map-legend";
 
-    const storyStat = createElement("div", "ft-map-stat");
-    storyStat.appendChild(createElement("strong", "", "—"));
-    storyStat.lastChild.id = "ft-map-story-count";
-    storyStat.appendChild(createElement("span", "", "STORIES"));
-
-    stats.append(locationStat, storyStat);
-    titleRow.append(titleBlock, stats);
-    top.append(eyebrow, titleRow);
-
-    const toolbar = createElement("div", "ft-map-toolbar");
-    toolbar.appendChild(
-      createElement("span", "ft-map-toolbar-label", "INTERACTIVE COVERAGE MAP")
-    );
-
-    const resetButton = createElement("button", "", "RESET VIEW");
-    resetButton.type = "button";
-    resetButton.id = "ft-map-reset";
-    toolbar.appendChild(resetButton);
-
-    const mapElement = createElement("div", "");
-    mapElement.id = "first-three-map";
-    mapElement.setAttribute("aria-label", "Interactive global map of First Three stories");
-
-    const footer = createElement("div", "ft-map-footer");
-    const legend = createElement("div", "ft-map-legend");
-    const legendItem = createElement("span", "ft-map-legend-item");
-    legendItem.appendChild(createElement("i", "ft-map-legend-dot"));
-    legendItem.appendChild(document.createTextNode(" Story location"));
+    const legendItem = document.createElement("span");
+    const dot = document.createElement("i");
+    dot.className = "story-map-dot";
+    legendItem.append(dot, document.createTextNode(" Story location"));
     legend.appendChild(legendItem);
 
-    footer.append(
-      legend,
-      createElement("span", "ft-map-credit", "MAP DATA © OPENSTREETMAP CONTRIBUTORS")
-    );
+    const note = document.createElement("p");
+    note.className = "story-map-note";
+    note.textContent =
+      "Locations are based on identifiable places in story headlines and descriptions. Country-level markers are approximate. Stories without a confidently identified location are not plotted.";
 
-    const stories = createElement("div", "ft-map-stories");
-    const storiesHeading = createElement("div", "ft-map-stories-heading");
-    storiesHeading.append(
-      createElement("strong", "", "STORIES ON THE MAP"),
-      createElement("span", "", "SELECT A STORY TO EXPLORE")
-    );
-
-    const storyList = createElement("div", "ft-map-story-list");
-    storyList.id = "ft-map-story-list";
-    stories.append(storiesHeading, storyList);
-
-    shell.append(top, toolbar, mapElement, footer, stories);
+    section.append(heading, description, map, legend, note);
 
     const main = document.querySelector("main");
     const summary = document.querySelector(".tracker-summary");
 
     if (main && summary) {
-      main.insertBefore(shell, summary);
+      main.insertBefore(section, summary);
     } else if (main) {
-      main.prepend(shell);
+      main.prepend(section);
     }
 
-    return shell;
+    return section;
   }
-
-  /* ----------------------------------------
-     LEAFLET
-  ---------------------------------------- */
 
   function loadLeaflet() {
     return new Promise((resolve, reject) => {
@@ -562,15 +335,15 @@
         return;
       }
 
-      if (!document.querySelector("[data-ft-leaflet-css]")) {
+      if (!document.querySelector('link[data-story-map-leaflet]')) {
         const css = document.createElement("link");
         css.rel = "stylesheet";
         css.href = LEAFLET_CSS;
-        css.dataset.ftLeafletCss = "true";
+        css.dataset.storyMapLeaflet = "true";
         document.head.appendChild(css);
       }
 
-      const existing = document.querySelector("[data-ft-leaflet-js]");
+      const existing = document.querySelector('script[data-story-map-leaflet]');
 
       if (existing) {
         existing.addEventListener("load", resolve, { once: true });
@@ -581,16 +354,12 @@
       const script = document.createElement("script");
       script.src = LEAFLET_JS;
       script.async = true;
-      script.dataset.ftLeafletJs = "true";
+      script.dataset.storyMapLeaflet = "true";
       script.onload = resolve;
       script.onerror = reject;
       document.body.appendChild(script);
     });
   }
-
-  /* ----------------------------------------
-     STORY LOCATION DETECTION
-  ---------------------------------------- */
 
   function normalize(value) {
     return String(value || "")
@@ -612,8 +381,6 @@
       (story.headline || "") + " " + (story.description || "")
     );
 
-    // Reviewed location assignments for the current edition.
-
     if (/luigi mangione|unitedhealthcare ceo/.test(headline)) {
       return [{
         name: "Manhattan, New York City",
@@ -626,7 +393,7 @@
     if (/pentagon/.test(headline) && /cuba/.test(text)) {
       return [
         {
-          name: "The Pentagon, Arlington",
+          name: "The Pentagon, Arlington, Virginia",
           lat: 38.8719,
           lng: -77.0563,
           context: "U.S. military planning."
@@ -649,10 +416,7 @@
       }];
     }
 
-    // Future stories: only plot identifiable places explicitly
-    // mentioned in the headline or description.
-
-    const matches = knownLocations
+    const matches = locations
       .filter(place =>
         place.aliases.some(alias =>
           containsPhrase(text, normalize(alias))
@@ -660,7 +424,7 @@
       )
       .sort((a, b) => b.name.length - a.name.length);
 
-    const results = [];
+    const unique = [];
     const seen = new Set();
 
     matches.forEach(place => {
@@ -668,7 +432,7 @@
 
       if (!seen.has(key)) {
         seen.add(key);
-        results.push({
+        unique.push({
           name: place.name,
           lat: place.lat,
           lng: place.lng,
@@ -677,227 +441,157 @@
       }
     });
 
-    return results.slice(0, 5);
+    return unique.slice(0, 5);
   }
 
-  /* ----------------------------------------
-     POPUPS
-  ---------------------------------------- */
+  function makePopup(story, place) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "story-map-popup";
 
-  function createPopup(story, place) {
-    const wrapper = createElement("div", "ft-map-popup");
+    const location = document.createElement("div");
+    location.className = "popup-location";
+    location.textContent = place.name;
 
-    wrapper.appendChild(
-      createElement("div", "ft-map-popup-location", place.name)
-    );
+    const headline = document.createElement("strong");
+    headline.textContent = story.headline || "First Three story";
 
-    wrapper.appendChild(
-      createElement(
-        "div",
-        "ft-map-popup-title",
-        story.headline || "First Three story"
-      )
-    );
+    const context = document.createElement("p");
+    context.textContent = place.context;
 
-    wrapper.appendChild(
-      createElement("div", "ft-map-popup-context", place.context)
-    );
+    wrapper.append(location, headline, context);
+
+    if (story.description) {
+      const summary = document.createElement("p");
+      summary.textContent = story.description;
+      wrapper.appendChild(summary);
+    }
 
     if (story.source) {
       try {
         const url = new URL(story.source, window.location.href);
 
         if (url.protocol === "https:" || url.protocol === "http:") {
-          const link = createElement("a", "", "READ FULL STORY ↗");
+          const link = document.createElement("a");
           link.href = url.href;
           link.target = "_blank";
           link.rel = "noopener noreferrer";
+          link.textContent = "READ THE STORY ↗";
           wrapper.appendChild(link);
         }
       } catch (error) {
-        // Invalid article URL: omit the link.
+        // Ignore invalid article URLs.
       }
     }
 
     return wrapper;
   }
 
-  /* ----------------------------------------
-     STORY CARDS
-  ---------------------------------------- */
-
-  function addStoryCard(story, place, marker) {
-    const list = document.getElementById("ft-map-story-list");
-
-    const button = createElement("button", "ft-map-story");
-    button.type = "button";
-
-    button.appendChild(
-      createElement("span", "ft-map-story-location", place.name)
-    );
-
-    button.appendChild(
-      createElement(
-        "span",
-        "ft-map-story-title",
-        story.headline || "First Three story"
-      )
-    );
-
-    button.appendChild(
-      createElement("span", "ft-map-story-action", "LOCATE ON MAP  ↗")
-    );
-
-    button.addEventListener("click", () => {
-      map.flyTo([place.lat, place.lng], 5, {
-        animate: true,
-        duration: 1.1
-      });
-
-      setTimeout(() => marker.openPopup(), 650);
-    });
-
-    list.appendChild(button);
-  }
-
-  /* ----------------------------------------
-     MAIN INITIALIZATION
-  ---------------------------------------- */
-
   async function initialize() {
     addStyles();
     createMapSection();
 
     const mapContainer = document.getElementById("first-three-map");
-    const locationCount = document.getElementById("ft-map-location-count");
-    const storyCount = document.getElementById("ft-map-story-count");
-    const resetButton = document.getElementById("ft-map-reset");
+    const count = document.getElementById("story-map-count");
 
     try {
       const response = await fetch(
-        DATA_URL + "?map=" + Date.now(),
+        TRACKER_URL + "?map=" + Date.now(),
         { cache: "no-store" }
       );
 
       if (!response.ok) {
-        throw new Error("Could not load Story Tracker data.");
+        throw new Error("Story Tracker data could not be loaded.");
       }
 
       const data = await response.json();
       const stories = Array.isArray(data.stories) ? data.stories : [];
 
-      const plotted = [];
+      const mappedStories = [];
 
       stories.forEach(story => {
         getStoryLocations(story).forEach(place => {
-          plotted.push({ story, place });
+          mappedStories.push({ story, place });
         });
       });
 
-      const uniqueLocations = new Set(
-        plotted.map(item =>
-          item.place.lat + "," + item.place.lng
-        )
-      );
+      count.textContent = mappedStories.length + " MAPPED LOCATIONS";
 
-      locationCount.textContent = uniqueLocations.size;
-      storyCount.textContent = new Set(
-        plotted.map(item => item.story.headline)
-      ).size;
+      if (!mappedStories.length) {
+        mapContainer.replaceChildren();
 
-      if (!plotted.length) {
-        mapContainer.replaceChildren(
-          createElement(
-            "div",
-            "ft-map-empty",
-            "No confidently identified locations are available yet. The map will populate as stories with identifiable places are added."
-          )
-        );
+        const empty = document.createElement("div");
+        empty.className = "story-map-empty";
+        empty.textContent =
+          "No confidently identifiable locations yet. The map will populate as stories with identifiable places are added.";
+
+        mapContainer.appendChild(empty);
         return;
       }
 
       await loadLeaflet();
 
-      map = L.map("first-three-map", {
+      const map = L.map("first-three-map", {
         scrollWheelZoom: false,
-        worldCopyJump: true,
-        zoomControl: true
+        worldCopyJump: true
       }).setView([25, 0], 2);
 
-      // Dark editorial basemap.
+      // Standard OpenStreetMap tiles — no API key required.
       L.tileLayer(
-        "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+        "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
         {
-          subdomains: "abcd",
           maxZoom: 19,
           attribution:
-            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+            '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>'
         }
       ).addTo(map);
 
-      const icon = L.divIcon({
+      const goldIcon = L.divIcon({
         className: "",
-        html: '<div class="ft-map-marker"></div>',
-        iconSize: [22, 22],
-        iconAnchor: [11, 11],
-        popupAnchor: [0, -13]
+        html: '<div class="story-map-marker"></div>',
+        iconSize: [19, 19],
+        iconAnchor: [9, 9],
+        popupAnchor: [0, -10]
       });
 
       const bounds = [];
 
-      plotted.forEach(item => {
+      mappedStories.forEach(item => {
         const point = [item.place.lat, item.place.lng];
         bounds.push(point);
 
         const marker = L.marker(point, {
-          icon,
-          title: item.place.name,
-          riseOnHover: true
+          icon: goldIcon,
+          title: item.place.name
         }).addTo(map);
 
-        marker.bindPopup(createPopup(item.story, item.place), {
-          maxWidth: 285
+        marker.bindPopup(makePopup(item.story, item.place), {
+          maxWidth: 290
         });
-
-        markers.push(marker);
-        addStoryCard(item.story, item.place, marker);
       });
 
       if (bounds.length === 1) {
         map.setView(bounds[0], 5);
       } else {
         map.fitBounds(bounds, {
-          padding: [45, 45],
+          padding: [35, 35],
           maxZoom: 5
         });
       }
 
-      resetButton.addEventListener("click", () => {
-        if (bounds.length === 1) {
-          map.flyTo(bounds[0], 5);
-        } else {
-          map.fitBounds(bounds, {
-            padding: [45, 45],
-            maxZoom: 5
-          });
-        }
-      });
-
-      setTimeout(() => map.invalidateSize(), 250);
+      setTimeout(() => map.invalidateSize(), 200);
 
     } catch (error) {
-      console.error("First Three map error:", error);
+      console.error("First Three Story Map:", error);
 
-      locationCount.textContent = "—";
-      storyCount.textContent = "—";
+      count.textContent = "MAP UNAVAILABLE";
+      mapContainer.replaceChildren();
 
-      mapContainer.replaceChildren(
-        createElement(
-          "div",
-          "ft-map-empty",
-          "The map couldn't load. Please refresh the page and try again."
-        )
-      );
+      const message = document.createElement("div");
+      message.className = "story-map-empty";
+      message.textContent =
+        "The map could not load. Please refresh the page and try again.";
+
+      mapContainer.appendChild(message);
     }
   }
 
