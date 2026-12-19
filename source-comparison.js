@@ -400,8 +400,9 @@
         ? data.stories
         : [];
 
+      document.querySelectorAll(".source-comparison").forEach(panel => panel.remove());
       addComparisonToCards();
-
+       
     } catch (error) {
       console.error("Source Comparison:", error);
     }
