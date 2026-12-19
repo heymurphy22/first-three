@@ -664,32 +664,6 @@
   </footer>
 
   <script>
-    const themeButton = document.getElementById("theme-toggle");
-    const themeIcon = document.getElementById("theme-icon");
-    const themeLabel = document.getElementById("theme-label");
-
-    function updateThemeButton() {
-      const dark = document.documentElement.getAttribute("data-theme") === "dark";
-      themeIcon.textContent = dark ? "☀" : "☾";
-      themeLabel.textContent = dark ? "LIGHT MODE" : "DARK MODE";
-    }
-
-    themeButton.addEventListener("click", function () {
-      const dark = document.documentElement.getAttribute("data-theme") === "dark";
-
-      if (dark) {
-        document.documentElement.removeAttribute("data-theme");
-        try {
-          localStorage.setItem("firstThreeTheme", "light");
-        } catch (error) {}
-      } else {
-        document.documentElement.setAttribute("data-theme", "dark");
-        try {
-          localStorage.setItem("firstThreeTheme", "dark");
-        } catch (error) {}
-      }
-
-      updateThemeButton();
     });
 
     updateThemeButton();
