@@ -1,28 +1,28 @@
 /* ============================================
    FIRST THREE — UNIVERSAL THEME CONTROLLER
-   One working theme toggle across every page.
+   Reliable delegated theme toggle for all pages.
 ============================================ */
 
 (function () {
   "use strict";
 
   const root = document.documentElement;
-  const button = document.getElementById("theme-toggle");
-
-  if (!button) {
-    console.warn("FIRST THREE: Theme button not found.");
-    return;
-  }
+  const STORAGE_KEY = "firstThreeTheme";
 
   function getTheme() {
     try {
-      return localStorage.getItem("firstThreeTheme") || "light";
+      return localStorage.getItem(STORAGE_KEY) === "dark"
+        ? "dark"
+        : "light";
     } catch (error) {
       return "light";
     }
   }
 
   function updateButton() {
+    const button = document.getElementById("theme-toggle");
+    if (!button) return;
+
     const dark = root.getAttribute("data-theme") === "dark";
 
     button.replaceChildren();
@@ -36,8 +36,7 @@
     label.className = "theme-text";
     label.textContent = dark ? "LIGHT MODE" : "DARK MODE";
 
-    button.appendChild(icon);
-    button.appendChild(label);
+    button.append(icon, label);
 
     button.setAttribute(
       "aria-label",
@@ -47,7 +46,6 @@
     button.setAttribute("aria-pressed", String(dark));
 
     const meta = document.querySelector('meta[name="theme-color"]');
-
     if (meta) {
       meta.setAttribute(
         "content",
@@ -57,41 +55,48 @@
   }
 
   function setTheme(theme) {
-    if (theme === "dark") {
+    const selected = theme === "dark" ? "dark" : "light";
+
+    if (selected === "dark") {
       root.setAttribute("data-theme", "dark");
     } else {
       root.removeAttribute("data-theme");
     }
 
     try {
-      localStorage.setItem("firstThreeTheme", theme);
+      localStorage.setItem(STORAGE_KEY, selected);
     } catch (error) {
-      console.warn("FIRST THREE: Theme preference could not be saved.");
+      console.warn("FIRST THREE: Could not save theme preference.");
     }
 
     updateButton();
   }
 
-  // Capture the click before older page-specific handlers.
-  // This prevents two separate theme handlers from fighting each other.
-  button.addEventListener("click", function (event) {
+  // Apply the saved preference immediately.
+  setTheme(getTheme());
+
+  // Use delegated handling so moving the button into the
+  // responsive navigation menu cannot break the click event.
+  document.addEventListener("click", function (event) {
+    const button = event.target.closest("#theme-toggle");
+
+    if (!button) return;
+
     event.preventDefault();
     event.stopImmediatePropagation();
 
-    const dark = root.getAttribute("data-theme") === "dark";
+    const currentlyDark =
+      root.getAttribute("data-theme") === "dark";
 
-    setTheme(dark ? "light" : "dark");
+    setTheme(currentlyDark ? "light" : "dark");
   }, true);
 
-  // Apply saved theme on page load.
-  setTheme(getTheme());
-
-  // Keep multiple open First Three tabs synchronized.
+  // Synchronize theme changes across open First Three tabs.
   window.addEventListener("storage", function (event) {
-    if (event.key === "firstThreeTheme") {
+    if (event.key === STORAGE_KEY) {
       setTheme(event.newValue === "dark" ? "dark" : "light");
     }
   });
 
-  console.log("FIRST THREE THEME INITIALIZED");
+  console.log("FIRST THREE: Universal theme controller initialized.");
 })();
