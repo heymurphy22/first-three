@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-19T10:51:34.096675-05:00",
+  "updated_at": "2026-12-19T10:52:15.694590-05:00",
   "stories": [
     {
       "headline": "Luigi Mangione sentenced to 35 years for killing of UnitedHealthcare CEO",
@@ -86,12 +86,11 @@
         {
           "name": "REUTERS",
           "domain": "reuters.com",
-          "status": "matched",
-          "headline": "US House Oversight chair vows hearings with Epstein victims after Melania Trump's speech - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOc0ZsQ3B3b3BqcUVMOTFNNHlvRmEzX2dFUHB1aTQyb2VlV1J1WllKUU9yc1ZycXpKOW0xVllhcXg3Yl9DQ29vSGltaGllWFdsTV9HMGRYNXFsVkMzd2dSVGs0eHNqVWFyMjlUTF8zd3lPY1pxM0xJZkxwS3JlSzIySTZuLXdrZC1HSXNLMW8yS0NOVTVIM250X3R5amd1MHMzSmd3THNjTXV1TjZYbzd3TnFPQlJ4Q1VkaXdQZ2RVUlk3NE0?oc=5",
-          "published_at": "2026-04-10T07:00:00+00:00",
-          "search_url": "https://news.google.com/search?q=site%3Areuters.com+Epstein+victims+sue+under+new+law%3B+Rep.+Garcia+demands+additional+records&hl=en-US&gl=US&ceid=US%3Aen",
-          "match_score": 0.271
+          "status": "not_found",
+          "headline": "",
+          "link": "",
+          "published_at": "",
+          "search_url": "https://news.google.com/search?q=site%3Areuters.com+Epstein+victims+sue+under+new+law%3B+Rep.+Garcia+demands+additional+records&hl=en-US&gl=US&ceid=US%3Aen"
         },
         {
           "name": "CBS NEWS",
