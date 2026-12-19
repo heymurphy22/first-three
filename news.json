@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-19",
+  "display_date": "Saturday, December 19, 2026",
+  "edition_type": "estimate",
+  "edition_label": "ABC NEWS TOP STORIES",
+  "updated_at": "2026-12-19T22:36:39.685312+00:00",
+  "stories": [
+    {
+      "category": "01 / LEAD STORY",
+      "headline": "Luigi Mangione sentenced to 35 years for killing of UnitedHealthcare CEO",
+      "description": "After admitting to stalking and killing UnitedHealthcare CEO Brian Thompson, Luigi Mangione will learn on Friday whether he could spend the rest of his life in prison.",
+      "source": "https://abcnews.com/US/luigi-mangione-sentenced-killing-unitedhealthcare-ceo/story?id=139006090",
+      "image": "https://i.abcnewsfe.com/a/940057eb-073a-44bb-a63b-69198098c71a/luigi-crying-rt-jt-261218_1797633529606_hpMain_16x9.jpg?w=1600"
+    },
+    {
+      "category": "02 / SECOND STORY",
+      "headline": "Pentagon ramps up military planning for potential operation targeting Cuba: Officials",
+      "description": "High-level Pentagon officials held a meeting this week to review and update plans related to a potential military operation targeting Cuba, two U.S. officials said.",
+      "source": "https://abcnews.com/International/pentagon-ramps-military-planning-potential-operation-targeting-cuba/story?id=139050930",
+      "image": "https://i.abcnewsfe.com/a/249e6783-c326-4044-825c-c5ef56d2cf94/AP25126688657113_1797641805368_hpMain_16x9.jpg?w=1600"
+    },
+    {
+      "category": "03 / THIRD STORY",
+      "headline": "Epstein victims sue under new law; Rep. Garcia demands additional records",
+      "description": "Garcia is demanding more Epstein records, including documents involving Trump.",
+      "source": "https://abcnews.com/Politics/epstein-victims-sue-new-law-rep-garcia-demands/story?id=139040339",
+      "image": "https://i.abcnewsfe.com/a/c83698b9-fec5-44c1-8cd9-ec33802e725a/robert-garcia-gty-jt-261218_1797623538078_hpMain_16x9.jpg?w=1600"
+    }
+  ],
+  "accuracy": {
+    "percentage": 100,
+    "matched": 3,
+    "total": 3,
+    "label": "100% — TEST MODE",
+    "testing": true,
+    "comparisons": []
+  }
+}
