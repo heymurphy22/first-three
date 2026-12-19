@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-19T10:47:22.752632-05:00",
+  "updated_at": "2026-12-19T10:50:14.628582-05:00",
   "stories": [
     {
       "headline": "Luigi Mangione sentenced to 35 years for killing of UnitedHealthcare CEO",
@@ -87,11 +87,11 @@
           "name": "REUTERS",
           "domain": "reuters.com",
           "status": "matched",
-          "headline": "Law requiring release of Epstein files takes effect at midnight without Trump action - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNczBzc3ljMm0wR3drM2tlSG9Nc0ZNS0NjU1N4REY5WUZsZDVmSHdzTTMzdmJyaDRVVFlRbG5ZaEJyN1JDV1Y4ZThoVDFwcGRDTThsd1BhaVR1SWxuOGhkY2FYWG5yTTkxbGJ3Nm95dkhHQXdsdkZaWUg3aENyTzF2RkViR2Q4ZmhZcC11ZkxZS1FNTC1rYUhyZk9xWnJuR1AyWmV3a3ZaWDVXV2J6Z3ZfUjg5eUt5RURWMGN5ag?oc=5",
-          "published_at": "2026-12-17T04:00:42+00:00",
+          "headline": "EEOC sues for records on law firm fellowship program - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPelVTc2hVYlBUd3l3LXVTd21BZXZxcHVOdGlHeTZ6VU5uRXF6Q1FwcjhTSnhOVFBsdm1BSzZVSUJsM1BDaUVuZzFLRVM2N09IMmpZaDVFVl9fR3hqenh4a2VlNGdna19Xc3hQLUhwTUU4QjFPUkxCQ1NWclE1SHlDMFR2SUdVMUFOWDR0a3U1UTJhMHlyWGdtMTJHR1FEVmc?oc=5",
+          "published_at": "2026-11-17T08:00:00+00:00",
           "search_url": "https://news.google.com/search?q=site%3Areuters.com+Epstein+victims+sue+under+new+law%3B+Rep.+Garcia+demands+additional+records&hl=en-US&gl=US&ceid=US%3Aen",
-          "match_score": 0.267
+          "match_score": 0.277
         },
         {
           "name": "CBS NEWS",
