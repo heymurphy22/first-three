@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-19T10:43:13.866359-05:00",
+  "updated_at": "2026-12-19T10:45:41.409453-05:00",
   "stories": [
     {
       "headline": "Luigi Mangione sentenced to 35 years for killing of UnitedHealthcare CEO",
@@ -87,21 +87,21 @@
           "name": "REUTERS",
           "domain": "reuters.com",
           "status": "matched",
-          "headline": "Greek wiretapping victims sue spyware firm Intellexa for damages - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPTG51Q0lQTEstWGQ0TVd0UHdvZHpUVHMyWk1jcmNLaEozZUw1Z0s4c1NEZ2c3aUhfOV9mSlFDX2tqUDY4aGlTRFVJeGthZmNxNzBpVFZBbWtoRUF2YVRtRURzcUYyT3Jua0NuRTFwU3FPYXZ3VHhNUkF5Uk42czlBbVN1N054b3dpUkdOcmE3d1RheWtNMzM1VnpGdmJsQUstZldndzZtbGNyeC1QLU5BRnF0MA?oc=5",
-          "published_at": "2026-07-07T07:00:00+00:00",
+          "headline": "Epstein survivors sue his estate over child pornography collection - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPc19iWTE4NTkxV1lTWDFXb3AyZm5WeTdNTWhpMDEzcEpFMUdyN2NqQlhfZ1U5TXZBOS13dXd4dUlnUjh3TGxjeDE2SVJrUnJjREc1bDFTbWVZZ1k0c1E0TmlRR0RjQkphcUFCbzVWNllxMDFzd1BsS0pLR0FVSml3Zng2NGhTYW5vWTBrTU9jUFhSTERnX2FFYXhrUEY2RzJELXRMNWZXVnJtZEtRZm03aVhjT2NsSEFzNE5j?oc=5",
+          "published_at": "2026-09-16T07:00:00+00:00",
           "search_url": "https://news.google.com/search?q=site%3Areuters.com+Epstein+victims+sue+under+new+law%3B+Rep.+Garcia+demands+additional+records&hl=en-US&gl=US&ceid=US%3Aen",
-          "match_score": 0.287
+          "match_score": 0.3
         },
         {
           "name": "CBS NEWS",
           "domain": "cbsnews.com",
           "status": "matched",
-          "headline": "Church Sex Abuse Victims Can Sue Vatican - CBS News",
-          "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE42TjRYc3E1c1FwYkxhd3U4bHQteVQtWDFDaTlLenpNSW1qckhKaUk0aU5zblJOYWJtTllvLXQ3LWNfNVdQMF8wTmRLSS1wb3B4WWhvblFkSUJrbnYyTFVBSzRWNDAyMlB0Q3gzWm9HWHJvaUF2SmpTM3hB?oc=5",
-          "published_at": "2007-01-11T08:00:00+00:00",
+          "headline": "Epstein survivors sue Trump administration and Google over release of personal information - CBS News",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNUm1wSWRmczhwR3M1RzFfM1JHZ29rYU1tdlZKdmRUODBxeW1OWTg4LXRaaEpHTUpVNWdGenk2Vzl4SkZZb2s2a05CVUh2MlkwOHpLYnBKdHlVQVVudlNXelJnT19qdDJGd08zUmFIMEpwS3VpR1RUb1NhbTRYWUNKa252dWdCNmFfTnE4WHNsR290aGJZdGNianNma2RTUG0yYnNXcHhURzJJTmF4?oc=5",
+          "published_at": "2026-03-27T07:00:00+00:00",
           "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+Epstein+victims+sue+under+new+law%3B+Rep.+Garcia+demands+additional+records&hl=en-US&gl=US&ceid=US%3Aen",
-          "match_score": 0.285
+          "match_score": 0.284
         }
       ]
     }
