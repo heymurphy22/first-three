@@ -1,200 +1,113 @@
 import json
 import re
-import xml.etree.ElementTree as ET
-
-from datetime import datetime, timezone, timedelta
+import difflib
+from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
+from urllib.parse import urljoin
 from zoneinfo import ZoneInfo
-from urllib.parse import urljoin, urlparse
+import xml.etree.ElementTree as ET
 
 import requests
 from bs4 import BeautifulSoup
 
 # ============================================
-# FIRST THREE — TWO DAILY EDITIONS
+# FIRST THREE — ESTIMATES & ACCURACY
 # ============================================
 
-ABC_RSS = "https://abcnews.go.com/abcnews/topstories"
-
-ABC_EPISODES = (
-    "https://abc.com/show/"
-    "696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide"
-)
+ABC_URL = "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide"
+RSS_URL = "https://abcnews.go.com/abcnews/topstories"
 
 OUTPUT = Path("news.json")
+ESTIMATE_FILE = Path("estimate.json")
 EASTERN = ZoneInfo("America/New_York")
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; FirstThree/2.0)"
+    "User-Agent": "Mozilla/5.0 (compatible; FirstThreeNewsBot/1.0)"
 }
 
-DAILY_LABELS = [
-    "01 / DAILY NEWS UPDATE",
-    "02 / DAILY NEWS UPDATE",
-    "03 / DAILY NEWS UPDATE",
-]
 
-BROADCAST_LABELS = [
-    "01 / WORLD NEWS TONIGHT EDITION",
-    "02 / WORLD NEWS TONIGHT EDITION",
-    "03 / WORLD NEWS TONIGHT EDITION",
-]
-
-
-# ============================================
-# GENERAL HELPERS
-# ============================================
-
-def now_utc():
-    return datetime.now(timezone.utc).isoformat()
+def now_eastern():
+    return datetime.now(EASTERN)
 
 
 def get_page(url):
-    response = requests.get(
-        url,
-        headers=HEADERS,
-        timeout=30
-    )
+    response = requests.get(url, headers=HEADERS, timeout=30)
     response.raise_for_status()
-    return response
+    return BeautifulSoup(response.text, "html.parser")
 
 
-def read_existing():
-    if not OUTPUT.exists():
-        return None
-
+def read_json(path):
+    if not path.exists():
+        return {}
     try:
-        data = json.loads(OUTPUT.read_text(encoding="utf-8"))
-
-        if (
-            isinstance(data, dict)
-            and isinstance(data.get("stories"), list)
-            and len(data["stories"]) >= 3
-        ):
-            return data
-
-    except Exception as error:
-        print("Could not read previous edition:", error)
-
-    return None
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return {}
 
 
-def save_edition(data):
-    OUTPUT.write_text(
+def save_json(path, data):
+    path.write_text(
         json.dumps(data, indent=2, ensure_ascii=False),
         encoding="utf-8"
     )
 
-    print("--------------------------------")
-    print("FIRST THREE EDITION PUBLISHED")
-    print(data.get("edition_label"))
-    print(data.get("display_date"))
-    print("--------------------------------")
-
-    for story in data["stories"]:
-        print("-", story["headline"])
-
-
-def make_date_fields(day):
-    return {
-        "date": day.isoformat(),
-        "display_date": day.strftime("%A, %B %d, %Y"),
-    }
-
 
 # ============================================
-# FIRST EDITION: ABC NEWS DAILY TOP STORIES
+# 6:25 PM EST ESTIMATE — ABC TOP STORIES RSS
 # ============================================
 
-def get_rss_image(item):
-    # Look for RSS media images.
-    for element in item.iter():
-        tag_name = element.tag.split("}")[-1].lower()
+def get_estimated_stories(target_date):
+    response = requests.get(
+        RSS_URL, headers=HEADERS, timeout=30
+    )
+    response.raise_for_status()
 
-        if tag_name in ("content", "thumbnail", "enclosure"):
-            image_url = (
-                element.attrib.get("url")
-                or element.attrib.get("href")
-            )
-
-            if image_url and image_url.startswith("https://"):
-                return image_url
-
-    # Look for an image inside the description.
-    description = item.findtext("description") or ""
-    soup = BeautifulSoup(description, "html.parser")
-    image = soup.find("img")
-
-    if image and image.get("src"):
-        url = image["src"]
-
-        if url.startswith("https://"):
-            return url
-
-    return ""
-
-
-def get_daily_stories(target_date):
-    print("Checking ABC News Top Stories RSS feed.")
-
-    response = get_page(ABC_RSS)
     root = ET.fromstring(response.content)
-
     stories = []
-    seen_links = set()
+    seen = set()
 
     for item in root.findall(".//item"):
-        title = item.findtext("title") or ""
-        link = item.findtext("link") or ""
-        description = item.findtext("description") or ""
-        pub_date = item.findtext("pubDate") or ""
+        headline = (item.findtext("title") or "").strip()
+        link = (item.findtext("link") or "").strip()
+        description = (item.findtext("description") or "").strip()
+        pub_date = item.findtext("pubDate")
 
-        title = BeautifulSoup(
-            title, "html.parser"
-        ).get_text(" ", strip=True)
-
-        if not title or not link:
-            continue
-
-        # Skip video-only headlines.
-        if title.upper().startswith("WATCH:"):
-            continue
-
-        if "/video/" in link.lower():
+        if not headline or not link:
             continue
 
         try:
             published = parsedate_to_datetime(pub_date)
-
             if published.tzinfo is None:
                 published = published.replace(tzinfo=timezone.utc)
-
-            published_day = published.astimezone(EASTERN).date()
-
-        except Exception:
+            published_date = published.astimezone(EASTERN).date()
+        except (TypeError, ValueError):
             continue
 
-        # Only use stories published on the edition date.
-        if published_day != target_date:
+        if published_date != target_date:
             continue
 
-        if link in seen_links:
-            continue
-
-        seen_links.add(link)
-
-        summary = BeautifulSoup(
-            description, "html.parser"
+        clean_headline = BeautifulSoup(
+            headline, "html.parser"
         ).get_text(" ", strip=True)
 
-        image = get_rss_image(item)
+        if clean_headline.lower() in seen:
+            continue
+
+        # Skip video-only entries.
+        if re.search(r"\b(video|watch|live stream)\b",
+                     clean_headline, re.I):
+            continue
+
+        seen.add(clean_headline.lower())
 
         stories.append({
-            "headline": title,
-            "description": summary or "Read the full story from ABC News.",
-            "image": image,
+            "headline": clean_headline,
+            "description": BeautifulSoup(
+                description, "html.parser"
+            ).get_text(" ", strip=True),
             "source": link,
+            "image": ""
         })
 
         if len(stories) == 3:
@@ -202,77 +115,41 @@ def get_daily_stories(target_date):
 
     if len(stories) < 3:
         raise RuntimeError(
-            f"Only found {len(stories)} suitable ABC News stories "
-            f"for {target_date}. Waiting for more stories."
+            "ABC RSS did not provide three eligible stories for today."
         )
 
     return stories
 
 
-def publish_daily_edition(target_date, stories):
-    edition = {
-        **make_date_fields(target_date),
-        "edition_type": "daily",
-        "edition_label": "DAILY NEWS UPDATE",
-        "source_url": ABC_RSS,
-        "updated_at": now_utc(),
-        "stories": [],
-    }
-
-    for index, story in enumerate(stories[:3]):
-        edition["stories"].append({
-            "category": DAILY_LABELS[index],
-            "headline": story["headline"],
-            "description": story["description"],
-            "image": story["image"],
-            "source": story["source"],
-        })
-
-    save_edition(edition)
-
-
 # ============================================
-# SECOND EDITION: WORLD NEWS TONIGHT
+# ACTUAL WORLD NEWS TONIGHT HEADLINES
 # ============================================
 
-def parse_episode_date(value):
-    for date_format in ("%b %d, %Y", "%B %d, %Y"):
-        try:
-            return datetime.strptime(
-                value.strip(),
-                date_format
-            ).date()
-        except ValueError:
-            pass
-
-    return None
-
-
-def get_latest_episode(target_date):
-    print("Checking World News Tonight episode guide.")
-
-    response = get_page(ABC_EPISODES)
-    soup = BeautifulSoup(response.text, "html.parser")
+def get_actual_episode(target_date):
+    soup = get_page(ABC_URL)
     text = soup.get_text(" ", strip=True)
 
     pattern = (
         r"\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),"
-        r"\s+([A-Z][a-z]{2,8}\s+\d{1,2},\s+\d{4})\s+"
+        r"\s+([A-Z][a-z]{2}\s+\d{1,2},\s+\d{4})\s+"
         r"(.*?)\s+TV-PG\b"
     )
 
-    matches = list(re.finditer(pattern, text))
-
-    for match in matches:
-        episode_date = parse_episode_date(match.group(1))
+    for match in re.finditer(pattern, text):
+        try:
+            episode_date = datetime.strptime(
+                match.group(1), "%b %d, %Y"
+            ).date()
+        except ValueError:
+            continue
 
         if episode_date != target_date:
             continue
 
         headlines = [
-            headline.strip().rstrip(".")
-            for headline in match.group(2).split(";")
-            if headline.strip()
+            item.strip().rstrip(".")
+            for item in match.group(2).split(";")
+            if item.strip()
         ]
 
         if len(headlines) < 3:
@@ -280,255 +157,224 @@ def get_latest_episode(target_date):
 
         episode_url = None
 
-        date_variants = [
-            target_date.strftime("%b %d, %Y"),
-            target_date.strftime("%B %d, %Y"),
-        ]
-
         for link in soup.select('a[href*="/episode/"]'):
             href = link.get("href", "")
-            surrounding_text = (
-                link.get_text(" ", strip=True)
-                + " "
-                + link.parent.get_text(" ", strip=True)
-            )
-
-            if any(
-                date_text in surrounding_text
-                for date_text in date_variants
-            ):
-                episode_url = urljoin(ABC_EPISODES, href)
+            if href:
+                episode_url = urljoin(ABC_URL, href)
                 break
 
         if not episode_url:
-            for link in soup.select('a[href*="/episode/"]'):
-                href = link.get("href", "")
+            episode_url = ABC_URL
 
-                if href:
-                    episode_url = urljoin(ABC_EPISODES, href)
-                    break
+        return headlines[:3], episode_url
 
-        if not episode_url:
-            continue
-
-        return episode_date, headlines[:3], episode_url
-
-    return None
+    return None, None
 
 
 def get_episode_image(episode_url):
     try:
-        response = get_page(episode_url)
-        soup = BeautifulSoup(response.text, "html.parser")
+        soup = get_page(episode_url)
 
-        candidates = [
+        for tag in [
             soup.find("meta", property="og:image"),
-            soup.find("meta", attrs={"name": "twitter:image"}),
-        ]
-
-        for tag in candidates:
-            if not tag or not tag.get("content"):
-                continue
-
-            image_url = urljoin(
-                episode_url,
-                tag["content"].strip()
-            )
-
-            parsed = urlparse(image_url)
-
-            if (
-                parsed.scheme == "https"
-                and parsed.netloc.endswith(
-                    ("abc.com", "abcnews.com", "go.com")
-                )
-            ):
-                return image_url
+            soup.find("meta", attrs={"name": "twitter:image"})
+        ]:
+            if tag and tag.get("content"):
+                return urljoin(episode_url, tag["content"])
 
     except Exception as error:
-        print("Could not retrieve episode image:", error)
+        print("Image retrieval failed:", error)
 
     return ""
 
 
-def publish_broadcast_edition(
-    episode_date,
-    headlines,
-    episode_url,
-    previous
-):
-    lead_image = ""
+# ============================================
+# ACCURACY COMPARISON
+# ============================================
 
-    if previous and previous.get("stories"):
-        lead_image = previous["stories"][0].get("image", "")
+def normalize(text):
+    text = text.lower()
+    text = re.sub(r"[^a-z0-9 ]", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
 
-    lead_image = get_episode_image(episode_url) or lead_image
 
-    edition = {
-        **make_date_fields(episode_date),
-        "edition_type": "broadcast",
-        "edition_label": "WORLD NEWS TONIGHT EDITION",
-        "source_url": episode_url,
-        "updated_at": now_utc(),
-        "stories": [],
+def compare_headlines(estimates, actuals):
+    results = []
+    used_actual = set()
+    matched = 0
+
+    for estimate in estimates:
+        estimated_title = estimate["headline"]
+        best_score = 0
+        best_index = None
+
+        for index, actual in enumerate(actuals):
+            if index in used_actual:
+                continue
+
+            score = difflib.SequenceMatcher(
+                None,
+                normalize(estimated_title),
+                normalize(actual)
+            ).ratio()
+
+            if score > best_score:
+                best_score = score
+                best_index = index
+
+        is_match = best_score >= 0.55
+
+        if is_match and best_index is not None:
+            used_actual.add(best_index)
+            matched += 1
+
+        results.append({
+            "estimated": estimated_title,
+            "actual_match": (
+                actuals[best_index]
+                if is_match and best_index is not None
+                else None
+            ),
+            "similarity": round(best_score * 100),
+            "matched": is_match
+        })
+
+    accuracy = round((matched / 3) * 100)
+
+    return {
+        "matched": matched,
+        "total": 3,
+        "percentage": accuracy,
+        "label": f"{accuracy}% ACCURACY",
+        "comparisons": results
     }
+
+
+# ============================================
+# BUILD WEBSITE STORIES
+# ============================================
+
+def build_stories(headlines, source_url, image="", edition=""):
+    labels = [
+        "01 / LEAD STORY",
+        "02 / SECOND STORY",
+        "03 / THIRD STORY"
+    ]
 
     descriptions = [
-        "The leading story from David Muir's broadcast.",
-        "The second leading story from David Muir's broadcast.",
-        "The third leading story from David Muir's broadcast.",
+        "The leading story from tonight's broadcast.",
+        "The second leading story from tonight's broadcast.",
+        "The third leading story from tonight's broadcast."
     ]
+
+    stories = []
 
     for index, headline in enumerate(headlines[:3]):
-        edition["stories"].append({
-            "category": BROADCAST_LABELS[index],
+        stories.append({
+            "category": labels[index],
             "headline": headline,
             "description": descriptions[index],
-            "image": lead_image if index == 0 else "",
-            "source": episode_url,
+            "image": image if index == 0 else "",
+            "source": source_url
         })
 
-    save_edition(edition)
+    return stories
 
 
 # ============================================
-# SAFE FALLBACK
-# ============================================
-
-def create_placeholder(target_date):
-    edition = {
-        **make_date_fields(target_date),
-        "edition_type": "daily",
-        "edition_label": "DAILY NEWS UPDATE",
-        "source_url": ABC_RSS,
-        "updated_at": now_utc(),
-        "stories": [],
-    }
-
-    messages = [
-        "Today's first ABC News story is being prepared.",
-        "Today's second ABC News story is being prepared.",
-        "Today's third ABC News story is being prepared.",
-    ]
-
-    for index, message in enumerate(messages):
-        edition["stories"].append({
-            "category": DAILY_LABELS[index],
-            "headline": "Today's edition is being prepared.",
-            "description": message,
-            "image": "",
-            "source": ABC_RSS,
-        })
-
-    return edition
-
-
-# ============================================
-# MAIN
+# MAIN UPDATE
 # ============================================
 
 def main():
-    now = datetime.now(EASTERN)
+    now = now_eastern()
     today = now.date()
+    existing = read_json(OUTPUT)
+    estimate = read_json(ESTIMATE_FILE)
 
-    # The overnight checks belong to the previous
-    # evening's broadcast.
-    target_date = (
-        today - timedelta(days=1)
-        if now.hour < 2
-        else today
-    )
+    # At 6:25 PM Eastern, publish the estimate.
+    if now.hour == 18 and now.minute >= 25 and now.hour < 22:
+        if estimate.get("date") != today.isoformat():
+            estimated_stories = get_estimated_stories(today)
 
-    broadcast_check = now.hour >= 22 or now.hour < 2
+            estimate = {
+                "date": today.isoformat(),
+                "estimated_at": now.isoformat(),
+                "stories": estimated_stories
+            }
 
-    previous = read_existing()
+            save_json(ESTIMATE_FILE, estimate)
+            print("Saved today's 6:25 PM estimate.")
 
-    print("Current Eastern time:", now.isoformat())
-    print("Edition date:", target_date)
-    print(
-        "Mode:",
-        "WORLD NEWS TONIGHT CHECK"
-        if broadcast_check
-        else "DAILY NEWS UPDATE"
-    )
+        data = {
+            "date": today.isoformat(),
+            "display_date": today.strftime("%A, %B %d, %Y"),
+            "edition_type": "estimate",
+            "edition_label": "6:25 PM ESTIMATE",
+            "updated_at": now.astimezone(timezone.utc).isoformat(),
+            "stories": build_stories(
+                [s["headline"] for s in estimate["stories"]],
+                RSS_URL,
+                edition="estimate"
+            ),
+            "accuracy": None
+        }
 
-    # ----------------------------------------
-    # EVENING: CHECK FOR BROADCAST EDITION
-    # ----------------------------------------
+        save_json(OUTPUT, data)
+        print("Published estimated edition.")
+        return
 
-    if broadcast_check:
-        try:
-            episode = get_latest_episode(target_date)
+    # After 10 PM, look for the actual broadcast headlines.
+    if now.hour >= 22 or now.hour < 2:
+        target_date = today
 
-            if episode:
-                episode_date, headlines, episode_url = episode
+        if now.hour < 2:
+            from datetime import timedelta
+            target_date = today - timedelta(days=1)
 
-                publish_broadcast_edition(
-                    episode_date,
-                    headlines,
-                    episode_url,
-                    previous
-                )
+        if estimate.get("date") != target_date.isoformat():
+            print("No saved estimate for this broadcast date.")
+            return
 
-                return
+        actuals, episode_url = get_actual_episode(target_date)
 
+        if not actuals:
+            print("ABC has not published tonight's actual headlines yet.")
+            return
+
+        accuracy = compare_headlines(
+            estimate["stories"],
+            actuals
+        )
+
+        image = get_episode_image(episode_url)
+
+        data = {
+            "date": target_date.isoformat(),
+            "display_date": target_date.strftime("%A, %B %d, %Y"),
+            "edition_type": "broadcast",
+            "edition_label": "WORLD NEWS TONIGHT",
+            "updated_at": now.astimezone(timezone.utc).isoformat(),
+            "source_url": episode_url,
+            "stories": build_stories(
+                actuals, episode_url, image
+            ),
+            "estimate": estimate,
+            "accuracy": accuracy
+        }
+
+        save_json(OUTPUT, data)
+
+        print("Actual broadcast edition published.")
+        print("Estimated accuracy:", accuracy["percentage"], "%")
+        for item in accuracy["comparisons"]:
             print(
-                "Tonight's episode summary is not available yet."
+                "MATCH" if item["matched"] else "NO MATCH",
+                "-", item["estimated"]
             )
 
-        except Exception as error:
-            print("Broadcast check failed:", error)
-
-        # Preserve today's daily edition while waiting.
-        if (
-            previous
-            and previous.get("date") == target_date.isoformat()
-        ):
-            print("Keeping the existing edition until ABC updates.")
-            save_edition(previous)
-            return
-
-        # If no edition exists yet, try to create the daily one.
-        try:
-            stories = get_daily_stories(target_date)
-            publish_daily_edition(target_date, stories)
-            return
-
-        except Exception as error:
-            print("Daily fallback failed:", error)
-
-        save_edition(create_placeholder(target_date))
         return
 
-    # ----------------------------------------
-    # 6:45 PM: DAILY NEWS UPDATE
-    # ----------------------------------------
-
-    # Never replace a completed broadcast edition
-    # with the earlier daily edition.
-    if (
-        previous
-        and previous.get("date") == target_date.isoformat()
-        and previous.get("edition_type") == "broadcast"
-    ):
-        print("Broadcast edition already published. Keeping it.")
-        return
-
-    try:
-        stories = get_daily_stories(target_date)
-        publish_daily_edition(target_date, stories)
-
-    except Exception as error:
-        print("Daily edition could not be retrieved:", error)
-
-        if (
-            previous
-            and previous.get("date") == target_date.isoformat()
-        ):
-            print("Keeping the previous edition.")
-            save_edition(previous)
-        else:
-            save_edition(create_placeholder(target_date))
+    print("Outside the scheduled publishing windows.")
 
 
 if __name__ == "__main__":
