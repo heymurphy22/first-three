@@ -12,6 +12,7 @@ from difflib import SequenceMatcher
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urlencode
+from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -20,23 +21,24 @@ OUTPUT_FILE = ROOT / "source-comparison.json"
 
 EASTERN = ZoneInfo("America/New_York")
 
+# ABC IS INTENTIONALLY EXCLUDED.
 SOURCES = [
-    {"name": "ABC NEWS", "domain": "abcnews.go.com"},
     {"name": "ASSOCIATED PRESS", "domain": "apnews.com"},
     {"name": "REUTERS", "domain": "reuters.com"},
     {"name": "CBS NEWS", "domain": "cbsnews.com"},
 ]
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; FirstThreeNews/1.0)"
+    "User-Agent": "Mozilla/5.0 FirstThreeNews/1.0"
 }
 
 STOP_WORDS = set("""
-the a an and or but for to of in on at by with from as is are
-was were be been being after before over under into about how why
-what who when where says said say new latest live officials
-report reports reported according amid during this that their
-his her its they them will could would may might
+the a an and or but for to of in on at by with from as
+is are was were be been being after before over under into
+about how why what who when where says said say new latest
+live officials report reports reported according amid during
+this that their his her its they them will could would may
+might potential operation targeting additional demands
 """.split())
 
 
@@ -70,28 +72,26 @@ def words(value):
 def build_queries(headline, domain):
     terms = list(words(headline))
 
-    # Search using the full headline WITHOUT requiring an exact phrase.
-    queries = [
-        f"site:{domain} {headline}",
-    ]
+    queries = []
 
-    # Search using shorter keyword combinations.
-    if len(terms) >= 2:
+    # Search without exact-phrase restrictions.
+    queries.append(f"site:{domain} {headline}")
+
+    # Search shorter combinations.
+    if len(terms) >= 3:
         queries.append(
-            f"site:{domain} " + " ".join(terms[:6])
+            f"site:{domain} " + " ".join(terms[:5])
         )
 
-    # A second variation helps when publishers use different wording.
-    if len(terms) >= 4:
+    if len(terms) >= 5:
         queries.append(
             f"site:{domain} " + " ".join(terms[-5:])
         )
 
-    # Remove duplicates while preserving order.
     return list(dict.fromkeys(queries))
 
 
-def search_url(headline, domain):
+def make_search_url(headline, domain):
     query = f"site:{domain} {headline}"
 
     return (
@@ -105,23 +105,23 @@ def search_url(headline, domain):
     )
 
 
-def parse_published(value):
+def parse_date(value):
     if not value:
         return ""
 
     try:
-        parsed = parsedate_to_datetime(value)
+        result = parsedate_to_datetime(value)
 
-        if parsed.tzinfo is None:
-            parsed = parsed.replace(tzinfo=ZoneInfo("UTC"))
+        if result.tzinfo is None:
+            result = result.replace(tzinfo=ZoneInfo("UTC"))
 
-        return parsed.isoformat()
+        return result.isoformat()
 
-    except (TypeError, ValueError, OverflowError):
+    except (ValueError, TypeError, OverflowError):
         return ""
 
 
-def match_score(original, candidate):
+def score_match(original, candidate):
     original_words = words(original)
     candidate_words = words(candidate)
 
@@ -130,10 +130,7 @@ def match_score(original, candidate):
 
     overlap = original_words & candidate_words
 
-    # How much of the original story's important wording is present?
     coverage = len(overlap) / len(original_words)
-
-    # How much of the candidate headline is relevant to the story?
     precision = len(overlap) / len(candidate_words)
 
     similarity = SequenceMatcher(
@@ -142,36 +139,42 @@ def match_score(original, candidate):
         normalize(candidate)
     ).ratio()
 
-    score = max(
-        coverage,
-        (coverage * 0.65) + (precision * 0.20) + (similarity * 0.15)
+    score = (
+        coverage * 0.65
+        + precision * 0.20
+        + similarity * 0.15
     )
 
     return score, len(overlap)
 
 
-def fetch_query(query):
-    feed_url = (
-        "https://news.google.com/rss/search?"
-        + urlencode({
-            "q": query,
-            "hl": "en-US",
-            "gl": "US",
-            "ceid": "US:en"
-        })
+def correct_publisher(item, domain):
+    source_element = item.find("source")
+
+    if source_element is not None:
+        source_url = source_element.get("url", "")
+
+        if source_url:
+            host = urlparse(source_url).hostname or ""
+
+            if host == domain or host.endswith("." + domain):
+                return True
+
+            return False
+
+    # Fallback for feeds without a source element.
+    title = item.findtext("title", "").lower()
+
+    publisher_names = {
+        "apnews.com": ["associated press", "ap news"],
+        "reuters.com": ["reuters"],
+        "cbsnews.com": ["cbs news"]
+    }
+
+    return any(
+        name in title
+        for name in publisher_names.get(domain, [])
     )
-
-    response = requests.get(
-        feed_url,
-        headers=HEADERS,
-        timeout=25
-    )
-
-    response.raise_for_status()
-
-    root = ET.fromstring(response.content)
-
-    return root.findall(".//item")
 
 
 def search_source(headline, source):
@@ -182,25 +185,49 @@ def search_source(headline, source):
         "headline": "",
         "link": "",
         "published_at": "",
-        "search_url": search_url(headline, source["domain"])
+        "search_url": make_search_url(
+            headline,
+            source["domain"]
+        )
     }
 
-    candidates = []
-    search_failed = False
+    candidates = {}
+    failed = False
 
-    queries = build_queries(headline, source["domain"])
+    for query in build_queries(headline, source["domain"]):
+        feed_url = (
+            "https://news.google.com/rss/search?"
+            + urlencode({
+                "q": query,
+                "hl": "en-US",
+                "gl": "US",
+                "ceid": "US:en"
+            })
+        )
 
-    for query in queries:
         try:
-            items = fetch_query(query)
+            response = requests.get(
+                feed_url,
+                headers=HEADERS,
+                timeout=25
+            )
 
-            for item in items[:20]:
+            response.raise_for_status()
+
+            root = ET.fromstring(response.content)
+
+            for item in root.findall(".//item")[:20]:
+                if not correct_publisher(item, source["domain"]):
+                    continue
+
                 article_headline = (
                     item.findtext("title", "").strip()
                 )
+
                 article_link = (
                     item.findtext("link", "").strip()
                 )
+
                 published = (
                     item.findtext("pubDate", "").strip()
                 )
@@ -208,66 +235,36 @@ def search_source(headline, source):
                 if not article_headline or not article_link:
                     continue
 
-                # Keep only results from the intended publisher.
-                link_lower = article_link.lower()
-
-                if source["domain"] not in link_lower:
-                    # Google News may provide a redirect URL.
-                    # The publisher domain is also checked in the
-                    # title suffix when available.
-                    title_lower = article_headline.lower()
-
-                    publisher_names = {
-                        "abcnews.go.com": ["abc news"],
-                        "apnews.com": ["associated press", "ap news"],
-                        "reuters.com": ["reuters"],
-                        "cbsnews.com": ["cbs news"]
-                    }
-
-                    if not any(
-                        name in title_lower
-                        for name in publisher_names.get(
-                            source["domain"], []
-                        )
-                    ):
-                        continue
-
-                score, overlap_count = match_score(
+                score, overlap = score_match(
                     headline,
                     article_headline
                 )
 
-                candidates.append({
-                    "headline": article_headline,
-                    "link": article_link,
-                    "published_at": parse_published(published),
-                    "score": score,
-                    "overlap": overlap_count
-                })
+                if article_link not in candidates:
+                    candidates[article_link] = {
+                        "headline": article_headline,
+                        "link": article_link,
+                        "published_at": parse_date(published),
+                        "score": score,
+                        "overlap": overlap
+                    }
 
         except Exception as error:
-            search_failed = True
+            failed = True
             print(
-                "Search attempt failed:",
+                "Search failed:",
                 source["name"],
                 str(error)
             )
 
     if not candidates:
-        if search_failed:
+        if failed:
             fallback["status"] = "unverified"
 
         return fallback
 
-    # Remove duplicate articles.
-    unique = {}
-
-    for candidate in candidates:
-        unique[candidate["link"]] = candidate
-
-    candidates = list(unique.values())
-
-    candidates.sort(
+    results = sorted(
+        candidates.values(),
         key=lambda item: (
             item["score"],
             item["overlap"]
@@ -275,11 +272,10 @@ def search_source(headline, source):
         reverse=True
     )
 
-    best = candidates[0]
+    best = results[0]
 
-    # Require meaningful shared wording.
-    # Never fill the comparison with an unrelated article.
-    if best["overlap"] < 2 or best["score"] < 0.25:
+    # Require actual shared story keywords.
+    if best["overlap"] < 2 or best["score"] < 0.18:
         return fallback
 
     return {
@@ -298,11 +294,10 @@ def main():
     print("Starting First Three Source Comparison...")
 
     news = read_json(NEWS_FILE)
-
     incoming = news.get("stories", [])
 
     if not isinstance(incoming, list) or not incoming:
-        print("No current stories found.")
+        print("No current stories. Existing comparison preserved.")
         return
 
     comparisons = []
@@ -315,22 +310,21 @@ def main():
 
         print("\nComparing:", headline)
 
-        source_results = []
+        results = []
 
         for source in SOURCES:
             result = search_source(headline, source)
-            source_results.append(result)
+            results.append(result)
 
             print(
                 source["name"],
                 "—",
-                result["status"],
-                result.get("headline", "")
+                result["status"]
             )
 
         comparisons.append({
             "headline": headline,
-            "sources": source_results
+            "sources": results
         })
 
     output = {
@@ -341,7 +335,7 @@ def main():
 
     save_json(OUTPUT_FILE, output)
 
-    print("\nSource Comparison saved successfully.")
+    print("\nComparison saved.")
     print("Stories compared:", len(comparisons))
 
 
