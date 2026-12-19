@@ -1,4 +1,3 @@
-
 import json
 import re
 import difflib
@@ -14,7 +13,7 @@ from bs4 import BeautifulSoup
 
 
 # ============================================
-# FIRST THREE — NEWS UPDATER
+# FIRST THREE â€” NEWS UPDATER
 # ============================================
 
 EASTERN = ZoneInfo("America/New_York")
@@ -404,22 +403,75 @@ def get_estimated_stories():
 # ============================================
 
 def estimate_is_valid(estimate, target_date):
+    """
+    A saved estimate is reusable only if it was created for this edition
+    on the target date at or after 6:25 PM Eastern.
+
+    This rejects stale same-day estimates created overnight or earlier
+    in the day, while keeping the 6:25 PM estimate fixed during the
+    five-minute broadcast checks.
+    """
+
+    if not isinstance(estimate, dict):
+        return False
 
     if estimate.get("date") != target_date.isoformat():
+        print("Saved estimate belongs to a different edition date.")
+        return False
+
+    estimated_at_text = estimate.get("estimated_at")
+
+    if not estimated_at_text:
+        print("Saved estimate has no creation timestamp.")
+        return False
+
+    try:
+        estimated_at = datetime.fromisoformat(estimated_at_text)
+
+        if estimated_at.tzinfo is None:
+            print("Saved estimate timestamp has no timezone.")
+            return False
+
+        estimated_at = estimated_at.astimezone(EASTERN)
+
+    except (TypeError, ValueError, OverflowError):
+        print("Saved estimate timestamp is invalid.")
+        return False
+
+    if estimated_at.date() != target_date:
+        print("Saved estimate was not created on the edition date.")
+        return False
+
+    edition_start = estimated_at.replace(
+        hour=18,
+        minute=25,
+        second=0,
+        microsecond=0
+    )
+
+    if estimated_at < edition_start:
+        print(
+            "Saved estimate predates 6:25 PM Eastern. "
+            "A fresh estimate is required."
+        )
         return False
 
     stories = estimate.get("stories", [])
 
     if not isinstance(stories, list) or len(stories) != 3:
+        print("Saved estimate does not contain exactly three stories.")
         return False
 
     for story in stories:
+        if not isinstance(story, dict):
+            return False
 
         if not valid_article(
             story.get("headline", ""),
             story.get("description", ""),
             story.get("source", "")
         ):
+            print("Saved estimate contains an invalid story.")
             return False
 
     return True
