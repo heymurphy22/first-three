@@ -11,44 +11,22 @@
 
   style.textContent = `
     .source-comparison {
-      margin-top: 22px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      background: var(--glass);
+      margin-top: 20px;
+      border-top: 1px solid var(--border);
     }
 
     .source-comparison > summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 15px 17px;
+      padding: 17px 0 0;
       color: var(--green);
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.3px;
       cursor: pointer;
-      list-style: none;
-    }
-
-    .source-comparison > summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .source-comparison > summary::after {
-      content: "+";
-      color: var(--gold);
-      font-size: 19px;
-      font-weight: 400;
-    }
-
-    .source-comparison[open] > summary::after {
-      content: "−";
+      list-style-position: inside;
     }
 
     .comparison-content {
-      padding: 0 16px 16px;
+      padding: 17px 0 0;
     }
 
     .comparison-intro {
@@ -106,22 +84,16 @@
 
     .comparison-link {
       flex-shrink: 0;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      color: var(--green);
-      background: transparent;
-      font-family: inherit;
-      font-size: 8px;
+      color: var(--red);
+      font-size: 9px;
       font-weight: 800;
-      letter-spacing: .5px;
+      letter-spacing: 1px;
       text-decoration: none;
       white-space: nowrap;
     }
 
     .comparison-link:hover {
-      border-color: var(--gold);
-      background: rgba(199,166,107,.1);
+      text-decoration: underline;
     }
 
     .comparison-disclaimer {
@@ -137,8 +109,7 @@
       }
 
       .comparison-link {
-        padding: 7px;
-        font-size: 7px;
+        font-size: 8px;
       }
 
       .comparison-headline {
@@ -240,10 +211,6 @@
 
       comparison.appendChild(content);
       return comparison;
-    }
-
-    if (!comparison) {
-      return content;
     }
 
     const matchedStory = findComparison(story);
@@ -375,7 +342,10 @@
       const timeline = card.querySelector(".timeline");
 
       if (timeline) {
-        timeline.insertAdjacentElement("afterend", comparison);
+        timeline.insertAdjacentElement(
+          "afterend",
+          comparison
+        );
       } else {
         card.querySelector(".story-card-inner")
           ?.appendChild(comparison);
@@ -400,9 +370,11 @@
         ? data.stories
         : [];
 
-      document.querySelectorAll(".source-comparison").forEach(panel => panel.remove());
+      document.querySelectorAll(".source-comparison")
+        .forEach(panel => panel.remove());
+
       addComparisonToCards();
-       
+
     } catch (error) {
       console.error("Source Comparison:", error);
     }
@@ -421,4 +393,5 @@
   });
 
   loadComparisons();
+
 })();
