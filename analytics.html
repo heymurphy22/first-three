@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101114">
+<meta name="description" content="First Three editorial analytics and historical coverage data.">
+<title>Analytics — First Three</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold: #bd9b5d;
+  --bg: #f7f3e9;
+  --card: rgba(255,255,255,.62);
+  --ink: #242820;
+  --muted: #77796f;
+  --border: rgba(18,61,48,.14);
+  --accent: #123d30;
+}
+html[data-theme="dark"] {
+  --gold: #c7a66b;
+  --bg: #101114;
+  --card: #1d1f25;
+  --ink: #f0eee9;
+  --muted: #a5a6ae;
+  --border: rgba(255,255,255,.1);
+  --accent: #d5ad75;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(189,155,93,.12), transparent 30%),
+    var(--bg);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+}
+header {
+  background: #123d30;
+  color: white;
+  border-bottom: 1px solid rgba(255,255,255,.15);
+}
+html[data-theme="dark"] header { background: #191b20; }
+.header-inner {
+  max-width: 1200px;
+  margin: auto;
+  padding: 18px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: #f2d9a3;
+  font: 23px "Playfair Display", serif;
+}
+#theme-toggle {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  color: #f0d49a;
+  background: rgba(189,155,93,.1);
+  font: 800 9px "DM Sans", sans-serif;
+  cursor: pointer;
+}
+main {
+  width: min(100% - 36px, 1050px);
+  margin: auto;
+}
+.intro {
+  padding: 65px 10px 35px;
+  text-align: center;
+}
+.eyebrow {
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+h1 {
+  margin: 12px 0;
+  color: var(--accent);
+  font: 600 clamp(42px, 7vw, 68px) "Playfair Display", serif;
+}
+.intro p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.updated {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .5px;
+}
+.section-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 30px 0 14px;
+}
+.section-label strong {
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: 1.7px;
+}
+.section-label span {
+  color: var(--muted);
+  font-size: 10px;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.stat-card, .panel {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 0 8px 28px rgba(0,0,0,.035);
+}
+.stat-card {
+  min-height: 125px;
+  padding: 20px;
+}
+.stat-number {
+  display: block;
+  color: var(--accent);
+  font: 700 35px "Playfair Display", serif;
+}
+.stat-label {
+  display: block;
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+.stat-note {
+  display: block;
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.two-column {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.panel {
+  padding: 22px;
+  min-width: 0;
+}
+.panel h2 {
+  margin: 0 0 5px;
+  color: var(--accent);
+  font: 600 22px "Playfair Display", serif;
+}
+.panel-subtitle {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.topic-row { margin: 17px 0; }
+.topic-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 7px;
+  font-size: 11px;
+}
+.topic-top strong { font-weight: 700; }
+.topic-top span { color: var(--muted); }
+.bar-track {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(128,128,128,.15);
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 10px;
+  background: var(--gold);
+}
+.empty {
+  padding: 20px 14px;
+  border: 1px dashed var(--border);
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+.accuracy-number {
+  margin: 15px 0 4px;
+  color: var(--accent);
+  font: 700 48px "Playfair Display", serif;
+}
+.accuracy-caption {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.7;
+}
+.accuracy-track {
+  height: 9px;
+  margin: 18px 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(128,128,128,.15);
+}
+.accuracy-fill {
+  height: 100%;
+  width: 0;
+  background: var(--gold);
+  border-radius: 20px;
+}
+.consistency-number {
+  margin: 12px 0;
+  color: var(--accent);
+  font: 700 38px "Playfair Display", serif;
+}
+.consistency-detail {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+.activity-list {
+  display: grid;
+  gap: 10px;
+}
+.activity-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+}
+.activity-row:last-child { border-bottom: 0; }
+.activity-row span:last-child {
+  color: var(--muted);
+  text-align: right;
+}
+.notice {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border-left: 3px solid var(--gold);
+  background: rgba(189,155,93,.08);
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.7;
+}
+footer {
+  margin-top: 60px;
+  padding: 28px 15px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+.loading { color: var(--muted); font-size: 11px; }
+@media(max-width: 760px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .two-column { grid-template-columns: 1fr; }
+  .intro { padding-top: 45px; }
+  .panel { padding: 18px; }
+}
+@media(max-width: 380px) {
+  main { width: min(100% - 24px, 1050px); }
+  .stat-card { padding: 15px; }
+  .stat-number { font-size: 29px; }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">3</span>
+      <span>FIRST THREE</span>
+    </a>
+    <button id="theme-toggle" type="button">DARK MODE</button>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="eyebrow">FIRST THREE / THE NUMBERS</div>
+    <h1>Analytics</h1>
+    <p>A closer look at the stories we cover, the editions we publish, and how our coverage holds up.</p>
+    <div class="updated" id="updated">Loading historical data...</div>
+  </section>
+
+  <div class="section-label">
+    <strong>01 / AT A GLANCE</strong>
+    <span>Historical archive data</span>
+  </div>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-number" id="editions">—</span>
+      <span class="stat-label">EDITIONS PUBLISHED</span>
+      <span class="stat-note">Saved daily editions</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number" id="stories">—</span>
+      <span class="stat-label">STORIES COVERED</span>
+      <span class="stat-note">Across all archived editions</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number" id="days">—</span>
+      <span class="stat-label">DAYS ACTIVE</span>
+      <span class="stat-note">Distinct publication dates</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number" id="average">—</span>
+      <span class="stat-label">STORIES PER EDITION</span>
+      <span class="stat-note">Historical average</span>
+    </div>
+  </section>
+
+  <div class="section-label">
+    <strong>02 / COVERAGE BREAKDOWN</strong>
+    <span>Based on archived headlines</span>
+  </div>
+
+  <section class="two-column">
+    <div class="panel">
+      <h2>Most-covered topics</h2>
+      <p class="panel-subtitle">Stories are grouped by topic using headline keywords. These labels are automated estimates.</p>
+      <div id="topics" class="loading">Analyzing archived stories...</div>
+      <div class="notice">Topic categories are inferred from headlines and descriptions. They are useful for broad trends, not a substitute for editorial review.</div>
+    </div>
+
+    <div class="panel">
+      <h2>Publication consistency</h2>
+      <p class="panel-subtitle">How regularly First Three has preserved an edition.</p>
+      <div class="consistency-number" id="consistency">—</div>
+      <div class="consistency-detail" id="consistency-detail">Calculating publication history...</div>
+      <div class="notice">Consistency is measured across the dates currently available in the archive. Missing dates before the first saved edition are not counted.</div>
+    </div>
+  </section>
+
+  <div class="section-label">
+    <strong>03 / ACCURACY</strong>
+    <span>Verified broadcast comparisons only</span>
+  </div>
+
+  <section class="panel">
+    <h2>Estimate vs. broadcast</h2>
+    <p class="panel-subtitle">How often our estimated headlines match the eventual World News Tonight broadcast.</p>
+    <div class="accuracy-number" id="accuracy">—</div>
+    <div class="accuracy-caption" id="accuracy-caption">Waiting for verified comparison data.</div>
+    <div class="accuracy-track">
+      <div class="accuracy-fill" id="accuracy-fill"></div>
+    </div>
+    <div class="activity-list">
+      <div class="activity-row">
+        <span>Verified comparisons</span>
+        <span id="accuracy-count">—</span>
+      </div>
+      <div class="activity-row">
+        <span>Matched headlines</span>
+        <span id="accuracy-matched">—</span>
+      </div>
+      <div class="activity-row">
+        <span>Test-mode records excluded</span>
+        <span id="accuracy-excluded">—</span>
+      </div>
+    </div>
+    <div class="notice">Test-mode percentages are excluded. Accuracy appears only when the archive contains a real broadcast comparison.</div>
+  </section>
+
+  <div class="section-label">
+    <strong>04 / RECENT HISTORY</strong>
+    <span>Latest saved editions</span>
+  </div>
+
+  <section class="panel">
+    <h2>Recent activity</h2>
+    <p class="panel-subtitle">A quick look at the most recently preserved editions.</p>
+    <div id="recent" class="activity-list">
+      <div class="loading">Loading editions...</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  ✦ FIRST THREE ✦
+  <p>THREE STORIES. ONE CLEAR PICTURE.</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+
+  function formatDate(value) {
+    const date = new Date(value + "T12:00:00");
+    return date.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric"
+    });
+  }
+
+  function classifyStory(story) {
+    const text = (
+      (story.headline || "") + " " + (story.description || "")
+    ).toLowerCase();
+
+    const topics = [
+      {
+        name: "Politics & Government",
+        words: ["president", "trump", "congress", "senate", "house", "election", "lawmakers", "governor", "white house", "political", "democrat", "republican", "federal", "government"]
+      },
+      {
+        name: "International Affairs",
+        words: ["iran", "israel", "ukraine", "russia", "china", "cuba", "war", "military", "pentagon", "foreign", "border", "nato", "troops", "missile", "diplomat"]
+      },
+      {
+        name: "Crime & Courts",
+        words: ["court", "judge", "lawsuit", "sue", "sentenced", "killing", "murder", "police", "crime", "charged", "arrest", "trial", "victim", "justice", "attorney", "investigation"]
+      },
+      {
+        name: "Business & Economy",
+        words: ["economy", "market", "stock", "inflation", "jobs", "business", "company", "ceo", "bank", "trade", "price", "consumer", "financial", "earnings"]
+      },
+      {
+        name: "Health",
+        words: ["health", "hospital", "doctor", "medical", "disease", "virus", "vaccine", "patient", "drug", "medicine", "healthcare"]
+      },
+      {
+        name: "Science & Technology",
+        words: ["technology", "artificial intelligence", " ai ", "space", "scientist", " nasa ", "research", "climate", "robot", "cyber", "internet"]
+      },
+      {
+        name: "Weather & Disasters",
+        words: ["weather", "storm", "hurricane", "tornado", "flood", "fire", "earthquake", "wildfire", "snow", "disaster"]
+      }
+    ];
+
+    let best = { name: "Other", score: 0 };
+
+    for (const topic of topics) {
+      let score = 0;
+      for (const word of topic.words) {
+        if (text.includes(word)) score++;
+      }
+      if (score > best.score) best = { name: topic.name, score };
+    }
+
+    return best.name;
+  }
+
+  function getAccuracy(editions) {
+    let matched = 0;
+    let total = 0;
+    let verifiedEditions = 0;
+    let excluded = 0;
+
+    for (const edition of editions) {
+      const accuracy = edition.accuracy || {};
+
+      if (accuracy.testing === true) {
+        excluded++;
+        continue;
+      }
+
+      if (
+        edition.edition_type !== "broadcast" ||
+        !Array.isArray(accuracy.comparisons) ||
+        accuracy.comparisons.length === 0
+      ) {
+        continue;
+      }
+
+      const valid = accuracy.comparisons.filter(
+        item => typeof item.matched === "boolean"
+      );
+
+      if (!valid.length) continue;
+
+      verifiedEditions++;
+      total += valid.length;
+      matched += valid.filter(item => item.matched).length;
+    }
+
+    return {
+      matched,
+      total,
+      verifiedEditions,
+      excluded
+    };
+  }
+
+  function renderTopics(stories) {
+    const counts = {};
+
+    stories.forEach(story => {
+      const topic = classifyStory(story);
+      counts[topic] = (counts[topic] || 0) + 1;
+    });
+
+    const sorted = Object.entries(counts)
+      .sort((a, b) => b[1] - a[1]);
+
+    const container = $("topics");
+    container.replaceChildren();
+
+    if (!sorted.length) {
+      container.innerHTML = '<div class="empty">No archived stories are available yet.</div>';
+      return;
+    }
+
+    const max = sorted[0][1];
+
+    sorted.slice(0, 7).forEach(([name, count]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+
+      const top = document.createElement("div");
+      top.className = "topic-top";
+
+      const label = document.createElement("strong");
+      label.textContent = name;
+
+      const number = document.createElement("span");
+      number.textContent = count + (count === 1 ? " story" : " stories");
+
+      top.append(label, number);
+
+      const track = document.createElement("div");
+      track.className = "bar-track";
+
+      const fill = document.createElement("div");
+      fill.className = "bar-fill";
+      fill.style.width = (count / max * 100) + "%";
+
+      track.appendChild(fill);
+      row.append(top, track);
+      container.appendChild(row);
+    });
+  }
+
+  function renderRecent(editions) {
+    const container = $("recent");
+    container.replaceChildren();
+
+    if (!editions.length) {
+      container.innerHTML = '<div class="empty">No editions have been saved yet.</div>';
+      return;
+    }
+
+    editions.slice(0, 5).forEach(edition => {
+      const row = document.createElement("div");
+      row.className = "activity-row";
+
+      const left = document.createElement("span");
+      left.textContent = formatDate(edition.date);
+
+      const right = document.createElement("span");
+      right.textContent =
+        (edition.edition_type === "broadcast" ? "Broadcast" : "Estimate") +
+        " · " + ((edition.stories || []).length) + " stories";
+
+      row.append(left, right);
+      container.appendChild(row);
+    });
+  }
+
+  function render(editions, data) {
+    const stories = editions.flatMap(edition => edition.stories || []);
+    const dates = [...new Set(editions.map(item => item.date).filter(Boolean))].sort();
+
+    $("editions").textContent = editions.length;
+    $("stories").textContent = stories.length;
+    $("days").textContent = dates.length;
+    $("average").textContent = editions.length
+      ? (stories.length / editions.length).toFixed(1)
+      : "0";
+
+    if (data.updated_at) {
+      const date = new Date(data.updated_at);
+      $("updated").textContent = "DATA UPDATED " +
+        date.toLocaleString("en-US", {
+          month: "long",
+          day: "numeric",
+          year: "numeric",
+          hour: "numeric",
+          minute: "2-digit"
+        });
+    } else {
+      $("updated").textContent = "Based on saved archive records";
+    }
+
+    renderTopics(stories);
+    renderRecent(editions);
+
+    if (dates.length >= 2) {
+      const first = new Date(dates[0] + "T12:00:00");
+      const last = new Date(dates[dates.length - 1] + "T12:00:00");
+      const span = Math.round((last - first) / 86400000) + 1;
+      const rate = Math.round((dates.length / span) * 100);
+
+      $("consistency").textContent = rate + "%";
+      $("consistency-detail").textContent =
+        dates.length + " publication dates across " + span +
+        " calendar days, from " + formatDate(dates[0]) +
+        " through " + formatDate(dates[dates.length - 1]) + ".";
+    } else if (dates.length === 1) {
+      $("consistency").textContent = "1 day";
+      $("consistency-detail").textContent =
+        "Only one publication date is currently saved. More history is needed to calculate a consistency rate.";
+    } else {
+      $("consistency").textContent = "—";
+      $("consistency-detail").textContent = "No publication history is available yet.";
+    }
+
+    const result = getAccuracy(editions);
+
+    $("accuracy-excluded").textContent = result.excluded;
+    $("accuracy-count").textContent = result.verifiedEditions + " editions";
+    $("accuracy-matched").textContent =
+      result.matched + " / " + result.total;
+
+    if (result.total > 0) {
+      const percentage = Math.round(result.matched / result.total * 100);
+      $("accuracy").textContent = percentage + "%";
+      $("accuracy-caption").textContent =
+        result.matched + " of " + result.total +
+        " estimated headlines matched across " +
+        result.verifiedEditions + " verified broadcast editions.";
+      $("accuracy-fill").style.width = percentage + "%";
+    } else {
+      $("accuracy").textContent = "N/A";
+      $("accuracy-caption").textContent =
+        "No verified broadcast comparisons are available yet. Test-mode data is excluded.";
+      $("accuracy-fill").style.width = "0%";
+    }
+  }
+
+  async function loadAnalytics() {
+    try {
+      const response = await fetch(
+        "edition-archive.json?v=" + Date.now(),
+        { cache: "no-store" }
+      );
+
+      if (!response.ok) throw new Error("Archive could not be loaded.");
+
+      const data = await response.json();
+      const editions = Array.isArray(data.editions)
+        ? data.editions.filter(item => item && item.date)
+            .sort((a, b) => b.date.localeCompare(a.date))
+        : [];
+
+      render(editions, data);
+    } catch (error) {
+      console.error("First Three Analytics:", error);
+      $("updated").textContent = "Historical data could not be loaded.";
+      $("topics").innerHTML =
+        '<div class="empty">Analytics could not connect to the Edition Archive. Please try again after the archive is available.</div>';
+      $("recent").innerHTML =
+        '<div class="empty">No data available.</div>';
+    }
+  }
+
+  loadAnalytics();
+})();
+</script>
+
+<script src="story-tracker-nav.js"></script>
+<script src="theme.js"></script>
+</body>
+</html>
