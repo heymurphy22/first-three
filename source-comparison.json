@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-19T10:36:58.287708-05:00",
+  "stories": [
+    {
+      "headline": "Luigi Mangione sentenced to 35 years for killing of UnitedHealthcare CEO",
+      "sources": [
+        {
+          "name": "ABC NEWS",
+          "domain": "abcnews.go.com",
+          "status": "not_found",
+          "headline": "",
+          "link": "",
+          "published_at": "",
+          "search_url": "https://news.google.com/search?q=site%3Aabcnews.go.com+%22Luigi+Mangione+sentenced+to+35+years+for+killing+of+UnitedHealthcare+CEO%22&hl=en-US&gl=US&ceid=US%3Aen"
+        },
+        {
+          "name": "ASSOCIATED PRESS",
+          "domain": "apnews.com",
+          "status": "not_found",
+          "headline": "",
+          "link": "",
+          "published_at": "",
+          "search_url": "https://news.google.com/search?q=site%3Aapnews.com+%22Luigi+Mangione+sentenced+to+35+years+for+killing+of+UnitedHealthcare+CEO%22&hl=en-US&gl=US&ceid=US%3Aen"
+        },
+        {
+          "name": "REUTERS",
+          "domain": "reuters.com",
+          "status": "not_found",
+          "headline": "",
+          "link": "",
+          "published_at": "",
+          "search_url": "https://news.google.com/search?q=site%3Areuters.com+%22Luigi+Mangione+sentenced+to+35+years+for+killing+of+UnitedHealthcare+CEO%22&hl=en-US&gl=US&ceid=US%3Aen"
+        },
+        {
+          "name": "CBS NEWS",
+          "domain": "cbsnews.com",
+          "status": "not_found",
+          "headline": "",
+          "link": "",
+          "published_at": "",
+          "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+%22Luigi+Mangione+sentenced+to+35+years+for+killing+of+UnitedHealthcare+CEO%22&hl=en-US&gl=US&ceid=US%3Aen"
+        }
+      ]
+    },
+    {
+      "headline": "Pentagon ramps up military planning for potential operation targeting Cuba: Officials",
+      "sources": [
+        {
+          "name": "ABC NEWS",
+          "domain": "abcnews.go.com",
+          "status": "not_found",
+          "headline": "",
+          "link": "",
+          "published_at": "",
+          "search_url": "https://news.google.com/search?q=site%3Aabcnews.go.com+%22Pentagon+ramps+up+military+planning+for+potential+operation+targeting+Cuba%3A+Officials%22&hl=en-US&gl=US&ceid=US%3Aen"
+        },
+        {
+          "name": "ASSOCIATED PRESS",
+          "domain": "apnews.com",
+          "status": "not_found",
+          "headline": "",
+          "link": "",
+          "published_at": "",
+          "search_url": "https://news.google.com/search?q=site%3Aapnews.com+%22Pentagon+ramps+up+military+planning+for+potential+operation+targeting+Cuba%3A+Officials%22&hl=en-US&gl=US&ceid=US%3Aen"
+        },
+        {
+          "name": "REUTERS",
+          "domain": "reuters.com",
+          "status": "not_found",
+          "headline": "",
+          "link": "",
+          "published_at": "",
+          "search_url": "https://news.google.com/search?q=site%3Areuters.com+%22Pentagon+ramps+up+military+planning+for+potential+operation+targeting+Cuba%3A+Officials%22&hl=en-US&gl=US&ceid=US%3Aen"
+        },
+        {
+          "name": "CBS NEWS",
+          "domain": "cbsnews.com",
+          "status": "not_found",
+          "headline": "",
+          "link": "",
+          "published_at": "",
+          "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+%22Pentagon+ramps+up+military+planning+for+potential+operation+targeting+Cuba%3A+Officials%22&hl=en-US&gl=US&ceid=US%3Aen"
+        }
+      ]
+    },
+    {
+      "headline": "Epstein victims sue under new law; Rep. Garcia demands additional records",
+      "sources": [
+        {
+          "name": "ABC NEWS",
+          "domain": "abcnews.go.com",
+          "status": "not_found",
+          "headline": "",
+          "link": "",
+          "published_at": "",
+          "search_url": "https://news.google.com/search?q=site%3Aabcnews.go.com+%22Epstein+victims+sue+under+new+law%3B+Rep.+Garcia+demands+additional+records%22&hl=en-US&gl=US&ceid=US%3Aen"
+        },
+        {
+          "name": "ASSOCIATED PRESS",
+          "domain": "apnews.com",
+          "status": "not_found",
+          "headline": "",
+          "link": "",
+          "published_at": "",
+          "search_url": "https://news.google.com/search?q=site%3Aapnews.com+%22Epstein+victims+sue+under+new+law%3B+Rep.+Garcia+demands+additional+records%22&hl=en-US&gl=US&ceid=US%3Aen"
+        },
+        {
+          "name": "REUTERS",
+          "domain": "reuters.com",
+          "status": "not_found",
+          "headline": "",
+          "link": "",
+          "published_at": "",
+          "search_url": "https://news.google.com/search?q=site%3Areuters.com+%22Epstein+victims+sue+under+new+law%3B+Rep.+Garcia+demands+additional+records%22&hl=en-US&gl=US&ceid=US%3Aen"
+        },
+        {
+          "name": "CBS NEWS",
+          "domain": "cbsnews.com",
+          "status": "not_found",
+          "headline": "",
+          "link": "",
+          "published_at": "",
+          "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+%22Epstein+victims+sue+under+new+law%3B+Rep.+Garcia+demands+additional+records%22&hl=en-US&gl=US&ceid=US%3Aen"
+        }
+      ]
+    }
+  ]
+}
