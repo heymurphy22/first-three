@@ -1,51 +1,30 @@
+/* =====================================================
+   FIRST THREE — PERMANENT DARK THEME
+   Black and gold. No light mode. No theme toggle.
+   ===================================================== */
+
 (function () {
-    "use strict";
+  "use strict";
 
-    // FIRST THREE — Permanent Dark Theme
-    // Black and gold design. No light mode or theme toggle.
+  const root = document.documentElement;
 
-    const root = document.documentElement;
+  // Permanently apply dark mode.
+  root.setAttribute("data-theme", "dark");
+  root.style.colorScheme = "dark";
 
-    function applyDarkTheme() {
-        root.setAttribute("data-theme", "dark");
-        root.style.colorScheme = "dark";
+  // Set the browser address-bar theme color.
+  const themeColor = document.querySelector(
+    'meta[name="theme-color"]'
+  );
 
-        const themeColor = document.querySelector(
-            'meta[name="theme-color"]'
-        );
+  if (themeColor) {
+    themeColor.setAttribute("content", "#101114");
+  }
 
-        if (themeColor) {
-            themeColor.setAttribute("content", "#101114");
-        }
-    }
+  // Remove any leftover theme-toggle buttons.
+  document.querySelectorAll(
+    "#theme-toggle, .theme-toggle"
+  ).forEach(button => button.remove());
 
-    function removeThemeButtons() {
-        document
-            .querySelectorAll("#theme-toggle, .theme-toggle")
-            .forEach(function (button) {
-                button.remove();
-            });
-    }
-
-    // Apply the permanent theme.
-    applyDarkTheme();
-
-    // Remove any remaining theme-toggle buttons.
-    removeThemeButtons();
-
-    // Keep the site dark if another script attempts to change it.
-    const observer = new MutationObserver(function () {
-        if (root.getAttribute("data-theme") !== "dark") {
-            applyDarkTheme();
-        }
-
-        removeThemeButtons();
-    });
-
-    observer.observe(root, {
-        attributes: true,
-        attributeFilter: ["data-theme"]
-    });
-
-    console.log("FIRST THREE: Permanent dark theme enabled.");
+  console.log("FIRST THREE: Permanent dark theme active.");
 })();
