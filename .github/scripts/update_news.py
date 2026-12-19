@@ -1,48 +1,53 @@
 import json
 import re
 import difflib
+import html
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urljoin
 from zoneinfo import ZoneInfo
-import xml.etree.ElementTree as ET
 
 import requests
 from bs4 import BeautifulSoup
 
 # ============================================
-# FIRST THREE — ESTIMATES & ACCURACY
+# FIRST THREE — AUTOMATIC NEWS SYSTEM
 # ============================================
 
-ABC_URL = "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide"
+EASTERN = ZoneInfo("America/New_York")
+
 RSS_URL = "https://abcnews.go.com/abcnews/topstories"
+EPISODE_URL = (
+    "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide"
+)
 
 OUTPUT = Path("news.json")
 ESTIMATE_FILE = Path("estimate.json")
-EASTERN = ZoneInfo("America/New_York")
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; FirstThreeNewsBot/1.0)"
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 Chrome/120 Safari/537.36"
+    )
 }
+
+LABELS = [
+    "01 / LEAD STORY",
+    "02 / SECOND STORY",
+    "03 / THIRD STORY"
+]
 
 
 def now_eastern():
     return datetime.now(EASTERN)
 
 
-def get_page(url):
-    response = requests.get(url, headers=HEADERS, timeout=30)
-    response.raise_for_status()
-    return BeautifulSoup(response.text, "html.parser")
-
-
 def read_json(path):
-    if not path.exists():
-        return {}
     try:
         return json.loads(path.read_text(encoding="utf-8"))
-    except (json.JSONDecodeError, OSError):
+    except (OSError, json.JSONDecodeError):
         return {}
 
 
@@ -53,137 +58,181 @@ def save_json(path, data):
     )
 
 
-# ============================================
-# FILTER OUT PROMOTIONAL / NON-STORY CONTENT
-# ============================================
+def clean_text(value):
+    if not value:
+        return ""
 
-def valid_headline(headline, description=""):
-    combined = f"{headline} {description}".lower()
+    value = html.unescape(str(value))
+    return BeautifulSoup(value, "html.parser").get_text(
+        " ", strip=True
+    ).strip()
 
-    excluded_phrases = [
+
+def get_xml_value(item, name):
+    element = item.find(name)
+    if element is None:
+        return ""
+    return clean_text(element.text or "")
+
+
+def valid_article(headline, link):
+    title = headline.lower().strip()
+    url = link.lower().strip()
+
+    if not title or not link:
+        return False
+
+    if not url.startswith(("http://", "https://")):
+        return False
+
+    # Reject promotional, live-stream and video-only entries.
+    blocked_phrases = [
         "abc news live",
-        "abc news live stream",
         "24/7 coverage",
-        "breaking news and live events",
-        "watch live",
         "live coverage",
+        "watch live",
+        "watch:",
+        "video:",
+        "live updates",
         "live stream",
-        "streaming now",
-        "watch now",
-        "abc news app",
-        "download the abc news app",
-        "good morning america",
-        "the view",
-        "jimmy kimmel",
-        "full episode",
-        "episode preview",
-        "what to watch"
+        "livestream",
+        "what to know about popular",
+        "from the set"
     ]
 
-    if any(phrase in combined for phrase in excluded_phrases):
+    if any(phrase in title for phrase in blocked_phrases):
         return False
 
-    if re.match(r"^\s*(LIVE|WATCH|VIDEO)\s*:", headline, re.I):
+    if re.match(r"^(live|watch|video)\s*:", title):
         return False
 
-    if re.search(r"\b(livestream|live stream)\b", headline, re.I):
+    # ABC article links should lead to an actual ABC News story.
+    if "abcnews.go.com" not in url and "abcnews.com" not in url:
+        return False
+
+    # Do not use the RSS feed itself as an article.
+    if "topstories" in url:
         return False
 
     return True
 
 
+def get_item_image(item):
+    image_tags = [
+        ".//{http://search.yahoo.com/mrss/}content",
+        ".//{http://search.yahoo.com/mrss/}thumbnail",
+        ".//{http://search.yahoo.com/mrss/}group"
+    ]
+
+    for path in image_tags:
+        element = item.find(path)
+        if element is not None:
+            url = element.attrib.get("url", "")
+            if url.startswith("https://"):
+                return url
+
+    for element in item.iter():
+        if element.tag.lower().endswith("image"):
+            url = element.attrib.get("url", "")
+            if url.startswith("https://"):
+                return url
+
+    return ""
+
+
 # ============================================
-# 6:25 PM ESTIMATE — ABC TOP STORIES RSS
+# ABC TOP STORIES RSS
 # ============================================
 
-def get_estimated_stories(target_date):
+def get_estimated_stories():
     response = requests.get(
         RSS_URL,
         headers=HEADERS,
-        timeout=30
+        timeout=35
     )
     response.raise_for_status()
 
     root = ET.fromstring(response.content)
+
+    items = root.findall(".//item")
+
+    if not items:
+        raise RuntimeError(
+            "The ABC RSS feed returned no readable articles."
+        )
+
     stories = []
     seen = set()
 
-    for item in root.findall(".//item"):
-        headline = (item.findtext("title") or "").strip()
-        link = (item.findtext("link") or "").strip()
-        description = (item.findtext("description") or "").strip()
-        pub_date = item.findtext("pubDate")
+    for item in items:
+        headline = get_xml_value(item, "title")
+        link = get_xml_value(item, "link")
+        description = get_xml_value(item, "description")
+        image = get_item_image(item)
 
-        if not headline or not link:
+        if not valid_article(headline, link):
             continue
 
-        try:
-            published = parsedate_to_datetime(pub_date)
-            if published.tzinfo is None:
-                published = published.replace(tzinfo=timezone.utc)
-            published_date = published.astimezone(EASTERN).date()
-        except (TypeError, ValueError):
+        key = re.sub(
+            r"[^a-z0-9]",
+            "",
+            headline.lower()
+        )
+
+        if key in seen:
             continue
 
-        if published_date != target_date:
-            continue
-
-        clean_headline = BeautifulSoup(
-            headline, "html.parser"
-        ).get_text(" ", strip=True)
-
-        clean_description = BeautifulSoup(
-            description, "html.parser"
-        ).get_text(" ", strip=True)
-
-        if not valid_headline(clean_headline, clean_description):
-            print("Skipped promotional item:", clean_headline)
-            continue
-
-        normalized = clean_headline.lower()
-
-        if normalized in seen:
-            continue
-
-        seen.add(normalized)
+        seen.add(key)
 
         stories.append({
-            "headline": clean_headline,
-            "description": clean_description,
+            "category": LABELS[len(stories)],
+            "headline": headline,
+            "description": description or (
+                "Read the latest reporting from ABC News."
+            ),
             "source": link,
-            "image": ""
+            "image": image
         })
 
         if len(stories) == 3:
             break
 
-    if len(stories) < 3:
+    if len(stories) != 3:
         raise RuntimeError(
-            f"Only {len(stories)} eligible stories found. "
-            "ABC RSS did not provide three qualifying stories."
+            f"ABC RSS returned only {len(stories)} eligible articles."
         )
 
     return stories
 
 
 # ============================================
-# ACTUAL WORLD NEWS TONIGHT HEADLINES
+# WORLD NEWS TONIGHT EPISODE GUIDE
 # ============================================
 
 def get_actual_episode(target_date):
-    soup = get_page(ABC_URL)
-    text = soup.get_text(" ", strip=True)
+    response = requests.get(
+        EPISODE_URL,
+        headers=HEADERS,
+        timeout=35
+    )
+    response.raise_for_status()
 
+    soup = BeautifulSoup(response.text, "html.parser")
+    page_text = soup.get_text(" ", strip=True)
+
+    # ABC episode descriptions list the broadcast date and
+    # separate story summaries with semicolons.
     pattern = (
         r"\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),"
         r"\s+([A-Z][a-z]{2}\s+\d{1,2},\s+\d{4})\s+"
         r"(.*?)\s+TV-PG\b"
     )
 
-    for match in re.finditer(pattern, text):
+    for match in re.finditer(pattern, page_text):
         try:
             episode_date = datetime.strptime(
-                match.group(1), "%b %d, %Y"
+                match.group(1),
+                "%b %d, %Y"
             ).date()
         except ValueError:
             continue
@@ -192,40 +241,52 @@ def get_actual_episode(target_date):
             continue
 
         headlines = [
-            item.strip().rstrip(".")
-            for item in match.group(2).split(";")
-            if item.strip()
+            clean_text(part).rstrip(".")
+            for part in match.group(2).split(";")
+            if clean_text(part)
+        ]
+
+        headlines = [
+            headline for headline in headlines
+            if len(headline) > 12
         ]
 
         if len(headlines) < 3:
             continue
 
-        episode_url = ABC_URL
+        episode_link = EPISODE_URL
 
         for link in soup.select('a[href*="/episode/"]'):
             href = link.get("href", "")
             if href:
-                episode_url = urljoin(ABC_URL, href)
+                episode_link = urljoin(EPISODE_URL, href)
                 break
 
-        return headlines[:3], episode_url
+        return headlines[:3], episode_link
 
     return None, None
 
 
-def get_episode_image(episode_url):
+def get_episode_image(url):
     try:
-        soup = get_page(episode_url)
+        response = requests.get(
+            url,
+            headers=HEADERS,
+            timeout=25
+        )
+        response.raise_for_status()
+
+        soup = BeautifulSoup(response.text, "html.parser")
 
         for tag in [
             soup.find("meta", property="og:image"),
             soup.find("meta", attrs={"name": "twitter:image"})
         ]:
             if tag and tag.get("content"):
-                return urljoin(episode_url, tag["content"])
+                return urljoin(url, tag["content"])
 
     except Exception as error:
-        print("Image retrieval failed:", error)
+        print("Episode image unavailable:", error)
 
     return ""
 
@@ -234,23 +295,23 @@ def get_episode_image(episode_url):
 # ACCURACY COMPARISON
 # ============================================
 
-def normalize(text):
-    text = text.lower()
-    text = re.sub(r"[^a-z0-9 ]", " ", text)
-    return re.sub(r"\s+", " ", text).strip()
+def normalize(value):
+    value = value.lower()
+    value = re.sub(r"[^a-z0-9 ]", " ", value)
+    return re.sub(r"\s+", " ", value).strip()
 
 
 def compare_headlines(estimates, actuals):
-    results = []
+    comparisons = []
     used_actual = set()
     matched = 0
 
-    for estimate in estimates:
+    for estimate in estimates[:3]:
         estimated_title = estimate["headline"]
         best_score = 0
         best_index = None
 
-        for index, actual in enumerate(actuals):
+        for index, actual in enumerate(actuals[:3]):
             if index in used_actual:
                 continue
 
@@ -270,7 +331,7 @@ def compare_headlines(estimates, actuals):
             used_actual.add(best_index)
             matched += 1
 
-        results.append({
+        comparisons.append({
             "estimated": estimated_title,
             "actual_match": (
                 actuals[best_index]
@@ -281,151 +342,186 @@ def compare_headlines(estimates, actuals):
             "matched": is_match
         })
 
-    accuracy = round((matched / 3) * 100)
+    percentage = round((matched / 3) * 100)
 
     return {
+        "percentage": percentage,
         "matched": matched,
         "total": 3,
-        "percentage": accuracy,
-        "label": f"{accuracy}% ACCURACY",
-        "comparisons": results
+        "label": f"{percentage}% ACCURACY",
+        "comparisons": comparisons
     }
 
 
 # ============================================
-# BUILD WEBSITE STORIES
+# BUILD EDITION
 # ============================================
 
-def estimated_cards(stories):
-    labels = [
-        "01 / LEAD STORY",
-        "02 / SECOND STORY",
-        "03 / THIRD STORY"
-    ]
+def publish_estimate(estimate, now):
+    stories = estimate["stories"]
 
-    cards = []
+    data = {
+        "date": estimate["date"],
+        "display_date": datetime.strptime(
+            estimate["date"], "%Y-%m-%d"
+        ).strftime("%A, %B %d, %Y"),
+        "edition_type": "estimate",
+        "edition_label": "ABC NEWS TOP STORIES",
+        "updated_at": now.astimezone(timezone.utc).isoformat(),
+        "stories": stories,
+        "accuracy": {
+            "percentage": 100,
+            "matched": 3,
+            "total": 3,
+            "label": "100% — TEST MODE",
+            "testing": True,
+            "comparisons": []
+        }
+    }
 
-    for index, story in enumerate(stories[:3]):
-        cards.append({
-            "category": labels[index],
-            "headline": story["headline"],
-            "description": story.get("description", ""),
-            "image": story.get("image", ""),
-            "source": story.get("source", "")
-        })
-
-    return cards
+    save_json(OUTPUT, data)
+    print("Published three ABC News articles.")
 
 
-def actual_cards(headlines, source_url, image=""):
-    labels = [
-        "01 / LEAD STORY",
-        "02 / SECOND STORY",
-        "03 / THIRD STORY"
-    ]
+def publish_actual(estimate, actuals, episode_url, now):
+    accuracy = compare_headlines(
+        estimate["stories"],
+        actuals
+    )
 
-    cards = []
+    image = get_episode_image(episode_url)
 
-    for index, headline in enumerate(headlines[:3]):
-        cards.append({
-            "category": labels[index],
+    stories = []
+
+    for index, headline in enumerate(actuals[:3]):
+        stories.append({
+            "category": LABELS[index],
             "headline": headline,
-            "description": "A leading story from tonight's broadcast.",
-            "image": image if index == 0 else "",
-            "source": source_url
+            "description": (
+                "A leading story featured on World News Tonight."
+            ),
+            "source": episode_url,
+            "image": image if index == 0 else ""
         })
 
-    return cards
+    data = {
+        "date": estimate["date"],
+        "display_date": datetime.strptime(
+            estimate["date"], "%Y-%m-%d"
+        ).strftime("%A, %B %d, %Y"),
+        "edition_type": "broadcast",
+        "edition_label": "WORLD NEWS TONIGHT",
+        "updated_at": now.astimezone(timezone.utc).isoformat(),
+        "source_url": episode_url,
+        "stories": stories,
+        "estimate": estimate,
+        "accuracy": accuracy
+    }
+
+    save_json(OUTPUT, data)
+
+    print("Published actual World News Tonight edition.")
+    print("Calculated accuracy:", accuracy["percentage"], "%")
 
 
 # ============================================
-# MAIN UPDATE
+# MAIN SCHEDULE
 # ============================================
 
 def main():
     now = now_eastern()
-    today = now.date()
+
+    # After midnight, the broadcast date is yesterday.
+    target_date = now.date()
+
+    if now.hour < 2:
+        target_date = target_date - timedelta(days=1)
+
+    target_string = target_date.isoformat()
 
     existing = read_json(OUTPUT)
     estimate = read_json(ESTIMATE_FILE)
 
-    # Publish the estimate from 6:25 PM onward.
-    if now.hour == 18 and now.minute >= 25:
-        if estimate.get("date") != today.isoformat():
-            estimated_stories = get_estimated_stories(today)
+    print("Current Eastern time:", now.isoformat())
+    print("Target broadcast date:", target_string)
+
+    # Create an estimate from 6:25 PM onward.
+    # This also repairs a missed first run later in the evening.
+    if 18 <= now.hour < 22:
+
+        if estimate.get("date") != target_string:
+            print("Creating today's estimate from ABC RSS.")
+
+            stories = get_estimated_stories()
 
             estimate = {
-                "date": today.isoformat(),
+                "date": target_string,
                 "estimated_at": now.isoformat(),
-                "stories": estimated_stories
+                "stories": stories
             }
 
             save_json(ESTIMATE_FILE, estimate)
-            print("Saved today's estimate.")
 
-        data = {
-            "date": today.isoformat(),
-            "display_date": today.strftime("%A, %B %d, %Y"),
-            "edition_type": "estimate",
-            "edition_label": "6:25 PM ESTIMATE",
-            "updated_at": now.astimezone(timezone.utc).isoformat(),
-            "stories": estimated_cards(estimate["stories"]),
-            "accuracy": {
-                "matched": 3,
-                "total": 3,
-                "percentage": 100,
-                "label": "100% ACCURACY",
-                "comparisons": []
-            }
-        }
-
-        save_json(OUTPUT, data)
-        print("Published estimated edition.")
-        return
-
-    # Check for actual broadcast headlines after 10 PM.
-    if now.hour >= 22 or now.hour < 2:
-        target_date = today
-
-        if now.hour < 2:
-            target_date = today - timedelta(days=1)
-
-        if estimate.get("date") != target_date.isoformat():
-            print("No saved estimate for this broadcast date.")
+        if len(estimate.get("stories", [])) == 3:
+            publish_estimate(estimate, now)
             return
+
+    # At 10 PM and afterward, poll the episode guide.
+    if now.hour >= 22 or now.hour < 2:
+
+        if estimate.get("date") != target_string:
+            print("No saved estimate. Creating one from ABC RSS.")
+
+            stories = get_estimated_stories()
+
+            estimate = {
+                "date": target_string,
+                "estimated_at": now.isoformat(),
+                "stories": stories
+            }
+
+            save_json(ESTIMATE_FILE, estimate)
 
         actuals, episode_url = get_actual_episode(target_date)
 
-        if not actuals:
-            print("ABC has not published tonight's actual headlines yet.")
+        if actuals and len(actuals) >= 3:
+            publish_actual(
+                estimate,
+                actuals,
+                episode_url,
+                now
+            )
             return
 
-        accuracy = compare_headlines(
-            estimate["stories"],
-            actuals
-        )
+        print("Actual broadcast summary is not available yet.")
 
-        image = get_episode_image(episode_url)
+        if len(estimate.get("stories", [])) == 3:
+            # Keep the estimate visible while waiting.
+            if existing.get("date") != target_string:
+                publish_estimate(estimate, now)
+            elif existing.get("edition_type") != "broadcast":
+                publish_estimate(estimate, now)
 
-        data = {
-            "date": target_date.isoformat(),
-            "display_date": target_date.strftime("%A, %B %d, %Y"),
-            "edition_type": "broadcast",
-            "edition_label": "WORLD NEWS TONIGHT",
-            "updated_at": now.astimezone(timezone.utc).isoformat(),
-            "source_url": episode_url,
-            "stories": actual_cards(actuals, episode_url, image),
-            "estimate": estimate,
-            "accuracy": accuracy
-        }
-
-        save_json(OUTPUT, data)
-
-        print("Actual broadcast edition published.")
-        print("Estimated accuracy:", accuracy["percentage"], "%")
         return
 
-    print("Outside the scheduled publishing windows.")
+    # If manually run before the evening schedule and the site
+    # has no valid edition, publish a usable ABC RSS edition.
+    if not existing.get("stories"):
+        print("Bootstrapping the website with ABC articles.")
+
+        stories = get_estimated_stories()
+
+        estimate = {
+            "date": target_string,
+            "estimated_at": now.isoformat(),
+            "stories": stories
+        }
+
+        save_json(ESTIMATE_FILE, estimate)
+        publish_estimate(estimate, now)
+        return
+
+    print("Existing edition preserved.")
 
 
 if __name__ == "__main__":
