@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123d30">
+  <meta name="description" content="Follow developing stories across First Three daily editions.">
+
+  <title>Story Tracker — First Three</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #123d30;
+      --green-light: #285b45;
+      --red: #a52f3b;
+      --gold: #bd9b5d;
+      --cream: #f7f3e9;
+      --ink: #242820;
+      --muted: #77796f;
+      --glass: rgba(255,255,255,.48);
+      --border: rgba(18,61,48,.13);
+      --shadow: 0 12px 40px rgba(30,48,39,.08);
+    }
+
+    html[data-theme="dark"] {
+      --green: #d5ad75;
+      --green-light: #e2c28f;
+      --red: #e18b91;
+      --gold: #c7a66b;
+      --cream: #101114;
+      --ink: #f0eee9;
+      --muted: #a5a6ae;
+      --glass: rgba(29,31,37,.88);
+      --border: rgba(255,255,255,.1);
+      --shadow: 0 12px 40px rgba(0,0,0,.2);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      background:
+        radial-gradient(circle at 10% 15%, rgba(189,155,93,.18), transparent 27%),
+        radial-gradient(circle at 90% 30%, rgba(165,47,59,.09), transparent 28%),
+        linear-gradient(135deg, #f7f3e9, #eeece3);
+      transition: background .2s ease, color .2s ease;
+    }
+
+    html[data-theme="dark"] body {
+      background:
+        radial-gradient(circle at 10% 15%, rgba(199,166,107,.08), transparent 27%),
+        radial-gradient(circle at 90% 30%, rgba(165,47,59,.07), transparent 28%),
+        #101114;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 2;
+      color: white;
+      background: rgba(18,61,48,.94);
+      border-bottom: 1px solid rgba(255,255,255,.2);
+      box-shadow: 0 8px 30px rgba(18,61,48,.12);
+    }
+
+    html[data-theme="dark"] .site-header {
+      background: #191b20;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px 35px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.5);
+      border-radius: 50%;
+      color: #f2d9a3;
+      background: rgba(255,255,255,.1);
+      font-family: "Playfair Display", serif;
+      font-size: 25px;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .home-link,
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 9px 13px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 7px;
+      color: white;
+      background: rgba(255,255,255,.08);
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .home-link:hover,
+    .theme-toggle:hover {
+      background: rgba(255,255,255,.17);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 40px, 1000px);
+      margin: auto;
+    }
+
+    .intro {
+      padding: 75px 10px 42px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--red);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--green);
+      font-family: "Playfair Display", serif;
+      font-size: clamp(44px, 7vw, 76px);
+      font-weight: 600;
+      line-height: 1.08;
+    }
+
+    .intro-description {
+      max-width: 590px;
+      margin: 22px auto 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .tracker-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 15px 0 28px;
+    }
+
+    .summary-box {
+      padding: 19px 12px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: var(--glass);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .summary-number {
+      display: block;
+      color: var(--green);
+      font-family: "Playfair Display", serif;
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    .summary-label {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+    }
+
+    .tracker-section {
+      padding-bottom: 65px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin: 25px 0 17px;
+      padding: 14px 17px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--glass);
+      box-shadow: var(--shadow);
+    }
+
+    .section-heading strong {
+      color: var(--green);
+      font-size: 10px;
+      letter-spacing: 1.8px;
+    }
+
+    #last-updated {
+      color: var(--muted);
+      font-size: 10px;
+      text-align: right;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 20px;
+    }
+
+    .filter-button {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      color: var(--muted);
+      background: var(--glass);
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .filter-button.active {
+      border-color: var(--green);
+      color: white;
+      background: #123d30;
+    }
+
+    html[data-theme="dark"] .filter-button.active {
+      color: #101114;
+      background: #c7a66b;
+    }
+
+    .story-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .story-card {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: var(--glass);
+      box-shadow: var(--shadow);
+    }
+
+    .story-card-inner {
+      padding: 24px;
+    }
+
+    .story-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 13px;
+    }
+
+    .story-first-seen {
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 9px;
+      border-radius: 5px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .8px;
+      white-space: nowrap;
+    }
+
+    .status-developing {
+      color: #24583d;
+      background: rgba(64,150,93,.15);
+    }
+
+    .status-updated {
+      color: #8a5b13;
+      background: rgba(189,155,93,.2);
+    }
+
+    .status-no-recent-coverage {
+      color: #777;
+      background: rgba(125,125,125,.15);
+    }
+
+    html[data-theme="dark"] .status-developing {
+      color: #9de0ad;
+    }
+
+    html[data-theme="dark"] .status-updated {
+      color: #e7c47f;
+    }
+
+    .story-title {
+      margin: 0;
+      color: var(--green);
+      font-family: "Playfair Display", serif;
+      font-size: clamp(23px, 3vw, 31px);
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .story-description {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .story-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .story-meta strong {
+      color: var(--green);
+    }
+
+    .story-image {
+      display: block;
+      width: 100%;
+      max-height: 330px;
+      object-fit: cover;
+      background: rgba(125,125,125,.1);
+    }
+
+    .story-source {
+      display: inline-block;
+      margin-top: 17px;
+      color: var(--red);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-decoration: none;
+    }
+
+    .story-source:hover {
+      text-decoration: underline;
+    }
+
+    details.timeline {
+      margin-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    details.timeline summary {
+      padding: 17px 0 0;
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      cursor: pointer;
+      list-style-position: inside;
+    }
+
+    .timeline-list {
+      display: grid;
+      gap: 0;
+      margin: 17px 0 0 5px;
+      padding-left: 18px;
+      border-left: 2px solid rgba(189,155,93,.5);
+    }
+
+    .timeline-entry {
+      position: relative;
+      padding: 0 0 22px 13px;
+    }
+
+    .timeline-entry::before {
+      position: absolute;
+      top: 3px;
+      left: -24px;
+      width: 9px;
+      height: 9px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      background: var(--cream);
+      content: "";
+    }
+
+    .timeline-date {
+      color: var(--red);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .timeline-headline {
+      margin: 6px 0;
+      color: var(--ink);
+      font-family: "Playfair Display", serif;
+      font-size: 17px;
+      line-height: 1.4;
+    }
+
+    .timeline-description {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .timeline-source {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--red);
+      font-size: 9px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .empty-state,
+    .loading-state {
+      padding: 45px 20px;
+      border: 1px dashed var(--border);
+      border-radius: 15px;
+      color: var(--muted);
+      background: var(--glass);
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .empty-state strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--green);
+      font-family: "Playfair Display", serif;
+      font-size: 24px;
+    }
+
+    .tracker-note {
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    footer {
+      padding: 30px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .footer-brand {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    footer p {
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 600px) {
+      .header-inner {
+        padding: 15px 17px;
+      }
+
+      .brand-name {
+        font-size: 12px;
+        letter-spacing: 1.5px;
+      }
+
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+      }
+
+      .home-link,
+      .theme-toggle {
+        min-height: 34px;
+        padding: 8px 9px;
+        font-size: 8px;
+      }
+
+      main {
+        width: min(100% - 28px, 1000px);
+      }
+
+      .intro {
+        padding-top: 55px;
+      }
+
+      .tracker-summary {
+        gap: 7px;
+      }
+
+      .summary-box {
+        padding: 15px 5px;
+      }
+
+      .summary-number {
+        font-size: 25px;
+      }
+
+      .summary-label {
+        font-size: 8px;
+        letter-spacing: .5px;
+      }
+
+      .story-card-inner {
+        padding: 19px;
+      }
+
+      .story-topline {
+        align-items: flex-start;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      #last-updated {
+        text-align: left;
+      }
+    }
+  </style>
+
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("firstThreeTheme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (error) {}
+    })();
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">3</span>
+        <span class="brand-name">FIRST THREE</span>
+      </a>
+
+      <div class="header-actions">
+        <a class="home-link" href="./">DAILY EDITION</a>
+        <button class="theme-toggle" id="theme-toggle" type="button">
+          <span id="theme-icon">☾</span>
+          <span id="theme-label">DARK MODE</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">FIRST THREE / DEVELOPING COVERAGE</p>
+      <h1>Story Tracker.</h1>
+      <p class="intro-description">
+        Important stories don't end after one broadcast.
+        Follow their developments across First Three daily editions.
+      </p>
+    </section>
+
+    <section class="tracker-summary" aria-label="Tracker statistics">
+      <div class="summary-box">
+        <span class="summary-number" id="total-count">—</span>
+        <span class="summary-label">TOTAL STORIES</span>
+      </div>
+      <div class="summary-box">
+        <span class="summary-number" id="developing-count">—</span>
+        <span class="summary-label">DEVELOPING</span>
+      </div>
+      <div class="summary-box">
+        <span class="summary-number" id="updated-count">—</span>
+        <span class="summary-label">UPDATED</span>
+      </div>
+    </section>
+
+    <section class="tracker-section">
+      <div class="section-heading">
+        <strong>THE STORY ARCHIVE</strong>
+        <span id="last-updated">Loading tracker data...</span>
+      </div>
+
+      <div class="filters" aria-label="Filter stories">
+        <button class="filter-button active" data-filter="all">ALL STORIES</button>
+        <button class="filter-button" data-filter="Developing">DEVELOPING</button>
+        <button class="filter-button" data-filter="Updated">UPDATED</button>
+        <button class="filter-button" data-filter="No Recent Coverage">NO RECENT COVERAGE</button>
+      </div>
+
+      <div id="story-list" class="story-list">
+        <div class="loading-state">Loading the Story Tracker...</div>
+      </div>
+
+      <p class="tracker-note">
+        Stories are collected automatically from First Three daily editions.
+        "No Recent Coverage" means a story has not appeared in the latest seven days
+        of editions. It does not mean the story has been resolved.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand">✦ FIRST THREE ✦</div>
+    <p>STORY TRACKER · THE DAILY EDITION</p>
+    <p>An independent news briefing.</p>
+  </footer>
+
+  <script>
+    const themeButton = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeLabel = document.getElementById("theme-label");
+
+    function updateThemeButton() {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      themeIcon.textContent = dark ? "☀" : "☾";
+      themeLabel.textContent = dark ? "LIGHT MODE" : "DARK MODE";
+    }
+
+    themeButton.addEventListener("click", function () {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+
+      if (dark) {
+        document.documentElement.removeAttribute("data-theme");
+        try {
+          localStorage.setItem("firstThreeTheme", "light");
+        } catch (error) {}
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        try {
+          localStorage.setItem("firstThreeTheme", "dark");
+        } catch (error) {}
+      }
+
+      updateThemeButton();
+    });
+
+    updateThemeButton();
+
+    let allStories = [];
+    let currentFilter = "all";
+
+    function safeUrl(value) {
+      try {
+        const url = new URL(value, location.href);
+        return ["http:", "https:"].includes(url.protocol);
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function formatDate(value) {
+      if (!value) return "Date unavailable";
+
+      const parts = value.split("-");
+      if (parts.length !== 3) return value;
+
+      const date = new Date(
+        Number(parts[0]),
+        Number(parts[1]) - 1,
+        Number(parts[2])
+      );
+
+      return date.toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+      });
+    }
+
+    function statusClass(status) {
+      if (status === "Developing") return "status-developing";
+      if (status === "Updated") return "status-updated";
+      return "status-no-recent-coverage";
+    }
+
+    function makeElement(tag, className, text) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      if (text !== undefined) element.textContent = text;
+      return element;
+    }
+
+    function renderTimeline(story) {
+      const details = makeElement("details", "timeline");
+      const summary = makeElement(
+        "summary",
+        "",
+        "VIEW STORY TIMELINE (" + (story.timeline || []).length + ")"
+      );
+      details.appendChild(summary);
+
+      const list = makeElement("div", "timeline-list");
+      const timeline = Array.isArray(story.timeline)
+        ? [...story.timeline].sort((a, b) => a.date.localeCompare(b.date))
+        : [];
+
+      timeline.forEach(entry => {
+        const item = makeElement("div", "timeline-entry");
+        item.appendChild(
+          makeElement("div", "timeline-date", formatDate(entry.date))
+        );
+        item.appendChild(
+          makeElement("h3", "timeline-headline", entry.headline || "Story update")
+        );
+
+        if (entry.description) {
+          item.appendChild(
+            makeElement("p", "timeline-description", entry.description)
+          );
+        }
+
+        if (entry.source && safeUrl(entry.source)) {
+          const link = makeElement("a", "timeline-source", "READ SOURCE ↗");
+          link.href = entry.source;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          item.appendChild(link);
+        }
+
+        list.appendChild(item);
+      });
+
+      details.appendChild(list);
+      return details;
+    }
+
+    function renderStories() {
+      const container = document.getElementById("story-list");
+      container.replaceChildren();
+
+      const filtered = allStories
+        .filter(story => currentFilter === "all" || story.status === currentFilter)
+        .sort((a, b) => (b.last_seen_date || "").localeCompare(a.last_seen_date || ""));
+
+      if (!filtered.length) {
+        const empty = makeElement("div", "empty-state");
+        empty.appendChild(makeElement("strong", "", "No stories here yet."));
+        empty.appendChild(
+          document.createTextNode(
+            "Stories will appear automatically as new daily editions are published."
+          )
+        );
+        container.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(story => {
+        const card = makeElement("article", "story-card");
+
+        if (story.image && safeUrl(story.image)) {
+          const image = makeElement("img", "story-image");
+          image.src = story.image;
+          image.alt = story.headline || "Story photograph";
+          image.loading = "lazy";
+          image.onerror = () => image.remove();
+          card.appendChild(image);
+        }
+
+        const inner = makeElement("div", "story-card-inner");
+        const topline = makeElement("div", "story-topline");
+
+        topline.appendChild(
+          makeElement(
+            "span",
+            "story-first-seen",
+            "FIRST SEEN " + formatDate(story.first_seen)
+          )
+        );
+
+        topline.appendChild(
+          makeElement(
+            "span",
+            "status " + statusClass(story.status),
+            story.status || "Developing"
+          )
+        );
+
+        inner.appendChild(topline);
+        inner.appendChild(
+          makeElement("h2", "story-title", story.headline || "Untitled story")
+        );
+
+        if (story.description) {
+          inner.appendChild(
+            makeElement("p", "story-description", story.description)
+          );
+        }
+
+        const meta = makeElement("div", "story-meta");
+        meta.appendChild(
+          makeElement("span", "", "LAST COVERED: " + formatDate(story.last_seen_date))
+        );
+        meta.appendChild(
+          makeElement("span", "", (story.timeline || []).length + " EDITION(S)")
+        );
+        inner.appendChild(meta);
+
+        if (story.source && safeUrl(story.source)) {
+          const source = makeElement("a", "story-source", "READ LATEST COVERAGE ↗");
+          source.href = story.source;
+          source.target = "_blank";
+          source.rel = "noopener noreferrer";
+          inner.appendChild(source);
+        }
+
+        inner.appendChild(renderTimeline(story));
+        card.appendChild(inner);
+        container.appendChild(card);
+      });
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+
+      document.querySelectorAll(".filter-button").forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.dataset.filter === filter
+        );
+      });
+
+      renderStories();
+    }
+
+    document.querySelectorAll(".filter-button").forEach(button => {
+      button.addEventListener("click", () => {
+        setFilter(button.dataset.filter);
+      });
+    });
+
+    async function loadTracker() {
+      const container = document.getElementById("story-list");
+
+      try {
+        const response = await fetch(
+          "story-tracker.json?v=" + Date.now(),
+          { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+          throw new Error("Tracker data could not be loaded.");
+        }
+
+        const data = await response.json();
+        allStories = Array.isArray(data.stories) ? data.stories : [];
+
+        document.getElementById("total-count").textContent = allStories.length;
+        document.getElementById("developing-count").textContent =
+          allStories.filter(story => story.status === "Developing").length;
+        document.getElementById("updated-count").textContent =
+          allStories.filter(story => story.status === "Updated").length;
+
+        document.getElementById("last-updated").textContent =
+          data.updated_at
+            ? "LAST UPDATED " + new Date(data.updated_at).toLocaleString()
+            : "AWAITING FIRST UPDATE";
+
+        renderStories();
+      } catch (error) {
+        container.replaceChildren();
+
+        const message = makeElement(
+          "div",
+          "empty-state",
+          "The Story Tracker data is not available yet. Please try again after the next successful website update."
+        );
+
+        container.appendChild(message);
+        console.error("Story Tracker error:", error);
+      }
+    }
+
+    loadTracker();
+  </script>
+</body>
+</html>
