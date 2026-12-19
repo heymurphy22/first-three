@@ -1,102 +1,54 @@
-/* ==================================================
-   FIRST THREE — UNIVERSAL DARK MODE
-   Works with dynamically moved navigation buttons.
-================================================== */
+/* =====================================================
+   FIRST THREE — PERMANENT DARK THEME
+   Dark mode is now the only available appearance.
+   No toggle. No light mode. No saved preference.
+   ===================================================== */
 
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "firstThreeTheme";
   const root = document.documentElement;
 
-  function readTheme() {
-    try {
-      return localStorage.getItem(STORAGE_KEY) === "dark"
-        ? "dark"
-        : "light";
-    } catch (error) {
-      return "light";
-    }
-  }
-
-  function applyTheme(theme) {
-    const dark = theme === "dark";
-
-    root.setAttribute("data-theme", dark ? "dark" : "light");
-
-    if (!dark) {
-      root.removeAttribute("data-theme");
+  function enforceDarkMode() {
+    if (root.getAttribute("data-theme") !== "dark") {
+      root.setAttribute("data-theme", "dark");
     }
 
-    try {
-      localStorage.setItem(STORAGE_KEY, dark ? "dark" : "light");
-    } catch (error) {
-      console.warn("Theme preference could not be saved.");
-    }
+    root.style.colorScheme = "dark";
 
-    updateThemeButton();
-
-    const meta = document.querySelector('meta[name="theme-color"]');
+    const meta = document.querySelector(
+      'meta[name="theme-color"]'
+    );
 
     if (meta) {
-      meta.content = dark ? "#101114" : "#123d30";
+      meta.setAttribute("content", "#101114");
     }
 
-    window.dispatchEvent(
-      new CustomEvent("firstthree:themechange", {
-        detail: { theme: dark ? "dark" : "light" }
-      })
+    // Remove any old theme toggle left in the page.
+    document.querySelectorAll("#theme-toggle, .theme-toggle").forEach(
+      button => button.remove()
     );
   }
 
-  function updateThemeButton() {
-    const button = document.getElementById("theme-toggle");
-    if (!button) return;
+  // Apply immediately.
+  enforceDarkMode();
 
-    const dark = root.getAttribute("data-theme") === "dark";
+  // Keep dark mode enforced if another script changes it.
+  const themeObserver = new MutationObserver(enforceDarkMode);
 
-    button.textContent = dark ? "☀ LIGHT MODE" : "☾ DARK MODE";
-
-    button.setAttribute("type", "button");
-    button.setAttribute("aria-pressed", String(dark));
-    button.setAttribute(
-      "aria-label",
-      dark ? "Switch to light mode" : "Switch to dark mode"
-    );
-  }
-
-  // Apply the saved theme immediately.
-  applyTheme(readTheme());
-
-  // Delegated event handling: works even if navigation moves
-  // the theme button after this script has loaded.
-  document.addEventListener("click", function (event) {
-    const button = event.target.closest("#theme-toggle");
-
-    if (!button) return;
-
-    event.preventDefault();
-    event.stopPropagation();
-
-    const dark = root.getAttribute("data-theme") === "dark";
-
-    applyTheme(dark ? "light" : "dark");
-  }, true);
-
-  // Keep other open tabs synchronized.
-  window.addEventListener("storage", function (event) {
-    if (event.key === STORAGE_KEY) {
-      applyTheme(event.newValue === "dark" ? "dark" : "light");
-    }
+  themeObserver.observe(root, {
+    attributes: true,
+    attributeFilter: ["data-theme"]
   });
 
-  // Keep the button label correct if navigation rebuilds it.
-  const observer = new MutationObserver(updateThemeButton);
+  // Remove theme buttons if navigation or another script
+  // attempts to insert them later.
+  const pageObserver = new MutationObserver(enforceDarkMode);
 
-  observer.observe(document.body, {
+  pageObserver.observe(document.documentElement, {
     childList: true,
     subtree: true
   });
 
-  console.log("FIRST THREE: Dark mode initialized.");
+  console.log("FIRST THREE: Permanent dark theme enabled.");
 })();
