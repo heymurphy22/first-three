@@ -1,15 +1,15 @@
-/* ============================================
-   FIRST THREE — UNIVERSAL THEME CONTROLLER
-   Reliable delegated theme toggle for all pages.
-============================================ */
+/* ==================================================
+   FIRST THREE — UNIVERSAL DARK MODE
+   Works with dynamically moved navigation buttons.
+================================================== */
 
 (function () {
   "use strict";
 
-  const root = document.documentElement;
   const STORAGE_KEY = "firstThreeTheme";
+  const root = document.documentElement;
 
-  function getTheme() {
+  function readTheme() {
     try {
       return localStorage.getItem(STORAGE_KEY) === "dark"
         ? "dark"
@@ -19,84 +19,84 @@
     }
   }
 
-  function updateButton() {
+  function applyTheme(theme) {
+    const dark = theme === "dark";
+
+    root.setAttribute("data-theme", dark ? "dark" : "light");
+
+    if (!dark) {
+      root.removeAttribute("data-theme");
+    }
+
+    try {
+      localStorage.setItem(STORAGE_KEY, dark ? "dark" : "light");
+    } catch (error) {
+      console.warn("Theme preference could not be saved.");
+    }
+
+    updateThemeButton();
+
+    const meta = document.querySelector('meta[name="theme-color"]');
+
+    if (meta) {
+      meta.content = dark ? "#101114" : "#123d30";
+    }
+
+    window.dispatchEvent(
+      new CustomEvent("firstthree:themechange", {
+        detail: { theme: dark ? "dark" : "light" }
+      })
+    );
+  }
+
+  function updateThemeButton() {
     const button = document.getElementById("theme-toggle");
     if (!button) return;
 
     const dark = root.getAttribute("data-theme") === "dark";
 
-    button.replaceChildren();
+    button.textContent = dark ? "☀ LIGHT MODE" : "☾ DARK MODE";
 
-    const icon = document.createElement("span");
-    icon.className = "theme-icon";
-    icon.setAttribute("aria-hidden", "true");
-    icon.textContent = dark ? "☀" : "☾";
-
-    const label = document.createElement("span");
-    label.className = "theme-text";
-    label.textContent = dark ? "LIGHT MODE" : "DARK MODE";
-
-    button.append(icon, label);
-
+    button.setAttribute("type", "button");
+    button.setAttribute("aria-pressed", String(dark));
     button.setAttribute(
       "aria-label",
       dark ? "Switch to light mode" : "Switch to dark mode"
     );
-
-    button.setAttribute("aria-pressed", String(dark));
-
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) {
-      meta.setAttribute(
-        "content",
-        dark ? "#101114" : "#123d30"
-      );
-    }
   }
 
-  function setTheme(theme) {
-    const selected = theme === "dark" ? "dark" : "light";
+  // Apply the saved theme immediately.
+  applyTheme(readTheme());
 
-    if (selected === "dark") {
-      root.setAttribute("data-theme", "dark");
-    } else {
-      root.removeAttribute("data-theme");
-    }
-
-    try {
-      localStorage.setItem(STORAGE_KEY, selected);
-    } catch (error) {
-      console.warn("FIRST THREE: Could not save theme preference.");
-    }
-
-    updateButton();
-  }
-
-  // Apply the saved preference immediately.
-  setTheme(getTheme());
-
-  // Use delegated handling so moving the button into the
-  // responsive navigation menu cannot break the click event.
+  // Delegated event handling: works even if navigation moves
+  // the theme button after this script has loaded.
   document.addEventListener("click", function (event) {
     const button = event.target.closest("#theme-toggle");
 
     if (!button) return;
 
     event.preventDefault();
-    event.stopImmediatePropagation();
+    event.stopPropagation();
 
-    const currentlyDark =
-      root.getAttribute("data-theme") === "dark";
+    const dark = root.getAttribute("data-theme") === "dark";
 
-    setTheme(currentlyDark ? "light" : "dark");
+    applyTheme(dark ? "light" : "dark");
   }, true);
 
-  // Synchronize theme changes across open First Three tabs.
+  // Keep other open tabs synchronized.
   window.addEventListener("storage", function (event) {
     if (event.key === STORAGE_KEY) {
-      setTheme(event.newValue === "dark" ? "dark" : "light");
+      applyTheme(event.newValue === "dark" ? "dark" : "light");
     }
   });
 
-  console.log("FIRST THREE: Universal theme controller initialized.");
+  // Keep the button label correct if navigation rebuilds it.
+  const observer = new MutationObserver(updateThemeButton);
+
+  observer.observe(document.body, {
+    childList: true,
+    subtree: true
+  });
+
+  console.log("FIRST THREE: Dark mode initialized.");
 })();
