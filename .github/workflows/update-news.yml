@@ -25,7 +25,7 @@ jobs:
   update-and-deploy:
     if: >-
       github.event_name != 'push' ||
-      !contains(github.event.head_commit.message, 'Save First Three estimate')
+      !contains(github.event.head_commit.message, 'Save First Three')
 
     runs-on: ubuntu-latest
 
@@ -56,7 +56,7 @@ jobs:
       - name: Update Source Comparison
         run: python .github/scripts/update_source_comparison.py
 
-      - name: Save edition, tracker, and comparison
+      - name: Save edition, tracker, and comparison data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -64,13 +64,11 @@ jobs:
           git add estimate.json story-tracker.json source-comparison.json
 
           if ! git diff --cached --quiet; then
-            git commit -m "Save First Three estimate"
-
+            git commit -m "Save First Three data"
             git pull --rebase origin main
-
             git push origin HEAD:main
           else
-            echo "No new edition, tracker, or comparison changes."
+            echo "No new data to save."
           fi
 
       - name: Configure GitHub Pages
