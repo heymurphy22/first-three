@@ -13,48 +13,54 @@
 
 <style>
 :root {
-  --gold: #bd9b5d;
-  --bg: #f7f3e9;
-  --card: rgba(255,255,255,.62);
-  --ink: #242820;
-  --muted: #77796f;
-  --border: rgba(18,61,48,.14);
-  --accent: #123d30;
-}
-html[data-theme="dark"] {
+  color-scheme: dark;
   --gold: #c7a66b;
+  --gold-light: #e2c58e;
   --bg: #101114;
   --card: #1d1f25;
   --ink: #f0eee9;
   --muted: #a5a6ae;
-  --border: rgba(255,255,255,.1);
+  --border: rgba(255,255,255,.10);
   --accent: #d5ad75;
 }
-* { box-sizing: border-box; }
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--bg);
+  color-scheme: dark;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
-  background:
-    radial-gradient(circle at 10% 10%, rgba(189,155,93,.12), transparent 30%),
-    var(--bg);
   color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 10%, rgba(199,166,107,.10), transparent 30%),
+    var(--bg);
   font-family: "DM Sans", sans-serif;
 }
+
 header {
-  background: #123d30;
+  background: #191b20;
+  border-bottom: 1px solid var(--border);
   color: white;
-  border-bottom: 1px solid rgba(255,255,255,.15);
 }
-html[data-theme="dark"] header { background: #191b20; }
+
 .header-inner {
-  max-width: 1200px;
+  max-width: 1300px;
+  min-height: 76px;
   margin: auto;
-  padding: 18px 25px;
+  padding: 16px 25px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 15px;
 }
+
 .brand {
   display: flex;
   align-items: center;
@@ -65,6 +71,7 @@ html[data-theme="dark"] header { background: #191b20; }
   font-weight: 800;
   letter-spacing: 2px;
 }
+
 .brand-mark {
   width: 38px;
   height: 38px;
@@ -72,49 +79,46 @@ html[data-theme="dark"] header { background: #191b20; }
   place-items: center;
   border: 1px solid var(--gold);
   border-radius: 50%;
-  color: #f2d9a3;
+  color: var(--gold-light);
   font: 23px "Playfair Display", serif;
 }
-#theme-toggle {
-  min-height: 38px;
-  padding: 0 12px;
-  border: 1px solid var(--gold);
-  border-radius: 6px;
-  color: #f0d49a;
-  background: rgba(189,155,93,.1);
-  font: 800 9px "DM Sans", sans-serif;
-  cursor: pointer;
-}
+
 main {
-  width: min(100% - 36px, 1050px);
+  width: min(100% - 40px, 1300px);
   margin: auto;
 }
+
 .intro {
   padding: 65px 10px 35px;
   text-align: center;
 }
+
 .eyebrow {
   color: var(--gold);
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 3px;
 }
+
 h1 {
   margin: 12px 0;
-  color: var(--accent);
+  color: var(--ink);
   font: 600 clamp(42px, 7vw, 68px) "Playfair Display", serif;
 }
+
 .intro p {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.7;
 }
+
 .updated {
   margin-top: 14px;
   color: var(--muted);
   font-size: 10px;
   letter-spacing: .5px;
 }
+
 .section-label {
   display: flex;
   align-items: center;
@@ -122,35 +126,45 @@ h1 {
   gap: 12px;
   margin: 30px 0 14px;
 }
+
 .section-label strong {
-  color: var(--accent);
+  color: var(--gold);
   font-size: 10px;
   letter-spacing: 1.7px;
 }
+
 .section-label span {
   color: var(--muted);
   font-size: 10px;
 }
+
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
 }
-.stat-card, .panel {
+
+.stat-card,
+.panel {
+  min-width: 0;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--card);
-  box-shadow: 0 8px 28px rgba(0,0,0,.035);
+  box-shadow: 0 8px 28px rgba(0,0,0,.12);
 }
+
 .stat-card {
-  min-height: 125px;
-  padding: 20px;
+  min-height: 130px;
+  padding: 21px;
 }
+
 .stat-number {
   display: block;
-  color: var(--accent);
+  overflow-wrap: anywhere;
+  color: var(--gold-light);
   font: 700 35px "Playfair Display", serif;
 }
+
 .stat-label {
   display: block;
   margin-top: 7px;
@@ -159,33 +173,41 @@ h1 {
   font-weight: 800;
   letter-spacing: 1.2px;
 }
+
 .stat-note {
   display: block;
   margin-top: 7px;
   color: var(--muted);
   font-size: 10px;
 }
+
 .two-column {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 14px;
 }
+
 .panel {
-  padding: 22px;
-  min-width: 0;
+  padding: 24px;
 }
+
 .panel h2 {
   margin: 0 0 5px;
-  color: var(--accent);
-  font: 600 22px "Playfair Display", serif;
+  color: var(--ink);
+  font: 600 24px "Playfair Display", serif;
 }
+
 .panel-subtitle {
   margin: 0 0 22px;
   color: var(--muted);
   font-size: 11px;
-  line-height: 1.6;
+  line-height: 1.7;
 }
-.topic-row { margin: 17px 0; }
+
+.topic-row {
+  margin: 17px 0;
+}
+
 .topic-top {
   display: flex;
   justify-content: space-between;
@@ -193,19 +215,28 @@ h1 {
   margin-bottom: 7px;
   font-size: 11px;
 }
-.topic-top strong { font-weight: 700; }
-.topic-top span { color: var(--muted); }
+
+.topic-top strong {
+  font-weight: 700;
+}
+
+.topic-top span {
+  color: var(--muted);
+}
+
 .bar-track {
   height: 7px;
   overflow: hidden;
   border-radius: 10px;
   background: rgba(128,128,128,.15);
 }
+
 .bar-fill {
   height: 100%;
   border-radius: 10px;
   background: var(--gold);
 }
+
 .empty {
   padding: 20px 14px;
   border: 1px dashed var(--border);
@@ -214,16 +245,19 @@ h1 {
   font-size: 11px;
   line-height: 1.7;
 }
+
 .accuracy-number {
   margin: 15px 0 4px;
-  color: var(--accent);
+  color: var(--gold-light);
   font: 700 48px "Playfair Display", serif;
 }
+
 .accuracy-caption {
   color: var(--muted);
   font-size: 10px;
   line-height: 1.7;
 }
+
 .accuracy-track {
   height: 9px;
   margin: 18px 0;
@@ -231,26 +265,32 @@ h1 {
   border-radius: 20px;
   background: rgba(128,128,128,.15);
 }
+
 .accuracy-fill {
   height: 100%;
   width: 0;
   background: var(--gold);
   border-radius: 20px;
+  transition: width .5s ease;
 }
+
 .consistency-number {
   margin: 12px 0;
-  color: var(--accent);
+  color: var(--gold-light);
   font: 700 38px "Playfair Display", serif;
 }
+
 .consistency-detail {
   color: var(--muted);
   font-size: 11px;
   line-height: 1.8;
 }
+
 .activity-list {
   display: grid;
   gap: 10px;
 }
+
 .activity-row {
   display: flex;
   justify-content: space-between;
@@ -259,20 +299,26 @@ h1 {
   border-bottom: 1px solid var(--border);
   font-size: 11px;
 }
-.activity-row:last-child { border-bottom: 0; }
+
+.activity-row:last-child {
+  border-bottom: 0;
+}
+
 .activity-row span:last-child {
   color: var(--muted);
   text-align: right;
 }
+
 .notice {
   margin: 18px 0 0;
   padding: 12px 14px;
   border-left: 3px solid var(--gold);
-  background: rgba(189,155,93,.08);
+  background: rgba(199,166,107,.08);
   color: var(--muted);
   font-size: 10px;
   line-height: 1.7;
 }
+
 footer {
   margin-top: 60px;
   padding: 28px 15px;
@@ -282,22 +328,77 @@ footer {
   font-size: 9px;
   letter-spacing: 1.5px;
 }
-.loading { color: var(--muted); font-size: 11px; }
-@media(max-width: 760px) {
-  .stats-grid { grid-template-columns: repeat(2, 1fr); }
-  .two-column { grid-template-columns: 1fr; }
-  .intro { padding-top: 45px; }
-  .panel { padding: 18px; }
+
+footer p {
+  margin-top: 8px;
 }
-@media(max-width: 380px) {
-  main { width: min(100% - 24px, 1050px); }
-  .stat-card { padding: 15px; }
-  .stat-number { font-size: 29px; }
+
+.loading {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+@media(max-width: 850px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .two-column {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width: 520px) {
+  main {
+    width: min(100% - 24px, 1300px);
+  }
+
+  .header-inner {
+    padding: 14px 12px;
+    min-height: 66px;
+  }
+
+  .brand {
+    font-size: 11px;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .intro {
+    padding-top: 45px;
+  }
+
+  .stat-card {
+    min-height: 115px;
+    padding: 15px;
+  }
+
+  .stat-number {
+    font-size: 29px;
+  }
+
+  .stat-label {
+    font-size: 8px;
+    letter-spacing: .8px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .section-label span {
+    font-size: 9px;
+    text-align: right;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <header>
   <div class="header-inner">
     <a class="brand" href="index.html">
@@ -308,6 +409,7 @@ footer {
 </header>
 
 <main>
+
   <section class="intro">
     <div class="eyebrow">THE NUMBERS</div>
     <h1>Analytics</h1>
@@ -321,26 +423,31 @@ footer {
   </div>
 
   <section class="stats-grid">
+
     <div class="stat-card">
       <span class="stat-number" id="editions">—</span>
       <span class="stat-label">EDITIONS PUBLISHED</span>
       <span class="stat-note">Saved daily editions</span>
     </div>
+
     <div class="stat-card">
       <span class="stat-number" id="stories">—</span>
       <span class="stat-label">STORIES COVERED</span>
       <span class="stat-note">Across all archived editions</span>
     </div>
+
     <div class="stat-card">
       <span class="stat-number" id="days">—</span>
       <span class="stat-label">DAYS ACTIVE</span>
       <span class="stat-note">Distinct publication dates</span>
     </div>
+
     <div class="stat-card">
-      <span class="stat-number" id="average">—</span>
-      <span class="stat-label">STORIES PER EDITION</span>
-      <span class="stat-note">Historical average</span>
+      <span class="stat-number" id="latest-edition">—</span>
+      <span class="stat-label">LATEST EDITION</span>
+      <span class="stat-note" id="latest-edition-note">Most recent archived publication</span>
     </div>
+
   </section>
 
   <div class="section-label">
@@ -349,20 +456,35 @@ footer {
   </div>
 
   <section class="two-column">
+
     <div class="panel">
       <h2>Most-covered topics</h2>
-      <p class="panel-subtitle">Stories are grouped by topic using headline keywords. These labels are automated estimates.</p>
+      <p class="panel-subtitle">
+        Stories are grouped by topic using headline keywords.
+        These labels are automated estimates.
+      </p>
       <div id="topics" class="loading">Analyzing archived stories...</div>
-      <div class="notice">Topic categories are inferred from headlines and descriptions. They are useful for broad trends, not a substitute for editorial review.</div>
+      <div class="notice">
+        Topic categories are inferred from headlines and descriptions.
+        They are useful for broad trends, not a substitute for editorial review.
+      </div>
     </div>
 
     <div class="panel">
       <h2>Publication consistency</h2>
-      <p class="panel-subtitle">How regularly First Three has preserved an edition.</p>
+      <p class="panel-subtitle">
+        How regularly First Three has preserved an edition.
+      </p>
       <div class="consistency-number" id="consistency">—</div>
-      <div class="consistency-detail" id="consistency-detail">Calculating publication history...</div>
-      <div class="notice">Consistency is measured across the dates currently available in the archive. Missing dates before the first saved edition are not counted.</div>
+      <div class="consistency-detail" id="consistency-detail">
+        Calculating publication history...
+      </div>
+      <div class="notice">
+        Consistency is measured across the dates currently available in the archive.
+        Missing dates before the first saved edition are not counted.
+      </div>
     </div>
+
   </section>
 
   <div class="section-label">
@@ -372,12 +494,19 @@ footer {
 
   <section class="panel">
     <h2>Estimate vs. broadcast</h2>
-    <p class="panel-subtitle">How often our estimated headlines match the eventual World News Tonight broadcast.</p>
+    <p class="panel-subtitle">
+      How often our estimated headlines match the eventual World News Tonight broadcast.
+    </p>
+
     <div class="accuracy-number" id="accuracy">—</div>
-    <div class="accuracy-caption" id="accuracy-caption">Waiting for verified comparison data.</div>
+    <div class="accuracy-caption" id="accuracy-caption">
+      Waiting for verified comparison data.
+    </div>
+
     <div class="accuracy-track">
       <div class="accuracy-fill" id="accuracy-fill"></div>
     </div>
+
     <div class="activity-list">
       <div class="activity-row">
         <span>Verified comparisons</span>
@@ -392,7 +521,10 @@ footer {
         <span id="accuracy-excluded">—</span>
       </div>
     </div>
-    <div class="notice">Test-mode percentages are excluded. Accuracy appears only when the archive contains a real broadcast comparison.</div>
+
+    <div class="notice">
+      Test-mode percentages are excluded. Accuracy appears only when the archive contains a real broadcast comparison.
+    </div>
   </section>
 
   <div class="section-label">
@@ -402,11 +534,14 @@ footer {
 
   <section class="panel">
     <h2>Recent activity</h2>
-    <p class="panel-subtitle">A quick look at the most recently preserved editions.</p>
+    <p class="panel-subtitle">
+      A quick look at the most recently preserved editions.
+    </p>
     <div id="recent" class="activity-list">
       <div class="loading">Loading editions...</div>
     </div>
   </section>
+
 </main>
 
 <footer>
@@ -420,8 +555,34 @@ footer {
 
   const $ = id => document.getElementById(id);
 
+  // Permanent dark theme.
+  document.documentElement.setAttribute("data-theme", "dark");
+  document.documentElement.style.colorScheme = "dark";
+
+  function parseDate(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value || "")) {
+      return null;
+    }
+
+    const parts = value.split("-").map(Number);
+    const date = new Date(parts[0], parts[1] - 1, parts[2]);
+
+    if (
+      date.getFullYear() !== parts[0] ||
+      date.getMonth() !== parts[1] - 1 ||
+      date.getDate() !== parts[2]
+    ) {
+      return null;
+    }
+
+    return date;
+  }
+
   function formatDate(value) {
-    const date = new Date(value + "T12:00:00");
+    const date = parseDate(value);
+
+    if (!date) return "—";
+
     return date.toLocaleDateString("en-US", {
       month: "short",
       day: "numeric",
@@ -431,7 +592,8 @@ footer {
 
   function classifyStory(story) {
     const text = (
-      (story.headline || "") + " " + (story.description || "")
+      (story.headline || "") + " " +
+      (story.description || "")
     ).toLowerCase();
 
     const topics = [
@@ -469,10 +631,14 @@ footer {
 
     for (const topic of topics) {
       let score = 0;
+
       for (const word of topic.words) {
         if (text.includes(word)) score++;
       }
-      if (score > best.score) best = { name: topic.name, score };
+
+      if (score > best.score) {
+        best = { name: topic.name, score };
+      }
     }
 
     return best.name;
@@ -501,7 +667,7 @@ footer {
       }
 
       const valid = accuracy.comparisons.filter(
-        item => typeof item.matched === "boolean"
+        item => item && typeof item.matched === "boolean"
       );
 
       if (!valid.length) continue;
@@ -534,7 +700,10 @@ footer {
     container.replaceChildren();
 
     if (!sorted.length) {
-      container.innerHTML = '<div class="empty">No archived stories are available yet.</div>';
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "No archived stories are available yet.";
+      container.appendChild(empty);
       return;
     }
 
@@ -551,7 +720,8 @@ footer {
       label.textContent = name;
 
       const number = document.createElement("span");
-      number.textContent = count + (count === 1 ? " story" : " stories");
+      number.textContent =
+        count + (count === 1 ? " story" : " stories");
 
       top.append(label, number);
 
@@ -573,7 +743,10 @@ footer {
     container.replaceChildren();
 
     if (!editions.length) {
-      container.innerHTML = '<div class="empty">No editions have been saved yet.</div>';
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "No editions have been saved yet.";
+      container.appendChild(empty);
       return;
     }
 
@@ -587,7 +760,7 @@ footer {
       const right = document.createElement("span");
       right.textContent =
         (edition.edition_type === "broadcast" ? "Broadcast" : "Estimate") +
-        " · " + ((edition.stories || []).length) + " stories";
+        " · " + (edition.stories || []).length + " stories";
 
       row.append(left, right);
       container.appendChild(row);
@@ -595,19 +768,39 @@ footer {
   }
 
   function render(editions, data) {
-    const stories = editions.flatMap(edition => edition.stories || []);
-    const dates = [...new Set(editions.map(item => item.date).filter(Boolean))].sort();
+    const stories = editions.flatMap(
+      edition => edition.stories || []
+    );
+
+    const dates = [
+      ...new Set(
+        editions.map(item => item.date).filter(Boolean)
+      )
+    ].sort();
 
     $("editions").textContent = editions.length;
     $("stories").textContent = stories.length;
     $("days").textContent = dates.length;
-    $("average").textContent = editions.length
-      ? (stories.length / editions.length).toFixed(1)
-      : "0";
+
+    // Latest edition replaces the fixed three-story average.
+    const newestDate = dates.length ? dates[dates.length - 1] : null;
+
+    $("latest-edition").textContent = newestDate
+      ? new Date(newestDate + "T12:00:00").toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric"
+        })
+      : "—";
+
+    $("latest-edition-note").textContent = newestDate
+      ? "Published " + formatDate(newestDate)
+      : "No archived editions yet";
 
     if (data.updated_at) {
       const date = new Date(data.updated_at);
-      $("updated").textContent = "DATA UPDATED " +
+
+      $("updated").textContent =
+        "DATA UPDATED " +
         date.toLocaleString("en-US", {
           month: "long",
           day: "numeric",
@@ -622,45 +815,67 @@ footer {
     renderTopics(stories);
     renderRecent(editions);
 
+    // Publication consistency.
     if (dates.length >= 2) {
       const first = new Date(dates[0] + "T12:00:00");
       const last = new Date(dates[dates.length - 1] + "T12:00:00");
-      const span = Math.round((last - first) / 86400000) + 1;
-      const rate = Math.round((dates.length / span) * 100);
+
+      const span = Math.round(
+        (last - first) / 86400000
+      ) + 1;
+
+      const rate = Math.round(
+        dates.length / span * 100
+      );
 
       $("consistency").textContent = rate + "%";
+
       $("consistency-detail").textContent =
-        dates.length + " publication dates across " + span +
-        " calendar days, from " + formatDate(dates[0]) +
-        " through " + formatDate(dates[dates.length - 1]) + ".";
+        dates.length + " publication dates across " +
+        span + " calendar days, from " +
+        formatDate(dates[0]) + " through " +
+        formatDate(dates[dates.length - 1]) + ".";
     } else if (dates.length === 1) {
       $("consistency").textContent = "1 day";
+
       $("consistency-detail").textContent =
         "Only one publication date is currently saved. More history is needed to calculate a consistency rate.";
     } else {
       $("consistency").textContent = "—";
-      $("consistency-detail").textContent = "No publication history is available yet.";
+      $("consistency-detail").textContent =
+        "No publication history is available yet.";
     }
 
+    // Verified broadcast accuracy.
     const result = getAccuracy(editions);
 
     $("accuracy-excluded").textContent = result.excluded;
-    $("accuracy-count").textContent = result.verifiedEditions + " editions";
+    $("accuracy-count").textContent =
+      result.verifiedEditions + " editions";
+
     $("accuracy-matched").textContent =
       result.matched + " / " + result.total;
 
     if (result.total > 0) {
-      const percentage = Math.round(result.matched / result.total * 100);
+      const percentage = Math.round(
+        result.matched / result.total * 100
+      );
+
       $("accuracy").textContent = percentage + "%";
+
       $("accuracy-caption").textContent =
         result.matched + " of " + result.total +
         " estimated headlines matched across " +
-        result.verifiedEditions + " verified broadcast editions.";
+        result.verifiedEditions +
+        " verified broadcast editions.";
+
       $("accuracy-fill").style.width = percentage + "%";
     } else {
       $("accuracy").textContent = "N/A";
+
       $("accuracy-caption").textContent =
         "No verified broadcast comparisons are available yet. Test-mode data is excluded.";
+
       $("accuracy-fill").style.width = "0%";
     }
   }
@@ -672,31 +887,53 @@ footer {
         { cache: "no-store" }
       );
 
-      if (!response.ok) throw new Error("Archive could not be loaded.");
+      if (!response.ok) {
+        throw new Error(
+          "Archive request failed: " + response.status
+        );
+      }
 
       const data = await response.json();
-      const editions = Array.isArray(data.editions)
-        ? data.editions.filter(item => item && item.date)
-            .sort((a, b) => b.date.localeCompare(a.date))
-        : [];
+
+      if (!data || !Array.isArray(data.editions)) {
+        throw new Error("Invalid archive data format.");
+      }
+
+      const editions = data.editions
+        .filter(item =>
+          item &&
+          parseDate(item.date) &&
+          Array.isArray(item.stories)
+        )
+        .sort((a, b) => b.date.localeCompare(a.date));
 
       render(editions, data);
+
     } catch (error) {
-      console.error("First Three Analytics:", error);
-      $("updated").textContent = "Historical data could not be loaded.";
-      $("topics").innerHTML =
-        '<div class="empty">Analytics could not connect to the Edition Archive. Please try again after the archive is available.</div>';
-      $("recent").innerHTML =
-        '<div class="empty">No data available.</div>';
+      console.error("FIRST THREE Analytics:", error);
+
+      $("updated").textContent =
+        "Historical data could not be loaded.";
+
+      $("topics").textContent =
+        "Analytics could not connect to the Edition Archive.";
+
+      $("recent").textContent =
+        "No historical data available.";
+
+      $("latest-edition").textContent = "—";
+      $("latest-edition-note").textContent = "Data unavailable";
     }
   }
 
   loadAnalytics();
+
 })();
 </script>
 
 <script src="analytics-trends.js"></script>
 <script src="story-tracker-nav.js"></script>
 <script src="christmas-effects.js"></script>
+
 </body>
 </html>
