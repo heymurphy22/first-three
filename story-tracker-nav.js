@@ -1,6 +1,6 @@
 /* ============================================
-   FIRST THREE — RESPONSIVE SHARED NAVIGATION
-   Gold buttons, consistent desktop and mobile.
+   FIRST THREE — RESPONSIVE GOLD NAVIGATION
+   Consistent desktop and mobile header.
    ============================================ */
 
 (function () {
@@ -19,8 +19,8 @@
     header.appendChild(actions);
   }
 
-  // Rebuild navigation while preserving the theme button.
-  actions.querySelectorAll("a.site-nav-button").forEach(link => link.remove());
+  // Remove only links created by this navigation script.
+  actions.querySelectorAll(".site-nav-button").forEach(link => link.remove());
 
   const links = [
     { label: "HOME", href: "index.html" },
@@ -28,11 +28,10 @@
     { label: "ARCHIVE", href: "archive.html" }
   ];
 
-  let currentPage = location.pathname.split("/").pop() || "index.html";
+  const currentPage = location.pathname.split("/").pop() || "index.html";
 
   links.forEach(item => {
     const link = document.createElement("a");
-
     link.href = item.href;
     link.textContent = item.label;
     link.className = "site-nav-button";
@@ -44,6 +43,7 @@
     actions.appendChild(link);
   });
 
+  // Keep the theme toggle last.
   if (themeButton && themeButton.parentElement !== actions) {
     actions.appendChild(themeButton);
   }
@@ -55,40 +55,49 @@
   style.id = "first-three-responsive-nav";
 
   style.textContent = `
-
-    /* DESKTOP HEADER */
+    /* HEADER */
 
     .header-inner {
+      box-sizing: border-box !important;
       display: flex !important;
       align-items: center !important;
+      justify-content: space-between !important;
       flex-wrap: nowrap !important;
       gap: 12px !important;
+      width: 100% !important;
+      max-width: 1200px !important;
+      min-height: 88px !important;
+      margin: 0 auto !important;
     }
 
-    .header-inner .brand {
-      flex-shrink: 0 !important;
+    .header-inner > .brand {
+      flex: 0 0 auto !important;
+      white-space: nowrap !important;
     }
 
     .header-inner .edition-label {
       white-space: nowrap !important;
     }
 
+    /* NAVIGATION */
+
     .header-inner .header-actions {
+      box-sizing: border-box !important;
       display: flex !important;
+      flex: 0 0 auto !important;
       align-items: center !important;
       justify-content: flex-end !important;
       flex-wrap: nowrap !important;
       gap: 7px !important;
-      flex-shrink: 0 !important;
       margin-left: auto !important;
+      padding: 0 !important;
       min-width: 0 !important;
     }
 
     /* GOLD BUTTONS */
 
     .header-inner .site-nav-button,
-    .header-inner .header-actions #theme-toggle,
-    .header-inner .header-actions .theme-toggle {
+    .header-inner .header-actions #theme-toggle {
       box-sizing: border-box !important;
       display: inline-flex !important;
       align-items: center !important;
@@ -99,6 +108,7 @@
       max-width: 108px !important;
       height: 38px !important;
       min-height: 38px !important;
+      max-height: 38px !important;
 
       flex: 0 0 108px !important;
       margin: 0 !important;
@@ -108,7 +118,7 @@
       border-radius: 6px !important;
 
       color: #e2c58f !important;
-      background: rgba(199,166,107,.10) !important;
+      background: rgba(199, 166, 107, .10) !important;
 
       font-family: "DM Sans", sans-serif !important;
       font-size: 9px !important;
@@ -132,33 +142,28 @@
     .header-inner .site-nav-button:hover,
     .header-inner .header-actions #theme-toggle:hover {
       color: #f5dfb5 !important;
-      background: rgba(199,166,107,.24) !important;
+      background: rgba(199, 166, 107, .24) !important;
       border-color: #e2c58f !important;
       transform: none !important;
     }
 
     .header-inner .site-nav-button[aria-current="page"] {
       color: #f5dfb5 !important;
-      background: rgba(199,166,107,.24) !important;
+      background: rgba(199, 166, 107, .24) !important;
       border-color: #e2c58f !important;
     }
 
     /* TABLET */
 
-    @media (max-width: 900px) {
+    @media (max-width: 1000px) {
       .header-inner {
-        padding-left: 18px !important;
-        padding-right: 18px !important;
-        gap: 8px !important;
-      }
-
-      .header-inner .brand {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
         gap: 7px !important;
       }
 
       .header-inner .brand-name {
-        font-size: 12px !important;
-        letter-spacing: 1.5px !important;
+        font-size: 11px !important;
       }
 
       .header-inner .header-actions {
@@ -170,7 +175,7 @@
         width: 88px !important;
         min-width: 88px !important;
         max-width: 88px !important;
-        flex: 0 0 88px !important;
+        flex-basis: 88px !important;
         font-size: 8px !important;
       }
     }
@@ -179,39 +184,36 @@
 
     @media (max-width: 700px) {
       .header-inner {
-        width: 100% !important;
-        min-height: 68px !important;
         height: 68px !important;
-        padding: 0 10px !important;
-        gap: 6px !important;
-        justify-content: space-between !important;
+        min-height: 68px !important;
+        padding: 0 9px !important;
+        gap: 5px !important;
       }
 
       .header-inner .edition-label {
         display: none !important;
       }
 
-      .header-inner .brand {
+      .header-inner > .brand {
+        gap: 4px !important;
         flex: 0 0 auto !important;
-        gap: 5px !important;
       }
 
       .header-inner .brand-mark {
-        width: 32px !important;
-        height: 32px !important;
-        min-width: 32px !important;
-        font-size: 19px !important;
+        width: 30px !important;
+        min-width: 30px !important;
+        height: 30px !important;
+        min-height: 30px !important;
       }
 
       .header-inner .brand-name {
-        font-size: 9px !important;
-        letter-spacing: .5px !important;
+        font-size: 8px !important;
+        letter-spacing: .3px !important;
       }
 
       .header-inner .header-actions {
         flex: 0 1 auto !important;
-        min-width: 0 !important;
-        gap: 4px !important;
+        gap: 3px !important;
         margin-left: auto !important;
       }
 
@@ -220,45 +222,45 @@
         height: 34px !important;
         min-height: 34px !important;
         max-height: 34px !important;
-        padding: 0 3px !important;
+        padding: 0 2px !important;
         font-size: 7px !important;
         letter-spacing: .1px !important;
       }
 
       .header-inner .site-nav-button:nth-of-type(1) {
-        width: 58px !important;
-        min-width: 58px !important;
-        max-width: 58px !important;
-        flex: 0 0 58px !important;
+        width: 54px !important;
+        min-width: 54px !important;
+        max-width: 54px !important;
+        flex-basis: 54px !important;
       }
 
       .header-inner .site-nav-button:nth-of-type(2) {
-        width: 82px !important;
-        min-width: 82px !important;
-        max-width: 82px !important;
-        flex: 0 0 82px !important;
+        width: 78px !important;
+        min-width: 78px !important;
+        max-width: 78px !important;
+        flex-basis: 78px !important;
       }
 
       .header-inner .site-nav-button:nth-of-type(3) {
-        width: 60px !important;
-        min-width: 60px !important;
-        max-width: 60px !important;
-        flex: 0 0 60px !important;
+        width: 56px !important;
+        min-width: 56px !important;
+        max-width: 56px !important;
+        flex-basis: 56px !important;
       }
 
       .header-inner .header-actions #theme-toggle {
-        width: 76px !important;
-        min-width: 76px !important;
-        max-width: 76px !important;
-        flex: 0 0 76px !important;
+        width: 72px !important;
+        min-width: 72px !important;
+        max-width: 72px !important;
+        flex-basis: 72px !important;
       }
 
       .header-inner #theme-toggle .theme-icon {
-        font-size: 12px !important;
+        font-size: 11px !important;
       }
 
       .header-inner #theme-toggle .theme-text {
-        font-size: 7px !important;
+        font-size: 6.5px !important;
       }
     }
 
@@ -266,9 +268,9 @@
 
     @media (max-width: 390px) {
       .header-inner {
-        padding-left: 8px !important;
-        padding-right: 8px !important;
-        gap: 4px !important;
+        padding-left: 7px !important;
+        padding-right: 7px !important;
+        gap: 3px !important;
       }
 
       .header-inner .brand-name {
@@ -280,31 +282,31 @@
       }
 
       .header-inner .site-nav-button:nth-of-type(1) {
-        width: 52px !important;
-        min-width: 52px !important;
-        max-width: 52px !important;
-        flex-basis: 52px !important;
+        width: 49px !important;
+        min-width: 49px !important;
+        max-width: 49px !important;
+        flex-basis: 49px !important;
       }
 
       .header-inner .site-nav-button:nth-of-type(2) {
-        width: 73px !important;
-        min-width: 73px !important;
-        max-width: 73px !important;
-        flex-basis: 73px !important;
+        width: 72px !important;
+        min-width: 72px !important;
+        max-width: 72px !important;
+        flex-basis: 72px !important;
       }
 
       .header-inner .site-nav-button:nth-of-type(3) {
-        width: 53px !important;
-        min-width: 53px !important;
-        max-width: 53px !important;
-        flex-basis: 53px !important;
+        width: 49px !important;
+        min-width: 49px !important;
+        max-width: 49px !important;
+        flex-basis: 49px !important;
       }
 
       .header-inner .header-actions #theme-toggle {
-        width: 66px !important;
-        min-width: 66px !important;
-        max-width: 66px !important;
-        flex-basis: 66px !important;
+        width: 64px !important;
+        min-width: 64px !important;
+        max-width: 64px !important;
+        flex-basis: 64px !important;
       }
     }
 
@@ -317,39 +319,38 @@
       }
 
       .header-inner .site-nav-button:nth-of-type(1) {
+        width: 43px !important;
+        min-width: 43px !important;
+        max-width: 43px !important;
+        flex-basis: 43px !important;
+      }
+
+      .header-inner .site-nav-button:nth-of-type(2) {
+        width: 62px !important;
+        min-width: 62px !important;
+        max-width: 62px !important;
+        flex-basis: 62px !important;
+        font-size: 6px !important;
+      }
+
+      .header-inner .site-nav-button:nth-of-type(3) {
         width: 45px !important;
         min-width: 45px !important;
         max-width: 45px !important;
         flex-basis: 45px !important;
       }
 
-      .header-inner .site-nav-button:nth-of-type(2) {
-        width: 65px !important;
-        min-width: 65px !important;
-        max-width: 65px !important;
-        flex-basis: 65px !important;
-        font-size: 6px !important;
-      }
-
-      .header-inner .site-nav-button:nth-of-type(3) {
-        width: 48px !important;
-        min-width: 48px !important;
-        max-width: 48px !important;
-        flex-basis: 48px !important;
-      }
-
       .header-inner .header-actions #theme-toggle {
-        width: 61px !important;
-        min-width: 61px !important;
-        max-width: 61px !important;
-        flex-basis: 61px !important;
+        width: 58px !important;
+        min-width: 58px !important;
+        max-width: 58px !important;
+        flex-basis: 58px !important;
         font-size: 6px !important;
       }
     }
-
   `;
 
   document.head.appendChild(style);
 
-  console.log("FIRST THREE: RESPONSIVE GOLD NAVIGATION READY");
+  console.log("FIRST THREE: RESPONSIVE GOLD NAVIGATION INITIALIZED");
 })();
