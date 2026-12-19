@@ -1,19 +1,14 @@
-/* =====================================================
-   FIRST THREE — RESPONSIVE DROPDOWN NAVIGATION
-   Desktop: horizontal navigation
-   Mobile: compact dropdown menu
-   Preserves the existing theme button and handlers.
-   ===================================================== */
+/* ==================================================
+   FIRST THREE — SHARED RESPONSIVE NAVIGATION
+   Desktop: horizontal links
+   Mobile: compact dropdown
+   ================================================== */
 
 (function () {
   "use strict";
 
   const header = document.querySelector(".header-inner");
   if (!header) return;
-
-  /* Prevent duplicate initialization */
-  if (header.dataset.firstThreeNav === "ready") return;
-  header.dataset.firstThreeNav = "ready";
 
   const themeButton = document.getElementById("theme-toggle");
 
@@ -22,63 +17,38 @@
   if (!actions) {
     actions = document.createElement("nav");
     actions.className = "header-actions";
-    actions.setAttribute("aria-label", "Main navigation");
-
-    if (themeButton && themeButton.parentElement === header) {
-      header.insertBefore(actions, themeButton);
-    } else {
-      header.appendChild(actions);
-    }
+    header.appendChild(actions);
   }
-
-  /* Remove old navigation links, preserving theme control */
-  actions.querySelectorAll("a").forEach(link => link.remove());
-
-  /* Create the menu toggle */
-  let menuButton = actions.querySelector(".mobile-menu-toggle");
-
-  if (!menuButton) {
-    menuButton = document.createElement("button");
-    menuButton.type = "button";
-    menuButton.className = "mobile-menu-toggle";
-    menuButton.innerHTML =
-      '<span class="menu-icon" aria-hidden="true">☰</span>' +
-      '<span>MENU</span>';
-
-    menuButton.setAttribute("aria-expanded", "false");
-    menuButton.setAttribute("aria-controls", "first-three-menu");
-    menuButton.setAttribute("aria-label", "Open navigation menu");
-  }
-
-  /* Create the dropdown panel */
-  let panel = actions.querySelector("#first-three-menu");
-
-  if (!panel) {
-    panel = document.createElement("div");
-    panel.id = "first-three-menu";
-    panel.className = "site-nav-menu";
-  }
-
-  /* Clear and rebuild the panel */
-  panel.replaceChildren();
 
   const links = [
     ["HOME", "index.html"],
     ["STORY TRACKER", "story-tracker.html"],
-    ["ARCHIVE", "archive.html"]
+    ["ARCHIVE", "archive.html"],
+    ["ANALYTICS", "analytics.html"]
   ];
 
-  let currentPage = location.pathname.split("/").pop();
+  const currentPage =
+    location.pathname.split("/").pop() || "index.html";
 
-  if (!currentPage || !currentPage.endsWith(".html")) {
-    currentPage = "index.html";
+  const menuButton = document.createElement("button");
+  menuButton.type = "button";
+  menuButton.className = "mobile-menu-button";
+  menuButton.setAttribute("aria-expanded", "false");
+  menuButton.setAttribute("aria-label", "Open navigation menu");
+  menuButton.innerHTML =
+    '<span class="menu-icon">☰</span><span>MENU</span>';
+
+  const panel = document.createElement("div");
+  panel.className = "site-nav-panel";
+
+  if (themeButton) {
+    panel.appendChild(themeButton);
   }
 
   links.forEach(([label, href]) => {
     const link = document.createElement("a");
-
-    link.href = href;
     link.className = "site-nav-button";
+    link.href = href;
     link.textContent = label;
 
     if (currentPage === href) {
@@ -88,37 +58,25 @@
     panel.appendChild(link);
   });
 
-  /* Preserve the original theme button and its event handlers */
-  if (themeButton) {
-    panel.appendChild(themeButton);
-  }
-
-  /* Assemble the navigation */
   actions.replaceChildren(menuButton, panel);
 
   function closeMenu() {
+    actions.classList.remove("menu-open");
     menuButton.setAttribute("aria-expanded", "false");
     menuButton.setAttribute("aria-label", "Open navigation menu");
     menuButton.querySelector(".menu-icon").textContent = "☰";
-    panel.classList.remove("menu-open");
-  }
-
-  function openMenu() {
-    menuButton.setAttribute("aria-expanded", "true");
-    menuButton.setAttribute("aria-label", "Close navigation menu");
-    menuButton.querySelector(".menu-icon").textContent = "✕";
-    panel.classList.add("menu-open");
   }
 
   menuButton.addEventListener("click", function () {
-    const isOpen =
-      menuButton.getAttribute("aria-expanded") === "true";
+    const open = actions.classList.toggle("menu-open");
 
-    if (isOpen) {
-      closeMenu();
-    } else {
-      openMenu();
-    }
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute(
+      "aria-label",
+      open ? "Close navigation menu" : "Open navigation menu"
+    );
+    menuButton.querySelector(".menu-icon").textContent =
+      open ? "×" : "☰";
   });
 
   panel.querySelectorAll("a").forEach(link => {
@@ -126,76 +84,55 @@
   });
 
   document.addEventListener("click", function (event) {
-    if (!actions.contains(event.target)) {
-      closeMenu();
-    }
+    if (!actions.contains(event.target)) closeMenu();
   });
 
   document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") {
-      closeMenu();
-    }
+    if (event.key === "Escape") closeMenu();
   });
 
-  /* Remove previous injected styles */
-  document.getElementById("first-three-dropdown-style")?.remove();
+  document.getElementById("first-three-nav-style")?.remove();
 
   const style = document.createElement("style");
-  style.id = "first-three-dropdown-style";
+  style.id = "first-three-nav-style";
 
   style.textContent = `
-
-    /* HEADER */
-
     .header-inner {
-      position: relative !important;
       display: flex !important;
       align-items: center !important;
       justify-content: space-between !important;
-      gap: 16px !important;
+      flex-wrap: nowrap !important;
+      gap: 18px !important;
       min-width: 0 !important;
     }
 
     .header-inner .brand {
       flex: 0 0 auto !important;
-    }
-
-    .header-inner .edition-label {
-      flex: 1 1 auto !important;
-      text-align: center !important;
       white-space: nowrap !important;
     }
 
-    /* NAVIGATION CONTAINER */
-
-    .header-inner .header-actions {
-      position: relative !important;
+    .header-actions {
       display: flex !important;
       align-items: center !important;
       justify-content: flex-end !important;
-      flex: 0 0 auto !important;
+      gap: 8px !important;
       margin-left: auto !important;
       min-width: 0 !important;
     }
 
-    /* DESKTOP MENU BUTTON IS HIDDEN */
-
-    .mobile-menu-toggle {
-      display: none !important;
+    .mobile-menu-button {
+      display: none;
     }
 
-    /* DESKTOP LINKS */
-
-    .site-nav-menu {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: flex-end !important;
-      flex-wrap: nowrap !important;
-      gap: 8px !important;
+    .site-nav-panel {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
     }
 
-    .site-nav-menu .site-nav-button,
-    .site-nav-menu #theme-toggle {
+    .site-nav-button,
+    .header-actions #theme-toggle {
       box-sizing: border-box !important;
       display: inline-flex !important;
       align-items: center !important;
@@ -203,9 +140,8 @@
       flex: 0 0 auto !important;
       width: auto !important;
       min-width: 0 !important;
-      max-width: none !important;
-      height: 36px !important;
-      min-height: 36px !important;
+      height: 38px !important;
+      min-height: 38px !important;
       margin: 0 !important;
       padding: 0 12px !important;
       border: 1px solid #bd9b5d !important;
@@ -223,136 +159,81 @@
       cursor: pointer !important;
     }
 
-    .site-nav-menu .site-nav-button:hover,
-    .site-nav-menu #theme-toggle:hover {
+    .site-nav-button:hover,
+    .header-actions #theme-toggle:hover {
       background: rgba(189,155,93,.25) !important;
-      border-color: #e4c47f !important;
     }
 
-    .site-nav-menu .site-nav-button[aria-current="page"] {
+    .site-nav-button[aria-current="page"] {
       background: #bd9b5d !important;
       color: #171717 !important;
     }
 
-    .site-nav-menu #theme-toggle {
-      gap: 7px !important;
-    }
-
-    /* MOBILE DROPDOWN */
-
     @media (max-width: 760px) {
-
       .header-inner {
         flex-wrap: nowrap !important;
-        gap: 10px !important;
-        padding: 13px 14px !important;
+        padding: 14px 12px !important;
       }
 
-      .header-inner .edition-label {
-        display: none !important;
-      }
-
-      .header-inner .header-actions {
-        flex: 0 0 auto !important;
-        margin-left: auto !important;
-      }
-
-      .mobile-menu-toggle {
+      .mobile-menu-button {
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
         gap: 8px !important;
         height: 38px !important;
-        min-width: 88px !important;
-        padding: 0 12px !important;
+        padding: 0 13px !important;
         border: 1px solid #bd9b5d !important;
         border-radius: 6px !important;
-        background: rgba(189,155,93,.12) !important;
         color: #f0d49a !important;
-        font-family: "DM Sans", sans-serif !important;
-        font-size: 10px !important;
-        font-weight: 800 !important;
+        background: rgba(189,155,93,.10) !important;
+        font: 800 9px "DM Sans", sans-serif !important;
         letter-spacing: 1px !important;
         cursor: pointer !important;
       }
 
-      .mobile-menu-toggle:active {
-        background: rgba(189,155,93,.28) !important;
-      }
-
-      .mobile-menu-toggle .menu-icon {
-        font-size: 15px !important;
-        line-height: 1 !important;
-      }
-
-      .site-nav-menu {
+      .site-nav-panel {
         display: none !important;
         position: absolute !important;
-        top: calc(100% + 10px) !important;
-        right: 0 !important;
-        z-index: 9999 !important;
-        width: 220px !important;
+        top: calc(100% - 1px) !important;
+        right: 12px !important;
+        z-index: 1000 !important;
+        width: min(240px, calc(100vw - 24px)) !important;
         padding: 10px !important;
+        border: 1px solid #bd9b5d !important;
+        border-radius: 9px !important;
+        background: #191b20 !important;
+        box-shadow: 0 12px 35px rgba(0,0,0,.3) !important;
         flex-direction: column !important;
         align-items: stretch !important;
         gap: 7px !important;
-        border: 1px solid #bd9b5d !important;
-        border-radius: 9px !important;
-        background: #123d30 !important;
-        box-shadow: 0 12px 32px rgba(0,0,0,.28) !important;
       }
 
-      html[data-theme="dark"] .site-nav-menu {
-        background: #191b20 !important;
-        border-color: #bd9b5d !important;
-      }
-
-      .site-nav-menu.menu-open {
+      .header-actions.menu-open .site-nav-panel {
         display: flex !important;
       }
 
-      .site-nav-menu .site-nav-button,
-      .site-nav-menu #theme-toggle {
+      .site-nav-panel .site-nav-button,
+      .site-nav-panel #theme-toggle {
         display: flex !important;
         width: 100% !important;
-        min-width: 0 !important;
-        max-width: none !important;
-        height: 42px !important;
-        min-height: 42px !important;
-        padding: 0 12px !important;
+        min-height: 40px !important;
+        height: 40px !important;
         justify-content: flex-start !important;
-        font-size: 10px !important;
-        letter-spacing: .8px !important;
+        padding: 0 12px !important;
+        font-size: 9px !important;
       }
 
-      .site-nav-menu #theme-toggle {
-        justify-content: center !important;
-        margin-top: 4px !important;
-        border-top: 1px solid rgba(189,155,93,.35) !important;
-      }
-    }
-
-    /* SMALL PHONES */
-
-    @media (max-width: 380px) {
-      .header-inner {
-        padding-left: 10px !important;
-        padding-right: 10px !important;
+      .site-nav-panel #theme-toggle {
+        gap: 8px !important;
       }
 
-      .header-inner .brand-name {
-        font-size: 12px !important;
-        letter-spacing: 1.5px !important;
-      }
-
-      .mobile-menu-toggle {
-        min-width: 78px !important;
+      .header-inner .edition-label {
+        display: none !important;
       }
     }
-
   `;
 
   document.head.appendChild(style);
 
-  console.log("FIRST THREE: Responsive dropdown navigation ready.");
+  console.log("FIRST THREE: Navigation initialized.");
 })();
