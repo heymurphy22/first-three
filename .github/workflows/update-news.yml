@@ -6,10 +6,10 @@ on:
       - main
 
   schedule:
-    # 6:25 PM Eastern during standard time (UTC)
-    - cron: '25-59/5 23 * * *'
     # Evening checks
+    - cron: '25-59/5 23 * * *'
     - cron: '*/5 0-4 * * *'
+
     # Overnight checks
     - cron: '*/5 5-6 * * *'
 
@@ -53,20 +53,21 @@ jobs:
       - name: Update First Three
         run: python .github/scripts/update_news.py
 
-      - name: Save estimate for future comparisons
+      - name: Update Story Tracker
+        run: python .github/scripts/update_story_tracker.py
+
+      - name: Save edition and tracker history
         run: |
-          if [ -f estimate.json ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add estimate.json
-            if ! git diff --cached --quiet; then
-              git commit -m "Save First Three estimate"
-              git push
-            else
-              echo "No new estimate to save."
-            fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add estimate.json story-tracker.json
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Save First Three estimate"
+            git push
           else
-            echo "No estimate file exists yet."
+            echo "No new estimate or tracker changes."
           fi
 
       - name: Configure GitHub Pages
