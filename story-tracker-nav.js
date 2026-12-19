@@ -1,8 +1,8 @@
 /* ============================================
-   FIRST THREE — UNIVERSAL PAGE NAVIGATION
-   Same navigation on every page.
-   Does not move or rebuild the header.
-============================================ */
+   FIRST THREE — SHARED SITE NAVIGATION
+   Consistent gold buttons across every page.
+   Preserves the existing navigation order.
+   ============================================ */
 
 (function () {
   "use strict";
@@ -10,133 +10,147 @@
   const header = document.querySelector(".header-inner");
   if (!header) return;
 
-  const themeButton = header.querySelector("#theme-toggle");
-  const actions = header.querySelector(".header-actions") || header;
+  const themeButton = document.getElementById("theme-toggle");
 
-  if (!themeButton || !actions) return;
+  let actions = header.querySelector(".header-actions");
+
+  if (!actions) {
+    actions = document.createElement("nav");
+    actions.className = "header-actions";
+    actions.setAttribute("aria-label", "Main navigation");
+
+    if (themeButton) {
+      themeButton.parentNode.insertBefore(actions, themeButton);
+      actions.appendChild(themeButton);
+    } else {
+      header.appendChild(actions);
+    }
+  }
+
+  // Keep the same navigation and order on every page.
+  actions.querySelectorAll("a").forEach(link => link.remove());
 
   const links = [
-    {
-      id: "first-three-home-link",
-      href: "index.html",
-      label: "DAILY EDITION"
-    },
-    {
-      id: "first-three-tracker-link",
-      href: "story-tracker.html",
-      label: "STORY TRACKER"
-    },
-    {
-      id: "first-three-archive-link",
-      href: "archive.html",
-      label: "ARCHIVE"
-    }
+    { label: "HOME", href: "index.html" },
+    { label: "STORY TRACKER", href: "story-tracker.html" },
+    { label: "ARCHIVE", href: "archive.html" }
   ];
 
-  function normalizedPath(path) {
-    return path.replace(/\/+$/, "").toLowerCase();
-  }
+  const currentPage =
+    window.location.pathname.split("/").pop() || "index.html";
 
-  function addLink(item) {
-    // Do not add a link that is already present.
-    const existing = actions.querySelector(
-      `a[href="${item.href}"], #${item.id}`
-    );
-
-    if (existing) return;
-
+  links.forEach(item => {
     const link = document.createElement("a");
 
-    link.id = item.id;
     link.href = item.href;
     link.textContent = item.label;
-    link.className = "first-three-nav-link";
+    link.className = "site-nav-button";
 
-    link.style.cssText = `
-      box-sizing: border-box;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex: 0 0 auto;
-      width: 132px;
-      min-width: 132px;
-      height: 38px;
-      padding: 0 9px;
-      border: 1px solid rgba(255,255,255,.35);
-      border-radius: 7px;
-      color: #fff;
-      background: rgba(255,255,255,.08);
-      font-family: "DM Sans", sans-serif;
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: .7px;
-      line-height: 1;
-      text-decoration: none;
-      text-align: center;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: background .2s ease;
-    `;
+    if (currentPage === item.href) {
+      link.setAttribute("aria-current", "page");
+    }
 
-    link.addEventListener("mouseenter", function () {
-      link.style.background = "rgba(255,255,255,.18)";
-    });
+    actions.appendChild(link);
+  });
 
-    link.addEventListener("mouseleave", function () {
-      link.style.background = "rgba(255,255,255,.08)";
-    });
-
-    // Insert into the same parent as the theme button.
-    // This avoids the old NotFoundError.
-    actions.insertBefore(link, themeButton);
+  // Preserve the theme button at the end.
+  if (themeButton && themeButton.parentElement !== actions) {
+    actions.appendChild(themeButton);
   }
 
-  // Add only missing navigation links.
-  links.forEach(addLink);
-
-  // Consistent sizing without changing the header's structure.
+  // Standardized appearance without changing header positioning.
   const style = document.createElement("style");
 
   style.textContent = `
-    .first-three-nav-link {
+    .header-actions {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-end !important;
+      flex-wrap: nowrap !important;
+      gap: 7px !important;
+    }
+
+    .site-nav-button,
+    .header-actions #theme-toggle,
+    .header-actions .theme-toggle {
       box-sizing: border-box !important;
-      width: 132px !important;
-      min-width: 132px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+
+      width: 108px !important;
+      min-width: 108px !important;
+      max-width: 108px !important;
       height: 38px !important;
       min-height: 38px !important;
+
+      flex: 0 0 108px !important;
+      margin: 0 !important;
+      padding: 0 6px !important;
+
+      border: 1px solid #c7a66b !important;
+      border-radius: 6px !important;
+
+      color: #e2c58f !important;
+      background: rgba(199, 166, 107, .10) !important;
+
+      font-family: "DM Sans", sans-serif !important;
+      font-size: 9px !important;
+      font-weight: 800 !important;
+      letter-spacing: .65px !important;
+      line-height: 1 !important;
+      text-align: center !important;
+      text-decoration: none !important;
+      white-space: nowrap !important;
+
+      cursor: pointer !important;
+      transition:
+        background .2s ease,
+        border-color .2s ease,
+        color .2s ease !important;
+    }
+
+    .site-nav-button:hover,
+    .header-actions #theme-toggle:hover,
+    .header-actions .theme-toggle:hover {
+      background: rgba(199, 166, 107, .24) !important;
+      border-color: #e2c58f !important;
+      color: #f5dfb5 !important;
+    }
+
+    .site-nav-button[aria-current="page"] {
+      background: rgba(199, 166, 107, .24) !important;
+      border-color: #e2c58f !important;
+      color: #f5dfb5 !important;
+    }
+
+    .header-actions #theme-toggle span {
+      white-space: nowrap !important;
     }
 
     @media (max-width: 700px) {
-      .first-three-nav-link {
-        width: auto !important;
-        min-width: 0 !important;
+      .header-actions {
+        gap: 4px !important;
+      }
+
+      .site-nav-button,
+      .header-actions #theme-toggle,
+      .header-actions .theme-toggle {
+        width: 78px !important;
+        min-width: 78px !important;
+        max-width: 78px !important;
         height: 34px !important;
         min-height: 34px !important;
-        padding: 0 8px !important;
-        font-size: 7px !important;
-        letter-spacing: .4px !important;
+        flex: 0 0 78px !important;
+
+        padding: 0 3px !important;
+        font-size: 6.5px !important;
+        letter-spacing: .15px !important;
       }
     }
   `;
 
   document.head.appendChild(style);
 
-  // Mark the current page for accessibility.
-  const current = normalizedPath(
-    window.location.pathname.split("/").pop() || "index.html"
-  );
-
-  actions.querySelectorAll("a").forEach(function (link) {
-    const destination = normalizedPath(
-      link.getAttribute("href").split("/").pop()
-    );
-
-    if (destination === current) {
-      link.setAttribute("aria-current", "page");
-    } else {
-      link.removeAttribute("aria-current");
-    }
-  });
-
-  console.log("FIRST THREE NAVIGATION INITIALIZED");
+  console.log("FIRST THREE: GOLD NAVIGATION INITIALIZED");
 })();
