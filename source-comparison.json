@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-19T10:45:41.409453-05:00",
+  "updated_at": "2026-12-19T10:47:22.752632-05:00",
   "stories": [
     {
       "headline": "Luigi Mangione sentenced to 35 years for killing of UnitedHealthcare CEO",
@@ -77,31 +77,31 @@
           "name": "ASSOCIATED PRESS",
           "domain": "apnews.com",
           "status": "matched",
-          "headline": "Victims allege sex abuse in Maryland youth detention facilities under new law allowing them to sue - AP News",
-          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQdjNaZ1ZUcTVpUU0tSzhiR0pMWWpfSmI0dW54ODZ5UzV3YldYVWZDWG1ORlQxamRtRFR2VWNQMXYzUDFOX2NCQXJnWmhTcnNkNzdYOWp2ZmdwVDBqblh1ZGlsMmJ0VzVkX0tEZEljalhFMUFvSllDSHh2aUFjUlowc09MMmlqcDAzWjNnSzBfTEpnbGJjaVp5UkVicENhVFNSUTdka2ltcUszbUhDYnRMNA?oc=5",
-          "published_at": "2023-12-14T08:00:00+00:00",
+          "headline": "Senate passes bill allowing states and victims to sue for Epstein files, sending to Trump - AP News",
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZzhfNW1QVHdDZ0VzQ0kydkZDZ2dSRXk5NjJ3d3FvRlhyQ3hPNGczSGxXdGwyM2FrcURCc2NXWEJxWUwzU3NwU3lidzh2aU9GZW9OdG0yNVp1c0tnV2Fzcld3ckJwZF9IdWhteURWVXdvTWlnbkE3cTVZR2o3a2ROeHdBUXVjSWNpdnZ5NmZMS3k0TTJZYnY2ZWF4T3N3cUxYNksxTGkzOUpZN1BjYnc?oc=5",
+          "published_at": "2026-12-02T08:00:00+00:00",
           "search_url": "https://news.google.com/search?q=site%3Aapnews.com+Epstein+victims+sue+under+new+law%3B+Rep.+Garcia+demands+additional+records&hl=en-US&gl=US&ceid=US%3Aen",
-          "match_score": 0.381
+          "match_score": 0.377
         },
         {
           "name": "REUTERS",
           "domain": "reuters.com",
           "status": "matched",
-          "headline": "Epstein survivors sue his estate over child pornography collection - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPc19iWTE4NTkxV1lTWDFXb3AyZm5WeTdNTWhpMDEzcEpFMUdyN2NqQlhfZ1U5TXZBOS13dXd4dUlnUjh3TGxjeDE2SVJrUnJjREc1bDFTbWVZZ1k0c1E0TmlRR0RjQkphcUFCbzVWNllxMDFzd1BsS0pLR0FVSml3Zng2NGhTYW5vWTBrTU9jUFhSTERnX2FFYXhrUEY2RzJELXRMNWZXVnJtZEtRZm03aVhjT2NsSEFzNE5j?oc=5",
-          "published_at": "2026-09-16T07:00:00+00:00",
+          "headline": "Law requiring release of Epstein files takes effect at midnight without Trump action - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNczBzc3ljMm0wR3drM2tlSG9Nc0ZNS0NjU1N4REY5WUZsZDVmSHdzTTMzdmJyaDRVVFlRbG5ZaEJyN1JDV1Y4ZThoVDFwcGRDTThsd1BhaVR1SWxuOGhkY2FYWG5yTTkxbGJ3Nm95dkhHQXdsdkZaWUg3aENyTzF2RkViR2Q4ZmhZcC11ZkxZS1FNTC1rYUhyZk9xWnJuR1AyWmV3a3ZaWDVXV2J6Z3ZfUjg5eUt5RURWMGN5ag?oc=5",
+          "published_at": "2026-12-17T04:00:42+00:00",
           "search_url": "https://news.google.com/search?q=site%3Areuters.com+Epstein+victims+sue+under+new+law%3B+Rep.+Garcia+demands+additional+records&hl=en-US&gl=US&ceid=US%3Aen",
-          "match_score": 0.3
+          "match_score": 0.267
         },
         {
           "name": "CBS NEWS",
           "domain": "cbsnews.com",
           "status": "matched",
-          "headline": "Epstein survivors sue Trump administration and Google over release of personal information - CBS News",
-          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNUm1wSWRmczhwR3M1RzFfM1JHZ29rYU1tdlZKdmRUODBxeW1OWTg4LXRaaEpHTUpVNWdGenk2Vzl4SkZZb2s2a05CVUh2MlkwOHpLYnBKdHlVQVVudlNXelJnT19qdDJGd08zUmFIMEpwS3VpR1RUb1NhbTRYWUNKa252dWdCNmFfTnE4WHNsR290aGJZdGNianNma2RTUG0yYnNXcHhURzJJTmF4?oc=5",
-          "published_at": "2026-03-27T07:00:00+00:00",
+          "headline": "Senate approves new Epstein files bill to compel DOJ to release more records - CBS News",
+          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQckJFMW9rWWptVl9EczhKOUNnLXg4c3ZzeGdrX1RsZldHR242LWhrSlYwS255VmVVaXZBblo2MnhBcTBJUmhTcTR0UzNvYy1RSWowaEhMYWZSdVFEank1U194bVpCRU9DcGpUSkNmSVZGMk9DRnlOSDYySkJ3NjZobENvWkUxOGlO?oc=5",
+          "published_at": "2026-12-02T08:00:00+00:00",
           "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+Epstein+victims+sue+under+new+law%3B+Rep.+Garcia+demands+additional+records&hl=en-US&gl=US&ceid=US%3Aen",
-          "match_score": 0.284
+          "match_score": 0.275
         }
       ]
     }
