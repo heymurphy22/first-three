@@ -1,7 +1,6 @@
 /* =====================================================
    FIRST THREE — PERMANENT DARK THEME
-   Dark mode is now the only available appearance.
-   No toggle. No light mode. No saved preference.
+   No light mode. No theme button. No saved preference.
    ===================================================== */
 
 (function () {
@@ -9,11 +8,8 @@
 
   const root = document.documentElement;
 
-  function enforceDarkMode() {
-    if (root.getAttribute("data-theme") !== "dark") {
-      root.setAttribute("data-theme", "dark");
-    }
-
+  function enforceDarkTheme() {
+    root.setAttribute("data-theme", "dark");
     root.style.colorScheme = "dark";
 
     const meta = document.querySelector(
@@ -24,31 +20,22 @@
       meta.setAttribute("content", "#101114");
     }
 
-    // Remove any old theme toggle left in the page.
-    document.querySelectorAll("#theme-toggle, .theme-toggle").forEach(
-      button => button.remove()
-    );
+    document.querySelectorAll(
+      "#theme-toggle, .theme-toggle"
+    ).forEach(button => button.remove());
   }
 
-  // Apply immediately.
-  enforceDarkMode();
+  enforceDarkTheme();
 
-  // Keep dark mode enforced if another script changes it.
-  const themeObserver = new MutationObserver(enforceDarkMode);
+  // Prevent other scripts from restoring light mode or the button.
+  const observer = new MutationObserver(enforceDarkTheme);
 
-  themeObserver.observe(root, {
+  observer.observe(root, {
     attributes: true,
-    attributeFilter: ["data-theme"]
-  });
-
-  // Remove theme buttons if navigation or another script
-  // attempts to insert them later.
-  const pageObserver = new MutationObserver(enforceDarkMode);
-
-  pageObserver.observe(document.documentElement, {
+    attributeFilter: ["data-theme"],
     childList: true,
     subtree: true
   });
 
-  console.log("FIRST THREE: Permanent dark theme enabled.");
+  console.log("FIRST THREE: Permanent dark theme active.");
 })();
