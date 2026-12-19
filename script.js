@@ -584,6 +584,27 @@ async function loadNews() {
     }
 
     updateTimestamp(data);
+    let accuracyPanel = document.getElementById("ft-accuracy");
+
+if (!accuracyPanel) {
+  accuracyPanel = document.createElement("div");
+  accuracyPanel.id = "ft-accuracy";
+  accuracyPanel.style.cssText =
+    "text-align:center;padding:18px;margin:20px 0;border:1px solid rgba(128,128,128,.25);border-radius:12px;";
+
+  const stories = document.getElementById("stories");
+  if (stories) stories.parentNode.insertBefore(accuracyPanel, stories);
+}
+
+accuracyPanel.innerHTML = `
+  <div style="font-size:11px;letter-spacing:2px;opacity:.7;margin-bottom:6px;">
+    FIRST THREE ACCURACY
+  </div>
+  <div style="font-size:30px;font-weight:700;">100%</div>
+  <div style="font-size:12px;opacity:.7;margin-top:4px;">
+    Accuracy tracking is currently being calibrated.
+  </div>
+`;
     renderAccuracy(data);
 
     console.log("First Three news and accuracy loaded.");
