@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#123d30">
+  <meta name="theme-color" content="#101114">
   <meta name="description" content="Follow developing stories across First Three daily editions.">
-
   <title>Story Tracker — First Three</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,22 +13,10 @@
 
   <style>
     :root {
-      --green: #123d30;
-      --green-light: #285b45;
-      --red: #a52f3b;
-      --gold: #bd9b5d;
-      --cream: #f7f3e9;
-      --ink: #242820;
-      --muted: #77796f;
-      --glass: rgba(255,255,255,.48);
-      --border: rgba(18,61,48,.13);
-      --shadow: 0 12px 40px rgba(30,48,39,.08);
-    }
-
-    html[data-theme="dark"] {
+      color-scheme: dark;
       --green: #d5ad75;
       --green-light: #e2c28f;
-      --red: #e18b91;
+      --red: #d5ad75;
       --gold: #c7a66b;
       --cream: #101114;
       --ink: #f0eee9;
@@ -39,12 +26,11 @@
       --shadow: 0 12px 40px rgba(0,0,0,.2);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html {
       scroll-behavior: smooth;
+      background: #101114;
     }
 
     body {
@@ -54,38 +40,24 @@
       color: var(--ink);
       font-family: "DM Sans", sans-serif;
       background:
-        radial-gradient(circle at 10% 15%, rgba(189,155,93,.18), transparent 27%),
-        radial-gradient(circle at 90% 30%, rgba(165,47,59,.09), transparent 28%),
-        linear-gradient(135deg, #f7f3e9, #eeece3);
-      transition: background .2s ease, color .2s ease;
-    }
-
-    html[data-theme="dark"] body {
-      background:
         radial-gradient(circle at 10% 15%, rgba(199,166,107,.08), transparent 27%),
         radial-gradient(circle at 90% 30%, rgba(165,47,59,.07), transparent 28%),
         #101114;
     }
 
-    a {
-      color: inherit;
-    }
+    a { color: inherit; }
 
     .site-header {
       position: relative;
       z-index: 2;
       color: white;
-      background: rgba(18,61,48,.94);
-      border-bottom: 1px solid rgba(255,255,255,.2);
-      box-shadow: 0 8px 30px rgba(18,61,48,.12);
-    }
-
-    html[data-theme="dark"] .site-header {
       background: #191b20;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 8px 30px rgba(0,0,0,.2);
     }
 
     .header-inner {
-      max-width: 1200px;
+      max-width: 1400px;
       margin: auto;
       padding: 20px 35px;
       display: flex;
@@ -107,10 +79,10 @@
       height: 42px;
       display: grid;
       place-items: center;
-      border: 1px solid rgba(255,255,255,.5);
+      border: 1px solid rgba(199,166,107,.65);
       border-radius: 50%;
       color: #f2d9a3;
-      background: rgba(255,255,255,.1);
+      background: rgba(255,255,255,.05);
       font-family: "Playfair Display", serif;
       font-size: 25px;
     }
@@ -127,17 +99,16 @@
       gap: 12px;
     }
 
-    .home-link,
-    .theme-toggle {
+    .home-link {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       min-height: 38px;
       padding: 9px 13px;
-      border: 1px solid rgba(255,255,255,.35);
+      border: 1px solid rgba(199,166,107,.55);
       border-radius: 7px;
-      color: white;
-      background: rgba(255,255,255,.08);
+      color: #e8c98f;
+      background: rgba(199,166,107,.08);
       font-family: inherit;
       font-size: 10px;
       font-weight: 800;
@@ -146,15 +117,14 @@
       cursor: pointer;
     }
 
-    .home-link:hover,
-    .theme-toggle:hover {
-      background: rgba(255,255,255,.17);
+    .home-link:hover {
+      background: rgba(199,166,107,.17);
     }
 
     main {
       position: relative;
       z-index: 1;
-      width: min(100% - 40px, 1000px);
+      width: min(100% - 40px, 1200px);
       margin: auto;
     }
 
@@ -165,7 +135,7 @@
 
     .eyebrow {
       margin: 0 0 18px;
-      color: var(--red);
+      color: var(--gold);
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 3px;
@@ -221,9 +191,7 @@
       letter-spacing: 1.2px;
     }
 
-    .tracker-section {
-      padding-bottom: 65px;
-    }
+    .tracker-section { padding-bottom: 65px; }
 
     .section-heading {
       display: flex;
@@ -270,13 +238,13 @@
       transition: .2s ease;
     }
 
-    .filter-button.active {
-      border-color: var(--green);
-      color: white;
-      background: #123d30;
+    .filter-button:hover {
+      border-color: var(--gold);
+      color: var(--green);
     }
 
-    html[data-theme="dark"] .filter-button.active {
+    .filter-button.active {
+      border-color: var(--gold);
       color: #101114;
       background: #c7a66b;
     }
@@ -294,9 +262,7 @@
       box-shadow: var(--shadow);
     }
 
-    .story-card-inner {
-      padding: 24px;
-    }
+    .story-card-inner { padding: 24px; }
 
     .story-topline {
       display: flex;
@@ -325,26 +291,18 @@
     }
 
     .status-developing {
-      color: #24583d;
+      color: #9de0ad;
       background: rgba(64,150,93,.15);
     }
 
     .status-updated {
-      color: #8a5b13;
+      color: #e7c47f;
       background: rgba(189,155,93,.2);
     }
 
     .status-no-recent-coverage {
-      color: #777;
+      color: #b5b5b5;
       background: rgba(125,125,125,.15);
-    }
-
-    html[data-theme="dark"] .status-developing {
-      color: #9de0ad;
-    }
-
-    html[data-theme="dark"] .status-updated {
-      color: #e7c47f;
     }
 
     .story-title {
@@ -372,9 +330,7 @@
       font-size: 10px;
     }
 
-    .story-meta strong {
-      color: var(--green);
-    }
+    .story-meta strong { color: var(--green); }
 
     .story-image {
       display: block;
@@ -387,16 +343,14 @@
     .story-source {
       display: inline-block;
       margin-top: 17px;
-      color: var(--red);
+      color: var(--gold);
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 1px;
       text-decoration: none;
     }
 
-    .story-source:hover {
-      text-decoration: underline;
-    }
+    .story-source:hover { text-decoration: underline; }
 
     details.timeline {
       margin-top: 20px;
@@ -439,7 +393,7 @@
     }
 
     .timeline-date {
-      color: var(--red);
+      color: var(--gold);
       font-size: 9px;
       font-weight: 800;
       letter-spacing: 1px;
@@ -463,7 +417,7 @@
     .timeline-source {
       display: inline-block;
       margin-top: 8px;
-      color: var(--red);
+      color: var(--gold);
       font-size: 9px;
       font-weight: 800;
       text-decoration: none;
@@ -517,79 +471,27 @@
     }
 
     @media (max-width: 600px) {
-      .header-inner {
-        padding: 15px 17px;
-      }
-
-      .brand-name {
-        font-size: 12px;
-        letter-spacing: 1.5px;
-      }
-
-      .brand-mark {
-        width: 36px;
-        height: 36px;
-      }
-
-      .home-link,
-      .theme-toggle {
-        min-height: 34px;
-        padding: 8px 9px;
-        font-size: 8px;
-      }
-
-      main {
-        width: min(100% - 28px, 1000px);
-      }
-
-      .intro {
-        padding-top: 55px;
-      }
-
-      .tracker-summary {
-        gap: 7px;
-      }
-
-      .summary-box {
-        padding: 15px 5px;
-      }
-
-      .summary-number {
-        font-size: 25px;
-      }
-
-      .summary-label {
-        font-size: 8px;
-        letter-spacing: .5px;
-      }
-
-      .story-card-inner {
-        padding: 19px;
-      }
-
-      .story-topline {
-        align-items: flex-start;
-      }
-
-      .section-heading {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      #last-updated {
-        text-align: left;
-      }
+      .header-inner { padding: 15px 17px; }
+      .brand-name { font-size: 12px; letter-spacing: 1.5px; }
+      .brand-mark { width: 36px; height: 36px; }
+      .home-link { min-height: 34px; padding: 8px 9px; font-size: 8px; }
+      main { width: min(100% - 28px, 1200px); }
+      .intro { padding-top: 55px; }
+      .tracker-summary { gap: 7px; }
+      .summary-box { padding: 15px 5px; }
+      .summary-number { font-size: 25px; }
+      .summary-label { font-size: 8px; letter-spacing: .5px; }
+      .story-card-inner { padding: 19px; }
+      .story-topline { align-items: flex-start; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      #last-updated { text-align: left; }
     }
   </style>
 
   <script>
-    (function () {
-      try {
-        if (localStorage.getItem("firstThreeTheme") === "dark") {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
-      } catch (error) {}
-    })();
+    // FIRST THREE: permanent dark theme.
+    document.documentElement.setAttribute("data-theme", "dark");
+    document.documentElement.style.colorScheme = "dark";
   </script>
 </head>
 
@@ -664,9 +566,11 @@
   </footer>
 
   <script>
-    });
+    "use strict";
 
-    updateThemeButton();
+    // Enforce permanent dark mode without an observer or toggle.
+    document.documentElement.setAttribute("data-theme", "dark");
+    document.documentElement.style.colorScheme = "dark";
 
     let allStories = [];
     let currentFilter = "all";
@@ -714,23 +618,30 @@
 
     function renderTimeline(story) {
       const details = makeElement("details", "timeline");
+
+      const timeline = Array.isArray(story.timeline)
+        ? [...story.timeline].sort((a, b) =>
+            (a.date || "").localeCompare(b.date || "")
+          )
+        : [];
+
       const summary = makeElement(
         "summary",
         "",
-        "VIEW STORY TIMELINE (" + (story.timeline || []).length + ")"
+        "VIEW STORY TIMELINE (" + timeline.length + ")"
       );
+
       details.appendChild(summary);
 
       const list = makeElement("div", "timeline-list");
-      const timeline = Array.isArray(story.timeline)
-        ? [...story.timeline].sort((a, b) => a.date.localeCompare(b.date))
-        : [];
 
       timeline.forEach(entry => {
         const item = makeElement("div", "timeline-entry");
+
         item.appendChild(
           makeElement("div", "timeline-date", formatDate(entry.date))
         );
+
         item.appendChild(
           makeElement("h3", "timeline-headline", entry.headline || "Story update")
         );
@@ -761,12 +672,18 @@
       container.replaceChildren();
 
       const filtered = allStories
-        .filter(story => currentFilter === "all" || story.status === currentFilter)
-        .sort((a, b) => (b.last_seen_date || "").localeCompare(a.last_seen_date || ""));
+        .filter(story =>
+          currentFilter === "all" || story.status === currentFilter
+        )
+        .sort((a, b) =>
+          (b.last_seen_date || "").localeCompare(a.last_seen_date || "")
+        );
 
       if (!filtered.length) {
         const empty = makeElement("div", "empty-state");
-        empty.appendChild(makeElement("strong", "", "No stories here yet."));
+        empty.appendChild(
+          makeElement("strong", "", "No stories here yet.")
+        );
         empty.appendChild(
           document.createTextNode(
             "Stories will appear automatically as new daily editions are published."
@@ -808,6 +725,7 @@
         );
 
         inner.appendChild(topline);
+
         inner.appendChild(
           makeElement("h2", "story-title", story.headline || "Untitled story")
         );
@@ -819,16 +737,31 @@
         }
 
         const meta = makeElement("div", "story-meta");
+
         meta.appendChild(
-          makeElement("span", "", "LAST COVERED: " + formatDate(story.last_seen_date))
+          makeElement(
+            "span",
+            "",
+            "LAST COVERED: " + formatDate(story.last_seen_date)
+          )
         );
+
         meta.appendChild(
-          makeElement("span", "", (story.timeline || []).length + " EDITION(S)")
+          makeElement(
+            "span",
+            "",
+            (story.timeline || []).length + " EDITION(S)"
+          )
         );
+
         inner.appendChild(meta);
 
         if (story.source && safeUrl(story.source)) {
-          const source = makeElement("a", "story-source", "READ LATEST COVERAGE ↗");
+          const source = makeElement(
+            "a",
+            "story-source",
+            "READ LATEST COVERAGE ↗"
+          );
           source.href = story.source;
           source.target = "_blank";
           source.rel = "noopener noreferrer";
@@ -874,11 +807,15 @@
         }
 
         const data = await response.json();
+
         allStories = Array.isArray(data.stories) ? data.stories : [];
 
-        document.getElementById("total-count").textContent = allStories.length;
+        document.getElementById("total-count").textContent =
+          allStories.length;
+
         document.getElementById("developing-count").textContent =
           allStories.filter(story => story.status === "Developing").length;
+
         document.getElementById("updated-count").textContent =
           allStories.filter(story => story.status === "Updated").length;
 
@@ -888,6 +825,7 @@
             : "AWAITING FIRST UPDATE";
 
         renderStories();
+
       } catch (error) {
         container.replaceChildren();
 
@@ -903,15 +841,18 @@
     }
 
     loadTracker();
-    </script>
+  </script>
 
-    <!-- SOURCE COMPARISON -->
+  <!-- SOURCE COMPARISON -->
   <script src="source-comparison.js"></script>
 
   <!-- INTERACTIVE STORY MAP -->
   <script src="story-map.js"></script>
+
+  <!-- SHARED NAVIGATION -->
   <script src="story-tracker-nav.js"></script>
-<script src="christmas-effects.js"></script>
-  
+
+  <!-- CHRISTMAS EFFECTS -->
+  <script src="christmas-effects.js"></script>
 </body>
 </html>
