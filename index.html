@@ -416,66 +416,6 @@
     </div>
   </div>
 
-  <!-- DARK MODE FUNCTIONALITY -->
-
-  <script>
-    (function () {
-      "use strict";
-
-      const button = document.getElementById("theme-toggle");
-      if (!button) return;
-
-      const icon = button.querySelector(".theme-icon");
-      const label = button.querySelector(".theme-text");
-      const metaTheme = document.querySelector('meta[name="theme-color"]');
-
-      function updateThemeButton() {
-        const isDark =
-          document.documentElement.getAttribute("data-theme") === "dark";
-
-        icon.textContent = isDark ? "☀" : "☾";
-        label.textContent = isDark ? "LIGHT MODE" : "DARK MODE";
-
-        button.setAttribute(
-          "aria-label",
-          isDark ? "Switch to light mode" : "Switch to dark mode"
-        );
-
-        button.setAttribute("aria-pressed", String(isDark));
-
-        if (metaTheme) {
-          metaTheme.setAttribute(
-            "content",
-            isDark ? "#101114" : "#123d30"
-          );
-        }
-      }
-
-      button.addEventListener("click", function () {
-        const isDark =
-          document.documentElement.getAttribute("data-theme") === "dark";
-
-        if (isDark) {
-          document.documentElement.removeAttribute("data-theme");
-
-          try {
-            localStorage.setItem("firstThreeTheme", "light");
-          } catch (error) {}
-        } else {
-          document.documentElement.setAttribute("data-theme", "dark");
-
-          try {
-            localStorage.setItem("firstThreeTheme", "dark");
-          } catch (error) {}
-        }
-
-        updateThemeButton();
-      });
-
-      updateThemeButton();
-    })();
-  </script>
-
   <!-- NEWS FUNCTIONALITY -->
 
 <script src="script.js"></script>
