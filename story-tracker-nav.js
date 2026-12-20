@@ -65,7 +65,8 @@
     ["HOME", "index.html"],
     ["STORY TRACKER", "story-tracker.html"],
     ["ARCHIVE", "archive.html"],
-    ["ANALYTICS", "analytics.html"]
+    ["ANALYTICS", "analytics.html"],
+    ["SOURCES", "sources.html"]
   ];
 
   const currentPage =
