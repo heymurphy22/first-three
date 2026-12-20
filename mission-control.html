@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111216">
+  <title>Mission Control | FIRST THREE</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#111216;--panel:#191b20;--gold:#bd9b5d;--gold-light:#f0d49a;--muted:#a5a5a5;--line:rgba(189,155,93,.28)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f3ee;font-family:"DM Sans",sans-serif;min-height:100vh}
+    .header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 max(24px,calc((100vw - 1160px)/2))}
+    .brand{color:#fff;text-decoration:none;font-size:13px;font-weight:800;letter-spacing:2px}.brand span{color:var(--gold-light);margin-right:10px;font-family:"Playfair Display",serif;font-size:25px}
+    main{width:min(900px,calc(100% - 36px));margin:70px auto}
+    .eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold-light);font-weight:800}
+    h1{font-family:"Playfair Display",serif;font-size:clamp(36px,6vw,54px);font-weight:600;margin:12px 0}
+    .sub{color:var(--muted);font-size:14px;line-height:1.7}
+    .lock-card{max-width:480px;margin:38px auto 0;padding:32px;background:var(--panel);border:1px solid var(--line);border-radius:12px;text-align:center}
+    .lock-icon{width:48px;height:48px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;color:var(--gold-light);font-size:21px}
+    label{display:block;text-align:left;font-size:10px;letter-spacing:1.5px;font-weight:800;color:var(--gold-light);margin:22px 0 8px}
+    input{width:100%;height:48px;background:#101115;border:1px solid #45413a;border-radius:6px;padding:0 14px;color:#fff;font:inherit;outline:none}
+    input:focus{border-color:var(--gold)}
+    button{width:100%;height:46px;margin-top:14px;border:1px solid var(--gold);border-radius:6px;background:rgba(189,155,93,.13);color:var(--gold-light);font:800 11px "DM Sans",sans-serif;letter-spacing:1.5px;cursor:pointer}
+    button:hover{background:rgba(189,155,93,.25)}
+    #error{min-height:18px;color:#e7a19a;font-size:12px;margin:12px 0 0}
+    .dashboard{display:none}.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:30px}
+    .tile{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:9px}.tile h2{font-size:11px;letter-spacing:1.5px;color:var(--gold-light);margin:0 0 12px}.tile p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+    .notice{margin-top:25px;color:#777;font-size:11px;line-height:1.6}
+    @media(max-width:520px){main{margin:48px auto}.lock-card{padding:24px 19px}.header{height:66px}}
+  </style>
+</head>
+<body>
+  <header class="header"><a class="brand" href="index.html"><span>F</span> FIRST THREE</a></header>
+  <main>
+    <section id="gate">
+      <div class="eyebrow">INTERNAL OPERATIONS</div>
+      <h1>Mission Control</h1>
+      <p class="sub">A central view of FIRST THREE operations, publishing systems, and newsroom performance.</p>
+      <div class="lock-card">
+        <div class="lock-icon" aria-hidden="true">⌑</div>
+        <div class="eyebrow">RESTRICTED ACCESS</div>
+        <h2 style="font-family:'Playfair Display',serif;font-weight:600;margin:10px 0 4px">Enter passcode</h2>
+        <p class="sub" style="font-size:12px;margin:0">This area is intended for authorized team members.</p>
+        <form id="unlock-form">
+          <label for="passcode">PASSCODE</label>
+          <input id="passcode" type="password" autocomplete="current-password" placeholder="Enter passcode" required>
+          <button type="submit">UNLOCK MISSION CONTROL</button>
+          <p id="error" role="alert"></p>
+        </form>
+      </div>
+    </section>
+    <section id="dashboard" class="dashboard">
+      <div class="eyebrow">INTERNAL OPERATIONS</div>
+      <h1>Mission Control</h1>
+      <p class="sub">Access granted. Welcome to the FIRST THREE operations center.</p>
+      <div class="dashboard-grid">
+        <article class="tile"><h2>PUBLISHING SYSTEM</h2><p>Monitor the automated edition workflow and publishing status.</p></article>
+        <article class="tile"><h2>DAILY EDITION</h2><p>Review the current edition, broadcast status, and story data.</p></article>
+        <article class="tile"><h2>DATA & TRACKING</h2><p>Keep an eye on story tracking, source comparisons, and archive data.</p></article>
+        <article class="tile"><h2>NEWSROOM</h2><p>Central workspace for newsroom operations and team coordination.</p></article>
+      </div>
+      <p class="notice">This passcode screen is a convenience barrier, not strong security. The passcode check runs in the browser and can be bypassed by someone inspecting the site's code.</p>
+      <button id="lock-button" type="button" style="max-width:180px">LOCK SESSION</button>
+    </section>
+  </main>
+  <script>
+    // Convenience-only gate. This is not server-side authentication.
+    const ACCESS_CODE = "1ST3";
+    const gate = document.getElementById("gate");
+    const dashboard = document.getElementById("dashboard");
+    const input = document.getElementById("passcode");
+    const error = document.getElementById("error");
+    function unlock(){gate.style.display="none";dashboard.style.display="block";sessionStorage.setItem("firstThreeMissionControlUnlocked","yes");}
+    function lock(){sessionStorage.removeItem("firstThreeMissionControlUnlocked");dashboard.style.display="none";gate.style.display="block";input.value="";}
+    document.getElementById("unlock-form").addEventListener("submit",event=>{
+      event.preventDefault();
+      if(input.value.trim()===ACCESS_CODE){error.textContent="";unlock();}
+      else{error.textContent="That passcode is not correct. Try again.";input.select();}
+    });
+    document.getElementById("lock-button").addEventListener("click",lock);
+    if(sessionStorage.getItem("firstThreeMissionControlUnlocked")==="yes")unlock();
+  </script>
+</body>
+</html>
