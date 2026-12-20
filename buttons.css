@@ -1,24 +1,29 @@
+
 /* ============================================
-   FIRST THREE — UNIVERSAL BUTTON SYSTEM
+   FIRST THREE — GOLD BUTTON SYSTEM
    ============================================ */
 
 :root {
   --ft-button-gold: #c7a66b;
-  --ft-button-gold-hover: #dfbd80;
-  --ft-button-bg: rgba(199,166,107,.09);
-  --ft-button-bg-hover: rgba(199,166,107,.17);
-  --ft-button-border: rgba(199,166,107,.48);
-  --ft-button-text: #d9c49b;
+  --ft-button-gold-light: #dfbd80;
+  --ft-button-bg: rgba(199,166,107,.10);
+  --ft-button-bg-hover: rgba(199,166,107,.22);
+  --ft-button-border: #c7a66b;
+  --ft-button-text: #c7a66b;
 }
 
-/* Standard action buttons and navigation controls */
+/* Universal buttons */
 .ft-share-button,
 .header-actions a,
 .home-link,
 .theme-toggle,
 #theme-toggle,
 .welcome-button,
-button:not(.ft-snowman):not(.floating-snowman):not(.day):not(.month-controls button) {
+.ft-story-actions > a,
+.ft-story-actions > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 40px !important;
   padding: 0 15px !important;
   border: 1px solid var(--ft-button-border) !important;
@@ -31,29 +36,22 @@ button:not(.ft-snowman):not(.floating-snowman):not(.day):not(.month-controls but
   letter-spacing: 1px !important;
   text-decoration: none !important;
   cursor: pointer;
-  transition:
-    background .2s ease,
-    border-color .2s ease,
-    transform .2s ease !important;
+  transition: all .2s ease !important;
 }
 
+/* Gold hover */
 .ft-share-button:hover,
 .header-actions a:hover,
 .home-link:hover,
 .theme-toggle:hover,
 #theme-toggle:hover,
 .welcome-button:hover,
-button:not(.ft-snowman):not(.floating-snowman):not(.day):not(.month-controls button):hover {
+.ft-story-actions > a:hover,
+.ft-story-actions > button:hover {
   background: var(--ft-button-bg-hover) !important;
-  border-color: var(--ft-button-gold-hover) !important;
+  border-color: var(--ft-button-gold-light) !important;
+  color: var(--ft-button-gold-light) !important;
   transform: translateY(-1px);
-}
-
-.ft-share-button:focus-visible,
-button:focus-visible,
-a:focus-visible {
-  outline: 2px solid var(--ft-button-gold) !important;
-  outline-offset: 3px;
 }
 
 /* Homepage story actions */
@@ -67,19 +65,23 @@ a:focus-visible {
 
 .ft-story-actions > a,
 .ft-story-actions > button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 40px;
   margin: 0 !important;
 }
 
-/* Edition share control */
+/* Edition share */
 .ft-share-edition {
   margin: 0 !important;
 }
 
-/* Mobile spacing */
+/* Accessibility */
+.ft-share-button:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--ft-button-gold) !important;
+  outline-offset: 3px;
+}
+
+/* Mobile */
 @media (max-width: 600px) {
   .ft-story-actions {
     gap: 10px;
