@@ -633,9 +633,6 @@ async function loadNews() {
 
 function startFirstThree() {
   installChristmasStyles();
-  createEffectContainers();
-  createSnowfall();
-  createSnowmen();
 
   const year = document.getElementById("footer-year");
 
