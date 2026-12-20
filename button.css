@@ -1,0 +1,96 @@
+/* ============================================
+   FIRST THREE — UNIVERSAL BUTTON SYSTEM
+   ============================================ */
+
+:root {
+  --ft-button-gold: #c7a66b;
+  --ft-button-gold-hover: #dfbd80;
+  --ft-button-bg: rgba(199,166,107,.09);
+  --ft-button-bg-hover: rgba(199,166,107,.17);
+  --ft-button-border: rgba(199,166,107,.48);
+  --ft-button-text: #d9c49b;
+}
+
+/* Standard action buttons and navigation controls */
+.ft-share-button,
+.header-actions a,
+.home-link,
+.theme-toggle,
+#theme-toggle,
+.welcome-button,
+button:not(.ft-snowman):not(.floating-snowman):not(.day):not(.month-controls button) {
+  min-height: 40px !important;
+  padding: 0 15px !important;
+  border: 1px solid var(--ft-button-border) !important;
+  border-radius: 7px !important;
+  background: var(--ft-button-bg) !important;
+  color: var(--ft-button-text) !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1px !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition:
+    background .2s ease,
+    border-color .2s ease,
+    transform .2s ease !important;
+}
+
+.ft-share-button:hover,
+.header-actions a:hover,
+.home-link:hover,
+.theme-toggle:hover,
+#theme-toggle:hover,
+.welcome-button:hover,
+button:not(.ft-snowman):not(.floating-snowman):not(.day):not(.month-controls button):hover {
+  background: var(--ft-button-bg-hover) !important;
+  border-color: var(--ft-button-gold-hover) !important;
+  transform: translateY(-1px);
+}
+
+.ft-share-button:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--ft-button-gold) !important;
+  outline-offset: 3px;
+}
+
+/* Homepage story actions */
+.ft-story-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.ft-story-actions > a,
+.ft-story-actions > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  margin: 0 !important;
+}
+
+/* Edition share control */
+.ft-share-edition {
+  margin: 0 !important;
+}
+
+/* Mobile spacing */
+@media (max-width: 600px) {
+  .ft-story-actions {
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .ft-share-button,
+  .ft-story-actions > a,
+  .ft-story-actions > button {
+    min-height: 40px !important;
+    padding: 0 12px !important;
+    font-size: 9px !important;
+  }
+}
