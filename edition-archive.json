@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-19T22:22:38.554390-05:00",
+  "updated_at": "2026-12-19T23:05:31.346072-05:00",
   "total_editions": 1,
   "editions": [
     {
@@ -8,8 +8,8 @@
       "display_date": "Saturday, December 19, 2026",
       "edition_type": "estimate",
       "edition_label": "ABC NEWS TOP STORIES",
-      "updated_at": "2026-12-20T03:22:38.422253+00:00",
-      "archived_at": "2026-12-19T22:22:38.554345-05:00",
+      "updated_at": "2026-12-20T04:05:31.219235+00:00",
+      "archived_at": "2026-12-19T23:05:31.346050-05:00",
       "source_url": "",
       "accuracy": {
         "percentage": 0,
