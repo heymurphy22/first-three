@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T10:09:59.625892-05:00",
+  "updated_at": "2026-12-20T10:10:33.827306-05:00",
   "total_editions": 1,
   "editions": [
     {
@@ -12,7 +12,7 @@
       "broadcast_note": "No World News Tonight broadcast aired. Accuracy was not scored.",
       "preemption_reason": "ABC World News Tonight was preempted by football; no broadcast aired.",
       "updated_at": "2026-12-20T15:09:59.482443+00:00",
-      "archived_at": "2026-12-20T10:09:59.625872-05:00",
+      "archived_at": "2026-12-20T10:10:33.827292-05:00",
       "source_url": "",
       "accuracy": {
         "percentage": null,
