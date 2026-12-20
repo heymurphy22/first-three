@@ -818,4 +818,121 @@ html[data-theme="dark"] .welcome-label {
     font-size: 13px;
   }
 }
+/* ==========================================
+   FIRST THREE — ABOUT THE TEAM
+   ========================================== */
 
+.team-section {
+  margin: 0 0 85px;
+  padding: 55px 40px;
+  border-radius: 25px;
+  text-align: center;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.team-heading {
+  margin-bottom: 35px;
+}
+
+.team-label {
+  margin: 0 0 12px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.team-heading h2 {
+  margin: 0;
+  color: var(--green);
+  font-family: "Playfair Display", serif;
+  font-size: 38px;
+}
+
+.team-intro {
+  max-width: 480px;
+  margin: 15px auto 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.team-card {
+  padding: 35px 28px;
+  border-radius: 19px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--glass-border);
+  transition: transform .25s ease, border-color .25s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+}
+
+.team-initial {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 22px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold);
+  font-family: "Playfair Display", serif;
+  font-size: 29px;
+}
+
+.team-role {
+  margin: 0 0 10px;
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  line-height: 1.6;
+}
+
+.team-card h3 {
+  margin: 0 0 13px;
+  color: var(--green);
+  font-family: "Playfair Display", serif;
+  font-size: 29px;
+}
+
+.team-bio {
+  max-width: 330px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+@media (max-width: 600px) {
+  .team-section {
+    padding: 35px 20px;
+    margin-bottom: 55px;
+  }
+
+  .team-heading h2 {
+    font-size: 30px;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .team-card {
+    padding: 30px 22px;
+  }
+}
