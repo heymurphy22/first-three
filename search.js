@@ -136,14 +136,38 @@
         font-size: 10px;
         font-weight: 500;
         letter-spacing: 0;
-      }
+     
+@media (max-width: 650px) {
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 18px;
+  }
 
-      @media (max-width: 650px) {
-        .header-inner {
-          flex-wrap: wrap;
-          gap: 13px;
-          padding: 16px 20px;
-        }
+  .ft-search-wrap {
+    flex: 0 1 220px;
+    width: 220px;
+    max-width: calc(100vw - 36px);
+    margin-left: auto;
+  }
+
+  .ft-search-form {
+    min-height: 36px;
+    padding: 0 10px;
+    gap: 7px;
+  }
+
+  .ft-search-input {
+    font-size: 11px;
+  }
+
+  .ft-search-results {
+    left: auto;
+    right: 0;
+    width: min(340px, calc(100vw - 36px));
+  }
+}
+
 
         .ft-search-wrap {
           flex: 1 0 100%;
