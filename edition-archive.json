@@ -1,24 +1,24 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T10:05:41.177423-05:00",
+  "updated_at": "2026-12-20T10:09:59.625892-05:00",
   "total_editions": 1,
   "editions": [
     {
       "date": "2026-12-19",
       "display_date": "Saturday, December 19, 2026",
       "edition_type": "estimate",
-      "edition_label": "ABC NEWS TOP STORIES",
-      "broadcast_status": "awaiting_broadcast",
-      "broadcast_note": "",
-      "preemption_reason": "",
-      "updated_at": "2026-12-20T06:50:14.235011+00:00",
-      "archived_at": "2026-12-20T10:05:41.177401-05:00",
+      "edition_label": "ABC NEWS TOP STORIES — BROADCAST PREEMPTED",
+      "broadcast_status": "preempted",
+      "broadcast_note": "No World News Tonight broadcast aired. Accuracy was not scored.",
+      "preemption_reason": "ABC World News Tonight was preempted by football; no broadcast aired.",
+      "updated_at": "2026-12-20T15:09:59.482443+00:00",
+      "archived_at": "2026-12-20T10:09:59.625872-05:00",
       "source_url": "",
       "accuracy": {
-        "percentage": 0,
+        "percentage": null,
         "matched": 0,
         "total": 3,
-        "label": "AWAITING BROADCAST",
+        "label": "NOT SCORED — BROADCAST PREEMPTED",
         "testing": false,
         "comparisons": []
       },
