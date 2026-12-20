@@ -1,7 +1,70 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T01:50:14.307756-05:00",
+  "updated_at": "2026-12-20T18:58:19.694486-05:00",
   "stories": [
+    {
+      "id": "c7ff098b93b8",
+      "headline": "Sen. Reed says 'critical issues' need to be addressed after Senate fails to pass NDAA",
+      "description": "The annual proposed defense policy bill failed to pass in the Senate early Sunday.",
+      "source": "https://abcnews.com/Politics/sen-jack-reed-critical-issues-addressed-after-senate/story?id=139071938",
+      "image": "https://i.abcnewsfe.com/a/d42532e9-a68d-4d94-9788-b5dae2dc40b8/TW_reed_abc_cw_20261220_1797781267961_hpMain_16x9.jpg?w=1600",
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20",
+      "last_seen_date": "2026-12-20",
+      "status": "Developing",
+      "timeline": [
+        {
+          "date": "2026-12-20",
+          "headline": "Sen. Reed says 'critical issues' need to be addressed after Senate fails to pass NDAA",
+          "description": "The annual proposed defense policy bill failed to pass in the Senate early Sunday.",
+          "source": "https://abcnews.com/Politics/sen-jack-reed-critical-issues-addressed-after-senate/story?id=139071938",
+          "image": "https://i.abcnewsfe.com/a/d42532e9-a68d-4d94-9788-b5dae2dc40b8/TW_reed_abc_cw_20261220_1797781267961_hpMain_16x9.jpg?w=1600",
+          "edition_type": "estimate"
+        }
+      ]
+    },
+    {
+      "id": "8f72ebf392e0",
+      "headline": "Intended as rallying cry, Vance's Turning Point USA speech derailed by boos",
+      "description": "A speech intended as a \"rallying cry for young Americans\" turned into chaos as soon as Vice President JD Vance went on stage at a Turning Point USA event Saturday.",
+      "source": "https://abcnews.com/Politics/vance-spars-hecklers-addresses-turning-point-usa-crowd/story?id=139065474",
+      "image": "https://i.abcnewsfe.com/a/3e151e81-3e0e-4cf9-b4ba-7e036f98cfd3/vance-gty-jt-261219_1797713657559_hpMain_16x9.jpg?w=1600",
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20",
+      "last_seen_date": "2026-12-20",
+      "status": "Developing",
+      "timeline": [
+        {
+          "date": "2026-12-20",
+          "headline": "Intended as rallying cry, Vance's Turning Point USA speech derailed by boos",
+          "description": "A speech intended as a \"rallying cry for young Americans\" turned into chaos as soon as Vice President JD Vance went on stage at a Turning Point USA event Saturday.",
+          "source": "https://abcnews.com/Politics/vance-spars-hecklers-addresses-turning-point-usa-crowd/story?id=139065474",
+          "image": "https://i.abcnewsfe.com/a/3e151e81-3e0e-4cf9-b4ba-7e036f98cfd3/vance-gty-jt-261219_1797713657559_hpMain_16x9.jpg?w=1600",
+          "edition_type": "estimate"
+        }
+      ]
+    },
+    {
+      "id": "dc59d7b3fe00",
+      "headline": "Ohio Supreme Court upholds ban on hormone therapy, puberty blockers for trans youth",
+      "description": "A lower-court ruling had found the ban unconstitutional.",
+      "source": "https://abcnews.com/Health/wireStory/ohio-supreme-court-upholds-state-ban-hormone-therapy-139066064",
+      "image": "https://i.abcnewsfe.com/a/015a81a2-cbb4-4062-9406-109f1ea4bef8/wirestory_15dacf30564599fa7816653d9aace18c_16x9.jpg?w=1600",
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20",
+      "last_seen_date": "2026-12-20",
+      "status": "Developing",
+      "timeline": [
+        {
+          "date": "2026-12-20",
+          "headline": "Ohio Supreme Court upholds ban on hormone therapy, puberty blockers for trans youth",
+          "description": "A lower-court ruling had found the ban unconstitutional.",
+          "source": "https://abcnews.com/Health/wireStory/ohio-supreme-court-upholds-state-ban-hormone-therapy-139066064",
+          "image": "https://i.abcnewsfe.com/a/015a81a2-cbb4-4062-9406-109f1ea4bef8/wirestory_15dacf30564599fa7816653d9aace18c_16x9.jpg?w=1600",
+          "edition_type": "estimate"
+        }
+      ]
+    },
     {
       "id": "8385b72126d0",
       "headline": "Luigi Mangione sentenced to 35 years for killing of UnitedHealthcare CEO",

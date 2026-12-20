@@ -1,67 +1,37 @@
 {
-  "date": "2026-12-19",
-  "display_date": "Saturday, December 19, 2026",
+  "date": "2026-12-20",
+  "display_date": "Sunday, December 20, 2026",
   "edition_type": "estimate",
-  "edition_label": "ABC NEWS TOP STORIES — BROADCAST PREEMPTED",
-  "updated_at": "2026-12-20T15:11:23.557975+00:00",
-  "broadcast_status": "preempted",
-  "broadcast_note": "No World News Tonight broadcast aired. Accuracy was not scored.",
-  "preemption_reason": "ABC World News Tonight was preempted by football; no broadcast aired.",
+  "edition_label": "ABC NEWS TOP STORIES",
+  "updated_at": "2026-12-20T23:58:19.622113+00:00",
   "stories": [
     {
       "category": "01 / LEAD STORY",
-      "headline": "4 arrested in connection with fatal shooting of teen camping with friends",
-      "description": "The victim, 19-year-old Carey Washington \"Wash\" Vinson, was camping with friends when he was struck by gunfire near the Blackwater River in Florida.",
-      "source": "https://abcnews.com/US/3-arrested1-sought-connection-fatal-shooting-teen-camping/story?id=139054581",
-      "image": "https://i.abcnewsfe.com/a/c337004d-03f9-4f03-8060-2d732e3e2030/campground-shooting-ht-jt-261219_1797700512556_hpMain_16x9.jpg?w=1600"
+      "headline": "Sen. Reed says 'critical issues' need to be addressed after Senate fails to pass NDAA",
+      "description": "The annual proposed defense policy bill failed to pass in the Senate early Sunday.",
+      "source": "https://abcnews.com/Politics/sen-jack-reed-critical-issues-addressed-after-senate/story?id=139071938",
+      "image": "https://i.abcnewsfe.com/a/d42532e9-a68d-4d94-9788-b5dae2dc40b8/TW_reed_abc_cw_20261220_1797781267961_hpMain_16x9.jpg?w=1600"
     },
     {
       "category": "02 / SECOND STORY",
-      "headline": "Woman who went missing ahead of family cruise found dead in retention pond",
-      "description": "Nancy Keck, 76, was found dead inside her vehicle in a retention pond near Lake Monroe on Friday, days after she was last seen, police said.",
-      "source": "https://abcnews.com/US/woman-missing-ahead-family-cruise-found-dead-florida/story?id=139064944",
-      "image": "https://i.abcnewsfe.com/a/d3bafcc4-6a24-4d2c-96e9-64a83dd559af/nancy-keck-ht-jt-261219_1797710793451_hpMain_16x9.jpg?w=1600"
+      "headline": "Intended as rallying cry, Vance's Turning Point USA speech derailed by boos",
+      "description": "A speech intended as a \"rallying cry for young Americans\" turned into chaos as soon as Vice President JD Vance went on stage at a Turning Point USA event Saturday.",
+      "source": "https://abcnews.com/Politics/vance-spars-hecklers-addresses-turning-point-usa-crowd/story?id=139065474",
+      "image": "https://i.abcnewsfe.com/a/3e151e81-3e0e-4cf9-b4ba-7e036f98cfd3/vance-gty-jt-261219_1797713657559_hpMain_16x9.jpg?w=1600"
     },
     {
       "category": "03 / THIRD STORY",
-      "headline": "Romanian president blames Russia for drone attacks on 3 ships in Black Sea",
-      "description": "There were drone attacks on three commercial vessels in the Black Sea.",
-      "source": "https://abcnews.com/International/wireStory/romanian-president-blames-russia-drone-attacks-3-ships-139059914",
-      "image": "https://i.abcnewsfe.com/a/b13e830b-0e61-43f8-ad30-e4ca34571409/wirestory_1f1bd3bebc6cd421f1bbafe7d17d3b2b_16x9.jpg?w=1600"
+      "headline": "Ohio Supreme Court upholds ban on hormone therapy, puberty blockers for trans youth",
+      "description": "A lower-court ruling had found the ban unconstitutional.",
+      "source": "https://abcnews.com/Health/wireStory/ohio-supreme-court-upholds-state-ban-hormone-therapy-139066064",
+      "image": "https://i.abcnewsfe.com/a/015a81a2-cbb4-4062-9406-109f1ea4bef8/wirestory_15dacf30564599fa7816653d9aace18c_16x9.jpg?w=1600"
     }
   ],
-  "estimate": {
-    "date": "2026-12-19",
-    "estimated_at": "2026-12-19T18:38:23.325554-05:00",
-    "stories": [
-      {
-        "category": "01 / LEAD STORY",
-        "headline": "4 arrested in connection with fatal shooting of teen camping with friends",
-        "description": "The victim, 19-year-old Carey Washington \"Wash\" Vinson, was camping with friends when he was struck by gunfire near the Blackwater River in Florida.",
-        "source": "https://abcnews.com/US/3-arrested1-sought-connection-fatal-shooting-teen-camping/story?id=139054581",
-        "image": "https://i.abcnewsfe.com/a/c337004d-03f9-4f03-8060-2d732e3e2030/campground-shooting-ht-jt-261219_1797700512556_hpMain_16x9.jpg?w=1600"
-      },
-      {
-        "category": "02 / SECOND STORY",
-        "headline": "Woman who went missing ahead of family cruise found dead in retention pond",
-        "description": "Nancy Keck, 76, was found dead inside her vehicle in a retention pond near Lake Monroe on Friday, days after she was last seen, police said.",
-        "source": "https://abcnews.com/US/woman-missing-ahead-family-cruise-found-dead-florida/story?id=139064944",
-        "image": "https://i.abcnewsfe.com/a/d3bafcc4-6a24-4d2c-96e9-64a83dd559af/nancy-keck-ht-jt-261219_1797710793451_hpMain_16x9.jpg?w=1600"
-      },
-      {
-        "category": "03 / THIRD STORY",
-        "headline": "Romanian president blames Russia for drone attacks on 3 ships in Black Sea",
-        "description": "There were drone attacks on three commercial vessels in the Black Sea.",
-        "source": "https://abcnews.com/International/wireStory/romanian-president-blames-russia-drone-attacks-3-ships-139059914",
-        "image": "https://i.abcnewsfe.com/a/b13e830b-0e61-43f8-ad30-e4ca34571409/wirestory_1f1bd3bebc6cd421f1bbafe7d17d3b2b_16x9.jpg?w=1600"
-      }
-    ]
-  },
   "accuracy": {
-    "percentage": null,
+    "percentage": 0,
     "matched": 0,
     "total": 3,
-    "label": "NOT SCORED — BROADCAST PREEMPTED",
+    "label": "AWAITING BROADCAST",
     "testing": false,
     "comparisons": []
   }
