@@ -13,7 +13,7 @@ from bs4 import BeautifulSoup
 
 
 # ============================================
-# FIRST THREE â€” NEWS UPDATER
+# FIRST THREE — NEWS UPDATER
 # ============================================
 
 EASTERN = ZoneInfo("America/New_York")
@@ -28,6 +28,7 @@ ABC_URL = (
 
 OUTPUT = Path("news.json")
 ESTIMATE_FILE = Path("estimate.json")
+PREEMPTED_FILE = Path("preempted-editions.json")
 
 LABELS = [
     "01 / LEAD STORY",
@@ -403,14 +404,6 @@ def get_estimated_stories():
 # ============================================
 
 def estimate_is_valid(estimate, target_date):
-    """
-    A saved estimate is reusable only if it was created for this edition
-    on the target date at or after 6:25 PM Eastern.
-
-    This rejects stale same-day estimates created overnight or earlier
-    in the day, while keeping the 6:25 PM estimate fixed during the
-    five-minute broadcast checks.
-    """
 
     if not isinstance(estimate, dict):
         return False
@@ -482,9 +475,7 @@ def get_or_create_estimate(target_date):
     estimate = read_json(ESTIMATE_FILE)
 
     if estimate_is_valid(estimate, target_date):
-
         print("Using saved estimate.")
-
         return estimate
 
     print("Creating a fresh estimate.")
@@ -683,6 +674,108 @@ def existing_broadcast(target_date):
 
 
 # ============================================
+# CONFIRMED BROADCAST PREEMPTION
+# ============================================
+
+def get_preemption(target_date):
+
+    config = read_json(PREEMPTED_FILE)
+    editions = config.get("editions", [])
+
+    if not isinstance(editions, list):
+        return None
+
+    target_text = target_date.isoformat()
+
+    for entry in editions:
+
+        if not isinstance(entry, dict):
+            continue
+
+        if (
+            entry.get("date") == target_text
+            and entry.get("confirmed") is True
+        ):
+            return entry
+
+    return None
+
+
+def publish_preempted(target_date, preemption):
+
+    # Prefer the original saved estimate.
+    estimate = read_json(ESTIMATE_FILE)
+    stories = []
+
+    if estimate.get("date") == target_date.isoformat():
+
+        candidate = estimate.get("stories", [])
+
+        if isinstance(candidate, list) and len(candidate) == 3:
+            stories = candidate
+
+    # Otherwise preserve the already-published edition.
+    if not stories:
+
+        current = read_json(OUTPUT)
+
+        if current.get("date") == target_date.isoformat():
+
+            candidate = current.get("stories", [])
+
+            if isinstance(candidate, list) and len(candidate) == 3:
+                stories = candidate
+
+    if not stories:
+        print("Preemption confirmed, but no saved three-story estimate exists.")
+        print("Existing website data preserved.")
+        return
+
+    # Never replace a real broadcast.
+    if existing_broadcast(target_date):
+        print("Confirmed broadcast already exists. Preemption ignored.")
+        return
+
+    reason = clean_text(
+        preemption.get(
+            "reason",
+            "ABC World News Tonight was preempted; no broadcast aired."
+        )
+    )
+
+    now = now_eastern()
+
+    data = {
+        "date": target_date.isoformat(),
+        "display_date": target_date.strftime("%A, %B %d, %Y"),
+        "edition_type": "estimate",
+        "edition_label": "ABC NEWS TOP STORIES — BROADCAST PREEMPTED",
+        "broadcast_status": "preempted",
+        "broadcast_note": (
+            "No World News Tonight broadcast aired. "
+            "Accuracy was not scored."
+        ),
+        "preemption_reason": reason,
+        "updated_at": now.astimezone(timezone.utc).isoformat(),
+        "stories": stories,
+        "accuracy": {
+            "percentage": None,
+            "matched": 0,
+            "total": 3,
+            "label": "NOT SCORED — BROADCAST PREEMPTED",
+            "testing": False,
+            "comparisons": []
+        }
+    }
+
+    save_json(OUTPUT, data)
+
+    print("Confirmed preemption published for:", target_date.isoformat())
+    print("Original three estimate stories preserved.")
+    print("Accuracy status: NOT SCORED — BROADCAST PREEMPTED")
+
+
+# ============================================
 # PUBLISH ESTIMATE
 # ============================================
 
@@ -814,14 +907,14 @@ def main():
 
     target_date = now.date()
 
-    # The overnight checks belong to the previous evening.
+    # Overnight checks belong to the previous evening.
     if now.hour < 2:
         target_date -= timedelta(days=1)
 
     print("Eastern time:", now.isoformat())
     print("Edition date:", target_date.isoformat())
 
-    # Do not publish the edition before 6:25 PM.
+    # Do not publish before 6:25 PM.
     if not in_edition_window(now):
         print("Before edition time. Existing website preserved.")
         return
@@ -830,6 +923,14 @@ def main():
     if existing_broadcast(target_date):
         print("Today's confirmed broadcast is already published.")
         print("Existing broadcast preserved.")
+        return
+
+    # A confirmed preemption takes precedence over episode-guide polling.
+    preemption = get_preemption(target_date)
+
+    if preemption:
+        print("Confirmed broadcast preemption found.")
+        publish_preempted(target_date, preemption)
         return
 
     try:
