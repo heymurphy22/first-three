@@ -17,19 +17,29 @@ EASTERN = ZoneInfo("America/New_York")
 
 def read_json(path):
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(
+            path.read_text(encoding="utf-8")
+        )
+
+        return data if isinstance(data, dict) else {}
+
     except (OSError, json.JSONDecodeError):
         return {}
 
 
 def save_json(path, data):
     path.write_text(
-        json.dumps(data, indent=2, ensure_ascii=False) + "\n",
+        json.dumps(
+            data,
+            indent=2,
+            ensure_ascii=False
+        ) + "\n",
         encoding="utf-8"
     )
 
 
 def main():
+
     print("Starting First Three Edition Archive...")
 
     news = read_json(NEWS_FILE)
@@ -41,18 +51,28 @@ def main():
     edition_date = news.get("date")
     stories = news.get("stories", [])
 
-    if not edition_date or len(stories) != 3:
+    if (
+        not edition_date
+        or not isinstance(stories, list)
+        or len(stories) != 3
+    ):
         print("Invalid edition. Archive preserved.")
         return
 
     try:
-        datetime.strptime(edition_date, "%Y-%m-%d")
-    except ValueError:
-        print("Invalid edition date.")
+        datetime.strptime(
+            edition_date,
+            "%Y-%m-%d"
+        )
+
+    except (TypeError, ValueError):
+        print("Invalid edition date. Archive preserved.")
         return
 
     if any(
-        not story.get("headline") or not story.get("source")
+        not isinstance(story, dict)
+        or not story.get("headline")
+        or not story.get("source")
         for story in stories
     ):
         print("Incomplete stories. Archive preserved.")
@@ -60,15 +80,15 @@ def main():
 
     archive = read_json(ARCHIVE_FILE)
 
-    if not isinstance(archive, dict):
-        archive = {}
-
     editions = archive.get("editions", [])
 
     if not isinstance(editions, list):
         editions = []
 
-    edition_type = news.get("edition_type", "estimate")
+    edition_type = news.get(
+        "edition_type",
+        "estimate"
+    )
 
     new_edition = {
         "date": edition_date,
@@ -81,10 +101,33 @@ def main():
             "edition_label",
             "FIRST THREE DAILY EDITION"
         ),
-        "updated_at": news.get("updated_at", ""),
-        "archived_at": datetime.now(EASTERN).isoformat(),
-        "source_url": news.get("source_url", ""),
-        "accuracy": news.get("accuracy", {}),
+        "broadcast_status": news.get(
+            "broadcast_status",
+            "awaiting_broadcast"
+        ),
+        "broadcast_note": news.get(
+            "broadcast_note",
+            ""
+        ),
+        "preemption_reason": news.get(
+            "preemption_reason",
+            ""
+        ),
+        "updated_at": news.get(
+            "updated_at",
+            ""
+        ),
+        "archived_at": datetime.now(
+            EASTERN
+        ).isoformat(),
+        "source_url": news.get(
+            "source_url",
+            ""
+        ),
+        "accuracy": news.get(
+            "accuracy",
+            {}
+        ),
         "stories": [
             {
                 "category": story.get("category", ""),
@@ -107,21 +150,26 @@ def main():
     )
 
     if existing_index is not None:
+
         existing = editions[existing_index]
 
-        # Never replace a confirmed broadcast with an estimate.
+        # Never replace an archived real broadcast with an estimate.
         if (
             existing.get("edition_type") == "broadcast"
             and edition_type != "broadcast"
         ):
             print("Confirmed broadcast already archived.")
+            print("Archive preserved.")
             return
 
         editions[existing_index] = new_edition
+
         print("Updated existing edition:", edition_date)
 
     else:
+
         editions.append(new_edition)
+
         print("Archived new edition:", edition_date)
 
     editions.sort(
@@ -129,14 +177,19 @@ def main():
         reverse=True
     )
 
-    archive = {
+    result = {
         "version": 1,
-        "updated_at": datetime.now(EASTERN).isoformat(),
+        "updated_at": datetime.now(
+            EASTERN
+        ).isoformat(),
         "total_editions": len(editions),
         "editions": editions
     }
 
-    save_json(ARCHIVE_FILE, archive)
+    save_json(
+        ARCHIVE_FILE,
+        result
+    )
 
     print("Archive successfully saved.")
     print("Total archived editions:", len(editions))
