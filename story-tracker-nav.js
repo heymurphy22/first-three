@@ -40,7 +40,7 @@
   button.setAttribute("aria-expanded", "false");
   button.setAttribute("aria-controls", "first-three-menu");
   button.setAttribute("aria-label", "Open navigation menu");
-  button.innerHTML = '<span class="menu-icon" aria-hidden="true">☰</span><span class="menu-label">MENU</span>';
+  button.innerHTML = '<span class="menu-icon" data-ft-icon="menu" aria-hidden="true"></span><span class="menu-label">MENU</span>';
 
   const panel = document.createElement("div");
   panel.id = "first-three-menu";
@@ -78,14 +78,14 @@
     panel.classList.remove("menu-open");
     button.setAttribute("aria-expanded", "false");
     button.setAttribute("aria-label", "Open navigation menu");
-    button.querySelector(".menu-icon").textContent = "☰";
+    button.querySelector(".menu-icon").innerHTML = window.FTIcon ? window.FTIcon.svg("menu", "ft-icon-svg") : "";
   }
   button.addEventListener("click", () => {
     const open = button.getAttribute("aria-expanded") === "true";
     panel.classList.toggle("menu-open", !open);
     button.setAttribute("aria-expanded", String(!open));
     button.setAttribute("aria-label", open ? "Open navigation menu" : "Close navigation menu");
-    button.querySelector(".menu-icon").textContent = open ? "☰" : "✕";
+    button.querySelector(".menu-icon").innerHTML = window.FTIcon ? window.FTIcon.svg(open ? "close" : "menu", "ft-icon-svg") : "";
   });
   home.addEventListener("click", closeMenu);
   document.addEventListener("click", event => {
