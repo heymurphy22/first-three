@@ -140,9 +140,11 @@
 
       @media (max-width: 650px) {
         .header-inner {
-          flex-wrap: wrap;
-          gap: 10px;
-          padding: 13px 16px;
+          height: auto !important;
+          min-height: 72px !important;
+          flex-wrap: wrap !important;
+          gap: 10px !important;
+          padding: 13px 16px !important;
         }
 
         .ft-search-wrap {
