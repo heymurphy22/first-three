@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Learn about the news organizations FIRST THREE uses for its daily broadcast and coverage comparisons.">
+  <title>Source Directory — FIRST THREE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="buttons.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --gold: #c7a66b;
+      --gold-light: #e2c58e;
+      --bg: #101114;
+      --card: #1b1d23;
+      --ink: #f0eee9;
+      --muted: #a5a6ae;
+      --border: rgba(255,255,255,.10);
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--bg); scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      background: radial-gradient(circle at 12% 4%, rgba(199,166,107,.11), transparent 30%), var(--bg);
+    }
+    .header-inner { max-width: 1200px; margin: auto; padding: 20px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: white; text-decoration: none; font-size: 14px; font-weight: 800; letter-spacing: 2px; }
+    .brand-mark { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold-light); font: 24px "Playfair Display",serif; }
+    main { width: min(100% - 40px, 1050px); margin: auto; }
+    .intro { padding: 76px 12px 45px; text-align: center; }
+    .eyebrow { margin: 0 0 16px; color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: 3px; }
+    h1 { margin: 0; color: var(--ink); font: 600 clamp(43px,6vw,68px)/1.1 "Playfair Display",serif; }
+    .intro-copy { max-width: 650px; margin: 20px auto 0; color: var(--muted); font-size: 14px; line-height: 1.85; }
+    .directory-label { margin: 30px 0 14px; color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: 2px; }
+    .source-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px; margin-bottom: 25px; }
+    .source-card { min-width: 0; padding: 25px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+    .source-card.primary { border-color: rgba(199,166,107,.55); }
+    .source-type { margin: 0 0 10px; color: var(--gold); font-size: 9px; font-weight: 800; letter-spacing: 1.5px; }
+    .source-card h2 { margin: 0; color: var(--ink); font: 600 25px "Playfair Display",serif; }
+    .source-card p { margin: 12px 0 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .source-link { display: inline-flex; margin-top: 17px; color: var(--gold-light); font-size: 10px; font-weight: 800; letter-spacing: .8px; text-decoration: none; }
+    .source-link:hover { text-decoration: underline; }
+    .method-panel { margin: 18px 0 70px; padding: 27px; border: 1px solid var(--border); border-radius: 12px; background: #17191e; }
+    .method-panel h2 { margin: 0 0 12px; color: var(--gold-light); font: 600 24px "Playfair Display",serif; }
+    .method-panel p, .method-panel li { color: var(--muted); font-size: 12px; line-height: 1.85; }
+    .method-panel ul { margin: 12px 0 0; padding-left: 20px; }
+    .note { margin-top: 17px !important; padding-top: 15px; border-top: 1px solid var(--border); }
+    footer { padding: 30px 15px; border-top: 1px solid var(--border); color: var(--muted); text-align: center; font-size: 9px; letter-spacing: 1.5px; }
+    footer p { margin: 8px 0 0; }
+    @media (max-width: 650px) {
+      main { width: min(100% - 26px, 1050px); }
+      .intro { padding: 53px 4px 30px; }
+      .source-grid { grid-template-columns: 1fr; gap: 11px; }
+      .source-card { padding: 21px; }
+      .method-panel { padding: 21px; margin-bottom: 45px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="FIRST THREE home">
+        <span class="brand-mark">3</span>
+        <span class="brand-name">FIRST THREE</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">FIRST THREE / TRANSPARENCY</p>
+      <h1>Source Directory</h1>
+      <p class="intro-copy">The organizations behind the reporting we reference. This directory explains which outlets form the basis of the daily edition and which are checked when we compare coverage.</p>
+    </section>
+
+    <p class="directory-label">PRIMARY BROADCAST</p>
+    <section class="source-grid" aria-label="Primary broadcast source">
+      <article class="source-card primary">
+        <p class="source-type">DAILY EDITION · PRIMARY SOURCE</p>
+        <h2>ABC News</h2>
+        <p>FIRST THREE is built around the opening three leading stories of <em>ABC World News Tonight with David Muir</em>. ABC News' top-stories feed is also used to prepare the initial estimate before the broadcast is available.</p>
+        <a class="source-link" href="https://abcnews.go.com/" target="_blank" rel="noopener noreferrer">VISIT ABC NEWS ↗</a>
+      </article>
+    </section>
+
+    <p class="directory-label">COVERAGE COMPARISON</p>
+    <section class="source-grid" aria-label="Sources checked for coverage comparisons">
+      <article class="source-card">
+        <p class="source-type">INDEPENDENT NEWS ORGANIZATION</p>
+        <h2>Associated Press</h2>
+        <p>AP reporting is checked to see whether a selected FIRST THREE story is also being covered by the Associated Press.</p>
+        <a class="source-link" href="https://apnews.com/" target="_blank" rel="noopener noreferrer">VISIT AP NEWS ↗</a>
+      </article>
+      <article class="source-card">
+        <p class="source-type">INDEPENDENT NEWS ORGANIZATION</p>
+        <h2>Reuters</h2>
+        <p>Reuters reporting is checked as another comparison point for the same major story.</p>
+        <a class="source-link" href="https://www.reuters.com/" target="_blank" rel="noopener noreferrer">VISIT REUTERS ↗</a>
+      </article>
+      <article class="source-card">
+        <p class="source-type">BROADCAST NEWS ORGANIZATION</p>
+        <h2>CBS News</h2>
+        <p>CBS News coverage is checked to provide a second broadcast-news comparison alongside the primary ABC broadcast.</p>
+        <a class="source-link" href="https://www.cbsnews.com/" target="_blank" rel="noopener noreferrer">VISIT CBS NEWS ↗</a>
+      </article>
+    </section>
+
+    <section class="method-panel" aria-labelledby="method-heading">
+      <h2 id="method-heading">How source comparison works</h2>
+      <p>For each of the three selected stories, FIRST THREE checks the Associated Press, Reuters, and CBS News for reporting with a sufficiently close headline match.</p>
+      <ul>
+        <li><strong>Matched:</strong> A relevant article was found and linked.</li>
+        <li><strong>No matching article found:</strong> The automated check did not identify a sufficiently close match. This does not prove the outlet did not cover the subject.</li>
+        <li><strong>Coverage could not be verified:</strong> The automated source check encountered a retrieval problem.</li>
+      </ul>
+      <p class="note">Google News RSS search is used as a discovery and retrieval method for comparison results; it is not presented as the original publisher. Automated matching can miss relevant coverage or return imperfect matches. FIRST THREE is an independent project and is not affiliated with or endorsed by ABC News, the Associated Press, Reuters, or CBS News.</p>
+    </section>
+  </main>
+
+  <footer>
+    ✦ FIRST THREE ✦
+    <p>SOURCE DIRECTORY · THE DAILY EDITION</p>
+  </footer>
+
+  <script src="story-tracker-nav.js"></script>
+</body>
+</html>
