@@ -42,7 +42,7 @@ body::before,
 body::after {
   position: fixed;
   top: 8%;
-  width: 75px;
+  width: 34px;
   height: 80vh;
   z-index: 1;
   pointer-events: none;
