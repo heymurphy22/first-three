@@ -200,7 +200,7 @@
       const flake = document.createElement("span");
 
       flake.className = "ft-flake";
-      flake.textContent = Math.random() > .5 ? "❄" : "•";
+      flake.innerHTML = window.FTIcon ? window.FTIcon.svg("snowflake", "ft-icon-svg") : "•";
       flake.style.left = Math.random() * 100 + "%";
       flake.style.fontSize = (8 + Math.random() * 12) + "px";
       flake.style.opacity = .25 + Math.random() * .5;
@@ -237,7 +237,7 @@
       const snowman = document.createElement("button");
       snowman.type = "button";
       snowman.className = "ft-snowman";
-      snowman.textContent = "☃️";
+      snowman.innerHTML = window.FTIcon ? window.FTIcon.svg("snowman", "ft-icon-svg") : "";
       snowman.setAttribute("aria-label", "Click to melt snowman");
 
       const x = 8 + Math.random() * 84;
@@ -253,7 +253,7 @@
 
         const water = document.createElement("span");
         water.className = "ft-water";
-        water.textContent = "💧";
+        water.innerHTML = window.FTIcon ? window.FTIcon.svg("droplet", "ft-icon-svg") : "";
         water.style.left = x + "%";
         water.style.top = y + "%";
 
