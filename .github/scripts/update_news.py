@@ -829,6 +829,15 @@ def publish_estimate(estimate):
 
     now = now_eastern()
 
+    existing = read_json(OUTPUT)
+
+    same_estimate = (
+        existing.get("date") == estimate["date"]
+        and existing.get("edition_type") == "estimate"
+        and existing.get("stories") == estimate["stories"]
+        and existing.get("broadcast_status") != "preempted"
+    )
+
     data = {
         "date": estimate["date"],
         "display_date": datetime.strptime(
@@ -837,7 +846,11 @@ def publish_estimate(estimate):
         ).strftime("%A, %B %d, %Y"),
         "edition_type": "estimate",
         "edition_label": "ABC NEWS TOP STORIES",
-        "updated_at": now.astimezone(timezone.utc).isoformat(),
+        "updated_at": (
+            existing.get("updated_at")
+            if same_estimate and existing.get("updated_at")
+            else now.astimezone(timezone.utc).isoformat()
+        ),
         "stories": estimate["stories"],
         "accuracy": {
             "percentage": 0,
@@ -849,12 +862,11 @@ def publish_estimate(estimate):
         }
     }
 
-    save_json(
-        OUTPUT,
-        data
-    )
-
-    print("Published the three-story estimate.")
+    if data != existing:
+        save_json(OUTPUT, data)
+        print("Published or refreshed the three-story estimate.")
+    else:
+        print("Estimate is unchanged. No data file write needed.")
 
 
 # ============================================
