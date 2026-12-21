@@ -637,8 +637,7 @@ async function loadNews() {
       broadcast_status: data.broadcast_status,
       broadcast_note: data.broadcast_note,
       preemption_reason: data.preemption_reason,
-      accuracy: data.accuracy,
-      broadcast_status: data.broadcast_status
+      accuracy: data.accuracy
     });
 
     if (key !== currentEdition) {
@@ -646,18 +645,6 @@ async function loadNews() {
       renderStories(data.stories);
       renderAccuracy(data);
       currentEdition = key;
-    }
-
-    const dateElement = document.getElementById("current-date");
-
-    if (dateElement) {
-      dateElement.textContent = new Intl.DateTimeFormat("en-US", {
-        weekday: "long",
-        month: "long",
-        day: "numeric",
-        year: "numeric",
-        timeZone: "America/New_York"
-      }).format(new Date()).toUpperCase();
     }
 
     updateTimestamp(data);
@@ -671,8 +658,10 @@ async function loadNews() {
       "publication-timestamp"
     );
 
-    if (timestamp && !currentEdition) {
-      timestamp.textContent = "WAITING FOR THE NEXT EDITION";
+    if (timestamp) {
+      timestamp.textContent = currentEdition
+        ? "UPDATE UNAVAILABLE · SHOWING LAST LOADED EDITION"
+        : "EDITION UNAVAILABLE · RETRYING AUTOMATICALLY";
     }
   }
 }
@@ -684,6 +673,19 @@ async function loadNews() {
 
 function startFirstThree() {
   installChristmasStyles();
+
+    const dateElement = document.getElementById("current-date");
+
+    if (dateElement) {
+      dateElement.textContent = new Intl.DateTimeFormat("en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+        timeZone: "America/New_York"
+      }).format(new Date()).toUpperCase();
+    }
+
 
   const year = document.getElementById("footer-year");
 
