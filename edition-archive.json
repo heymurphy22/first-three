@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T19:31:10.499615-05:00",
+  "updated_at": "2026-12-20T19:31:46.740988-05:00",
   "total_editions": 2,
   "editions": [
     {
@@ -11,8 +11,8 @@
       "broadcast_status": "awaiting_broadcast",
       "broadcast_note": "",
       "preemption_reason": "",
-      "updated_at": "2026-12-21T00:31:10.382494+00:00",
-      "archived_at": "2026-12-20T19:31:10.499593-05:00",
+      "updated_at": "2026-12-21T00:31:46.347501+00:00",
+      "archived_at": "2026-12-20T19:31:46.740970-05:00",
       "source_url": "",
       "accuracy": {
         "percentage": 0,
