@@ -134,3 +134,40 @@ html:root .ft-why {
   background: transparent;
 }
 html:root .ft-why p { margin-top: 5px; }
+
+/* Source directory: aligned comparison cards and consistent link baselines. */
+html:root .source-grid[aria-label="Sources checked for coverage comparisons"] {
+  align-items: stretch;
+}
+html:root .source-grid[aria-label="Sources checked for coverage comparisons"] .source-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  min-width: 0;
+  gap: 0;
+}
+html:root .source-grid[aria-label="Sources checked for coverage comparisons"] .source-type {
+  margin: 0 0 13px;
+  min-height: 2.8em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+html:root .source-grid[aria-label="Sources checked for coverage comparisons"] h2 {
+  margin: 0 0 12px;
+  line-height: 1.2;
+  min-height: 1.2em;
+}
+html:root .source-grid[aria-label="Sources checked for coverage comparisons"] .source-card p:not(.source-type) {
+  margin: 0 0 12px;
+}
+html:root .source-grid[aria-label="Sources checked for coverage comparisons"] .source-link {
+  margin-top: auto;
+  padding-top: 12px;
+  align-self: center;
+}
+@media (max-width: 650px) {
+  html:root .source-grid[aria-label="Sources checked for coverage comparisons"] .source-type { min-height: 0; }
+}
