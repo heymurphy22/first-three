@@ -1,0 +1,133 @@
+"""Regression tests for FIRST THREE story identity and broadcast safety."""
+import importlib.util
+import tempfile
+import unittest
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+def load_module(name, path):
+    spec = importlib.util.spec_from_file_location(name, ROOT / path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+tracker = load_module("first_three_tracker", ".github/scripts/update_story_tracker.py")
+updater = load_module("first_three_updater", ".github/scripts/update_news.py")
+
+
+class StoryDeduplicationTests(unittest.TestCase):
+    def test_amp_and_canonical_abc_urls_share_identity(self):
+        first = "https://abcnews.com/amp/International/example/story?id=139050930"
+        second = "https://abcnews.com/International/example/story?id=139050930"
+        self.assertEqual(tracker.canonical_url(first), tracker.canonical_url(second))
+
+    def test_same_headline_with_changed_description_merges(self):
+        first = {
+            "headline": "Mounting US pressure on Cuban government",
+            "description": "A leading story featured on World News Tonight.",
+            "source": "https://abc.com/show/episode-guide",
+            "last_seen_date": "2026-12-20",
+            "timeline": [{"date": "2026-12-20", "edition_type": "broadcast"}]
+        }
+        second = {
+            "headline": "Mounting US pressure on Cuban government",
+            "description": "The administration is increasing pressure on Cuba as Pentagon officials review military options.",
+            "source": "https://abcnews.com/International/example/story?id=139050930",
+            "last_seen_date": "2026-12-20",
+            "timeline": [{"date": "2026-12-20", "edition_type": "broadcast"}]
+        }
+        self.assertTrue(tracker.same_story_topic(first, second))
+        merged, count = tracker.deduplicate_stories([first, second])
+        self.assertEqual(count, 1)
+        self.assertEqual(len(merged), 1)
+        self.assertIn("abcnews.com", merged[0]["source"])
+        self.assertEqual(len(merged[0]["timeline"]), 1)
+
+    def test_different_topics_are_not_merged(self):
+        first = {
+            "headline": "Cuba announces new trade restrictions",
+            "description": "Officials announced new import rules.",
+            "source": "https://abcnews.com/story?id=111111111",
+            "last_seen_date": "2026-12-20"
+        }
+        second = {
+            "headline": "Cuba hurricane recovery effort expands",
+            "description": "Emergency crews are repairing homes after severe weather.",
+            "source": "https://abcnews.com/story?id=222222222",
+            "last_seen_date": "2026-12-20"
+        }
+        self.assertFalse(tracker.same_story_topic(first, second))
+
+    def test_deduplication_is_idempotent(self):
+        story = {
+            "headline": "Massive storm threatens holiday travel",
+            "description": "A major storm threatens travel.",
+            "source": "https://abcnews.com/story?id=139063380",
+            "last_seen_date": "2026-12-20",
+            "timeline": [{"date": "2026-12-20", "edition_type": "broadcast"}]
+        }
+        once, first_count = tracker.deduplicate_stories([dict(story), dict(story)])
+        twice, second_count = tracker.deduplicate_stories(once)
+        self.assertEqual(first_count, 1)
+        self.assertEqual(second_count, 0)
+        self.assertEqual(len(twice), 1)
+
+
+class BroadcastPipelineTests(unittest.TestCase):
+    def test_parser_removes_repeated_headline_and_returns_three_unique(self):
+        text = (
+            "Sunday, Dec 20, 2026 "
+            "Storm threatens travel; Storm threatens travel; "
+            "Cuba pressure increases; Israeli protests turn violent TV-PG"
+        )
+        parsed = updater.parse_episode_headlines(text, date(2026, 12, 20))
+        self.assertEqual(len(parsed), 3)
+        self.assertEqual(len({item.lower() for item in parsed}), 3)
+
+    def test_parser_rejects_episode_with_fewer_than_three_unique_stories(self):
+        text = (
+            "Sunday, Dec 20, 2026 "
+            "Storm threatens travel; Storm threatens travel; "
+            "Cuba pressure increases TV-PG"
+        )
+        self.assertIsNone(updater.parse_episode_headlines(text, date(2026, 12, 20)))
+
+    def test_accuracy_matching_never_reuses_an_actual_story(self):
+        estimates = [
+            {"headline": "Storm threatens holiday travel"},
+            {"headline": "Storm threatens travel before Christmas"},
+            {"headline": "Cuba pressure increases"}
+        ]
+        actuals = [
+            "Storm threatens travel before Christmas",
+            "Cuba pressure increases",
+            "Israeli protests turn violent"
+        ]
+        result = updater.compare_headlines(estimates, actuals)
+        matches = [item["actual_match"] for item in result["comparisons"] if item["matched"]]
+        self.assertEqual(len(matches), len(set(matches)))
+
+    def test_estimate_cannot_replace_confirmed_broadcast(self):
+        with tempfile.TemporaryDirectory() as directory:
+            original_output = updater.OUTPUT
+            updater.OUTPUT = Path(directory) / "news.json"
+            try:
+                confirmed = {
+                    "date": "2026-12-20",
+                    "edition_type": "broadcast",
+                    "stories": [{"headline": "Confirmed"}] * 3
+                }
+                updater.save_json(updater.OUTPUT, confirmed)
+                updater.publish_estimate({
+                    "date": "2026-12-20",
+                    "stories": [{"headline": "Estimate"}] * 3
+                })
+                self.assertEqual(updater.read_json(updater.OUTPUT), confirmed)
+            finally:
+                updater.OUTPUT = original_output
+
+
+if __name__ == "__main__":
+    unittest.main()
