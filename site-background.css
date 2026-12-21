@@ -890,3 +890,72 @@ html:root #ft-broadcast-status .ft-broadcast-step.is-active {
     font-size: 9px !important;
   }
 }
+
+
+/* Accuracy report comparison cards: match the broadcast panel's three-column grid. */
+html:root .stories-section > #ft-accuracy .ft-accuracy-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 9px !important;
+  width: 100% !important;
+  margin-top: 14px !important;
+}
+html:root .stories-section > #ft-accuracy .ft-comparison {
+  display: flex !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+}
+html:root .stories-section > #ft-accuracy .ft-match {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 11px 10px !important;
+  border: 1px solid rgba(199,166,107,.25) !important;
+  border-radius: 8px !important;
+  background: rgba(255,255,255,.035) !important;
+  color: #b8b8bf !important;
+  text-align: left !important;
+  overflow-wrap: anywhere !important;
+}
+html:root .stories-section > #ft-accuracy .ft-match strong {
+  display: block !important;
+  margin: 0 0 8px !important;
+  color: #e2c58e !important;
+  font: 800 10px/1.45 "DM Sans", sans-serif !important;
+  letter-spacing: .2px !important;
+}
+html:root .stories-section > #ft-accuracy .ft-accuracy-actual {
+  color: #f0eee9 !important;
+  font: 500 11px/1.5 "DM Sans", sans-serif !important;
+}
+html:root .stories-section > #ft-accuracy .ft-accuracy-similarity {
+  margin-top: auto !important;
+  padding-top: 9px !important;
+  color: #aeb0b8 !important;
+  font: 600 10px/1.4 "DM Sans", sans-serif !important;
+}
+@media (max-width: 680px) {
+  html:root .stories-section > #ft-accuracy .ft-accuracy-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 7px !important;
+  }
+  html:root .stories-section > #ft-accuracy .ft-match {
+    min-height: 0 !important;
+    padding: 11px 12px !important;
+  }
+  html:root .stories-section > #ft-accuracy .ft-accuracy-similarity {
+    margin-top: 7px !important;
+  }
+}
