@@ -367,10 +367,15 @@ function renderStories(stories) {
         const img = document.createElement("img");
 
         img.src = story.image;
-        img.alt = "Lead story photograph";
-        img.loading = "lazy";
+        img.alt = story.image_alt || ("Photograph illustrating: " + (story.headline || "the lead story"));
+        img.loading = "eager";
+        img.decoding = "async";
+        img.referrerPolicy = "no-referrer";
+        img.style.display = "block";
         img.style.width = "100%";
         img.style.height = "auto";
+        img.style.minHeight = "250px";
+        img.style.maxHeight = "560px";
         img.style.objectFit = "cover";
 
         img.onerror = () => {
@@ -456,14 +461,15 @@ function renderAccuracy(data) {
 
   if (
     data.broadcast_status === "preempted" ||
-    (accuracy && /not scored.*preempted/i.test(accuracy.label || ""))
+    (accuracy && /^not scored/i.test(accuracy.label || "")) ||
+    (accuracy && accuracy.percentage === null)
   ) {
     number.textContent = "NOT SCORED";
 
     note.textContent =
       data.broadcast_note ||
       data.preemption_reason ||
-      "This edition was preempted. Accuracy was not scored.";
+      "A new accuracy-tracking period has begun. This edition has not been scored.";
 
     return;
   }
