@@ -90,6 +90,21 @@ def main():
         "estimate"
     )
 
+    existing_index = next(
+        (
+            index
+            for index, edition in enumerate(editions)
+            if edition.get("date") == edition_date
+        ),
+        None
+    )
+
+    existing_edition = (
+        editions[existing_index]
+        if existing_index is not None
+        else {}
+    )
+
     new_edition = {
         "date": edition_date,
         "display_date": news.get(
@@ -117,9 +132,10 @@ def main():
             "updated_at",
             ""
         ),
-        "archived_at": datetime.now(
-            EASTERN
-        ).isoformat(),
+        "archived_at": (
+            existing_edition.get("archived_at")
+            or datetime.now(EASTERN).isoformat()
+        ),
         "source_url": news.get(
             "source_url",
             ""
@@ -139,15 +155,6 @@ def main():
             for story in stories
         ]
     }
-
-    existing_index = next(
-        (
-            index
-            for index, edition in enumerate(editions)
-            if edition.get("date") == edition_date
-        ),
-        None
-    )
 
     if existing_index is not None:
 
@@ -177,19 +184,18 @@ def main():
         reverse=True
     )
 
+    if editions == archive.get("editions", []):
+        print("Archive is unchanged. No data file write needed.")
+        return
+
     result = {
         "version": 1,
-        "updated_at": datetime.now(
-            EASTERN
-        ).isoformat(),
+        "updated_at": datetime.now(EASTERN).isoformat(),
         "total_editions": len(editions),
         "editions": editions
     }
 
-    save_json(
-        ARCHIVE_FILE,
-        result
-    )
+    save_json(ARCHIVE_FILE, result)
 
     print("Archive successfully saved.")
     print("Total archived editions:", len(editions))
