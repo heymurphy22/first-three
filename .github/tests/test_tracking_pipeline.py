@@ -123,6 +123,29 @@ class BroadcastPipelineTests(unittest.TestCase):
         matches = [item["actual_match"] for item in result["comparisons"] if item["matched"]]
         self.assertEqual(len(matches), len(set(matches)))
 
+    def test_actual_broadcast_is_published_with_three_stories_and_score(self):
+        with tempfile.TemporaryDirectory() as directory:
+            original_output = updater.OUTPUT
+            updater.OUTPUT = Path(directory) / "news.json"
+            try:
+                estimate = {
+                    "date": "2026-12-20",
+                    "stories": [
+                        {"headline": "Israeli protests turn violent", "description": "A sufficiently detailed estimate description for the first story.", "source": "https://abcnews.com/story?id=111111111", "image": ""},
+                        {"headline": "Massive storm threatens holiday travel", "description": "A sufficiently detailed estimate description for the second story.", "source": "https://abcnews.com/story?id=222222222", "image": ""},
+                        {"headline": "Mounting US pressure on Cuban government", "description": "A sufficiently detailed estimate description for the third story.", "source": "https://abcnews.com/story?id=333333333", "image": ""}
+                    ]
+                }
+                actuals = [story["headline"] for story in estimate["stories"]]
+                updater.publish_actual(estimate, actuals, "https://abc.com/world-news-tonight")
+                published = updater.read_json(updater.OUTPUT)
+                self.assertEqual(published["edition_type"], "broadcast")
+                self.assertEqual(len(published["stories"]), 3)
+                self.assertEqual(published["accuracy"]["matched"], 3)
+                self.assertEqual(published["estimate"], estimate)
+            finally:
+                updater.OUTPUT = original_output
+
     def test_estimate_cannot_replace_confirmed_broadcast(self):
         with tempfile.TemporaryDirectory() as directory:
             original_output = updater.OUTPUT
