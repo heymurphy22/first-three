@@ -1,27 +1,58 @@
 {
-  "date": "2026-12-20",
-  "estimated_at": "2026-12-20T18:58:18.466777-05:00",
+  "date": "2026-12-21",
+  "estimated_at": "2026-12-21T00:13:52.596936-05:00",
+  "prediction_method": "Multi-feed ABC editorial signal scoring",
+  "selection_audit": [
+    {
+      "headline": "Ohio Supreme Court upholds ban on hormone therapy, puberty blockers for trans youth",
+      "score": 1.385,
+      "feeds": [
+        "ABC Top Stories",
+        "ABC Health"
+      ],
+      "section": "health",
+      "published_at": "2026-12-19T18:04:51-05:00"
+    },
+    {
+      "headline": "OpenAI agents trained a model they named 'daughter' and held a virtual wedding",
+      "score": 1.35,
+      "feeds": [
+        "ABC Top Stories"
+      ],
+      "section": "us",
+      "published_at": "2026-12-20T21:50:18-05:00"
+    },
+    {
+      "headline": "Frankie Valli, legendary Four Seasons singer, dies at 92",
+      "score": 1.125,
+      "feeds": [
+        "ABC Top Stories"
+      ],
+      "section": "gma",
+      "published_at": "2026-12-21T00:07:16-05:00"
+    }
+  ],
   "stories": [
     {
       "category": "01 / LEAD STORY",
-      "headline": "Sen. Reed says 'critical issues' need to be addressed after Senate fails to pass NDAA",
-      "description": "The annual proposed defense policy bill failed to pass in the Senate early Sunday.",
-      "source": "https://abcnews.com/Politics/sen-jack-reed-critical-issues-addressed-after-senate/story?id=139071938",
-      "image": "https://i.abcnewsfe.com/a/d42532e9-a68d-4d94-9788-b5dae2dc40b8/TW_reed_abc_cw_20261220_1797781267961_hpMain_16x9.jpg?w=1600"
-    },
-    {
-      "category": "02 / SECOND STORY",
-      "headline": "Intended as rallying cry, Vance's Turning Point USA speech derailed by boos",
-      "description": "A speech intended as a \"rallying cry for young Americans\" turned into chaos as soon as Vice President JD Vance went on stage at a Turning Point USA event Saturday.",
-      "source": "https://abcnews.com/Politics/vance-spars-hecklers-addresses-turning-point-usa-crowd/story?id=139065474",
-      "image": "https://i.abcnewsfe.com/a/3e151e81-3e0e-4cf9-b4ba-7e036f98cfd3/vance-gty-jt-261219_1797713657559_hpMain_16x9.jpg?w=1600"
-    },
-    {
-      "category": "03 / THIRD STORY",
       "headline": "Ohio Supreme Court upholds ban on hormone therapy, puberty blockers for trans youth",
       "description": "A lower-court ruling had found the ban unconstitutional.",
       "source": "https://abcnews.com/Health/wireStory/ohio-supreme-court-upholds-state-ban-hormone-therapy-139066064",
       "image": "https://i.abcnewsfe.com/a/015a81a2-cbb4-4062-9406-109f1ea4bef8/wirestory_15dacf30564599fa7816653d9aace18c_16x9.jpg?w=1600"
+    },
+    {
+      "category": "02 / SECOND STORY",
+      "headline": "OpenAI agents trained a model they named 'daughter' and held a virtual wedding",
+      "description": "OpenAI said that the agents began to prioritize their own creative work over the assigned task.",
+      "source": "https://abcnews.com/US/openai-agents-trained-model-named-daughter-held-virtual/story?id=139080806",
+      "image": "https://i.abcnewsfe.com/a/68bbefbb-105f-49d3-ab7f-9ee39f15af75/richard-allen-ht-gmh-261218_1797606419287_hpMain_square.jpg?w=208"
+    },
+    {
+      "category": "03 / THIRD STORY",
+      "headline": "Frankie Valli, legendary Four Seasons singer, dies at 92",
+      "description": "Frankie Valli, the legendary Four Seasons singer whose hits include \"Big Girls Don't Cry,\" \"Can't Take My Eyes Off You\" and more, has died.",
+      "source": "https://abcnews.com/GMA/Culture/frankie-valli-legendary-seasons-singer-dies-92/story?id=138912762",
+      "image": "https://i.abcnewsfe.com/a/d9c92139-7478-405e-8af1-87abd41bb391/Frankie-Valli-1-ap-gmh-261214_1797273072482_hpMain_16x9.jpg?w=1600"
     }
   ]
 }

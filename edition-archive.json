@@ -1,8 +1,51 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T23:26:45.302879-05:00",
-  "total_editions": 2,
+  "updated_at": "2026-12-21T00:13:53.058303-05:00",
+  "total_editions": 3,
   "editions": [
+    {
+      "date": "2026-12-21",
+      "display_date": "Monday, December 21, 2026",
+      "edition_type": "estimate",
+      "edition_label": "ABC NEWS TOP STORIES",
+      "broadcast_status": "awaiting_broadcast",
+      "broadcast_note": "",
+      "preemption_reason": "",
+      "updated_at": "2026-12-21T05:13:52.851981+00:00",
+      "archived_at": "2026-12-21T00:13:53.058286-05:00",
+      "source_url": "",
+      "accuracy": {
+        "percentage": 0,
+        "matched": 0,
+        "total": 3,
+        "label": "AWAITING BROADCAST",
+        "testing": false,
+        "comparisons": []
+      },
+      "stories": [
+        {
+          "category": "01 / LEAD STORY",
+          "headline": "Ohio Supreme Court upholds ban on hormone therapy, puberty blockers for trans youth",
+          "description": "A lower-court ruling had found the ban unconstitutional.",
+          "source": "https://abcnews.com/Health/wireStory/ohio-supreme-court-upholds-state-ban-hormone-therapy-139066064",
+          "image": "https://i.abcnewsfe.com/a/015a81a2-cbb4-4062-9406-109f1ea4bef8/wirestory_15dacf30564599fa7816653d9aace18c_16x9.jpg?w=1600"
+        },
+        {
+          "category": "02 / SECOND STORY",
+          "headline": "OpenAI agents trained a model they named 'daughter' and held a virtual wedding",
+          "description": "OpenAI said that the agents began to prioritize their own creative work over the assigned task.",
+          "source": "https://abcnews.com/US/openai-agents-trained-model-named-daughter-held-virtual/story?id=139080806",
+          "image": "https://i.abcnewsfe.com/a/68bbefbb-105f-49d3-ab7f-9ee39f15af75/richard-allen-ht-gmh-261218_1797606419287_hpMain_square.jpg?w=208"
+        },
+        {
+          "category": "03 / THIRD STORY",
+          "headline": "Frankie Valli, legendary Four Seasons singer, dies at 92",
+          "description": "Frankie Valli, the legendary Four Seasons singer whose hits include \"Big Girls Don't Cry,\" \"Can't Take My Eyes Off You\" and more, has died.",
+          "source": "https://abcnews.com/GMA/Culture/frankie-valli-legendary-seasons-singer-dies-92/story?id=138912762",
+          "image": "https://i.abcnewsfe.com/a/d9c92139-7478-405e-8af1-87abd41bb391/Frankie-Valli-1-ap-gmh-261214_1797273072482_hpMain_16x9.jpg?w=1600"
+        }
+      ]
+    },
     {
       "date": "2026-12-20",
       "display_date": "Sunday, December 20, 2026",
