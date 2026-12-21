@@ -62,17 +62,17 @@ jobs:
         run: python -m compileall -q .github/scripts
 
       - name: Install requirements
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh images]')
         run: |
           python -m pip install --upgrade pip
           pip install requests beautifulsoup4
 
       - name: Update First Three
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh images]')
         run: python .github/scripts/update_news.py
 
       - name: Update Source Comparison when edition changes
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh images]')
         shell: bash
         run: |
           set -e
@@ -109,15 +109,15 @@ jobs:
           fi
 
       - name: Update Story Tracker
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh images]')
         run: python .github/scripts/update_story_tracker.py
 
       - name: Update Edition Archive
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh images]')
         run: python .github/scripts/update_edition_archive.py
 
       - name: Save generated website data safely
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh images]')
         shell: bash
         run: |
           set -e
