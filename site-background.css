@@ -171,3 +171,36 @@ html:root .source-grid[aria-label="Sources checked for coverage comparisons"] .s
 @media (max-width: 650px) {
   html:root .source-grid[aria-label="Sources checked for coverage comparisons"] .source-type { min-height: 0; }
 }
+
+/* Broadcast status belongs inside the section heading, not in a separate box. */
+html:root .stories-section .section-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+html:root .section-heading #ft-broadcast-status {
+  display: inline-flex !important;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0;
+  padding: 0;
+  width: auto;
+  max-width: 100%;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+html:root .section-heading #ft-broadcast-status strong {
+  font: 800 10px/1.5 "DM Sans", sans-serif;
+  letter-spacing: 1px;
+  color: var(--gold-light);
+}
+html:root .section-heading #ft-broadcast-status p {
+  margin: 0;
+  font: 500 12px/1.5 "DM Sans", sans-serif;
+  color: var(--muted);
+}
+html:root .section-heading .section-decoration { margin-left: auto; }
