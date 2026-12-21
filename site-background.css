@@ -250,3 +250,23 @@ html:root #ft-accuracy .ft-accuracy-note {
     margin-top: auto; padding-top: 16px;
   }
 }
+
+/* One centered broadcast and accuracy panel. */
+html:root .stories-section .section-heading {
+  width: 100%; max-width: 680px; box-sizing: border-box;
+  margin: 0 auto 24px; justify-content: center; text-align: center;
+  gap: 12px 16px; padding: 20px;
+}
+html:root .stories-section .section-heading .ft-share-edition { margin: 0; }
+html:root .stories-section .section-heading .section-decoration { margin-left: 0; }
+html:root .stories-section .section-heading #ft-broadcast-status {
+  align-items: center; text-align: center; padding-top: 12px;
+}
+html:root .stories-section .section-heading #ft-accuracy {
+  flex: 0 0 100%; box-sizing: border-box; margin: 0; padding: 12px 0 0;
+  border: 0; border-top: 1px solid var(--border); border-radius: 0;
+  background: transparent; box-shadow: none; text-align: center;
+}
+html:root .stories-section .section-heading #ft-accuracy .ft-comparison {
+  text-align: left;
+}
