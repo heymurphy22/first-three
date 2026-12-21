@@ -417,13 +417,14 @@ function renderStories(stories) {
       content.appendChild(link);
     }
 
-    if (typeof story.why_it_matters === "string" && story.why_it_matters.trim()) {
+    const editorialContext = story.why_it_matters || FT_EDITORIAL_CONTEXT[story.source];
+    if (typeof editorialContext === "string" && editorialContext.trim()) {
       const context = document.createElement("div");
       context.className = "ft-why";
       const label = document.createElement("strong");
       label.textContent = "WHY IT MATTERS";
       const detail = document.createElement("p");
-      detail.textContent = story.why_it_matters;
+      detail.textContent = editorialContext;
       context.append(label, detail);
       content.appendChild(context);
     }
@@ -720,3 +721,25 @@ function renderBroadcastStatus(data) {
   }
   panel.replaceChildren(label, status);
 }
+
+ // Editorial context is optional. Never invent context for an unreviewed story.
+ const FT_EDITORIAL_CONTEXT = {
+   "https://abcnews.com/amp/International/violent-protests-israel-anti-government-demonstrators-streets/story?id=139066760":
+     "The protests highlight tensions between the government and its opponents in Israel.",
+   "https://abcnews.com/US/wireStory/massive-storm-threatens-travel-ahead-christmas-eastern-half-139063380":
+     "Severe weather could disrupt holiday travel across the eastern United States.",
+   "https://abcnews.com/amp/International/pentagon-ramps-military-planning-potential-operation-targeting-cuba/story?id=139050930":
+     "The reported planning signals increased U.S. pressure on Cuba. Planning does not mean an operation has been approved."
+ };
+
+ (function () {
+   const style = document.createElement("style");
+   style.textContent = `
+     #ft-broadcast-status { margin: 16px 0; padding: 14px 18px; border: 1px solid rgba(199,166,107,.35); border-radius: 10px; }
+     #ft-broadcast-status strong, .ft-why strong { color: #c7a66b; font-size: 11px; letter-spacing: 1.5px; }
+     #ft-broadcast-status p, .ft-why p { margin: 6px 0 0; line-height: 1.5; }
+     .ft-why { margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(199,166,107,.3); }
+     .ft-why p { font-size: .95em; }
+   `;
+   document.head.appendChild(style);
+ })();
