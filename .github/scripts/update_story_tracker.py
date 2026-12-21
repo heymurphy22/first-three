@@ -334,8 +334,11 @@ def find_existing_story(story, tracked_stories):
         if same_story_topic(story, existing):
             score, _ = topic_similarity(story, existing)
 
-            # Exact article identity outranks topic similarity.
-            if canonical_url(story.get("source", "")) == canonical_url(existing.get("source", "")):
+            # Only a non-empty canonical URL can establish exact identity.
+            # Two missing URLs must never be treated as the same article.
+            incoming_url = canonical_url(story.get("source", ""))
+            existing_url = canonical_url(existing.get("source", ""))
+            if incoming_url and incoming_url == existing_url:
                 return existing
 
             if score > best_score:
