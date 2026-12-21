@@ -88,6 +88,15 @@ def main():
         print("Incomplete stories. Archive preserved.")
         return
 
+    # Only finalized broadcasts and confirmed preemptions belong in the archive.
+    # Ordinary estimates remain on the live site and in the story tracker.
+    if (
+        news.get("edition_type") != "broadcast"
+        and news.get("broadcast_status") != "preempted"
+    ):
+        print("Unconfirmed estimate. Archive preserved.")
+        return
+
     archive = read_json(ARCHIVE_FILE)
 
     editions = archive.get("editions", [])
