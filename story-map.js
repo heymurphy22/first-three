@@ -17,6 +17,11 @@
   const locations = [
     { name: "New York City", aliases: ["new york city", "new york", "manhattan", "nyc"], lat: 40.7831, lng: -73.9712 },
     { name: "Washington, D.C.", aliases: ["washington dc", "washington, d.c.", "washington, dc"], lat: 38.9072, lng: -77.0369 },
+    { name: "Tel Aviv", aliases: ["tel aviv"], lat: 32.0853, lng: 34.7818 },
+    { name: "Eastern United States", aliases: ["eastern united states", "eastern us"], lat: 39.5, lng: -78.0 },
+    { name: "Florida", aliases: ["florida"], lat: 27.6648, lng: -81.5158 },
+    { name: "Romania", aliases: ["romania", "romanian"], lat: 45.9432, lng: 24.9668 },
+    { name: "Black Sea", aliases: ["black sea"], lat: 43.5, lng: 34.0 },
     { name: "Los Angeles", aliases: ["los angeles"], lat: 34.0522, lng: -118.2437 },
     { name: "Chicago", aliases: ["chicago"], lat: 41.8781, lng: -87.6298 },
     { name: "Miami", aliases: ["miami"], lat: 25.7617, lng: -80.1918 },
@@ -24,7 +29,7 @@
     { name: "Houston", aliases: ["houston"], lat: 29.7604, lng: -95.3698 },
     { name: "San Francisco", aliases: ["san francisco"], lat: 37.7749, lng: -122.4194 },
     { name: "Arlington, Virginia", aliases: ["the pentagon", "arlington, virginia", "arlington"], lat: 38.8719, lng: -77.0563 },
-    { name: "Cuba", aliases: ["cuba"], lat: 21.5218, lng: -77.7812 },
+    { name: "Cuba", aliases: ["cuba", "cuban"], lat: 21.5218, lng: -77.7812 },
     { name: "Mexico City", aliases: ["mexico city"], lat: 19.4326, lng: -99.1332 },
     { name: "Canada", aliases: ["canada"], lat: 56.1304, lng: -106.3468 },
     { name: "Brazil", aliases: ["brazil"], lat: -14.235, lng: -51.9253 },
@@ -38,7 +43,7 @@
     { name: "Ukraine", aliases: ["ukraine"], lat: 48.3794, lng: 31.1656 },
     { name: "Jerusalem", aliases: ["jerusalem"], lat: 31.7683, lng: 35.2137 },
     { name: "Gaza Strip", aliases: ["gaza"], lat: 31.3547, lng: 34.3088 },
-    { name: "Israel", aliases: ["israel"], lat: 31.0461, lng: 34.8516 },
+    { name: "Israel", aliases: ["israel", "israeli", "israelis"], lat: 31.0461, lng: 34.8516 },
     { name: "Iran", aliases: ["iran"], lat: 32.4279, lng: 53.688 },
     { name: "Tehran", aliases: ["tehran"], lat: 35.6892, lng: 51.389 },
     { name: "Beijing", aliases: ["beijing"], lat: 39.9042, lng: 116.4074 },
@@ -390,7 +395,7 @@
       }];
     }
 
-    if (/pentagon/.test(headline) && /cuba/.test(text)) {
+    if (/pentagon/.test(text) && /cuba|cuban/.test(text)) {
       return [
         {
           name: "The Pentagon, Arlington, Virginia",
