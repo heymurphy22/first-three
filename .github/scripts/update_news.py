@@ -30,7 +30,10 @@ ESTIMATE_FEEDS = [
     {"name": "ABC U.S.", "url": "https://feeds.abcnews.com/abcnews/usheadlines", "weight": 1.00},
     {"name": "ABC International", "url": "https://feeds.abcnews.com/abcnews/internationalheadlines", "weight": 1.00},
     {"name": "ABC Politics", "url": "https://feeds.abcnews.com/abcnews/politicsheadlines", "weight": 0.85},
-    {"name": "ABC Travel", "url": "https://feeds.abcnews.com/abcnews/travelheadlines", "weight": 0.70}
+    {"name": "ABC Travel", "url": "https://feeds.abcnews.com/abcnews/travelheadlines", "weight": 0.70},
+    {"name": "ABC World News", "url": "https://feeds.abcnews.com/abcnews/worldnewsheadlines", "weight": 1.25},
+    {"name": "ABC Business", "url": "https://feeds.abcnews.com/abcnews/moneyheadlines", "weight": 0.65},
+    {"name": "ABC Health", "url": "https://feeds.abcnews.com/abcnews/healthheadlines", "weight": 0.55}
 ]
 
 ABC_URL = (
