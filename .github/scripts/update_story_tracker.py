@@ -85,7 +85,7 @@ def canonical_url(value):
         query = parse_qs(parsed.query)
         story_id = (query.get("id") or [""])[0]
         if not story_id:
-            match = re.search(r"-(\\d{6,})$", parsed.path)
+            match = re.search(r"-(\d{6,})$", parsed.path)
             story_id = match.group(1) if match else ""
 
         host = parsed.netloc.lower().removeprefix("www.")
