@@ -40,6 +40,8 @@
     .intro-copy { max-width: 650px; margin: 20px auto 0; color: var(--muted); font-size: 14px; line-height: 1.85; }
     .directory-label { margin: 30px 0 14px; color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: 2px; }
     .source-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); justify-content: center; gap: 20px; margin-bottom: 30px; }
+    .source-grid[aria-label="Primary broadcast source"] { grid-template-columns: 1fr; }
+    .directory-label.primary-label { text-align: center; }
     .source-card { min-width: 0; min-height: 220px; padding: 32px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: center; }
     .source-card.primary { width: min(100%, 760px); min-height: 300px; margin: 0 auto; border-color: rgba(199,166,107,.65); background: radial-gradient(circle at 50% 0%, rgba(199,166,107,.13), transparent 65%), var(--card); }
     .source-type { margin: 0 0 10px; color: var(--gold); font-size: 9px; font-weight: 800; letter-spacing: 1.5px; }
@@ -86,7 +88,7 @@
       <p class="intro-copy">The organizations behind the reporting we reference. This directory explains which outlets form the basis of the daily edition and which are checked when we compare coverage.</p>
     </section>
 
-    <p class="directory-label">PRIMARY BROADCAST</p>
+    <p class="directory-label primary-label">PRIMARY BROADCAST</p>
     <section class="source-grid" aria-label="Primary broadcast source">
       <article class="source-card primary">
         <p class="source-type">DAILY EDITION · PRIMARY SOURCE</p>
