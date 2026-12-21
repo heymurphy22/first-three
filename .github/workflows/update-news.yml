@@ -67,6 +67,10 @@ jobs:
           python -m pip install --upgrade pip
           pip install requests beautifulsoup4
 
+      - name: Run tracking and broadcast regression tests
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh images]')
+        run: python -m unittest discover -s .github/tests -v
+
       - name: Update First Three
         if: github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh images]')
         run: python .github/scripts/update_news.py
