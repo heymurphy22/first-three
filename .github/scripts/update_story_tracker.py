@@ -3,6 +3,7 @@
 # ============================================
 
 import json
+import os
 import re
 import hashlib
 
@@ -120,8 +121,19 @@ def make_story_id(story):
 def expected_edition_date():
     now = datetime.now(EASTERN)
 
-    # The overnight broadcast belongs to the previous date.
-    if now.hour < 2:
+    # Use the intended scheduled hour when GitHub starts a queued run late.
+    schedule = os.environ.get(
+        "FIRST_THREE_SCHEDULE",
+        ""
+    ).strip()
+
+    fields = schedule.split()
+
+    if len(fields) == 5 and fields[1] in ("0-1", "2"):
+        return now.date() - timedelta(days=1)
+
+    # Fallback for manual runs outside the scheduled workflow.
+    if now.hour <= 2:
         return now.date() - timedelta(days=1)
 
     return now.date()
