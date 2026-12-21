@@ -404,3 +404,88 @@ html:root .stories-section > #ft-accuracy .ft-accuracy-note {
     font-size: 9px;
   }
 }
+
+
+/* Compact paired broadcast / accuracy panels */
+html:root .stories-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  column-gap: 14px;
+  row-gap: 0;
+}
+html:root .stories-section .section-heading,
+html:root .stories-section > #ft-accuracy {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  height: 100%;
+  box-sizing: border-box;
+  margin: 0 0 22px;
+  padding: 17px 19px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.14);
+}
+html:root .stories-section .section-heading {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px 12px;
+}
+html:root .stories-section .section-heading .section-kicker {
+  flex: 1 1 auto;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+}
+html:root .stories-section .section-heading .ft-share-edition {
+  flex: 0 0 auto;
+  font-size: 9px;
+}
+html:root .stories-section .section-heading #ft-broadcast-status {
+  flex: 0 0 100%;
+  width: 100%;
+  margin-top: 2px;
+  padding-top: 11px;
+}
+html:root .stories-section > #ft-accuracy {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 5px;
+  margin-top: 0;
+  margin-bottom: 22px;
+}
+html:root .stories-section > #ft-accuracy .ft-accuracy-note {
+  font-size: 12px;
+  line-height: 1.55;
+}
+html:root .stories-section > #stories {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  min-width: 0;
+}
+@media (max-width: 680px) {
+  html:root .stories-section {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 10px;
+  }
+  html:root .stories-section .section-heading,
+  html:root .stories-section > #ft-accuracy {
+    grid-column: 1;
+    grid-row: auto;
+    height: auto;
+    margin-bottom: 0;
+    padding: 16px 17px;
+  }
+  html:root .stories-section > #stories {
+    grid-row: auto;
+    margin-top: 8px;
+  }
+}
