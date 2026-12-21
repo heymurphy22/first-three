@@ -626,3 +626,101 @@ html:root .stories-section > #ft-accuracy .ft-accuracy-note {
   color: #aeb0b8 !important;
   font: 400 13px/1.6 "DM Sans", sans-serif !important;
 }
+
+
+/* Final two-card homepage layout: identical header/divider baseline. */
+html:root .stories-section .section-heading,
+html:root .stories-section > #ft-accuracy {
+  min-height: 190px !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+  padding: 17px 19px !important;
+  margin: 0 !important;
+  align-self: stretch !important;
+}
+html:root .stories-section .section-heading {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-content: flex-start !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 0 12px !important;
+}
+html:root .stories-section .section-heading .section-kicker {
+  flex: 1 1 auto !important;
+  margin: 0 !important;
+  color: #e2c58e !important;
+  font: 800 10px/1.5 "DM Sans", sans-serif !important;
+  letter-spacing: 1.2px !important;
+}
+html:root .stories-section .section-heading .ft-share-edition {
+  flex: 0 0 auto !important;
+  min-height: 26px !important;
+  height: 26px !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 0 11px !important;
+  font: 800 9px/1 "DM Sans", sans-serif !important;
+  letter-spacing: 1px !important;
+  white-space: nowrap !important;
+}
+html:root .stories-section .section-heading #ft-broadcast-status {
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  display: block !important;
+  margin: 11px 0 0 !important;
+  padding: 11px 0 0 !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(199,166,107,.28) !important;
+  background: transparent !important;
+}
+html:root .stories-section .section-heading #ft-broadcast-status p {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #f0eee9 !important;
+  font: 700 16px/1.5 "DM Sans", sans-serif !important;
+}
+html:root .stories-section > #ft-accuracy {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+}
+html:root .stories-section > #ft-accuracy .ft-accuracy-title {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 0 11px !important;
+  padding: 0 0 11px !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(199,166,107,.28) !important;
+  color: #e2c58e !important;
+  font: 800 10px/1.5 "DM Sans", sans-serif !important;
+  letter-spacing: 1.2px !important;
+}
+html:root .stories-section > #ft-accuracy .ft-accuracy-number {
+  margin: 0 !important;
+  color: #f0eee9 !important;
+  font: 700 16px/1.5 "DM Sans", sans-serif !important;
+}
+html:root .stories-section > #ft-accuracy .ft-accuracy-note {
+  margin: 5px 0 0 !important;
+  color: #aeb0b8 !important;
+  font: 400 13px/1.6 "DM Sans", sans-serif !important;
+}
+@media (max-width: 680px) {
+  html:root .stories-section .section-heading,
+  html:root .stories-section > #ft-accuracy {
+    min-height: 0 !important;
+    padding: 17px !important;
+  }
+  html:root .stories-section .section-heading .ft-share-edition {
+    min-height: 26px !important;
+    height: 26px !important;
+  }
+}
