@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import difflib
 import xml.etree.ElementTree as ET
@@ -954,10 +955,34 @@ def publish_actual(estimate, actuals, episode_url):
 # MAIN SCHEDULE
 # ============================================
 
+def scheduled_hour_field():
+
+    schedule = os.environ.get(
+        "FIRST_THREE_SCHEDULE",
+        ""
+    ).strip()
+
+    if not schedule:
+        return ""
+
+    fields = schedule.split()
+
+    if len(fields) != 5:
+        return ""
+
+    return fields[1]
+
+
 def in_edition_window(now):
 
-    # The 2:00 AM run is the final check for the previous evening's edition.
-    if now.hour < 2 or (now.hour == 2 and now.minute == 0):
+    # Scheduled runs use their intended cron window, even if GitHub
+    # starts a queued run after its nominal time.
+    scheduled_hour = scheduled_hour_field()
+
+    if scheduled_hour:
+        return scheduled_hour in ("18", "19-23", "0-1", "2")
+
+    if now.hour < 2 or now.hour == 2:
         return True
 
     if now.hour > 18:
@@ -975,9 +1000,13 @@ def main():
 
     target_date = now.date()
 
-    # Overnight checks, including the exact 2:00 AM final check,
-    # belong to the previous evening's edition.
-    if now.hour < 2 or (now.hour == 2 and now.minute == 0):
+    # Scheduled checks in the overnight hours belong to the previous
+    # evening, even when GitHub starts the job after 2:00 AM.
+    scheduled_hour = scheduled_hour_field()
+
+    if scheduled_hour in ("0-1", "2"):
+        target_date -= timedelta(days=1)
+    elif not scheduled_hour and now.hour <= 2:
         target_date -= timedelta(days=1)
 
     print("Eastern time:", now.isoformat())
@@ -989,10 +1018,19 @@ def main():
     #
     # Once published, news.json records the preempted date, preventing
     # repeated processing. The archive step runs immediately afterward.
-    if now.hour >= 2 and not (
-        now.hour > 18
-        or (now.hour == 18 and now.minute >= 25)
-    ):
+    is_overnight_run = (
+        scheduled_hour in ("0-1", "2")
+        or (
+            not scheduled_hour
+            and now.hour >= 2
+            and not (
+                now.hour > 18
+                or (now.hour == 18 and now.minute >= 25)
+            )
+        )
+    )
+
+    if is_overnight_run:
 
         previous_date = now.date() - timedelta(days=1)
 
@@ -1028,7 +1066,7 @@ def main():
 
             # At the 2:00 AM final-check boundary, a preempted edition
             # is already finalized and must not be processed a second time.
-            if now.hour == 2 and now.minute == 0:
+            if target_date < now.date():
                 return
 
     # A preemption for the active edition takes priority
