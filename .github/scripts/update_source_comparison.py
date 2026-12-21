@@ -7,7 +7,7 @@ import re
 import requests
 import xml.etree.ElementTree as ET
 
-from datetime import datetime
+from datetime import datetime, timedelta
 from difflib import SequenceMatcher
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -200,7 +200,7 @@ def correct_publisher(item, domain):
     )
 
 
-def search_source(headline, source):
+def search_source(headline, source, edition_date):
     fallback = {
         "name": source["name"],
         "domain": source["domain"],
@@ -258,6 +258,16 @@ def search_source(headline, source):
                 if not article_headline or not article_link:
                     continue
 
+                published_at = parse_date(published)
+                # Old or undated articles cannot establish coverage of this edition.
+                try:
+                    edition_day = datetime.fromisoformat(edition_date).date()
+                    article_day = datetime.fromisoformat(published_at).astimezone(EASTERN).date()
+                    if not edition_day - timedelta(days=3) <= article_day <= edition_day + timedelta(days=1):
+                        continue
+                except (ValueError, TypeError):
+                    continue
+
                 score, overlap = score_match(
                     headline,
                     article_headline
@@ -298,7 +308,7 @@ def search_source(headline, source):
     best = results[0]
 
     # Require actual shared story keywords.
-    if best["overlap"] < 2 or best["score"] < 0.18:
+    if best["overlap"] < 3 or best["score"] < 0.45:
         return fallback
 
     return {
@@ -336,7 +346,7 @@ def main():
         results = []
 
         for source in SOURCES:
-            result = search_source(headline, source)
+            result = search_source(headline, source, news.get("date", ""))
             results.append(result)
 
             print(
