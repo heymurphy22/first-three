@@ -417,6 +417,17 @@ function renderStories(stories) {
       content.appendChild(link);
     }
 
+    if (typeof story.why_it_matters === "string" && story.why_it_matters.trim()) {
+      const context = document.createElement("div");
+      context.className = "ft-why";
+      const label = document.createElement("strong");
+      label.textContent = "WHY IT MATTERS";
+      const detail = document.createElement("p");
+      detail.textContent = story.why_it_matters;
+      context.append(label, detail);
+      content.appendChild(context);
+    }
+
     card.appendChild(content);
     container.appendChild(card);
   });
@@ -616,10 +627,12 @@ async function loadNews() {
       broadcast_status: data.broadcast_status,
       broadcast_note: data.broadcast_note,
       preemption_reason: data.preemption_reason,
-      accuracy: data.accuracy
+      accuracy: data.accuracy,
+      broadcast_status: data.broadcast_status
     });
 
     if (key !== currentEdition) {
+      renderBroadcastStatus(data);
       renderStories(data.stories);
       renderAccuracy(data);
       currentEdition = key;
@@ -679,4 +692,31 @@ if (document.readyState === "loading") {
   );
 } else {
   startFirstThree();
+}
+
+ // Broadcast status reflects the displayed edition, not a live TV signal.
+function renderBroadcastStatus(data) {
+  const stories = document.getElementById("stories");
+  if (!stories) return;
+  let panel = document.getElementById("ft-broadcast-status");
+  if (!panel) {
+    panel = document.createElement("section");
+    panel.id = "ft-broadcast-status";
+    panel.setAttribute("aria-label", "Broadcast status");
+    stories.parentNode.insertBefore(panel, stories);
+  }
+  const label = document.createElement("strong");
+  label.textContent = "BROADCAST STATUS";
+  const status = document.createElement("p");
+  if (data.broadcast_status === "preempted") {
+    status.textContent = "Preempted — estimated stories retained. " +
+      (data.preemption_reason || "");
+  } else if (data.edition_type === "broadcast") {
+    status.textContent = "Broadcast edition published";
+  } else if (data.edition_type === "estimate") {
+    status.textContent = "Estimated edition — awaiting broadcast confirmation";
+  } else {
+    status.textContent = "Broadcast status unavailable";
+  }
+  panel.replaceChildren(label, status);
 }
