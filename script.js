@@ -450,7 +450,7 @@ function renderAccuracy(data) {
 
     if (stories) {
       const heading = document.querySelector(".stories-section .section-heading");
-      if (heading) heading.appendChild(panel);
+      if (heading) heading.insertAdjacentElement("afterend", panel);
       else stories.parentNode.insertBefore(panel, stories);
     } else {
       return;
