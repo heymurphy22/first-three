@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T04:35:43.020Z",
+  "updated_at": "2026-12-21T04:37:29.206Z",
   "stories": [
     {
       "id": "dc59d7b3fe00",
@@ -62,6 +62,69 @@
           "source": "https://abcnews.com/amp/International/pentagon-ramps-military-planning-potential-operation-targeting-cuba/story?id=139050930",
           "image": "https://s.abcnews.com/images/GMA/261219_gma_portnoy_cuba1_hpMain_16x9_992.jpg",
           "edition_type": "broadcast"
+        }
+      ]
+    },
+    {
+      "id": "150a358e0000",
+      "headline": "4 arrested in connection with fatal shooting of teen camping with friends",
+      "description": "The victim, 19-year-old Carey Washington \"Wash\" Vinson, was camping with friends when he was struck by gunfire near the Blackwater River in Florida.",
+      "source": "https://abcnews.com/US/3-arrested1-sought-connection-fatal-shooting-teen-camping/story?id=139054581",
+      "image": "https://i.abcnewsfe.com/a/c337004d-03f9-4f03-8060-2d732e3e2030/campground-shooting-ht-jt-261219_1797700512556_hpMain_16x9.jpg?w=1600",
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "last_seen_date": "2026-12-19",
+      "status": "Preempted Estimate",
+      "timeline": [
+        {
+          "date": "2026-12-19",
+          "headline": "4 arrested in connection with fatal shooting of teen camping with friends",
+          "description": "The victim, 19-year-old Carey Washington \"Wash\" Vinson, was camping with friends when he was struck by gunfire near the Blackwater River in Florida.",
+          "source": "https://abcnews.com/US/3-arrested1-sought-connection-fatal-shooting-teen-camping/story?id=139054581",
+          "image": "https://i.abcnewsfe.com/a/c337004d-03f9-4f03-8060-2d732e3e2030/campground-shooting-ht-jt-261219_1797700512556_hpMain_16x9.jpg?w=1600",
+          "edition_type": "preempted"
+        }
+      ]
+    },
+    {
+      "id": "4f4984a40000",
+      "headline": "Woman who went missing ahead of family cruise found dead in retention pond",
+      "description": "Nancy Keck, 76, was found dead inside her vehicle in a retention pond near Lake Monroe on Friday, days after she was last seen, police said.",
+      "source": "https://abcnews.com/US/woman-missing-ahead-family-cruise-found-dead-florida/story?id=139064944",
+      "image": "https://i.abcnewsfe.com/a/d3bafcc4-6a24-4d2c-96e9-64a83dd559af/nancy-keck-ht-jt-261219_1797710793451_hpMain_16x9.jpg?w=1600",
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "last_seen_date": "2026-12-19",
+      "status": "Preempted Estimate",
+      "timeline": [
+        {
+          "date": "2026-12-19",
+          "headline": "Woman who went missing ahead of family cruise found dead in retention pond",
+          "description": "Nancy Keck, 76, was found dead inside her vehicle in a retention pond near Lake Monroe on Friday, days after she was last seen, police said.",
+          "source": "https://abcnews.com/US/woman-missing-ahead-family-cruise-found-dead-florida/story?id=139064944",
+          "image": "https://i.abcnewsfe.com/a/d3bafcc4-6a24-4d2c-96e9-64a83dd559af/nancy-keck-ht-jt-261219_1797710793451_hpMain_16x9.jpg?w=1600",
+          "edition_type": "preempted"
+        }
+      ]
+    },
+    {
+      "id": "2efd810a0000",
+      "headline": "Romanian president blames Russia for drone attacks on 3 ships in Black Sea",
+      "description": "There were drone attacks on three commercial vessels in the Black Sea.",
+      "source": "https://abcnews.com/International/wireStory/romanian-president-blames-russia-drone-attacks-3-ships-139059914",
+      "image": "https://i.abcnewsfe.com/a/b13e830b-0e61-43f8-ad30-e4ca34571409/wirestory_1f1bd3bebc6cd421f1bbafe7d17d3b2b_16x9.jpg?w=1600",
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "last_seen_date": "2026-12-19",
+      "status": "Preempted Estimate",
+      "timeline": [
+        {
+          "date": "2026-12-19",
+          "headline": "Romanian president blames Russia for drone attacks on 3 ships in Black Sea",
+          "description": "There were drone attacks on three commercial vessels in the Black Sea.",
+          "source": "https://abcnews.com/International/wireStory/romanian-president-blames-russia-drone-attacks-3-ships-139059914",
+          "image": "https://i.abcnewsfe.com/a/b13e830b-0e61-43f8-ad30-e4ca34571409/wirestory_1f1bd3bebc6cd421f1bbafe7d17d3b2b_16x9.jpg?w=1600",
+          "edition_type": "preempted"
         }
       ]
     }

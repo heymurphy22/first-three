@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 NEWS_FILE = ROOT / "news.json"
 TRACKER_FILE = ROOT / "story-tracker.json"
+ARCHIVE_FILE = ROOT / "edition-archive.json"
 
 EASTERN = ZoneInfo("America/New_York")
 ARCHIVE_AFTER_DAYS = 7
@@ -563,38 +564,87 @@ def main():
 
     changed = False
 
-    # The Story Tracker is a record of confirmed broadcasts only.
-    # Remove estimate-only entries and remove estimate timeline points from
-    # stories that were later confirmed.
-    confirmed_only = []
+    # Retain confirmed broadcasts and estimates from explicitly preempted episodes.
+    archive = read_json(ARCHIVE_FILE)
+    preempted_editions = [
+        edition for edition in archive.get("editions", [])
+        if edition.get("broadcast_status") == "preempted"
+    ]
+    preempted_dates = {edition.get("date") for edition in preempted_editions}
+
+    retained_stories = []
     for story in tracked_stories:
         timeline = story.get("timeline", [])
-        confirmed_timeline = [
-            entry for entry in timeline
-            if entry.get("edition_type") == "broadcast"
-        ]
+        retained_timeline = []
+        for entry in timeline:
+            entry_date = entry.get("date", "")
+            entry_type = entry.get("edition_type", "")
+            if entry_type == "broadcast":
+                retained_timeline.append(entry)
+            elif entry_type == "preempted" or (
+                entry_type == "estimate" and entry_date in preempted_dates
+            ):
+                entry["edition_type"] = "preempted"
+                retained_timeline.append(entry)
 
-        if not confirmed_timeline:
-            print("Removed unconfirmed estimate from Story Tracker:",
+        if not retained_timeline:
+            print("Removed ordinary unconfirmed estimate:",
                   story.get("headline", ""))
             changed = True
             continue
 
-        if len(confirmed_timeline) != len(timeline):
-            story["timeline"] = confirmed_timeline
-            story["first_seen"] = min(
-                entry.get("date", "")
-                for entry in confirmed_timeline
-                if entry.get("date")
-            )
+        if len(retained_timeline) != len(timeline):
             changed = True
+        story["timeline"] = retained_timeline
+        broadcast_entries = [e for e in retained_timeline if e.get("edition_type") == "broadcast"]
+        visible_entries = broadcast_entries or retained_timeline
+        dates = [e.get("date", "") for e in visible_entries if e.get("date")]
+        if dates:
+            story["first_seen"] = min(dates)
+            story["last_seen"] = max(dates)
+            story["last_seen_date"] = max(dates)
+        if not broadcast_entries:
+            story["status"] = "Preempted Estimate"
+        retained_stories.append(story)
 
-        confirmed_only.append(story)
+    tracked_stories = retained_stories
 
-    tracked_stories = confirmed_only
+    # Restore all preempted estimates from the permanent archive so they
+    # remain discoverable even if earlier cleanup removed them.
+    for edition in preempted_editions:
+        preempted_date = parse_date(edition.get("date"))
+        if not preempted_date:
+            continue
+        for archived in edition.get("stories", []):
+            if not archived.get("headline"):
+                continue
+            incoming = {
+                "headline": archived.get("headline", ""),
+                "description": archived.get("description", ""),
+                "source": archived.get("source", ""),
+                "image": archived.get("image", "")
+            }
+            existing = find_existing_story(incoming, tracked_stories)
+            entry = make_timeline_entry(incoming, preempted_date, "preempted")
+            if existing:
+                timeline = existing.setdefault("timeline", [])
+                if not any(
+                    item.get("date") == entry["date"]
+                    and item.get("edition_type") in ("broadcast", "preempted")
+                    for item in timeline
+                ):
+                    timeline.append(entry)
+                    timeline.sort(key=lambda item: item.get("date", ""))
+                    changed = True
+            else:
+                restored = create_story(incoming, preempted_date, "preempted")
+                restored["status"] = "Preempted Estimate"
+                tracked_stories.append(restored)
+                changed = True
+                print("Restored preempted estimate:", incoming["headline"])
 
-    # Never add estimated stories. Save any cleanup above, then stop.
-    if edition_type != "broadcast":
+    is_preempted = news.get("broadcast_status") == "preempted"
+    if edition_type != "broadcast" and not is_preempted:
         if changed:
             tracker = {
                 "version": 1,
@@ -602,9 +652,37 @@ def main():
                 "stories": tracked_stories
             }
             save_json(TRACKER_FILE, tracker)
-            print("Removed estimates. Story Tracker saved.")
+            print("Removed ordinary estimates and preserved preemptions.")
         else:
-            print("Estimated edition ignored. Story Tracker unchanged.")
+            print("Ordinary estimate ignored. Story Tracker unchanged.")
+        return
+
+    if is_preempted:
+        for incoming in incoming_stories:
+            headline = incoming.get("headline", "").strip()
+            if len(headline) < 10:
+                continue
+            existing = find_existing_story(incoming, tracked_stories)
+            if existing:
+                update_timeline(existing, incoming, edition_date, "preempted")
+                if not any(
+                    item.get("date") == edition_date.isoformat()
+                    and item.get("edition_type") == "broadcast"
+                    for item in existing.get("timeline", [])
+                ):
+                    existing["status"] = "Preempted Estimate"
+            else:
+                story = create_story(incoming, edition_date, "preempted")
+                story["status"] = "Preempted Estimate"
+                tracked_stories.append(story)
+            changed = True
+        tracker = {
+            "version": 1,
+            "updated_at": datetime.now(EASTERN).isoformat(),
+            "stories": tracked_stories
+        }
+        save_json(TRACKER_FILE, tracker)
+        print("Preempted estimates saved without implying a broadcast.")
         return
 
     # Clean up duplicates already present in the tracker before adding
