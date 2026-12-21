@@ -1,0 +1,14 @@
+/* Experimental homepage scroll cards. Remove this stylesheet and scroll-cards.js references in index.html to disable. */
+.ft-scroll-cards { width: 100%; max-width: 500px; margin: 100px auto; padding-bottom: 100px; }
+.ft-scroll-card-container { overflow: hidden; display: flex; justify-content: center; align-items: center; position: relative; padding-top: 20px; margin-bottom: -120px; height: 450px; isolation: isolate; }
+.ft-scroll-splash { position: absolute; inset: 0; background: var(--ft-splash); clip-path: polygon(0 67%, 4% 63%, 92% 49%, 96% 52%, 100% 95%, 96% 100%, 4% 100%, 0 96%); z-index: -1; }
+.ft-scroll-card { font-size: 164px; width: 300px; height: 430px; display: flex; justify-content: center; align-items: center; border-radius: 20px; background: #fff; box-shadow: 0 2px 18px rgba(0,0,0,.25); transform-origin: 10% 60%; transform: translateY(300px); transition: transform .8s cubic-bezier(.22,1.4,.36,1); }
+.ft-scroll-card-container.ft-in-view .ft-scroll-card { transform: translateY(50px) rotate(-10deg); }
+@media (max-width: 520px) {
+  .ft-scroll-cards { margin: 60px auto; padding-bottom: 50px; }
+  .ft-scroll-card-container { height: 340px; margin-bottom: -75px; }
+  .ft-scroll-card { width: 65%; height: 290px; font-size: 110px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ft-scroll-card, .ft-scroll-card-container.ft-in-view .ft-scroll-card { transform: none; transition: none; }
+}
