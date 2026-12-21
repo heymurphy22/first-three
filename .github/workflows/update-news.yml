@@ -10,6 +10,11 @@ on:
     - cron: '25 18 * * *'
       timezone: "America/New_York"
 
+    # Redundant evening checks: recover if the 6:25 trigger is delayed or missed.
+    # The updater preserves an existing frozen estimate and confirmed broadcast.
+    - cron: '35,45,55 18 * * *'
+      timezone: "America/New_York"
+
     # Check for the ABC broadcast every five minutes from 7:02 PM
     # through 1:57 AM Eastern, avoiding the busiest top-of-hour minute.
     - cron: '2-57/5 19-23 * * *'
