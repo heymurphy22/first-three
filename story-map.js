@@ -383,7 +383,7 @@
   function getStoryLocations(story) {
     const headline = normalize(story.headline);
     const text = normalize(
-      (story.headline || "") + " " + (story.description || "")
+      (story.headline || "") + " " + (story.description || "") + " " + (story.source || "")
     );
 
     if (/luigi mangione|unitedhealthcare ceo/.test(headline)) {
