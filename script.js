@@ -643,8 +643,14 @@ async function loadNews() {
 
     const dateElement = document.getElementById("current-date");
 
-    if (dateElement && data.display_date) {
-      dateElement.textContent = data.display_date.toUpperCase();
+    if (dateElement) {
+      dateElement.textContent = new Intl.DateTimeFormat("en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+        timeZone: "America/New_York"
+      }).format(new Date()).toUpperCase();
     }
 
     updateTimestamp(data);
@@ -710,8 +716,6 @@ function renderBroadcastStatus(data) {
   const heading = document.querySelector(".stories-section .section-heading");
   if (heading && panel.parentElement !== heading) heading.appendChild(panel);
   else if (!heading && !panel.parentElement) stories.parentNode.insertBefore(panel, stories);
-  const label = document.createElement("strong");
-  label.textContent = "BROADCAST STATUS";
   const status = document.createElement("p");
   if (data.broadcast_status === "preempted") {
     status.textContent = "Preempted — estimated stories retained. " +
@@ -723,7 +727,7 @@ function renderBroadcastStatus(data) {
   } else {
     status.textContent = "Broadcast status unavailable";
   }
-  panel.replaceChildren(label, status);
+  panel.replaceChildren(status);
 }
 
  // Editorial context is optional. Never invent context for an unreviewed story.
