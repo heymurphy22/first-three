@@ -1,27 +1,57 @@
 {
-  "date": "2026-12-20",
-  "estimated_at": "2026-12-20T18:58:18.466777-05:00",
+  "date": "2026-12-21",
+  "estimated_at": "2026-12-21T18:28:14.970265-05:00",
+  "prediction_method": "Multi-feed ABC editorial signal scoring",
+  "selection_audit": [
+    {
+      "headline": "Marines to be sent to Guantanamo Bay for training exercises amid US pressure campaign",
+      "score": 1.35,
+      "feeds": [
+        "ABC Top Stories"
+      ],
+      "section": "politics",
+      "published_at": "2026-12-21T17:05:04-05:00"
+    },
+    {
+      "headline": "Judge recommends Luigi Mangione serve his sentence at a prison close to home",
+      "score": 1.125,
+      "feeds": [
+        "ABC Top Stories"
+      ],
+      "section": "us",
+      "published_at": "2026-12-21T18:03:37-05:00"
+    },
+    {
+      "headline": "Greenland government prepared for the US to capture its prime minister like Venezuela's Maduro",
+      "score": 1.0,
+      "feeds": [
+        "ABC International"
+      ],
+      "section": "international",
+      "published_at": "2026-12-21T12:11:01-05:00"
+    }
+  ],
   "stories": [
     {
       "category": "01 / LEAD STORY",
-      "headline": "Sen. Reed says 'critical issues' need to be addressed after Senate fails to pass NDAA",
-      "description": "The annual proposed defense policy bill failed to pass in the Senate early Sunday.",
-      "source": "https://abcnews.com/Politics/sen-jack-reed-critical-issues-addressed-after-senate/story?id=139071938",
-      "image": "https://i.abcnewsfe.com/a/d42532e9-a68d-4d94-9788-b5dae2dc40b8/TW_reed_abc_cw_20261220_1797781267961_hpMain_16x9.jpg?w=1600"
+      "headline": "Marines to be sent to Guantanamo Bay for training exercises amid US pressure campaign",
+      "description": "The main force of several hundred troops heading soon to the U.S. base at Guantanamo Bay, Cuba, for training exercises will be Marines, according to two sources.",
+      "source": "https://abcnews.com/Politics/marines-guantanamo-bay-training-exercises/story?id=139103652",
+      "image": "https://i.abcnewsfe.com/a/42ceed84-6dce-4ba9-9ef4-a1b4aa23f2f4/Guantanamo-Bay-4-ht-gmh-261221_1797890142781_hpMain_16x9.jpg?w=1600"
     },
     {
       "category": "02 / SECOND STORY",
-      "headline": "Intended as rallying cry, Vance's Turning Point USA speech derailed by boos",
-      "description": "A speech intended as a \"rallying cry for young Americans\" turned into chaos as soon as Vice President JD Vance went on stage at a Turning Point USA event Saturday.",
-      "source": "https://abcnews.com/Politics/vance-spars-hecklers-addresses-turning-point-usa-crowd/story?id=139065474",
-      "image": "https://i.abcnewsfe.com/a/3e151e81-3e0e-4cf9-b4ba-7e036f98cfd3/vance-gty-jt-261219_1797713657559_hpMain_16x9.jpg?w=1600"
+      "headline": "Judge recommends Luigi Mangione serve his sentence at a prison close to home",
+      "description": "The judge who oversaw Luigi Mangione's prosecution has recommended that Mangione serve his 35-year sentence at a medium-security prison in his home state of Maryland.",
+      "source": "https://abcnews.com/US/judge-recommends-luigi-mangione-serve-35-year-sentence/story?id=139103702",
+      "image": "https://i.abcnewsfe.com/a/940057eb-073a-44bb-a63b-69198098c71a/luigi-crying-rt-jt-261218_1797633529606_hpMain_16x9.jpg?w=1600"
     },
     {
       "category": "03 / THIRD STORY",
-      "headline": "Ohio Supreme Court upholds ban on hormone therapy, puberty blockers for trans youth",
-      "description": "A lower-court ruling had found the ban unconstitutional.",
-      "source": "https://abcnews.com/Health/wireStory/ohio-supreme-court-upholds-state-ban-hormone-therapy-139066064",
-      "image": "https://i.abcnewsfe.com/a/015a81a2-cbb4-4062-9406-109f1ea4bef8/wirestory_15dacf30564599fa7816653d9aace18c_16x9.jpg?w=1600"
+      "headline": "Greenland government prepared for the US to capture its prime minister like Venezuela's Maduro",
+      "description": "Greenland's prime minister says he feared the United States would capture him earlier this year, similar to Venezuela's President Nicolás Maduro",
+      "source": "https://abcnews.com/International/wireStory/greenland-government-prepared-us-capture-prime-minister-venezuelas-139095556",
+      "image": "https://i.abcnewsfe.com/a/ab613635-b899-4e72-b1d9-0bcdc59b0398/wirestory_d69d445a28ee209ac64271140e75a1bc_16x9.jpg?w=1600"
     }
   ]
 }
