@@ -1156,3 +1156,136 @@ html.ft-motion-enabled .ft-motion-item:nth-of-type(3n).ft-motion-visible { trans
     opacity: 1; transform: none; filter: none; transition: none;
   }
 }
+
+/* FIRST THREE — expanded editorial motion system */
+html.ft-motion-enabled .ft-motion-item {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(.985);
+  filter: blur(2px);
+  transition:
+    opacity .68s cubic-bezier(.2,.75,.25,1),
+    transform .72s cubic-bezier(.2,.75,.25,1),
+    filter .68s ease;
+  transition-delay: var(--ft-motion-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+html.ft-motion-enabled .ft-motion-item.ft-motion-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+/* Distinct page-wide hover responses: understated gold, not oversized movement. */
+html:root .summary-box,
+html:root .stat-card,
+html:root .metric,
+html:root .panel,
+html:root .archive-panel,
+html:root .source-card,
+html:root .method-panel,
+html:root .integrity-panel,
+html:root .lock-card,
+html:root .check-item {
+  transition:
+    transform .32s cubic-bezier(.2,.8,.2,1),
+    border-color .32s ease,
+    box-shadow .36s ease,
+    background-color .32s ease;
+}
+html:root .summary-box:hover,
+html:root .stat-card:hover,
+html:root .metric:hover,
+html:root .source-card:hover,
+html:root .check-item:hover {
+  transform: translateY(-4px);
+  border-color: rgba(199,166,107,.55);
+  box-shadow: 0 14px 32px rgba(0,0,0,.22), 0 0 0 1px rgba(199,166,107,.07);
+}
+html:root .panel:hover,
+html:root .archive-panel:hover,
+html:root .method-panel:hover,
+html:root .integrity-panel:hover,
+html:root .lock-card:hover {
+  border-color: rgba(199,166,107,.42);
+  box-shadow: 0 14px 34px rgba(0,0,0,.18);
+}
+
+/* Navigation, filters, and small controls receive a crisp response. */
+html:root .header-actions a,
+html:root .filter-button,
+html:root .month-controls button,
+html:root .source-link,
+html:root .quick-link,
+html:root button {
+  transition:
+    color .22s ease,
+    background-color .22s ease,
+    border-color .22s ease,
+    box-shadow .25s ease,
+    transform .25s cubic-bezier(.2,.8,.2,1);
+}
+html:root .filter-button:hover,
+html:root .month-controls button:hover,
+html:root .source-link:hover,
+html:root .quick-link:hover {
+  transform: translateY(-2px);
+  border-color: rgba(199,166,107,.65);
+  box-shadow: 0 7px 18px rgba(199,166,107,.12);
+}
+html:root .quick-link span {
+  transition: color .25s ease, transform .25s ease;
+}
+html:root .quick-link:hover span {
+  color: #e2c58e;
+  transform: translateX(3px);
+}
+
+/* List rows and tracker entries gain a subtle highlight on interaction. */
+html:root .activity-row,
+html:root .story-list > *,
+html:root .edition-list > *,
+html:root .calendar-day {
+  transition: background-color .24s ease, border-color .24s ease, transform .24s ease;
+}
+html:root .activity-row:hover,
+html:root .story-list > *:hover,
+html:root .edition-list > *:hover {
+  background-color: rgba(199,166,107,.055);
+}
+html:root .calendar-day:hover {
+  transform: translateY(-2px);
+}
+
+/* Intro text arrives in a short editorial sequence on every page. */
+html.ft-motion-enabled main > .intro > * {
+  animation: ft-editorial-intro .72s cubic-bezier(.2,.75,.25,1) both;
+}
+html.ft-motion-enabled main > .intro > *:nth-child(1) { animation-delay: 40ms; }
+html.ft-motion-enabled main > .intro > *:nth-child(2) { animation-delay: 120ms; }
+html.ft-motion-enabled main > .intro > *:nth-child(3) { animation-delay: 200ms; }
+html.ft-motion-enabled main > .intro > *:nth-child(4) { animation-delay: 280ms; }
+@keyframes ft-editorial-intro {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (hover: none) {
+  html:root .summary-box:hover,
+  html:root .stat-card:hover,
+  html:root .metric:hover,
+  html:root .source-card:hover,
+  html:root .check-item:hover,
+  html:root .quick-link:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.ft-motion-enabled .ft-motion-item,
+  html.ft-motion-enabled .ft-motion-item.ft-motion-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
