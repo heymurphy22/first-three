@@ -842,6 +842,13 @@ def publish_estimate(estimate):
 
     existing = read_json(OUTPUT)
 
+    if (
+        existing.get("date") == estimate["date"]
+        and existing.get("broadcast_status") == "preempted"
+    ):
+        print("This edition was confirmed as preempted. Estimate preserved.")
+        return
+
     same_estimate = (
         existing.get("date") == estimate["date"]
         and existing.get("edition_type") == "estimate"
