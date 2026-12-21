@@ -707,27 +707,51 @@ if (document.readyState === "loading") {
 function renderBroadcastStatus(data) {
   const stories = document.getElementById("stories");
   if (!stories) return;
+
   let panel = document.getElementById("ft-broadcast-status");
   if (!panel) {
     panel = document.createElement("section");
     panel.id = "ft-broadcast-status";
     panel.setAttribute("aria-label", "Broadcast status");
   }
+
   const heading = document.querySelector(".stories-section .section-heading");
   if (heading && panel.parentElement !== heading) heading.appendChild(panel);
   else if (!heading && !panel.parentElement) stories.parentNode.insertBefore(panel, stories);
-  const status = document.createElement("p");
+
+  let activeStatus = "";
   if (data.broadcast_status === "preempted") {
-    status.textContent = "Preempted — estimated stories retained. " +
-      (data.preemption_reason || "");
+    activeStatus = "preempted";
   } else if (data.edition_type === "broadcast") {
-    status.textContent = "Broadcast edition published";
+    activeStatus = "published";
   } else if (data.edition_type === "estimate") {
-    status.textContent = "Estimated edition — awaiting broadcast confirmation";
-  } else {
-    status.textContent = "Broadcast status unavailable";
+    activeStatus = "estimate";
   }
-  panel.replaceChildren(status);
+
+  const statuses = [
+    { id: "estimate", label: "Broadcast Estimate" },
+    { id: "preempted", label: "Broadcast Preempted" },
+    { id: "published", label: "Broadcast Published" }
+  ];
+
+  const statusList = document.createElement("div");
+  statusList.className = "ft-broadcast-steps";
+  statusList.setAttribute("role", "list");
+  statusList.setAttribute("aria-label", "Edition status");
+
+  statuses.forEach(item => {
+    const step = document.createElement("div");
+    step.className = "ft-broadcast-step" +
+      (item.id === activeStatus ? " is-active" : "");
+    step.setAttribute("role", "listitem");
+    if (item.id === activeStatus) {
+      step.setAttribute("aria-current", "step");
+    }
+    step.textContent = item.label;
+    statusList.appendChild(step);
+  });
+
+  panel.replaceChildren(statusList);
 }
 
  // Editorial context is optional. Never invent context for an unreviewed story.
