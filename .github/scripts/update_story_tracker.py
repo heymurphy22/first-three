@@ -213,20 +213,14 @@ def merge_story_records(keeper, duplicate):
         if old is None or len(str(entry)) > len(str(old)):
             merged[key] = entry
 
-    # If both records have an entry for the same date, keep the broadcast.
-    by_date = {}
-    for entry in merged.values():
-        day = entry.get("date", "")
-        old = by_date.get(day)
-        if old is None or (
-            entry.get("edition_type") == "broadcast"
-            and old.get("edition_type") != "broadcast"
-        ):
-            by_date[day] = entry
-
+    # Preserve both an estimate and its confirmed broadcast update on the
+    # same date. They are separate editorial snapshots, not duplicates.
     keeper["timeline"] = sorted(
-        by_date.values(),
-        key=lambda item: item.get("date", "")
+        merged.values(),
+        key=lambda item: (
+            item.get("date", ""),
+            0 if item.get("edition_type") == "estimate" else 1
+        )
     )
 
     first_dates = [
@@ -362,24 +356,22 @@ def update_timeline(existing, incoming, edition_date, edition_type):
     )
 
     for index, entry in enumerate(timeline):
-        if entry.get("date") == edition_date.isoformat():
-
-            # Prefer the actual broadcast over that day's estimate.
-            old_type = entry.get("edition_type", "")
-
-            if (
-                old_type != "broadcast"
-                or edition_type == "broadcast"
-            ):
-                timeline[index] = new_entry
-                return True
-
-            return False
+        if (
+            entry.get("date") == edition_date.isoformat()
+            and entry.get("edition_type", "") == edition_type
+        ):
+            if entry == new_entry:
+                return False
+            timeline[index] = new_entry
+            return True
 
     timeline.append(new_entry)
 
     timeline.sort(
-        key=lambda item: item.get("date", "")
+        key=lambda item: (
+            item.get("date", ""),
+            0 if item.get("edition_type") == "estimate" else 1
+        )
     )
 
     return True
@@ -579,12 +571,17 @@ def main():
         for entry in timeline:
             entry_date = entry.get("date", "")
             entry_type = entry.get("edition_type", "")
-            if entry_type == "broadcast":
+            if entry_type in ("broadcast", "preempted"):
                 retained_timeline.append(entry)
-            elif entry_type == "preempted" or (
-                entry_type == "estimate" and entry_date in preempted_dates
-            ):
+            elif entry_type == "estimate" and entry_date in preempted_dates:
                 entry["edition_type"] = "preempted"
+                retained_timeline.append(entry)
+            elif entry_type == "estimate" and any(
+                item.get("edition_type") == "broadcast"
+                for item in timeline
+            ):
+                # Keep the original estimate as the first update in a story
+                # that later received confirmed broadcast coverage.
                 retained_timeline.append(entry)
 
         if not retained_timeline:

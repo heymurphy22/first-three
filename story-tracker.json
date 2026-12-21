@@ -50,11 +50,19 @@
       "description": "The Trump administration is increasing pressure on Cuba, while Pentagon officials review options related to a potential military operation.",
       "source": "https://abcnews.com/amp/International/pentagon-ramps-military-planning-potential-operation-targeting-cuba/story?id=139050930",
       "image": "https://s.abcnews.com/images/GMA/261219_gma_portnoy_cuba1_hpMain_16x9_992.jpg",
-      "first_seen": "2026-12-20",
+      "first_seen": "2026-12-19",
       "last_seen": "2026-12-20",
       "last_seen_date": "2026-12-20",
       "status": "Updated",
       "timeline": [
+        {
+          "date": "2026-12-19",
+          "headline": "Pentagon ramps up military planning for potential operation targeting Cuba: Officials",
+          "description": "High-level Pentagon officials held a meeting this week to review and update plans related to a potential military operation targeting Cuba, two U.S. officials said.",
+          "source": "https://abcnews.com/International/pentagon-ramps-military-planning-potential-operation-targeting-cuba/story?id=139050930",
+          "image": "https://i.abcnewsfe.com/a/249e6783-c326-4044-825c-c5ef56d2cf94/AP25126688657113_1797641805368_hpMain_16x9.jpg?w=1600",
+          "edition_type": "estimate"
+        },
         {
           "date": "2026-12-20",
           "headline": "Mounting US pressure on Cuban government",
