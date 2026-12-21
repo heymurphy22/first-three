@@ -66,11 +66,31 @@ jobs:
         shell: bash
         run: |
           set -e
+
           if ! git diff --quiet -- news.json; then
             echo "The published edition changed. Refreshing Source Comparison."
             python .github/scripts/update_source_comparison.py
+          elif python - <<'PY'
+          import json
+          from pathlib import Path
+
+          news = json.loads(Path("news.json").read_text(encoding="utf-8"))
+          comparison = json.loads(Path("source-comparison.json").read_text(encoding="utf-8"))
+          news_headlines = [s.get("headline", "") for s in news.get("stories", [])[:3]]
+          compared_headlines = [s.get("headline", "") for s in comparison.get("stories", [])[:3]]
+
+          current = (
+              comparison.get("edition_date") == news.get("date")
+              and compared_headlines == news_headlines
+          )
+
+          raise SystemExit(0 if current else 1)
+          PY
+          then
+            echo "Source Comparison already matches the current edition."
           else
-            echo "The published edition is unchanged. Source Comparison is not re-run."
+            echo "Source Comparison is missing or behind. Refreshing it once."
+            python .github/scripts/update_source_comparison.py
           fi
 
       - name: Update Story Tracker
