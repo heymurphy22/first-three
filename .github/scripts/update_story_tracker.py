@@ -445,7 +445,12 @@ def update_existing_story(
 
     if headline_changed:
         existing["headline"] = incoming_headline
-        existing["status"] = "Updated"
+        # Same-day headline revisions are wording changes, not new developments.
+        # Only a later edition with a changed headline earns the Updated status.
+        if previous_date and edition_date > previous_date:
+            existing["status"] = "Updated"
+        elif existing.get("status") == "Updated":
+            existing["status"] = "Developing"
         changed = True
 
     elif previous_date and edition_date > previous_date:
