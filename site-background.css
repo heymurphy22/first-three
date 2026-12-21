@@ -585,3 +585,44 @@ html:root .stories-section > #ft-accuracy .ft-accuracy-note {
     margin-bottom: 9px !important;
   }
 }
+
+
+/* Correct the two panel content headers: one divider below each label,
+   never a second divider above the broadcast-status label. */
+html:root .stories-section .section-heading #ft-broadcast-status {
+  border: 0 !important;
+  border-top: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 0 !important;
+}
+html:root .stories-section .section-heading #ft-broadcast-status strong,
+html:root .stories-section > #ft-accuracy .ft-accuracy-title {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 0 10px !important;
+  padding: 0 0 11px !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(199,166,107,.28) !important;
+  color: #e2c58e !important;
+  font: 800 10px/1.5 "DM Sans", sans-serif !important;
+  letter-spacing: 1.2px !important;
+  text-transform: uppercase !important;
+}
+html:root .stories-section .section-heading #ft-broadcast-status p,
+html:root .stories-section > #ft-accuracy .ft-accuracy-number {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #f0eee9 !important;
+  font: 700 16px/1.5 "DM Sans", sans-serif !important;
+  letter-spacing: 0 !important;
+}
+html:root .stories-section > #ft-accuracy .ft-accuracy-note {
+  display: block !important;
+  margin: 5px 0 0 !important;
+  padding: 0 !important;
+  color: #aeb0b8 !important;
+  font: 400 13px/1.6 "DM Sans", sans-serif !important;
+}
