@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T23:13:19.934028-05:00",
+  "updated_at": "2026-12-20T23:26:45.302879-05:00",
   "total_editions": 2,
   "editions": [
     {
@@ -8,7 +8,7 @@
       "display_date": "Sunday, December 20, 2026",
       "edition_type": "broadcast",
       "edition_label": "WORLD NEWS TONIGHT",
-      "broadcast_status": "confirmed",
+      "broadcast_status": "awaiting_broadcast",
       "broadcast_note": "",
       "preemption_reason": "",
       "updated_at": "2026-12-21T04:13:08.148627+00:00",
@@ -47,7 +47,7 @@
           "headline": "Israeli anti-government protests turn violent",
           "description": "Protests against Israel’s newly formed government turned violent in Tel Aviv, with clashes between demonstrators and police.",
           "source": "https://abcnews.com/amp/International/violent-protests-israel-anti-government-demonstrators-streets/story?id=139066760",
-          "image": ""
+          "image": "https://s.abcnews.com/images/GMA/261220_gma_moore_israel1_hpMain_16x9_992.jpg"
         },
         {
           "category": "02 / SECOND STORY",
@@ -61,7 +61,7 @@
           "headline": "Mounting US pressure on Cuban government",
           "description": "The Trump administration is increasing pressure on Cuba, while Pentagon officials review options related to a potential military operation.",
           "source": "https://abcnews.com/amp/International/pentagon-ramps-military-planning-potential-operation-targeting-cuba/story?id=139050930",
-          "image": ""
+          "image": "https://s.abcnews.com/images/GMA/261219_gma_portnoy_cuba1_hpMain_16x9_992.jpg"
         }
       ]
     },

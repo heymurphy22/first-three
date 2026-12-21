@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T23:13:19.886964-05:00",
+  "updated_at": "2026-12-20T23:26:45.208314-05:00",
   "stories": [
     {
       "id": "c7ff098b93b8",
@@ -70,7 +70,7 @@
       "headline": "Mounting US pressure on Cuban government",
       "description": "The Trump administration is increasing pressure on Cuba, while Pentagon officials review options related to a potential military operation.",
       "source": "https://abcnews.com/amp/International/pentagon-ramps-military-planning-potential-operation-targeting-cuba/story?id=139050930",
-      "image": "",
+      "image": "https://s.abcnews.com/images/GMA/261219_gma_portnoy_cuba1_hpMain_16x9_992.jpg",
       "first_seen": "2026-12-20",
       "last_seen": "2026-12-20",
       "last_seen_date": "2026-12-20",
@@ -81,7 +81,28 @@
           "headline": "Mounting US pressure on Cuban government",
           "description": "The Trump administration is increasing pressure on Cuba, while Pentagon officials review options related to a potential military operation.",
           "source": "https://abcnews.com/amp/International/pentagon-ramps-military-planning-potential-operation-targeting-cuba/story?id=139050930",
-          "image": "",
+          "image": "https://s.abcnews.com/images/GMA/261219_gma_portnoy_cuba1_hpMain_16x9_992.jpg",
+          "edition_type": "broadcast"
+        }
+      ]
+    },
+    {
+      "id": "42772f7ead44",
+      "headline": "Israeli anti-government protests turn violent",
+      "description": "Protests against Israel’s newly formed government turned violent in Tel Aviv, with clashes between demonstrators and police.",
+      "source": "https://abcnews.com/amp/International/violent-protests-israel-anti-government-demonstrators-streets/story?id=139066760",
+      "image": "https://s.abcnews.com/images/GMA/261220_gma_moore_israel1_hpMain_16x9_992.jpg",
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20",
+      "last_seen_date": "2026-12-20",
+      "status": "Developing",
+      "timeline": [
+        {
+          "date": "2026-12-20",
+          "headline": "Israeli anti-government protests turn violent",
+          "description": "Protests against Israel’s newly formed government turned violent in Tel Aviv, with clashes between demonstrators and police.",
+          "source": "https://abcnews.com/amp/International/violent-protests-israel-anti-government-demonstrators-streets/story?id=139066760",
+          "image": "https://s.abcnews.com/images/GMA/261220_gma_moore_israel1_hpMain_16x9_992.jpg",
           "edition_type": "broadcast"
         }
       ]

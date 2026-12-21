@@ -1,7 +1,7 @@
 {
   "version": 2,
   "edition_date": "2026-12-20",
-  "updated_at": "2026-12-20T23:13:19.814020-05:00",
+  "updated_at": "2026-12-20T23:26:45.147252-05:00",
   "stories": [
     {
       "headline": "Israeli anti-government protests turn violent",
@@ -30,11 +30,11 @@
           "name": "CBS NEWS",
           "domain": "cbsnews.com",
           "status": "matched",
-          "headline": "French protests turn violent with looting, torched cars and more - CBS News",
-          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPdGNwWVBGcmRDQUJTdkFuYXp3QVczQlZyT1N5NTRWUWJwZ0wwR1NhT0xDc3lQQmZsam53THpELUZWS01DM2RNQmthaV9tSHZybVJJRWM5TFdLQlZ6ZWlGZUJzemVieHN0ejlZanZvX2xUZF83cEpMaGhDUDZ0YUVXbzdncVNXYUFlZ2p6WktGQU80WXpqQXlCUm1n?oc=5",
-          "published_at": "2026-10-19T07:00:00+00:00",
+          "headline": "\"Occupy\" protests go global, turn violent - CBS News",
+          "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE83WEUzZzFXc0RUNTNSSzN0S3BQWGNkTEgxUXFMUEtBWFRoQUs5OGU1ZFdfdjhRSTkxUi04TXNMaGswczZFLUJoWDdXU1ZRSkFrWlVyT3dtald5V1VjX1JsaGV2dEZkdXFLTUtYX25ZeXpiM3o4S2lr?oc=5",
+          "published_at": "2011-10-15T07:00:00+00:00",
           "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+Israeli+anti-government+protests+turn+violent&hl=en-US&gl=US&ceid=US%3Aen",
-          "match_score": 0.449
+          "match_score": 0.486
         }
       ]
     },
