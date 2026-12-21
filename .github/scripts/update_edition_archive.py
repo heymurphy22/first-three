@@ -85,6 +85,8 @@ def main():
     if not isinstance(editions, list):
         editions = []
 
+    original_editions = list(editions)
+
     edition_type = news.get(
         "edition_type",
         "estimate"
@@ -184,7 +186,7 @@ def main():
         reverse=True
     )
 
-    if editions == archive.get("editions", []):
+    if editions == original_editions:
         print("Archive is unchanged. No data file write needed.")
         return
 
