@@ -631,7 +631,7 @@ html:root .stories-section > #ft-accuracy .ft-accuracy-note {
 /* Final two-card homepage layout: identical header/divider baseline. */
 html:root .stories-section .section-heading,
 html:root .stories-section > #ft-accuracy {
-  min-height: 190px !important;
+  min-height: 0 !important;
   height: auto !important;
   box-sizing: border-box !important;
   padding: 17px 19px !important;
