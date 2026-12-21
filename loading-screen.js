@@ -38,4 +38,6 @@
   function markLoaded(){loaded=true;paint(Math.max(current,94));complete();}
   if(loaded){setTimeout(markLoaded,0);}else{window.addEventListener("load",markLoaded,{once:true});}
   setTimeout(complete,minimumDuration);
+  // External fonts or images must not block the site indefinitely.
+  setTimeout(function(){if(!finished){loaded=true;complete();}},8000);
 })();
