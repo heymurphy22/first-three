@@ -1262,11 +1262,41 @@ def main():
         print("Before edition time. Existing website preserved.")
         return
 
-    # Never replace an already confirmed broadcast.
+    # Never replace an already confirmed broadcast. However, keep enriching
+    # missing article images from the confirmed ABC story URLs. This is safe:
+    # it changes presentation metadata only, never the original prediction,
+    # actual headlines, links, or accuracy score.
     if existing_broadcast(target_date):
 
-        print("Today's confirmed broadcast is already published.")
-        print("Existing broadcast preserved.")
+        current = read_json(OUTPUT)
+        images_changed = False
+
+        for story in current.get("stories", []):
+            if story.get("image"):
+                continue
+
+            article_url = story.get("source", "")
+            if not valid_article(
+                story.get("headline", ""),
+                story.get("description", ""),
+                article_url
+            ):
+                continue
+
+            image = extract_article_image(article_url)
+
+            if valid_image_url(image):
+                story["image"] = image
+                images_changed = True
+                print("Added article image for:", story.get("headline", ""))
+
+        if images_changed:
+            save_json(OUTPUT, current)
+            print("Saved missing images for the confirmed broadcast.")
+        else:
+            print("No additional verified article images were found.")
+
+        print("Today's confirmed broadcast is preserved.")
         return
 
     try:
