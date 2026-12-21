@@ -94,3 +94,43 @@ html:root :is(.welcome-message strong,.welcome-star) { color: var(--gold-light);
 html:root :is(.publication-timestamp,.footer-small,#footer-year,.fine-print,.dashboard-footer) {
   color: var(--muted);
 }
+
+/* Homepage: compact broadcast indicator and editorial context. */
+html:root #ft-broadcast-status {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 6px 12px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 0;
+  margin: 0 0 16px;
+  padding: 8px 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  font: 500 13px/1.5 "DM Sans", sans-serif;
+  box-shadow: none;
+}
+html:root #ft-broadcast-status strong,
+html:root .ft-why strong {
+  color: var(--gold-light);
+  font: 800 10px/1.5 "DM Sans", sans-serif;
+  letter-spacing: 1.5px;
+}
+html:root #ft-broadcast-status p,
+html:root .ft-why p {
+  margin: 0;
+  color: var(--muted);
+  font: 400 14px/1.7 "DM Sans", sans-serif;
+  letter-spacing: normal;
+}
+html:root .ft-why {
+  margin-top: 16px;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--border);
+  background: transparent;
+}
+html:root .ft-why p { margin-top: 5px; }
