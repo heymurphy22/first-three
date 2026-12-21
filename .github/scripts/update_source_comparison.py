@@ -44,17 +44,36 @@ might potential operation targeting additional demands
 
 def read_json(path):
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+        raw = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
         return {}
+
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError as error:
+        raise RuntimeError(
+            f"Refusing to continue: {path} contains invalid JSON "
+            f"(line {error.lineno}, column {error.colno})."
+        ) from error
+
+    if not isinstance(data, dict):
+        raise RuntimeError(
+            f"Refusing to continue: {path} must contain a JSON object."
+        )
+
+    return data
 
 
 def save_json(path, data):
-    path.write_text(
-        json.dumps(data, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8"
-    )
+    serialized = json.dumps(
+        data,
+        indent=2,
+        ensure_ascii=False
+    ) + "\n"
 
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(serialized, encoding="utf-8")
+    temporary.replace(path)
 
 def normalize(value):
     value = str(value or "").lower()
