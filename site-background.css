@@ -510,3 +510,18 @@ html:root .stories-section > #ft-accuracy .ft-accuracy-title {
   margin: 0 0 2px;
   border-bottom: 1px solid rgba(199,166,107,.2);
 }
+
+/* Precisely align the internal divider across both homepage panels. */
+html:root .stories-section .section-heading #ft-broadcast-status {
+  margin-top: 2px;
+  border-top: 1px solid rgba(199,166,107,.2) !important;
+}
+html:root .stories-section > #ft-accuracy .ft-accuracy-title {
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(199,166,107,.2);
+}
+@media (max-width: 560px) {
+  html:root .stories-section > #ft-accuracy .ft-accuracy-title {
+    padding-bottom: 14px;
+  }
+}
