@@ -60,6 +60,11 @@ class StoryDeduplicationTests(unittest.TestCase):
         }
         self.assertFalse(tracker.same_story_topic(first, second))
 
+    def test_missing_source_urls_do_not_create_false_exact_match(self):
+        first = {"headline": "Local school board approves new budget plan", "source": ""}
+        second = {"headline": "City council debates downtown parking changes", "source": ""}
+        self.assertFalse(tracker.find_existing_story(first, [second]))
+
     def test_deduplication_is_idempotent(self):
         story = {
             "headline": "Massive storm threatens holiday travel",
@@ -85,6 +90,15 @@ class BroadcastPipelineTests(unittest.TestCase):
         parsed = updater.parse_episode_headlines(text, date(2026, 12, 20))
         self.assertEqual(len(parsed), 3)
         self.assertEqual(len({item.lower() for item in parsed}), 3)
+
+    def test_parser_rejects_near_duplicate_headline_variants(self):
+        text = (
+            "Sunday, Dec 20, 2026 "
+            "Storm threatens holiday travel; Storm threatens holiday travel!; "
+            "Cuba pressure increases; Israeli protests turn violent TV-PG"
+        )
+        parsed = updater.parse_episode_headlines(text, date(2026, 12, 20))
+        self.assertEqual(len(parsed), 3)
 
     def test_parser_rejects_episode_with_fewer_than_three_unique_stories(self):
         text = (
