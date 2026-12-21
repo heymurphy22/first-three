@@ -726,7 +726,7 @@ def main():
         print("Preempted estimates saved without implying a broadcast.")
         return
 
-remove old dedupe pass    for incoming in incoming_stories:
+    for incoming in incoming_stories:
         headline = incoming.get("headline", "").strip()
 
         if len(headline) < 10:
