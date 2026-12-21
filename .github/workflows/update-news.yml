@@ -67,8 +67,13 @@ jobs:
         run: |
           set -e
 
-          if ! git diff --quiet -- news.json; then
-            echo "The published edition changed. Refreshing Source Comparison."
+          EDITION_TYPE=$(python -c "import json; print(json.loads(open('news.json', encoding='utf-8').read()).get('edition_type', 'unknown'))")
+          BROADCAST_STATUS=$(python -c "import json; print(json.loads(open('news.json', encoding='utf-8').read()).get('broadcast_status', ''))")
+
+          if [ "$EDITION_TYPE" = "estimate" ] || [ "$BROADCAST_STATUS" = "preempted" ]; then
+            echo "The current edition is not a confirmed broadcast. Keeping the last confirmed Source Comparison."
+          elif ! git diff --quiet -- news.json; then
+            echo "The confirmed edition changed. Refreshing Source Comparison."
             python .github/scripts/update_source_comparison.py
           elif python - <<'PY'
           import json
