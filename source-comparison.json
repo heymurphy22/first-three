@@ -1,7 +1,7 @@
 {
   "version": 2,
   "edition_date": "2026-12-20",
-  "updated_at": "2026-12-20T23:26:45.147252-05:00",
+  "updated_at": "2026-12-21T00:57:22.076144-05:00",
   "stories": [
     {
       "headline": "Israeli anti-government protests turn violent",
@@ -30,11 +30,11 @@
           "name": "CBS NEWS",
           "domain": "cbsnews.com",
           "status": "matched",
-          "headline": "\"Occupy\" protests go global, turn violent - CBS News",
-          "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE83WEUzZzFXc0RUNTNSSzN0S3BQWGNkTEgxUXFMUEtBWFRoQUs5OGU1ZFdfdjhRSTkxUi04TXNMaGswczZFLUJoWDdXU1ZRSkFrWlVyT3dtald5V1VjX1JsaGV2dEZkdXFLTUtYX25ZeXpiM3o4S2lr?oc=5",
-          "published_at": "2011-10-15T07:00:00+00:00",
+          "headline": "Eisenkot condemns \"severe and racist incidents\" during Israeli anti-government protests - CBS News",
+          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNaHk4ZUFUalpReWRiYnR6R0dtS2J0WVdPdmhpR3hkTUJZSGpBOHRyMWZldEwtdjNXSldQc1dXTDRKZDBPZnU2dzhfR2M5ek8tVDBRa3g4X1g5R0ZoRllzcDJtOG11WW5nM0Fma21laGw3LWE1ZERvdXJzMGlEZGg1U0drQ2EwTVo0QkpvdmhrN2pBZC1weV9Ya1FJclBlMm56TjlwNy1JcVAzQWtkYzRKeWx2cDR6MHBJYi03QnM2NjdDOEI0UlE?oc=5",
+          "published_at": "2026-12-16T12:19:00+00:00",
           "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+Israeli+anti-government+protests+turn+violent&hl=en-US&gl=US&ceid=US%3Aen",
-          "match_score": 0.486
+          "match_score": 0.582
         }
       ]
     },
@@ -80,11 +80,11 @@
           "name": "ASSOCIATED PRESS",
           "domain": "apnews.com",
           "status": "matched",
-          "headline": "Deadly shooting in Cuban waters highlights obsessions with counter-revolution as US pressure mounts - AP News",
-          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOZlpJVG5SN0x5enM5X2ROR3l1X2d4UzNhSXFHY2lxaXc2Xy1jeWttWUc4a2xOOWV3ZnNIX0xLY0w4ZVc5QUJKWDBFZi1NMHViOE93N0V1YWJBaHEybWxpSjFrdC1WLUREX1hmcWtBNXpPODlCWHhpMGU1eFNzNXZsQ2dpeVdHcFZOZGVNTFFOOXo5SnZqZTlnTlV2WTgzLWp1b1JjaTNOWjM?oc=5",
-          "published_at": "2026-02-26T08:00:00+00:00",
+          "headline": "An Italian region defies US pressure to end a Cuban doctors program - AP News",
+          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPWEFWWllrWi0tR2Z4QXF4SGppSEZfSmFRTmZWUkVkSjN6MW1SNUFLdlhVSEhuUFBwUVd4UmJYd3NMYUl2ajB5eW51SjNiazBtRW8wZ2hURm1obE1YM3RVWC1Lb0pmREJ6dTY3T2dmSzlCTjRqVlVVSXBfb2tlWGFBQmZpak96NjFzbDdRUUx2Q1NzMXJmeERNTw?oc=5",
+          "published_at": "2026-07-09T07:00:00+00:00",
           "search_url": "https://news.google.com/search?q=site%3Aapnews.com+Mounting+US+pressure+on+Cuban+government&hl=en-US&gl=US&ceid=US%3Aen",
-          "match_score": 0.408
+          "match_score": 0.44
         },
         {
           "name": "REUTERS",

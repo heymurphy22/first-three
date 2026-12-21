@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T00:13:53.058303-05:00",
+  "updated_at": "2026-12-21T00:57:22.183695-05:00",
   "total_editions": 3,
   "editions": [
     {
@@ -52,9 +52,9 @@
       "edition_type": "broadcast",
       "edition_label": "WORLD NEWS TONIGHT",
       "broadcast_status": "confirmed",
-      "broadcast_note": "ABC World News Tonight broadcast confirmed.",
+      "broadcast_note": "",
       "preemption_reason": "",
-      "updated_at": "2026-12-21T04:13:08.148627+00:00",
+      "updated_at": "2026-12-21T05:57:10.497707+00:00",
       "archived_at": "2026-12-20T20:20:55.634448-05:00",
       "source_url": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide",
       "accuracy": {
@@ -65,21 +65,21 @@
         "testing": false,
         "comparisons": [
           {
-            "estimated": "Sen. Reed says 'critical issues' need to be addressed after Senate fails to pass NDAA",
-            "actual_match": null,
-            "similarity": 26,
-            "matched": false
-          },
-          {
-            "estimated": "Intended as rallying cry, Vance's Turning Point USA speech derailed by boos",
-            "actual_match": null,
-            "similarity": 29,
-            "matched": false
-          },
-          {
             "estimated": "Ohio Supreme Court upholds ban on hormone therapy, puberty blockers for trans youth",
             "actual_match": null,
             "similarity": 33,
+            "matched": false
+          },
+          {
+            "estimated": "OpenAI agents trained a model they named 'daughter' and held a virtual wedding",
+            "actual_match": null,
+            "similarity": 28,
+            "matched": false
+          },
+          {
+            "estimated": "Frankie Valli, legendary Four Seasons singer, dies at 92",
+            "actual_match": null,
+            "similarity": 28,
             "matched": false
           }
         ]
@@ -88,23 +88,23 @@
         {
           "category": "01 / LEAD STORY",
           "headline": "Israeli anti-government protests turn violent",
-          "description": "Protests against Israel’s newly formed government turned violent in Tel Aviv, with clashes between demonstrators and police.",
-          "source": "https://abcnews.com/amp/International/violent-protests-israel-anti-government-demonstrators-streets/story?id=139066760",
-          "image": "https://s.abcnews.com/images/GMA/261220_gma_moore_israel1_hpMain_16x9_992.jpg"
+          "description": "A leading story featured on World News Tonight.",
+          "source": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide",
+          "image": ""
         },
         {
           "category": "02 / SECOND STORY",
           "headline": "Massive storm threatens holiday travel",
-          "description": "A major storm system threatens travel across much of the eastern United States ahead of Christmas, bringing possible snow, heavy rain and strong winds.",
-          "source": "https://abcnews.com/US/wireStory/massive-storm-threatens-travel-ahead-christmas-eastern-half-139063380",
-          "image": "https://i.abcnewsfe.com/a/634f275f-2353-49a4-8fb9-98d2ca638056/weekday_headlines_hpMain_16x9.jpg?w=992"
+          "description": "A leading story featured on World News Tonight.",
+          "source": "https://abcnews.com/Health/wireStory/ohio-supreme-court-upholds-state-ban-hormone-therapy-139066064",
+          "image": "https://i.abcnewsfe.com/a/015a81a2-cbb4-4062-9406-109f1ea4bef8/wirestory_15dacf30564599fa7816653d9aace18c_16x9.jpg?w=1600"
         },
         {
           "category": "03 / THIRD STORY",
           "headline": "Mounting US pressure on Cuban government",
-          "description": "The Trump administration is increasing pressure on Cuba, while Pentagon officials review options related to a potential military operation.",
-          "source": "https://abcnews.com/amp/International/pentagon-ramps-military-planning-potential-operation-targeting-cuba/story?id=139050930",
-          "image": "https://s.abcnews.com/images/GMA/261219_gma_portnoy_cuba1_hpMain_16x9_992.jpg"
+          "description": "A leading story featured on World News Tonight.",
+          "source": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide",
+          "image": ""
         }
       ]
     },
