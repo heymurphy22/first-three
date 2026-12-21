@@ -56,30 +56,11 @@
     ]
   },
   "accuracy": {
-    "percentage": 0,
+    "percentage": null,
     "matched": 0,
-    "total": 3,
-    "label": "0% ACCURACY",
+    "total": 0,
+    "label": "NOT SCORED",
     "testing": false,
-    "comparisons": [
-      {
-        "estimated": "Sen. Reed says 'critical issues' need to be addressed after Senate fails to pass NDAA",
-        "actual_match": null,
-        "similarity": 26,
-        "matched": false
-      },
-      {
-        "estimated": "Intended as rallying cry, Vance's Turning Point USA speech derailed by boos",
-        "actual_match": null,
-        "similarity": 29,
-        "matched": false
-      },
-      {
-        "estimated": "Ohio Supreme Court upholds ban on hormone therapy, puberty blockers for trans youth",
-        "actual_match": null,
-        "similarity": 33,
-        "matched": false
-      }
-    ]
+    "comparisons": []
   }
 }
