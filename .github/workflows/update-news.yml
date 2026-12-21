@@ -132,6 +132,9 @@ jobs:
         if: github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh images]')
         run: python .github/scripts/update_edition_archive.py
 
+      - name: Validate public data before deployment
+        run: python .github/scripts/validate_public_data.py
+
       - name: Save generated website data safely
         if: github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh images]')
         shell: bash
