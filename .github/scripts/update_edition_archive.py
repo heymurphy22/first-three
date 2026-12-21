@@ -142,7 +142,11 @@ def main():
         ),
         "broadcast_status": news.get(
             "broadcast_status",
-            "awaiting_broadcast"
+            (
+                "confirmed"
+                if edition_type == "broadcast"
+                else "awaiting_broadcast"
+            )
         ),
         "broadcast_note": news.get(
             "broadcast_note",
