@@ -672,7 +672,7 @@ html:root .stories-section .section-heading #ft-broadcast-status {
   width: 100% !important;
   box-sizing: border-box !important;
   display: block !important;
-  margin: 11px 0 0 !important;
+  margin: 0 !important;
   padding: 11px 0 0 !important;
   border: 0 !important;
   border-top: 1px solid rgba(199,166,107,.28) !important;
