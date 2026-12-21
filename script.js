@@ -508,7 +508,10 @@ function renderAccuracy(data) {
     note.textContent =
       `${accuracy.matched} of ${accuracy.total} estimated headlines matched the published broadcast headlines.`;
 
-    if (Array.isArray(accuracy.comparisons)) {
+    if (Array.isArray(accuracy.comparisons) && accuracy.comparisons.length) {
+      const comparisonGrid = document.createElement("div");
+      comparisonGrid.className = "ft-accuracy-grid";
+
       accuracy.comparisons.forEach((item) => {
         const comparison = document.createElement("div");
         comparison.className = "ft-comparison";
@@ -522,11 +525,13 @@ function renderAccuracy(data) {
           (item.estimated || "Estimated headline");
 
         const actual = document.createElement("div");
+        actual.className = "ft-accuracy-actual";
         actual.textContent = item.actual_match
           ? "Broadcast: " + item.actual_match
           : "No matching broadcast headline found.";
 
         const similarity = document.createElement("div");
+        similarity.className = "ft-accuracy-similarity";
         similarity.textContent =
           "Headline similarity: " +
           (item.similarity ?? 0) +
@@ -534,8 +539,10 @@ function renderAccuracy(data) {
 
         result.append(estimated, actual, similarity);
         comparison.appendChild(result);
-        panel.appendChild(comparison);
+        comparisonGrid.appendChild(comparison);
       });
+
+      panel.appendChild(comparisonGrid);
     }
 
     return;
