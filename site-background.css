@@ -236,3 +236,17 @@ html:root #ft-accuracy .ft-accuracy-number {
 html:root #ft-accuracy .ft-accuracy-note {
   color: var(--muted); font: 400 14px/1.6 "DM Sans", sans-serif; margin: 0;
 }
+
+/* Equal-height secondary stories; allow content to grow without clipping. */
+@media (min-width: 769px) {
+  html:root .stories-section .stories { align-items: stretch; }
+  html:root .stories-section .secondary-card {
+    display: flex; flex-direction: column; height: auto; min-height: 0;
+  }
+  html:root .stories-section .secondary-card .story-content {
+    display: flex; flex-direction: column; flex: 1; min-width: 0;
+  }
+  html:root .stories-section .secondary-card .ft-story-actions {
+    margin-top: auto; padding-top: 16px;
+  }
+}
