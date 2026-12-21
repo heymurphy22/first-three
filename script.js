@@ -454,6 +454,20 @@ function renderAccuracy(data) {
 
   const accuracy = data.accuracy;
 
+  if (
+    data.broadcast_status === "preempted" ||
+    (accuracy && /not scored.*preempted/i.test(accuracy.label || ""))
+  ) {
+    number.textContent = "NOT SCORED";
+
+    note.textContent =
+      data.broadcast_note ||
+      data.preemption_reason ||
+      "This edition was preempted. Accuracy was not scored.";
+
+    return;
+  }
+
   if (accuracy && accuracy.testing === true) {
     number.textContent = "100%";
 
