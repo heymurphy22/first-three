@@ -89,6 +89,7 @@
     if (motionPreference && motionPreference.addEventListener) {
       motionPreference.addEventListener("change", (event) => {
         if (event.matches) {
+          mutations.disconnect();
           observer.disconnect();
           document.querySelectorAll(".ft-motion-item").forEach((element) => {
             element.classList.add("ft-motion-visible");
