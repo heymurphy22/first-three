@@ -1,0 +1,17 @@
+/* FIRST THREE — Universal site background */
+html {
+  background: #101114;
+  min-height: 100%;
+}
+html body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 10% 15%, rgba(197,166,107,.07), transparent 25%),
+    radial-gradient(circle at 90% 30%, rgba(255,255,255,.025), transparent 28%),
+    linear-gradient(135deg, #101114, #15171c 55%, #101114) !important;
+  background-attachment: fixed !important;
+}
+/* Remove the decorative side stars, not inline brand icons. */
+html body::before, html body::after {
+  content: none !important;
+  display: none !important;
+}
