@@ -184,12 +184,21 @@ def main():
 
         existing = editions[existing_index]
 
-        # Never replace an archived real broadcast with an estimate.
-        if (
+        # A confirmed broadcast or preemption is a finalized edition.
+        # Never downgrade either one to an ordinary estimate.
+        existing_is_final = (
             existing.get("edition_type") == "broadcast"
-            and edition_type != "broadcast"
-        ):
-            print("Confirmed broadcast already archived.")
+            or existing.get("broadcast_status") == "preempted"
+        )
+
+        incoming_is_final = (
+            edition_type == "broadcast"
+            or news.get("broadcast_status") == "preempted"
+        )
+
+        if existing_is_final and not incoming_is_final:
+            print("A finalized broadcast or preemption is already archived.")
+            print("A non-final estimate cannot replace it.")
             print("Archive preserved.")
             return
 
