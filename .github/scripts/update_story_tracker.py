@@ -28,17 +28,36 @@ ARCHIVE_AFTER_DAYS = 7
 
 def read_json(path):
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+        raw = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
         return {}
+
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError as error:
+        raise RuntimeError(
+            f"Refusing to continue: {path} contains invalid JSON "
+            f"(line {error.lineno}, column {error.colno})."
+        ) from error
+
+    if not isinstance(data, dict):
+        raise RuntimeError(
+            f"Refusing to continue: {path} must contain a JSON object."
+        )
+
+    return data
 
 
 def save_json(path, data):
-    path.write_text(
-        json.dumps(data, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8"
-    )
+    serialized = json.dumps(
+        data,
+        indent=2,
+        ensure_ascii=False
+    ) + "\n"
 
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(serialized, encoding="utf-8")
+    temporary.replace(path)
 
 # ============================================
 # TEXT AND URL HELPERS
@@ -368,7 +387,16 @@ def main():
     tracked_stories = tracker.get("stories", [])
 
     if not isinstance(tracked_stories, list):
-        tracked_stories = []
+        raise RuntimeError(
+            "Existing Story Tracker has an invalid 'stories' field. "
+            "Tracker was not changed."
+        )
+
+    if any(not isinstance(story, dict) for story in tracked_stories):
+        raise RuntimeError(
+            "Existing Story Tracker contains an invalid story record. "
+            "Tracker was not changed."
+        )
 
     changed = False
 
