@@ -15,3 +15,82 @@ html body::before, html body::after {
   content: none !important;
   display: none !important;
 }
+
+/* FIRST THREE — shared visual system (all pages) */
+html:root {
+  color-scheme: dark;
+  --bg: #101114;
+  --panel: #1d1f25;
+  --panel2: #25272e;
+  --card: #1d1f25;
+  --card-hover: #25272e;
+  --ink: #f0eee9;
+  --muted: #aeb0b8;
+  --gold: #c7a66b;
+  --gold-light: #e2c58e;
+  --border: rgba(255,255,255,.10);
+  --line: rgba(255,255,255,.10);
+  --glass: #1d1f25;
+  --glass-strong: #25272e;
+  --glass-border: rgba(255,255,255,.10);
+  --glass-shadow: 0 12px 35px rgba(0,0,0,.22);
+  --green: #d5ad75;
+  --green-light: #e2c58e;
+  --red: #d5ad75;
+}
+html:root body {
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+}
+html:root body::before, html:root body::after {
+  content: none !important;
+  display: none !important;
+}
+/* Consistent surfaces, with status indicators and selected states retained. */
+html:root :is(.story-card,.section-heading,.about-section,.team-section,.team-card,
+.archive-panel,.edition-card,.stat-card,.panel,.source-card,.method-panel,
+.summary-box,.lock-card,.metric,.status-strip,.check-item,.story,.quick-link,
+.welcome-modal,.timeline-entry) {
+  background-color: var(--panel) !important;
+  border-color: var(--border) !important;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.22);
+}
+html:root :is(.team-card,.story,.check-item,.quick-link,.timeline-entry) {
+  background-color: var(--panel2) !important;
+  box-shadow: none;
+}
+html:root :is(.story-card,.edition-card,.source-card,.team-card):hover,
+html:root .edition-card.selected {
+  border-color: rgba(199,166,107,.65) !important;
+}
+html:root :is(.story-content h2,.story-title,.edition-card h2,.source-card h2,
+.team-card h3,.team-heading h2,.about-section h2,.welcome-modal h2,
+.panel h2,.story h3,.intro h1,.brand-name) {
+  color: var(--ink);
+}
+html:root :is(.story-description,.intro-description,.intro-copy,.team-intro,
+.team-bio,.about-section .about-copy p,.about-section > p:last-child,
+.source-card p,.panel-subtitle,.panel-description,.metric-note,.check-note,
+.story-meta,.timeline-description,.welcome-message,.empty-state,.sub) {
+  color: var(--muted);
+}
+html:root :is(.eyebrow,.story-category,.section-kicker,.about-label,.team-label,
+.team-role,.source-type,.directory-label,.summary-number,.summary-label,
+.section-label strong,.metric-label,.check-name,.welcome-label,.story-top,
+.story-source,.timeline-date,.timeline-source,.edition-date) {
+  color: var(--gold-light);
+}
+html:root :is(header,.site-header,.site-footer) {
+  background-color: #191b20;
+  border-color: var(--border);
+}
+html:root :is(.brand,.footer-brand) { color: var(--ink); }
+html:root :is(.welcome-button) {
+  background: var(--gold) !important;
+  color: #101114 !important;
+}
+html:root :is(.welcome-message strong,.welcome-star) { color: var(--gold-light); }
+html:root :is(.publication-timestamp,.footer-small,#footer-year,.fine-print,.dashboard-footer) {
+  color: var(--muted);
+}
