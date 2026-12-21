@@ -449,7 +449,9 @@ function renderAccuracy(data) {
     const stories = document.getElementById("stories");
 
     if (stories) {
-      stories.parentNode.insertBefore(panel, stories);
+      const heading = document.querySelector(".stories-section .section-heading");
+      if (heading) heading.appendChild(panel);
+      else stories.parentNode.insertBefore(panel, stories);
     } else {
       return;
     }
