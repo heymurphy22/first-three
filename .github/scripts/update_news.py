@@ -249,6 +249,62 @@ def extract_article_image(article_url):
     return ""
 
 
+GENERIC_DESCRIPTIONS = {
+    "a leading story featured on world news tonight.",
+    "read the latest reporting from abc news."
+}
+
+def usable_description(value):
+    return bool(value and len(value.strip()) >= 35
+                and value.strip().lower() not in GENERIC_DESCRIPTIONS)
+
+
+def article_description(url):
+    """Read the linked article's own summary, never invent a summary."""
+    if not url:
+        return ""
+    try:
+        response = session.get(url, timeout=15)
+        response.raise_for_status()
+        soup = BeautifulSoup(response.text, "html.parser")
+        for attrs in (
+            {"property": "og:description"},
+            {"name": "description"},
+            {"name": "twitter:description"},
+        ):
+            tag = soup.find("meta", attrs=attrs)
+            value = clean_text(tag.get("content", "")) if tag else ""
+            if usable_description(value):
+                return value
+    except Exception as error:
+        print("Article description unavailable:", error)
+    return ""
+
+
+def enrich_descriptions():
+    # Repair presentation metadata in both current and archived editions.
+    # Never change headlines, sources, predictions or scores.
+    for path in (OUTPUT, Path("edition-archive.json")):
+        data = read_json(path)
+        if not data:
+            continue
+        editions = data.get("editions", []) if path.name == "edition-archive.json" else [data]
+        changed = False
+        for edition in editions:
+            for story in edition.get("stories", []):
+                if usable_description(story.get("description", "")):
+                    continue
+                url = story.get("source", "")
+                if not valid_article(story.get("headline", ""), "", url):
+                    continue
+                description = article_description(url)
+                if description:
+                    story["description"] = description
+                    changed = True
+        if changed:
+            save_json(path, data)
+
+
 def get_story_image(article_url, rss_image=""):
 
     image = extract_article_image(article_url)
@@ -1107,7 +1163,9 @@ def publish_actual(estimate, actuals, episode_url):
             "category": LABELS[index],
             "headline": headline,
             "description": (
-                "A leading story featured on World News Tonight."
+                matching_story.get("description", "")
+                if matching_story and usable_description(matching_story.get("description", ""))
+                else article_description(source) if source != episode_url else ""
             ),
             "source": source,
             "image": image
@@ -1182,6 +1240,7 @@ def in_edition_window(now):
 
 def main():
 
+    enrich_descriptions()
     now = now_eastern()
 
     target_date = now.date()
