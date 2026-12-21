@@ -1226,7 +1226,42 @@ def in_edition_window(now):
     return False
 
 
+def recover_previous_broadcast():
+    """Retry a missed broadcast without creating or replacing a newer edition."""
+    now = now_eastern()
+    if now.hour >= 18:
+        print("Recovery skipped: today's edition window is approaching.")
+        return
+    target = now.date() - timedelta(days=1)
+    current = read_json(OUTPUT)
+    if current.get("date") != target.isoformat():
+        print("Recovery skipped: the displayed edition is not yesterday's.")
+        return
+    if existing_broadcast(target) or current.get("broadcast_status") == "preempted":
+        print("Previous edition is already finalized.")
+        return
+    estimate = current.get("estimate", {})
+    if not estimate_is_valid(estimate, target):
+        estimate = read_json(ESTIMATE_FILE)
+    if not estimate_is_valid(estimate, target):
+        print("Recovery skipped: no valid frozen estimate.")
+        return
+    preemption = get_preemption(target)
+    if preemption:
+        publish_preempted(target, preemption)
+        return
+    actuals, episode_url = get_actual_episode(target)
+    if actuals and len(actuals) >= 3:
+        publish_actual(estimate, actuals, episode_url)
+    else:
+        print("Previous broadcast still unavailable; preserving the estimate.")
+
+
 def main():
+
+    if scheduled_hour_field() in ("8", "12"):
+        recover_previous_broadcast()
+        return
 
     enrich_descriptions()
     now = now_eastern()
@@ -1375,7 +1410,7 @@ def main():
 
         print("Unable to prepare estimate:", error)
         print("Existing website data preserved.")
-        return
+        raise
 
     # Check the ABC episode guide on every scheduled run.
     try:
