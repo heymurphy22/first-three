@@ -1195,6 +1195,13 @@ def main():
     elif not scheduled_hour and now.hour <= 2:
         target_date -= timedelta(days=1)
 
+    # A queued, manual, or misclassified run must never create an edition
+    # for today before 6:25 PM Eastern. Overnight checks belong to yesterday.
+    today_start = now.replace(hour=18, minute=25, second=0, microsecond=0)
+    if target_date == now.date() and now < today_start:
+        print("Before 6:25 PM Eastern. Today's estimate is not due.")
+        return
+
     print("Eastern time:", now.isoformat())
     print("Edition date:", target_date.isoformat())
 
