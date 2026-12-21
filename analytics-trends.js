@@ -186,15 +186,6 @@
     const slot = (width - left - right) / filteredDates.length;
     const barWidth = Math.min(34, slot * .62);
 
-    for (let step = 0; step <= 3; step++) {
-      const value = chartMax * step / 3;
-      const y = top + chartHeight - (step / 3) * chartHeight;
-      svgElement("line", { x1:left, y1:y, x2:width-right, y2:y, stroke:"currentColor", "stroke-opacity":".13" }, containerSvg());
-      const label = svgElement("text", { x:left-9, y:y+4, "text-anchor":"end", fill:"currentColor", "fill-opacity":".65", "font-size":"11" }, svg);
-      label.textContent = Math.round(value);
-    }
-
-    function containerSvg() { return svg; }
     const svg = svgElement("svg", { viewBox:`0 0 ${width} ${height}`, role:"img", "aria-label":"Stacked bar chart showing the topic mix of each daily edition" });
 
     for (let step = 0; step <= 3; step++) {
