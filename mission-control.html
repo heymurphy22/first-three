@@ -177,6 +177,19 @@
       document.getElementById("system-status").textContent = message;
       document.getElementById("status-dot").className = "status-dot" + (level ? " " + level : "");
     }
+    function formatAge(value) {
+      if (!value) return "Update time unavailable";
+      const timestamp = new Date(value).getTime();
+      if (!Number.isFinite(timestamp)) return "Update time unavailable";
+      const minutes = Math.max(0, Math.floor((Date.now() - timestamp) / 60000));
+      if (minutes < 1) return "Updated just now";
+      if (minutes < 60) return "Updated " + minutes + "m ago";
+      const hours = Math.floor(minutes / 60);
+      if (hours < 24) return "Updated " + hours + "h ago";
+      const days = Math.floor(hours / 24);
+      return "Updated " + days + "d ago";
+    }
+
     function renderChecks(results) {
       const host = document.getElementById("system-checks");
       const definitions = [
@@ -191,12 +204,17 @@
         let state="bad",label="Unavailable",note=def.file;
         if(result && result.ok && def.valid(result.data)){
           state="";label="Operational";note=def.note(result.data);
-          if(def.key==="comparison" && results.news && results.news.data && result.data.edition_date && result.data.edition_date!==results.news.data.date){
-            state="warn";label="Out of date";note+=" · Latest edition differs";
+          if(def.key==="comparison" && results.news && results.news.ok && results.news.data){
+            const comparisonTime = new Date(result.data.updated_at || "").getTime();
+            const editionTime = new Date(results.news.data.updated_at || "").getTime();
+            if(Number.isFinite(comparisonTime) && Number.isFinite(editionTime) && comparisonTime < editionTime){
+              state="warn";label="Needs refresh";note+=" · Older than current edition";
+            }
           }
           if(def.key==="news" && result.data.stories.length!==3){state="warn";label="Incomplete";note=result.data.stories.length+" of 3 stories";}
           if(def.key==="news" && result.data.broadcast_status==="preempted"){state="";label="Preempted";note="No broadcast · Accuracy not scored";}
           else if(def.key==="news" && result.data.edition_type==="estimate"){state="warn";label="Estimate";note="Awaiting broadcast confirmation";}
+          note += " · " + formatAge(result.data.updated_at);
         } else if(result && result.ok){label="Invalid format";note="File loaded, but expected data is missing";}
         else if(result && result.error){note=result.error;}
         const item=document.createElement("div");item.className="check-item";
