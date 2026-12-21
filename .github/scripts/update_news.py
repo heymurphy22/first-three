@@ -767,9 +767,9 @@ def get_or_create_estimate(target_date):
 def parse_episode_headlines(page_text, target_date):
     """Extract three distinct headlines for the requested ABC episode."""
     pattern = (
-        r"\\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),"
-        r"\\s+([A-Z][a-z]{2}\\s+\\d{1,2},\\s+\\d{4})\\s+"
-        r"(.*?)\\s+TV-PG\\b"
+        r"\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),"
+        r"\s+([A-Z][a-z]{2}\s+\d{1,2},\s+\d{4})\s+"
+        r"(.*?)\s+TV-PG\b"
     )
 
     for match in re.finditer(pattern, page_text):
