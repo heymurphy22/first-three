@@ -18,7 +18,7 @@
       "headline": "Massive storm threatens holiday travel",
       "description": "A major storm system threatens travel across much of the eastern United States ahead of Christmas, bringing possible snow, heavy rain and strong winds.",
       "source": "https://abcnews.com/US/wireStory/massive-storm-threatens-travel-ahead-christmas-eastern-half-139063380",
-      "image": ""
+      "image": "https://i.abcnewsfe.com/a/634f275f-2353-49a4-8fb9-98d2ca638056/weekday_headlines_hpMain_16x9.jpg?w=992"
     },
     {
       "category": "03 / THIRD STORY",
@@ -64,19 +64,19 @@
     "comparisons": [
       {
         "estimated": "Sen. Reed says 'critical issues' need to be addressed after Senate fails to pass NDAA",
-        "actual_match": "Israeli anti-government protests turn violent",
+        "actual_match": null,
         "similarity": 26,
         "matched": false
       },
       {
         "estimated": "Intended as rallying cry, Vance's Turning Point USA speech derailed by boos",
-        "actual_match": "Massive storm threatens holiday travel",
+        "actual_match": null,
         "similarity": 29,
         "matched": false
       },
       {
         "estimated": "Ohio Supreme Court upholds ban on hormone therapy, puberty blockers for trans youth",
-        "actual_match": "Mounting US pressure on Cuban government",
+        "actual_match": null,
         "similarity": 33,
         "matched": false
       }
