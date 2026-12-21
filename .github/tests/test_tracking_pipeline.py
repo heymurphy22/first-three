@@ -199,7 +199,7 @@ class RecoveryTests(unittest.TestCase):
         from datetime import timedelta
         target = updater.now_eastern().date() - timedelta(days=1)
         estimate = {"date": target.isoformat(), "estimated_at": (updater.now_eastern() - timedelta(days=1)).replace(hour=19, minute=0).isoformat(), "stories": [
-            {"headline": "First"}, {"headline": "Second"}, {"headline": "Third"}
+            {"headline":"First distinct broadcast story","description":"A report on the latest developments in the news.","source":"https://abcnews.go.com/US/story?id=10000001"}, {"headline":"Second distinct broadcast story","description":"A report on the latest developments in the news.","source":"https://abcnews.go.com/US/story?id=10000002"}, {"headline":"Third distinct broadcast story","description":"A report on the latest developments in the news.","source":"https://abcnews.go.com/US/story?id=10000003"}
         ]}
         current = {"date": target.isoformat(), "edition_type": "estimate", "estimate": estimate}
         with patch.object(updater, "now_eastern", return_value=updater.now_eastern().replace(hour=8)), \
