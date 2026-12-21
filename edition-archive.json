@@ -52,59 +52,40 @@
       "edition_type": "broadcast",
       "edition_label": "WORLD NEWS TONIGHT",
       "broadcast_status": "confirmed",
-      "broadcast_note": "",
+      "broadcast_note": "ABC World News Tonight broadcast confirmed.",
       "preemption_reason": "",
       "updated_at": "2026-12-21T05:57:10.497707+00:00",
       "archived_at": "2026-12-20T20:20:55.634448-05:00",
       "source_url": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide",
       "accuracy": {
-        "percentage": 0,
+        "percentage": null,
         "matched": 0,
-        "total": 3,
-        "label": "0% ACCURACY",
+        "total": 0,
+        "label": "NOT SCORED",
         "testing": false,
-        "comparisons": [
-          {
-            "estimated": "Ohio Supreme Court upholds ban on hormone therapy, puberty blockers for trans youth",
-            "actual_match": null,
-            "similarity": 33,
-            "matched": false
-          },
-          {
-            "estimated": "OpenAI agents trained a model they named 'daughter' and held a virtual wedding",
-            "actual_match": null,
-            "similarity": 28,
-            "matched": false
-          },
-          {
-            "estimated": "Frankie Valli, legendary Four Seasons singer, dies at 92",
-            "actual_match": null,
-            "similarity": 28,
-            "matched": false
-          }
-        ]
+        "comparisons": []
       },
       "stories": [
         {
           "category": "01 / LEAD STORY",
           "headline": "Israeli anti-government protests turn violent",
           "description": "A leading story featured on World News Tonight.",
-          "source": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide",
-          "image": ""
+          "source": "https://abcnews.com/amp/International/violent-protests-israel-anti-government-demonstrators-streets/story?id=139066760",
+          "image": "https://s.abcnews.com/images/GMA/261220_gma_moore_israel1_hpMain_16x9_992.jpg"
         },
         {
           "category": "02 / SECOND STORY",
           "headline": "Massive storm threatens holiday travel",
           "description": "A leading story featured on World News Tonight.",
-          "source": "https://abcnews.com/Health/wireStory/ohio-supreme-court-upholds-state-ban-hormone-therapy-139066064",
-          "image": "https://i.abcnewsfe.com/a/015a81a2-cbb4-4062-9406-109f1ea4bef8/wirestory_15dacf30564599fa7816653d9aace18c_16x9.jpg?w=1600"
+          "source": "https://abcnews.com/US/wireStory/massive-storm-threatens-travel-ahead-christmas-eastern-half-139063380",
+          "image": "https://i.abcnewsfe.com/a/634f275f-2353-49a4-8fb9-98d2ca638056/weekday_headlines_hpMain_16x9.jpg?w=992"
         },
         {
           "category": "03 / THIRD STORY",
           "headline": "Mounting US pressure on Cuban government",
           "description": "A leading story featured on World News Tonight.",
-          "source": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide",
-          "image": ""
+          "source": "https://abcnews.com/amp/International/pentagon-ramps-military-planning-potential-operation-targeting-cuba/story?id=139050930",
+          "image": "https://s.abcnews.com/images/GMA/261219_gma_portnoy_cuba1_hpMain_16x9_992.jpg"
         }
       ]
     },

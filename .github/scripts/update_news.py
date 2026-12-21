@@ -662,6 +662,20 @@ def estimate_is_valid(estimate, target_date):
 
 def get_or_create_estimate(target_date):
 
+    # Recover the frozen estimate from a published edition before consulting
+    # the rolling estimate file. Never regenerate a published prediction.
+    published = read_json(OUTPUT)
+    if published.get("date") == target_date.isoformat():
+        frozen = published.get("estimate", {})
+        if estimate_is_valid(frozen, target_date):
+            return frozen
+    archive = read_json(ROOT / "edition-archive.json")
+    for edition in archive.get("editions", []):
+        if edition.get("date") == target_date.isoformat():
+            frozen = edition.get("estimate", {})
+            if estimate_is_valid(frozen, target_date):
+                return frozen
+
     estimate = read_json(ESTIMATE_FILE)
 
     if estimate_is_valid(estimate, target_date):
@@ -1044,7 +1058,7 @@ def publish_estimate(estimate):
         ),
         "stories": estimate["stories"],
         "accuracy": {
-            "percentage": 0,
+            "percentage": None,
             "matched": 0,
             "total": 3,
             "label": "AWAITING BROADCAST",
