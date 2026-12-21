@@ -204,3 +204,35 @@ html:root .section-heading #ft-broadcast-status p {
   color: var(--muted);
 }
 html:root .section-heading .section-decoration { margin-left: auto; }
+
+/* Broadcast header and accuracy report: two distinct panels. */
+html:root .stories-section .section-heading {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 12px; padding: 18px 20px; margin-bottom: 16px;
+  background: var(--panel) !important; border: 1px solid var(--border);
+  border-radius: 16px; box-shadow: 0 12px 35px rgba(0,0,0,.22);
+}
+html:root .stories-section .section-heading .section-kicker { margin: 0; }
+html:root .stories-section .section-heading .ft-share-edition { margin: 0 0 0 auto; }
+html:root .stories-section .section-heading #ft-broadcast-status {
+  flex: 0 0 100%; display: flex !important; flex-direction: column;
+  align-items: flex-start; gap: 4px; padding: 12px 0 0; margin: 0;
+  border: 0; border-top: 1px solid var(--border); border-radius: 0;
+  background: transparent; box-shadow: none;
+}
+html:root .stories-section .section-heading #ft-broadcast-status p { margin: 0; }
+html:root #ft-accuracy {
+  margin: 16px 0; padding: 18px 20px; background: var(--panel);
+  border: 1px solid var(--border); border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.22);
+}
+html:root #ft-accuracy .ft-accuracy-title {
+  color: var(--gold-light); font: 800 10px/1.5 "DM Sans", sans-serif;
+  letter-spacing: 1px; margin: 0 0 6px;
+}
+html:root #ft-accuracy .ft-accuracy-number {
+  color: var(--ink); font: 800 16px/1.4 "DM Sans", sans-serif; margin: 0 0 4px;
+}
+html:root #ft-accuracy .ft-accuracy-note {
+  color: var(--muted); font: 400 14px/1.6 "DM Sans", sans-serif; margin: 0;
+}
