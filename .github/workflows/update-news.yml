@@ -6,15 +6,19 @@ on:
       - main
 
   schedule:
-    # Keep the 6:25 PM estimate run, then offset polling away from
-    # the top of each hour to reduce GitHub Actions schedule congestion.
+    # Create the fixed estimate at 6:25 PM Eastern.
     - cron: '25 18 * * *'
       timezone: "America/New_York"
-    - cron: '32-57/5 18 * * *'
-      timezone: "America/New_York"
+
+    # Check for the ABC broadcast every five minutes from 7:02 PM
+    # through 1:57 AM Eastern, avoiding the busiest top-of-hour minute.
     - cron: '2-57/5 19-23 * * *'
       timezone: "America/New_York"
     - cron: '2-57/5 0-1 * * *'
+      timezone: "America/New_York"
+
+    # Final confirmation check at 2:00 AM Eastern.
+    - cron: '0 2 * * *'
       timezone: "America/New_York"
 
   workflow_dispatch:
