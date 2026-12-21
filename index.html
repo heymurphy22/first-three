@@ -247,6 +247,8 @@
   </style>
   <link rel="stylesheet" href="loading-screen.css">
   <link rel="stylesheet" href="site-background.css">
+  <!-- Experimental scroll cards: remove these two asset references to disable. -->
+  <link rel="stylesheet" href="scroll-cards.css">
 </head>
 
 <body>
@@ -348,6 +350,9 @@
 
       </div>
     </section>
+
+    <!-- Experimental scroll cards; isolated from edition and news functionality. -->
+    <section id="scroll-cards" class="ft-scroll-cards" aria-label="Scroll animation preview"></section>
 
     <section class="about-section" aria-labelledby="about-heading">
       <span class="about-star"><span data-ft-icon="sparkle" class="brand-sparkle" aria-hidden="true"></span></span>
@@ -541,6 +546,7 @@
 
     })();
   </script>
+<script src="scroll-cards.js" defer></script>
 <script src="site-effects.js"></script>
   <script src="loading-screen.js"></script>
 </body>
