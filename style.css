@@ -936,3 +936,50 @@ html[data-theme="dark"] .welcome-label {
     padding: 30px 22px;
   }
 }
+
+
+/* Expanded About FIRST THREE section */
+.about-section .about-copy {
+  max-width: 790px;
+  margin: 25px auto 0;
+  text-align: left;
+}
+.about-section .about-copy p {
+  margin: 0 0 17px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.95;
+}
+.about-section .about-copy p:last-child {
+  margin-bottom: 0;
+}
+.about-team-divider {
+  width: min(100%, 170px);
+  height: 1px;
+  margin: 42px auto 38px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.about-section .team-heading h2 {
+  color: var(--ink);
+}
+.about-section .team-intro {
+  max-width: 560px;
+}
+.about-section .team-grid {
+  margin-top: 28px;
+}
+.about-section .team-card h3 {
+  color: var(--ink);
+}
+@media (max-width: 600px) {
+  .about-section .about-copy {
+    margin-top: 20px;
+  }
+  .about-section .about-copy p {
+    font-size: 12px;
+    line-height: 1.85;
+  }
+  .about-team-divider {
+    margin: 32px auto 29px;
+  }
+}
