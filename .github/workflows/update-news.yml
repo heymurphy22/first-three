@@ -54,10 +54,12 @@ jobs:
           persist-credentials: true
 
       - name: Set up Python
-        if: github.event_name != 'push'
         uses: actions/setup-python@v6
         with:
           python-version: '3.x'
+
+      - name: Validate automation scripts
+        run: python -m compileall -q .github/scripts
 
       - name: Install requirements
         if: github.event_name != 'push'
