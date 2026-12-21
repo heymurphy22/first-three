@@ -2,6 +2,7 @@
 import importlib.util
 import tempfile
 import unittest
+from unittest.mock import patch
 from datetime import date
 from pathlib import Path
 
@@ -176,6 +177,38 @@ class BroadcastPipelineTests(unittest.TestCase):
                 self.assertEqual(updater.read_json(updater.OUTPUT), confirmed)
             finally:
                 updater.OUTPUT = original_output
+
+
+class RecoveryTests(unittest.TestCase):
+    def test_recovery_never_overwrites_newer_edition(self):
+        with patch.object(updater, "read_json", return_value={"date": "2099-01-01"}), \
+             patch.object(updater, "get_actual_episode") as fetch:
+            updater.recover_previous_broadcast()
+            fetch.assert_not_called()
+
+    def test_recovery_preserves_finalized_broadcast(self):
+        from datetime import timedelta
+        target = updater.now_eastern().date() - timedelta(days=1)
+        current = {"date": target.isoformat(), "edition_type": "broadcast", "stories": [{}] * 3}
+        with patch.object(updater, "read_json", return_value=current), \
+             patch.object(updater, "get_actual_episode") as fetch:
+            updater.recover_previous_broadcast()
+            fetch.assert_not_called()
+
+    def test_recovery_uses_frozen_estimate(self):
+        from datetime import timedelta
+        target = updater.now_eastern().date() - timedelta(days=1)
+        estimate = {"date": target.isoformat(), "stories": [
+            {"headline": "First"}, {"headline": "Second"}, {"headline": "Third"}
+        ]}
+        current = {"date": target.isoformat(), "edition_type": "estimate", "estimate": estimate}
+        with patch.object(updater, "now_eastern", return_value=updater.now_eastern().replace(hour=8)), \
+             patch.object(updater, "read_json", return_value=current), \
+             patch.object(updater, "get_preemption", return_value=None), \
+             patch.object(updater, "get_actual_episode", return_value=(["A", "B", "C"], "https://abc.com/episode")), \
+             patch.object(updater, "publish_actual") as publish:
+            updater.recover_previous_broadcast()
+            publish.assert_called_once_with(estimate, ["A", "B", "C"], "https://abc.com/episode")
 
 
 if __name__ == "__main__":
