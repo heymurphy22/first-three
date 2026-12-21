@@ -46,6 +46,18 @@
     .fine-print{margin:16px 0 0;color:#777;font-size:10px;line-height:1.6}
     .dashboard-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;color:#777;font-size:10px}
     .dashboard-footer button{min-height:34px;font-size:9px}
+        .system-checks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+    .check-item{padding:14px;background:var(--panel2);border:1px solid rgba(255,255,255,.06);border-radius:8px;min-width:0}
+    .check-name{font-size:9px;font-weight:800;letter-spacing:1.2px;color:var(--gold-light)}
+    .check-state{display:flex;align-items:center;gap:7px;margin-top:9px;font-size:12px;font-weight:700}
+    .check-state:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);flex:0 0 auto}
+    .check-state.warn:before{background:var(--gold)}
+    .check-state.bad:before{background:var(--red)}
+    .check-note{margin-top:6px;color:var(--muted);font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+    .panel-description{margin:7px 0 14px;color:var(--muted);font-size:11px;line-height:1.6}
+    button:disabled{opacity:.6;cursor:wait}
+    @media(max-width:760px){.system-checks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:380px){.system-checks{grid-template-columns:1fr}}
     @media(max-width:760px){main{margin:35px auto 55px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.content-grid{grid-template-columns:1fr}}
     @media(max-width:420px){.metrics{gap:8px}.metric{padding:14px}.metric-value{font-size:22px}.panel{padding:15px}.dash-actions{width:100%}.dash-actions button{flex:1}.header{min-height:60px}}
   </style>
@@ -103,6 +115,16 @@
         </aside>
       </div>
 
+      <section class="panel" style="margin-top:14px">
+        <div class="panel-heading"><h2>SYSTEM CHECKS</h2><span class="panel-kicker">Public data feeds</span></div>
+        <p class="panel-description">A read-only check of the files that power the public website. A warning means a feed is missing, incomplete, or may need attention; it does not change published data.</p>
+        <div class="system-checks" id="system-checks" aria-live="polite">
+          <div class="check-item"><div class="check-name">CURRENT EDITION</div><div class="check-state warn">Checking</div><div class="check-note">news.json</div></div>
+          <div class="check-item"><div class="check-name">EDITION ARCHIVE</div><div class="check-state warn">Checking</div><div class="check-note">edition-archive.json</div></div>
+          <div class="check-item"><div class="check-name">STORY TRACKER</div><div class="check-state warn">Checking</div><div class="check-note">story-tracker.json</div></div>
+          <div class="check-item"><div class="check-name">SOURCE COMPARISON</div><div class="check-state warn">Checking</div><div class="check-note">source-comparison.json</div></div>
+        </div>
+      </section>
       <div class="dashboard-footer"><span id="last-updated">Last data check: —</span><button id="lock-button" type="button">LOCK SESSION</button></div>
     </section>
   </main>
@@ -155,14 +177,54 @@
       document.getElementById("system-status").textContent = message;
       document.getElementById("status-dot").className = "status-dot" + (level ? " " + level : "");
     }
+    function renderChecks(results) {
+      const host = document.getElementById("system-checks");
+      const definitions = [
+        {key:"news",name:"CURRENT EDITION",file:"news.json",valid:d=>d && typeof d.date==="string" && Array.isArray(d.stories),note:d=>d.stories.length+" stories · "+String(d.edition_type||"type unknown").toUpperCase()},
+        {key:"archive",name:"EDITION ARCHIVE",file:"edition-archive.json",valid:d=>d && Array.isArray(d.editions),note:d=>d.editions.length+" preserved editions"},
+        {key:"tracker",name:"STORY TRACKER",file:"story-tracker.json",valid:d=>d && Array.isArray(d.stories),note:d=>d.stories.length+" tracked stories"},
+        {key:"comparison",name:"SOURCE COMPARISON",file:"source-comparison.json",valid:d=>d && Array.isArray(d.stories),note:d=>d.stories.length+" comparison records"}
+      ];
+      host.replaceChildren();
+      definitions.forEach(def=>{
+        const result=results[def.key];
+        let state="bad",label="Unavailable",note=def.file;
+        if(result && result.ok && def.valid(result.data)){
+          state="";label="Operational";note=def.note(result.data);
+          if(def.key==="comparison" && results.news && results.news.data && result.data.edition_date && result.data.edition_date!==results.news.data.date){
+            state="warn";label="Out of date";note+=" · Latest edition differs";
+          }
+          if(def.key==="news" && result.data.stories.length!==3){state="warn";label="Incomplete";note=result.data.stories.length+" of 3 stories";}
+          if(def.key==="news" && result.data.broadcast_status==="preempted"){state="";label="Preempted";note="No broadcast · Accuracy not scored";}
+          else if(def.key==="news" && result.data.edition_type==="estimate"){state="warn";label="Estimate";note="Awaiting broadcast confirmation";}
+        } else if(result && result.ok){label="Invalid format";note="File loaded, but expected data is missing";}
+        else if(result && result.error){note=result.error;}
+        const item=document.createElement("div");item.className="check-item";
+        const name=document.createElement("div");name.className="check-name";name.textContent=def.name;
+        const status=document.createElement("div");status.className="check-state "+state;status.textContent=label;
+        const detail=document.createElement("div");detail.className="check-note";detail.textContent=note;
+        item.append(name,status,detail);host.appendChild(item);
+      });
+    }
     async function loadEdition() {
       const refresh = document.getElementById("refresh-button");
       refresh.disabled = true;
       refresh.textContent = "CHECKING…";
+      const files=["news","archive","tracker","comparison"];
+      const paths={"news":"news.json","archive":"edition-archive.json","tracker":"story-tracker.json","comparison":"source-comparison.json"};
+      const results={};
+      await Promise.all(files.map(async key=>{
+        try{
+          const response=await fetch(paths[key]+"?mission-control="+Date.now(),{cache:"no-store"});
+          if(!response.ok)throw new Error("HTTP "+response.status);
+          results[key]={ok:true,data:await response.json()};
+        }catch(err){results[key]={ok:false,error:"Could not read "+paths[key]};}
+      }));
+      renderChecks(results);
       try {
-        const response = await fetch("news.json?mission-control=" + Date.now(), {cache:"no-store"});
-        if (!response.ok) throw new Error("Edition feed returned " + response.status);
-        const edition = await response.json();
+        if(!results.news || !results.news.ok) throw new Error("Edition feed unavailable");
+        const edition = results.news.data;
+        if(!edition || typeof edition!=="object") throw new Error("Edition data is invalid");
         const stories = Array.isArray(edition.stories) ? edition.stories : [];
         const accuracy = edition.accuracy || {};
         const type = String(edition.edition_type || "unknown").toUpperCase();
@@ -213,7 +275,11 @@
           });
         }
 
-        if (isStale) {
+        if (edition.broadcast_status === "preempted") {
+          setStatus("Edition feed is reachable. The broadcast was preempted; this edition is not scored.", "");
+        } else if (type === "ESTIMATE") {
+          setStatus("Edition feed is reachable. This is an estimate awaiting broadcast confirmation.", "warn");
+        } else if (isStale) {
           setStatus("Edition feed is reachable, but its recorded update time may be stale.", "warn");
         } else if (stories.length === 3) {
           setStatus("Edition feed is reachable and all three story slots are populated.", "");
@@ -223,7 +289,11 @@
         document.getElementById("last-updated").textContent = "Data updated: " + formatTime(updated) + " · Checked: " + new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"2-digit"}).format(new Date());
       } catch (err) {
         setStatus("Could not load the public edition feed. Check the live website or try again.", "bad");
-        document.getElementById("story-list").innerHTML = '<div class="empty">Edition data is currently unavailable.</div>';
+        document.getElementById("metric-date").textContent="—";
+        document.getElementById("metric-type").textContent="Unavailable";
+        document.getElementById("metric-stories").textContent="—";
+        document.getElementById("metric-accuracy").textContent="—";
+        document.getElementById("story-list").replaceChildren(Object.assign(document.createElement("div"),{className:"empty",textContent:"Edition data is currently unavailable."}));
         document.getElementById("last-updated").textContent = "Last check failed: " + new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"2-digit"}).format(new Date());
       } finally {
         refresh.disabled = false;
