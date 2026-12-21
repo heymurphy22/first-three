@@ -489,6 +489,89 @@
       .section-heading { align-items: flex-start; flex-direction: column; }
       #last-updated { text-align: left; }
     }
+  
+    /* Story timeline: editorial spacing and a clear chronological spine. */
+    details.timeline {
+      margin-top: 26px;
+      padding-top: 4px;
+      border-top: 1px solid rgba(189,155,93,.32);
+    }
+    details.timeline summary {
+      display: list-item;
+      padding: 15px 0;
+      color: var(--gold);
+      font-size: 11px;
+      line-height: 1.5;
+      letter-spacing: 1.2px;
+      transition: color .2s ease;
+    }
+    details.timeline summary:hover { color: var(--green); }
+    details.timeline summary:focus-visible,
+    .timeline-source:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+      border-radius: 3px;
+    }
+    .timeline-list {
+      display: grid;
+      gap: 0;
+      margin: 12px 0 4px 8px;
+      padding: 4px 0 0 25px;
+      border-left: 2px solid rgba(189,155,93,.42);
+    }
+    .timeline-entry {
+      position: relative;
+      padding: 0 0 27px 10px;
+      min-width: 0;
+    }
+    .timeline-entry:last-child { padding-bottom: 5px; }
+    .timeline-entry::before {
+      top: 5px;
+      left: -32px;
+      width: 10px;
+      height: 10px;
+      box-sizing: border-box;
+      border: 2px solid var(--gold);
+      background: #151515;
+      box-shadow: 0 0 0 4px rgba(189,155,93,.12);
+    }
+    .timeline-date {
+      color: var(--gold);
+      font-size: 10px;
+      line-height: 1.6;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+    }
+    .timeline-headline {
+      margin: 8px 0 7px;
+      color: var(--ink);
+      font-size: clamp(19px, 2.2vw, 23px);
+      line-height: 1.35;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    .timeline-description {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.75;
+      max-width: 70ch;
+      overflow-wrap: anywhere;
+    }
+    .timeline-source {
+      margin-top: 12px;
+      font-size: 10px;
+      letter-spacing: .7px;
+      text-decoration: none;
+    }
+    .timeline-source:hover { text-decoration: underline; }
+    @media (max-width: 600px) {
+      .timeline-list { margin-left: 6px; padding-left: 19px; }
+      .timeline-entry { padding-left: 7px; padding-bottom: 23px; }
+      .timeline-entry::before { left: -25px; }
+      .timeline-description { font-size: 13px; }
+    }
+
   </style>
   <link rel="stylesheet" href="site-background.css?v=20261221f">
 </head>
