@@ -604,7 +604,11 @@ function updateTimestamp(data) {
 // LOAD NEWS
 // ============================================
 
+let newsRequestInFlight = false;
+
 async function loadNews() {
+  if (newsRequestInFlight) return;
+  newsRequestInFlight = true;
   try {
     const response = await fetch(
       `news.json?v=${Date.now()}`,
@@ -649,7 +653,6 @@ async function loadNews() {
 
     updateTimestamp(data);
 
-    console.log("First Three news loaded:", data);
 
   } catch (error) {
     console.error("First Three loading error:", error);
@@ -663,6 +666,8 @@ async function loadNews() {
         ? "UPDATE UNAVAILABLE · SHOWING LAST LOADED EDITION"
         : "EDITION UNAVAILABLE · RETRYING AUTOMATICALLY";
     }
+  } finally {
+    newsRequestInFlight = false;
   }
 }
 
@@ -697,7 +702,10 @@ function startFirstThree() {
   loadNews();
 
   // Refresh news every minute.
-  setInterval(loadNews, 60000);
+  setInterval(() => { if (!document.hidden) loadNews(); }, 60000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) loadNews();
+  });
 
   console.log("FIRST THREE INITIALIZED");
 }
