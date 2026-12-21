@@ -417,7 +417,7 @@ function renderStories(stories) {
       content.appendChild(link);
     }
 
-    const editorialContext = story.why_it_matters || FT_EDITORIAL_CONTEXT[story.source];
+    const editorialContext = editorialContextFor(story);
     if (typeof editorialContext === "string" && editorialContext.trim()) {
       const context = document.createElement("div");
       context.className = "ft-why";
@@ -787,14 +787,42 @@ function renderBroadcastStatus(data) {
 }
 
  // Editorial context is optional. Never invent context for an unreviewed story.
- const FT_EDITORIAL_CONTEXT = {
-   "https://abcnews.com/amp/International/violent-protests-israel-anti-government-demonstrators-streets/story?id=139066760":
-     "The protests highlight tensions between the government and its opponents in Israel.",
-   "https://abcnews.com/US/wireStory/massive-storm-threatens-travel-ahead-christmas-eastern-half-139063380":
-     "Severe weather could disrupt holiday travel across the eastern United States.",
-   "https://abcnews.com/amp/International/pentagon-ramps-military-planning-potential-operation-targeting-cuba/story?id=139050930":
-     "The reported planning signals increased U.S. pressure on Cuba. Planning does not mean an operation has been approved."
- };
+ // Topic-based editorial context. These are implications, not additional
+// reported facts. Keep them conditional and avoid inventing specifics.
+function editorialContextFor(story) {
+  if (typeof story.why_it_matters === "string" && story.why_it_matters.trim()) {
+    return story.why_it_matters.trim();
+  }
+  const headline = String(story.headline || "").toLowerCase();
+  const description = String(story.description || "").toLowerCase();
+  const topic = headline + " " + description;
+  if (/\b(storm|snowstorm|blizzard|severe weather|winter weather|hurricane|flooding|tornado)\b/.test(topic)) {
+    if (/\b(travel|flight|airport|holiday|road|transport)\b/.test(topic)) {
+      return "Severe weather during a busy travel period can cause flight delays, road closures and difficult driving conditions. Disruptions can also affect people connecting through major transportation hubs. Travelers should monitor local forecasts and check with their carriers before leaving.";
+    }
+    return "Severe weather can threaten public safety, damage infrastructure and interrupt daily services. The effects depend on the storm's path and intensity; local warnings and emergency guidance are important for people in affected areas.";
+  }
+  if (/\b(protest|protests|demonstrators|demonstration|unrest)\b/.test(topic)) {
+    return "Protests can increase pressure on political leaders and draw attention to public demands. When demonstrations turn violent, they can also disrupt daily life and raise questions about public safety and the government's response.";
+  }
+  if (/\b(military|pentagon|troops|defense|defence|military operation)\b/.test(topic)) {
+    return "Military planning can signal a shift in policy or growing pressure between governments, with implications for regional stability and diplomacy. Contingency planning alone does not establish that an operation has been authorized or will take place.";
+  }
+  if (/\b(election|voters|voting|ballot|campaign)\b/.test(topic)) {
+    return "Election developments can affect who holds power and which policies move forward. The significance depends on the final results and any remaining legal or procedural steps.";
+  }
+  if (/\b(court|judge|ruling|lawsuit|legal challenge)\b/.test(topic)) {
+    return "Court decisions can change how laws are applied and affect the people and institutions subject to them. Appeals and implementation may determine how broadly or quickly a ruling takes effect.";
+  }
+  if (/\b(inflation|interest rates|economy|economic|jobs|tariffs|markets)\b/.test(topic)) {
+    return "Economic developments can affect household budgets, borrowing costs and business decisions. The broader impact depends on how consumers, employers and policymakers respond.";
+  }
+  if (/\b(health|disease|outbreak|vaccine|hospital|medical)\b/.test(topic)) {
+    return "Public health developments can affect access to care and decisions by health officials. The practical impact depends on who is affected and the guidance issued by relevant authorities.";
+  }
+  return "";
+}
+
 
  (function () {
    const style = document.createElement("style");
