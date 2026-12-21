@@ -49,7 +49,6 @@
     @media(max-width:760px){main{margin:35px auto 55px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.content-grid{grid-template-columns:1fr}}
     @media(max-width:420px){.metrics{gap:8px}.metric{padding:14px}.metric-value{font-size:22px}.panel{padding:15px}.dash-actions{width:100%}.dash-actions button{flex:1}.header{min-height:60px}}
   </style>
-  <link rel="stylesheet" href="loading-screen.css">
 </head>
 <body>
   <div id="ft-loading-screen" role="status" aria-live="polite" aria-label="Loading FIRST THREE">
@@ -246,6 +245,5 @@
     document.getElementById("refresh-button").addEventListener("click", loadEdition);
     if (sessionStorage.getItem("firstThreeMissionControlUnlocked") === "yes") unlock();
   </script>
-  <script src="loading-screen.js"></script>
 </body>
 </html>
