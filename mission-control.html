@@ -235,7 +235,10 @@
         item.append(name,status,detail);host.appendChild(item);
       });
     }
+    let editionCheckInFlight = false;
     async function loadEdition() {
+      if (editionCheckInFlight) return;
+      editionCheckInFlight = true;
       const refresh = document.getElementById("refresh-button");
       refresh.disabled = true;
       refresh.textContent = "CHECKING…";
@@ -267,7 +270,8 @@
         document.getElementById("metric-stories").textContent = stories.length + " / 3";
         document.getElementById("edition-label").textContent = edition.edition_label || "DAILY EDITION";
         const awaiting = String(accuracy.label || "").toUpperCase().includes("AWAITING") || type === "ESTIMATE";
-        document.getElementById("metric-accuracy").textContent = awaiting ? "Pending" : (Number.isFinite(Number(accuracy.percentage)) ? Number(accuracy.percentage) + "%" : "—");
+        const notScored = edition.broadcast_status === "preempted" || accuracy.percentage == null;
+        document.getElementById("metric-accuracy").textContent = awaiting ? "Pending" : (!notScored && Number.isFinite(Number(accuracy.percentage)) ? Number(accuracy.percentage) + "%" : "—");
         document.getElementById("metric-accuracy-note").textContent = awaiting ? "Broadcast comparison not complete" : (Number(accuracy.matched || 0) + " of " + Number(accuracy.total || stories.length) + " matched");
 
         const list = document.getElementById("story-list");
@@ -325,12 +329,18 @@
         document.getElementById("story-list").replaceChildren(Object.assign(document.createElement("div"),{className:"empty",textContent:"Edition data is currently unavailable."}));
         document.getElementById("last-updated").textContent = "Last check failed: " + new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"2-digit"}).format(new Date());
       } finally {
+        editionCheckInFlight = false;
         refresh.disabled = false;
         refresh.textContent = "REFRESH DATA";
       }
     }
 
     document.getElementById("refresh-button").addEventListener("click", loadEdition);
+    function refreshIfUnlocked() {
+      if (!document.hidden && sessionStorage.getItem("firstThreeMissionControlUnlocked") === "yes") loadEdition();
+    }
+    setInterval(refreshIfUnlocked, 60000);
+    document.addEventListener("visibilitychange", refreshIfUnlocked);
     if (sessionStorage.getItem("firstThreeMissionControlUnlocked") === "yes") unlock();
   </script>
   <script src="site-motion.js?v=20261221b"></script>
