@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#111216">
+  <meta name="description" content="FIRST THREE internal operations overview.">
   <title>Mission Control | FIRST THREE</title>
   <link rel="icon" type="image/png" sizes="32x32" href="/first-three/favicon.png">
   <link rel="shortcut icon" href="/first-three/favicon.png">
@@ -11,26 +12,42 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <style>
-    :root{color-scheme:dark;--bg:#111216;--panel:#191b20;--gold:#bd9b5d;--gold-light:#f0d49a;--muted:#a5a5a5;--line:rgba(189,155,93,.28)}
+    :root{color-scheme:dark;--bg:#111216;--panel:#191b20;--panel2:#202228;--gold:#bd9b5d;--gold-light:#f0d49a;--muted:#a5a5a5;--line:rgba(189,155,93,.25);--green:#83c69a;--red:#df8e87}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f3ee;font-family:"DM Sans",sans-serif;min-height:100vh}
-    .header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 max(24px,calc((100vw - 1160px)/2))}
-    .brand{color:#fff;text-decoration:none;font-size:13px;font-weight:800;letter-spacing:2px}.brand span{color:var(--gold-light);margin-right:10px;font-family:"Playfair Display",serif;font-size:25px}
-    main{width:min(900px,calc(100% - 36px));margin:70px auto}
+    .header{min-height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 max(20px,calc((100vw - 1160px)/2))}
+    .header .header-inner{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{color:#fff;text-decoration:none;font-size:13px;font-weight:800;letter-spacing:2px;white-space:nowrap}.brand .brand-mark{color:var(--gold-light);margin-right:10px;font-family:"Playfair Display",serif;font-size:25px}
+    main{width:min(1040px,calc(100% - 36px));margin:48px auto 70px}
     .eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold-light);font-weight:800}
-    h1{font-family:"Playfair Display",serif;font-size:clamp(36px,6vw,54px);font-weight:600;margin:12px 0}
-    .sub{color:var(--muted);font-size:14px;line-height:1.7}
-    .lock-card{max-width:480px;margin:38px auto 0;padding:32px;background:var(--panel);border:1px solid var(--line);border-radius:12px;text-align:center}
+    h1{font-family:"Playfair Display",serif;font-size:clamp(36px,6vw,52px);font-weight:600;margin:10px 0}
+    .sub{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+    .lock-card{max-width:440px;margin:38px auto 0;padding:30px;background:var(--panel);border:1px solid var(--line);border-radius:12px;text-align:center}
     .lock-icon{width:48px;height:48px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;color:var(--gold-light);font-size:21px}
     label{display:block;text-align:left;font-size:10px;letter-spacing:1.5px;font-weight:800;color:var(--gold-light);margin:22px 0 8px}
-    input{width:100%;height:48px;background:#101115;border:1px solid #45413a;border-radius:6px;padding:0 14px;color:#fff;font:inherit;outline:none}
+    input{width:100%;height:46px;background:#101115;border:1px solid #45413a;border-radius:6px;padding:0 14px;color:#fff;font:inherit;outline:none}
     input:focus{border-color:var(--gold)}
-    button{width:100%;height:46px;margin-top:14px;border:1px solid var(--gold);border-radius:6px;background:rgba(189,155,93,.13);color:var(--gold-light);font:800 11px "DM Sans",sans-serif;letter-spacing:1.5px;cursor:pointer}
-    button:hover{background:rgba(189,155,93,.25)}
-    #error{min-height:18px;color:#e7a19a;font-size:12px;margin:12px 0 0}
-    .dashboard{display:none}.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:30px}
-    .tile{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:9px}.tile h2{font-size:11px;letter-spacing:1.5px;color:var(--gold-light);margin:0 0 12px}.tile p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
-    .notice{margin-top:25px;color:#777;font-size:11px;line-height:1.6}
-    @media(max-width:520px){main{margin:48px auto}.lock-card{padding:24px 19px}.header{height:66px}}
+    button{min-height:42px;border:1px solid var(--gold);border-radius:6px;background:rgba(189,155,93,.13);color:var(--gold-light);font:800 10px "DM Sans",sans-serif;letter-spacing:1.2px;padding:0 15px;cursor:pointer}
+    button:hover,.quick-link:hover{background:rgba(189,155,93,.23)}
+    #unlock-form button{width:100%;margin-top:14px}
+    #error{min-height:18px;color:var(--red);font-size:12px;margin:12px 0 0}
+    .dashboard{display:none}.dash-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .dash-actions{display:flex;gap:8px;flex-wrap:wrap}.dash-actions button{width:auto}
+    .status-strip{display:flex;align-items:center;gap:10px;margin-top:24px;padding:13px 16px;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:12px}
+    .status-dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:0 0 auto}.status-dot.warn{background:var(--gold)}.status-dot.bad{background:var(--red)}
+    .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+    .metric,.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+    .metric{padding:18px}.metric-label{font-size:9px;font-weight:800;letter-spacing:1.5px;color:var(--gold-light)}.metric-value{font-size:25px;font-weight:800;margin-top:9px;line-height:1.15}.metric-note{font-size:11px;color:var(--muted);margin-top:7px;line-height:1.5}
+    .content-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.85fr);gap:14px;margin-top:14px}
+    .panel{padding:20px;min-width:0}.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panel h2{font-size:11px;letter-spacing:1.6px;color:var(--gold-light);margin:0}.panel-kicker{font-size:10px;color:var(--muted)}
+    .story-list{display:grid;gap:9px}.story{padding:13px 14px;background:var(--panel2);border:1px solid rgba(255,255,255,.055);border-radius:7px}.story-top{display:flex;justify-content:space-between;gap:12px;color:var(--gold-light);font-size:9px;font-weight:800;letter-spacing:1px}.story h3{font-size:13px;line-height:1.5;margin:8px 0 0;font-weight:600}.story a{color:inherit;text-decoration:none}.story a:hover{color:var(--gold-light)}
+    .empty{color:var(--muted);font-size:12px;line-height:1.6;padding:12px 0}
+    .quick-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}.quick-link{display:block;padding:12px;background:var(--panel2);border:1px solid var(--line);border-radius:7px;color:#f0d49a;text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.6px}
+    .quick-link span{display:block;color:var(--muted);font-size:10px;font-weight:500;letter-spacing:0;margin-top:5px;line-height:1.4}
+    .fine-print{margin:16px 0 0;color:#777;font-size:10px;line-height:1.6}
+    .dashboard-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;color:#777;font-size:10px}
+    .dashboard-footer button{min-height:34px;font-size:9px}
+    @media(max-width:760px){main{margin:35px auto 55px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.content-grid{grid-template-columns:1fr}}
+    @media(max-width:420px){.metrics{gap:8px}.metric{padding:14px}.metric-value{font-size:22px}.panel{padding:15px}.dash-actions{width:100%}.dash-actions button{flex:1}.header{min-height:60px}}
   </style>
 </head>
 <body>
@@ -39,12 +56,12 @@
     <section id="gate">
       <div class="eyebrow">INTERNAL OPERATIONS</div>
       <h1>Mission Control</h1>
-      <p class="sub">A central view of FIRST THREE operations, publishing systems, and newsroom performance.</p>
+      <p class="sub">A lightweight overview of the public edition and website data feed.</p>
       <div class="lock-card">
         <div class="lock-icon" aria-hidden="true">⌑</div>
         <div class="eyebrow">RESTRICTED ACCESS</div>
         <h2 style="font-family:'Playfair Display',serif;font-weight:600;margin:10px 0 4px">Enter passcode</h2>
-        <p class="sub" style="font-size:12px;margin:0">This area is intended for authorized team members.</p>
+        <p class="sub" style="font-size:12px">This is a convenience lock for the internal dashboard.</p>
         <form id="unlock-form">
           <label for="passcode">PASSCODE</label>
           <input id="passcode" type="password" autocomplete="current-password" placeholder="Enter passcode" required>
@@ -53,23 +70,45 @@
         </form>
       </div>
     </section>
+
     <section id="dashboard" class="dashboard">
-      <div class="eyebrow">INTERNAL OPERATIONS</div>
-      <h1>Mission Control</h1>
-      <p class="sub">Access granted. Welcome to the FIRST THREE operations center.</p>
-      <div class="dashboard-grid">
-        <article class="tile"><h2>PUBLISHING SYSTEM</h2><p>Monitor the automated edition workflow and publishing status.</p></article>
-        <article class="tile"><h2>DAILY EDITION</h2><p>Review the current edition, broadcast status, and story data.</p></article>
-        <article class="tile"><h2>DATA & TRACKING</h2><p>Keep an eye on story tracking, source comparisons, and archive data.</p></article>
-        <article class="tile"><h2>NEWSROOM</h2><p>Central workspace for newsroom operations and team coordination.</p></article>
+      <div class="dash-top">
+        <div><div class="eyebrow">INTERNAL OPERATIONS</div><h1>Mission Control</h1><p class="sub">A live snapshot of the latest published edition.</p></div>
+        <div class="dash-actions"><button id="refresh-button" type="button">REFRESH DATA</button></div>
       </div>
-      <p class="notice">This passcode screen is a convenience barrier, not strong security. The passcode check runs in the browser and can be bypassed by someone inspecting the site's code.</p>
-      <button id="lock-button" type="button" style="max-width:180px">LOCK SESSION</button>
+
+      <div class="status-strip" role="status"><span id="status-dot" class="status-dot"></span><span id="system-status">Checking the public edition feed…</span></div>
+
+      <div class="metrics">
+        <article class="metric"><div class="metric-label">EDITION DATE</div><div class="metric-value" id="metric-date">—</div><div class="metric-note" id="metric-date-note">Waiting for data</div></article>
+        <article class="metric"><div class="metric-label">EDITION TYPE</div><div class="metric-value" id="metric-type">—</div><div class="metric-note">Latest published data</div></article>
+        <article class="metric"><div class="metric-label">STORIES LOADED</div><div class="metric-value" id="metric-stories">—</div><div class="metric-note">Expected: three</div></article>
+        <article class="metric"><div class="metric-label">ACCURACY</div><div class="metric-value" id="metric-accuracy">—</div><div class="metric-note" id="metric-accuracy-note">Awaiting comparison</div></article>
+      </div>
+
+      <div class="content-grid">
+        <section class="panel">
+          <div class="panel-heading"><h2>CURRENT EDITION</h2><span class="panel-kicker" id="edition-label">Loading…</span></div>
+          <div id="story-list" class="story-list"><div class="empty">Loading the latest edition…</div></div>
+        </section>
+        <aside class="panel">
+          <div class="panel-heading"><h2>QUICK ACCESS</h2><span class="panel-kicker">Public site tools</span></div>
+          <div class="quick-links">
+            <a class="quick-link" href="story-tracker.html">STORY TRACKER<span>Follow story developments</span></a>
+            <a class="quick-link" href="archive.html">EDITION ARCHIVE<span>Browse past editions</span></a>
+            <a class="quick-link" href="analytics.html">ANALYTICS<span>Review performance data</span></a>
+            <a class="quick-link" href="sources.html">SOURCE DIRECTORY<span>View coverage sources</span></a>
+          </div>
+          <p class="fine-print">This dashboard reads the same public edition file used by the website. It does not expose credentials, private team records, or publishing controls.</p>
+        </aside>
+      </div>
+
+      <div class="dashboard-footer"><span id="last-updated">Last data check: —</span><button id="lock-button" type="button">LOCK SESSION</button></div>
     </section>
   </main>
-  <script src="search.js"></script>
+
   <script src="icon-system.js"></script>
-<script src="story-tracker-nav.js"></script>
+  <script src="story-tracker-nav.js"></script>
   <script>
     // Convenience-only gate. This is not server-side authentication.
     const ACCESS_CODE = "1ST3";
@@ -77,15 +116,123 @@
     const dashboard = document.getElementById("dashboard");
     const input = document.getElementById("passcode");
     const error = document.getElementById("error");
-    function unlock(){gate.style.display="none";dashboard.style.display="block";sessionStorage.setItem("firstThreeMissionControlUnlocked","yes");}
-    function lock(){sessionStorage.removeItem("firstThreeMissionControlUnlocked");dashboard.style.display="none";gate.style.display="block";input.value="";}
-    document.getElementById("unlock-form").addEventListener("submit",event=>{
+
+    function unlock() {
+      gate.style.display = "none";
+      dashboard.style.display = "block";
+      sessionStorage.setItem("firstThreeMissionControlUnlocked", "yes");
+      loadEdition();
+    }
+    function lock() {
+      sessionStorage.removeItem("firstThreeMissionControlUnlocked");
+      dashboard.style.display = "none";
+      gate.style.display = "block";
+      input.value = "";
+    }
+    document.getElementById("unlock-form").addEventListener("submit", event => {
       event.preventDefault();
-      if(input.value.trim()===ACCESS_CODE){error.textContent="";unlock();}
-      else{error.textContent="That passcode is not correct. Try again.";input.select();}
+      if (input.value.trim() === ACCESS_CODE) {
+        error.textContent = "";
+        unlock();
+      } else {
+        error.textContent = "That passcode is not correct. Try again.";
+        input.select();
+      }
     });
-    document.getElementById("lock-button").addEventListener("click",lock);
-    if(sessionStorage.getItem("firstThreeMissionControlUnlocked")==="yes")unlock();
+    document.getElementById("lock-button").addEventListener("click", lock);
+
+    function formatDate(value) {
+      if (!value) return "Unavailable";
+      const date = new Date(value + "T12:00:00");
+      return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat("en-US", {month:"short",day:"numeric",year:"numeric"}).format(date);
+    }
+    function formatTime(value) {
+      if (!value) return "Not recorded";
+      const date = new Date(value);
+      return Number.isNaN(date.getTime()) ? "Not recorded" : new Intl.DateTimeFormat("en-US", {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}).format(date);
+    }
+    function setStatus(message, level) {
+      document.getElementById("system-status").textContent = message;
+      document.getElementById("status-dot").className = "status-dot" + (level ? " " + level : "");
+    }
+    async function loadEdition() {
+      const refresh = document.getElementById("refresh-button");
+      refresh.disabled = true;
+      refresh.textContent = "CHECKING…";
+      try {
+        const response = await fetch("news.json?mission-control=" + Date.now(), {cache:"no-store"});
+        if (!response.ok) throw new Error("Edition feed returned " + response.status);
+        const edition = await response.json();
+        const stories = Array.isArray(edition.stories) ? edition.stories : [];
+        const accuracy = edition.accuracy || {};
+        const type = String(edition.edition_type || "unknown").toUpperCase();
+        const updated = edition.updated_at || edition.published_at || "";
+        const ageHours = updated ? (Date.now() - new Date(updated).getTime()) / 3600000 : Infinity;
+        const isStale = !Number.isFinite(ageHours) || ageHours > 30;
+
+        document.getElementById("metric-date").textContent = formatDate(edition.date);
+        document.getElementById("metric-date-note").textContent = edition.display_date || "Edition date";
+        document.getElementById("metric-type").textContent = type;
+        document.getElementById("metric-stories").textContent = stories.length + " / 3";
+        document.getElementById("edition-label").textContent = edition.edition_label || "DAILY EDITION";
+        const awaiting = String(accuracy.label || "").toUpperCase().includes("AWAITING") || type === "ESTIMATE";
+        document.getElementById("metric-accuracy").textContent = awaiting ? "Pending" : (Number.isFinite(Number(accuracy.percentage)) ? Number(accuracy.percentage) + "%" : "—");
+        document.getElementById("metric-accuracy-note").textContent = awaiting ? "Broadcast comparison not complete" : (Number(accuracy.matched || 0) + " of " + Number(accuracy.total || stories.length) + " matched");
+
+        const list = document.getElementById("story-list");
+        list.replaceChildren();
+        if (!stories.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty";
+          empty.textContent = "The edition file loaded, but no stories are currently listed.";
+          list.appendChild(empty);
+        } else {
+          stories.slice(0,3).forEach((story,index) => {
+            const article = document.createElement("article");
+            article.className = "story";
+            const top = document.createElement("div");
+            top.className = "story-top";
+            const category = document.createElement("span");
+            category.textContent = story.category || ("STORY " + (index+1));
+            const number = document.createElement("span");
+            number.textContent = String(index+1).padStart(2,"0");
+            top.append(category,number);
+            const title = document.createElement("h3");
+            if (story.source && /^https:\/\//i.test(story.source)) {
+              const link = document.createElement("a");
+              link.href = story.source;
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+              link.textContent = story.headline || "Untitled story";
+              title.appendChild(link);
+            } else {
+              title.textContent = story.headline || "Untitled story";
+            }
+            article.append(top,title);
+            list.appendChild(article);
+          });
+        }
+
+        if (isStale) {
+          setStatus("Edition feed is reachable, but its recorded update time may be stale.", "warn");
+        } else if (stories.length === 3) {
+          setStatus("Edition feed is reachable and all three story slots are populated.", "");
+        } else {
+          setStatus("Edition feed is reachable, but the edition appears incomplete.", "warn");
+        }
+        document.getElementById("last-updated").textContent = "Data updated: " + formatTime(updated) + " · Checked: " + new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"2-digit"}).format(new Date());
+      } catch (err) {
+        setStatus("Could not load the public edition feed. Check the live website or try again.", "bad");
+        document.getElementById("story-list").innerHTML = '<div class="empty">Edition data is currently unavailable.</div>';
+        document.getElementById("last-updated").textContent = "Last check failed: " + new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"2-digit"}).format(new Date());
+      } finally {
+        refresh.disabled = false;
+        refresh.textContent = "REFRESH DATA";
+      }
+    }
+
+    document.getElementById("refresh-button").addEventListener("click", loadEdition);
+    if (sessionStorage.getItem("firstThreeMissionControlUnlocked") === "yes") unlock();
   </script>
 </body>
 </html>
