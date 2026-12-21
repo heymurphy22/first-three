@@ -90,6 +90,9 @@ def canonical_url(value):
             story_id = match.group(1) if match else ""
 
         host = parsed.netloc.lower().removeprefix("www.")
+        # A shared episode guide is not an individual story identity.
+        if host == "abc.com" and "/episode-guide" in parsed.path.lower():
+            return ""
         if story_id and host.endswith("abcnews.com"):
             return f"abcnews.com/story/{story_id}"
 
@@ -248,7 +251,8 @@ def merge_story_records(keeper, duplicate):
         [keeper, duplicate],
         key=lambda item: (
             parse_date(item.get("last_seen_date") or item.get("last_seen")) or date.min,
-            int(urlparse(item.get("source", "")).netloc.lower().endswith("abcnews.com")),
+            int(bool(canonical_url(item.get("source", ""))) and
+                (urlparse(item.get("source", "")).hostname or "").endswith("abcnews.com")),
             len(str(item.get("description", ""))),
             int(bool(item.get("image")))
         )
@@ -341,7 +345,8 @@ def find_existing_story(story, tracked_stories):
             if incoming_url and incoming_url == existing_url:
                 return existing
 
-            if score > best_score:
+            # Exact headline matches may have no remaining topic tokens.
+            if best_story is None or score > best_score:
                 best_score = score
                 best_story = existing
 
