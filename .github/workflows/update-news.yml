@@ -28,6 +28,10 @@ permissions:
   pages: write
   id-token: write
 
+# Preserve the intended cron time when GitHub starts a scheduled run late.
+env:
+  FIRST_THREE_SCHEDULE: ${{ github.event.schedule || '' }}
+
 concurrency:
   group: first-three-pages
   cancel-in-progress: false
