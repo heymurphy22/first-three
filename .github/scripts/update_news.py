@@ -669,7 +669,7 @@ def get_or_create_estimate(target_date):
         frozen = published.get("estimate", {})
         if estimate_is_valid(frozen, target_date):
             return frozen
-    archive = read_json(ROOT / "edition-archive.json")
+    archive = read_json(Path("edition-archive.json"))
     for edition in archive.get("editions", []):
         if edition.get("date") == target_date.isoformat():
             frozen = edition.get("estimate", {})
