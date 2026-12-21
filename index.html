@@ -214,6 +214,83 @@
       color: #92939b;
     }
 
+    /* Homepage feedback form */
+    .feedback-section {
+      width: min(100% - 40px, 820px);
+      margin: 90px auto 100px;
+      padding: 54px 28px 34px;
+      text-align: center;
+      border-top: 1px solid rgba(199, 166, 107, 0.35);
+      border-bottom: 1px solid rgba(199, 166, 107, 0.2);
+    }
+
+    .feedback-heading {
+      max-width: 620px;
+      margin: 0 auto 30px;
+    }
+
+    .feedback-label {
+      margin: 0 0 12px;
+      color: #c7a66b;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2.2px;
+    }
+
+    .feedback-heading h2 {
+      margin: 0 0 14px;
+      color: #f0eee9;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 600;
+    }
+
+    .feedback-heading > p:last-child {
+      margin: 0;
+      color: #aeb0b7;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .feedback-form-wrap {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      overflow: hidden;
+      border: 1px solid rgba(199, 166, 107, 0.28);
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.22);
+    }
+
+    .feedback-form-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 1834px;
+      border: 0;
+      background: #fff;
+    }
+
+    @media (max-width: 600px) {
+      .feedback-section {
+        width: calc(100% - 28px);
+        margin: 64px auto 72px;
+        padding: 40px 0 24px;
+      }
+
+      .feedback-heading {
+        padding: 0 8px;
+      }
+
+      .feedback-form-wrap {
+        border-radius: 8px;
+      }
+
+      .feedback-form-wrap iframe {
+        height: 1900px;
+      }
+    }
+
     /* Mobile layout */
 
     @media (max-width: 500px) {
@@ -402,7 +479,27 @@
           </p>
         </article>
       </div>
-    </section>    
+    </section>
+
+    <section class="feedback-section" aria-labelledby="feedback-heading">
+      <div class="feedback-heading">
+        <p class="feedback-label">HELP US IMPROVE</p>
+        <h2 id="feedback-heading">Your Feedback Matters.</h2>
+        <p>Tell us what is working, what could be better, and what you would like to see next. Your input helps us make FIRST THREE more useful, accurate, and accessible.</p>
+      </div>
+      <div class="feedback-form-wrap">
+        <iframe
+          src="https://docs.google.com/forms/d/e/1FAIpQLSe38hK_Wk3-MLxQF5xf06eMcruqU0muK00_4lWbFjajEH-S-Q/viewform?embedded=true"
+          title="FIRST THREE website feedback form"
+          width="640"
+          height="1834"
+          frameborder="0"
+          marginheight="0"
+          marginwidth="0"
+          loading="lazy"
+        >Loading…</iframe>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
