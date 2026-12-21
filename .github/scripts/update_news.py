@@ -5,6 +5,7 @@ import difflib
 import xml.etree.ElementTree as ET
 
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urlparse, urljoin
 from zoneinfo import ZoneInfo
@@ -20,6 +21,17 @@ from bs4 import BeautifulSoup
 EASTERN = ZoneInfo("America/New_York")
 
 RSS_URL = "https://abcnews.go.com/abcnews/topstories"
+
+# Multiple official ABC feeds provide a better editorial signal than
+# simply selecting the first three items in the general Top Stories feed.
+ESTIMATE_FEEDS = [
+    {"name": "ABC Top Stories", "url": RSS_URL, "weight": 1.35},
+    {"name": "ABC Most Read", "url": "https://feeds.abcnews.com/abcnews/mostreadstories", "weight": 1.45},
+    {"name": "ABC U.S.", "url": "https://feeds.abcnews.com/abcnews/usheadlines", "weight": 1.00},
+    {"name": "ABC International", "url": "https://feeds.abcnews.com/abcnews/internationalheadlines", "weight": 1.00},
+    {"name": "ABC Politics", "url": "https://feeds.abcnews.com/abcnews/politicsheadlines", "weight": 0.85},
+    {"name": "ABC Travel", "url": "https://feeds.abcnews.com/abcnews/travelheadlines", "weight": 0.70}
+]
 
 ABC_URL = (
     "https://abc.com/show/"
@@ -331,84 +343,239 @@ def valid_article(headline, description, link):
 # GET ABC NEWS TOP STORIES
 # ============================================
 
+def parse_feed_date(value):
+    if not value:
+        return None
+
+    try:
+        parsed = parsedate_to_datetime(value)
+
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+
+        return parsed.astimezone(EASTERN)
+
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
+def article_section(link):
+    try:
+        parts = [
+            part.lower()
+            for part in urlparse(link).path.split("/")
+            if part
+        ]
+
+        if parts:
+            return parts[0]
+
+    except Exception:
+        pass
+
+    return "general"
+
+
 def get_estimated_stories():
+    """
+    Rank a broader pool of ABC stories using multiple ABC editorial signals.
 
-    print("Downloading ABC News RSS feed...")
+    The previous version selected the first three eligible Top Stories RSS
+    entries. That treated a general website feed as if it were the evening
+    broadcast rundown. This version combines Top Stories, Most Read, and
+    relevant section feeds, rewards stories appearing in multiple feeds,
+    and discounts older articles.
+    """
 
-    response = session.get(
-        RSS_URL,
-        timeout=35
-    )
+    print("Building estimate from multiple ABC editorial feeds...")
 
-    response.raise_for_status()
+    candidates = {}
 
-    root = ET.fromstring(response.content)
+    for feed in ESTIMATE_FEEDS:
+        print("Checking feed:", feed["name"])
 
-    stories = []
-    seen = set()
+        try:
+            response = session.get(
+                feed["url"],
+                timeout=25
+            )
+            response.raise_for_status()
+            root = ET.fromstring(response.content)
 
-    for item in root.findall(".//item"):
-
-        headline = clean_text(
-            item.findtext("title")
-        )
-
-        description = clean_text(
-            item.findtext("description")
-        )
-
-        link = clean_text(
-            item.findtext("link")
-        )
-
-        if not valid_article(
-            headline,
-            description,
-            link
-        ):
+        except Exception as error:
+            print("Feed unavailable:", feed["name"], error)
             continue
 
-        normalized = re.sub(
-            r"[^a-z0-9]",
-            "",
-            headline.lower()
-        )
+        items = root.findall(".//item")
 
-        if normalized in seen:
-            continue
+        for rank, item in enumerate(items):
+            headline = clean_text(item.findtext("title"))
+            description = clean_text(item.findtext("description"))
+            link = clean_text(item.findtext("link"))
 
-        seen.add(normalized)
+            if not valid_article(headline, description, link):
+                continue
 
-        rss_image = extract_rss_image(item)
+            parsed_link = urlparse(link)
+            canonical = (
+                parsed_link.netloc.lower().removeprefix("www.")
+                + parsed_link.path.rstrip("/").lower()
+            )
 
-        image = get_story_image(
-            link,
-            rss_image
-        )
+            if not canonical:
+                canonical = normalize(headline)
 
-        stories.append({
-            "category": LABELS[len(stories)],
-            "headline": headline,
-            "description": (
-                description
-                or "Read the latest reporting from ABC News."
-            ),
-            "source": link,
-            "image": image
-        })
+            published_text = clean_text(item.findtext("pubDate"))
+            published_at = parse_feed_date(published_text)
 
-        print("Accepted:", headline)
+            # Ignore very old feed entries. A long-running story can still
+            # qualify when ABC continues to feature it in current feeds.
+            age_hours = None
+            if published_at:
+                age_hours = max(
+                    0,
+                    (now_eastern() - published_at).total_seconds() / 3600
+                )
 
-        if len(stories) == 3:
-            break
+                if age_hours > 96:
+                    continue
 
-    if len(stories) != 3:
+            if age_hours is None:
+                freshness = 0.72
+            elif age_hours <= 18:
+                freshness = 1.00
+            elif age_hours <= 36:
+                freshness = 0.90
+            elif age_hours <= 60:
+                freshness = 0.76
+            elif age_hours <= 96:
+                freshness = 0.58
+            else:
+                freshness = 0.40
+
+            # Feed position is a useful but imperfect prominence signal.
+            position_score = 1 / (1 + (rank * 0.10))
+            contribution = feed["weight"] * position_score * freshness
+
+            if canonical not in candidates:
+                candidates[canonical] = {
+                    "headline": headline,
+                    "description": description,
+                    "source": link,
+                    "rss_image": extract_rss_image(item),
+                    "section": article_section(link),
+                    "published_at": (
+                        published_at.isoformat()
+                        if published_at else ""
+                    ),
+                    "score": 0.0,
+                    "feeds": [],
+                    "best_rank": rank
+                }
+
+            candidate = candidates[canonical]
+            candidate["score"] += contribution
+
+            if feed["name"] not in candidate["feeds"]:
+                candidate["feeds"].append(feed["name"])
+
+            candidate["best_rank"] = min(
+                candidate["best_rank"],
+                rank
+            )
+
+            # Keep the richest available description and image.
+            if len(description) > len(candidate["description"]):
+                candidate["description"] = description
+
+            if not candidate["rss_image"]:
+                candidate["rss_image"] = extract_rss_image(item)
+
+    if not candidates:
         raise RuntimeError(
-            "ABC RSS did not provide three eligible stories. "
+            "No eligible stories were found in the ABC feeds. "
             "Existing edition will be preserved."
         )
 
-    return stories
+    ranked = sorted(
+        candidates.values(),
+        key=lambda item: (
+            item["score"],
+            len(item["feeds"]),
+            -item["best_rank"]
+        ),
+        reverse=True
+    )
+
+    # Greedy selection with a modest same-section penalty. This helps avoid
+    # an estimate made up entirely of political or domestic stories when
+    # ABC is also prominently featuring international or weather coverage.
+    selected = []
+    section_counts = {}
+
+    while ranked and len(selected) < 3:
+        best_index = None
+        best_adjusted = float("-inf")
+
+        for index, candidate in enumerate(ranked):
+            section = candidate["section"]
+            penalty = 0.18 * section_counts.get(section, 0)
+            adjusted = candidate["score"] - penalty
+
+            if adjusted > best_adjusted:
+                best_adjusted = adjusted
+                best_index = index
+
+        candidate = ranked.pop(best_index)
+        selected.append(candidate)
+
+        section = candidate["section"]
+        section_counts[section] = section_counts.get(section, 0) + 1
+
+    if len(selected) != 3:
+        raise RuntimeError(
+            "ABC feeds did not provide three eligible stories. "
+            "Existing edition will be preserved."
+        )
+
+    stories = []
+    audit = []
+
+    for index, candidate in enumerate(selected):
+        image = get_story_image(
+            candidate["source"],
+            candidate["rss_image"]
+        )
+
+        stories.append({
+            "category": LABELS[index],
+            "headline": candidate["headline"],
+            "description": (
+                candidate["description"]
+                or "Read the latest reporting from ABC News."
+            ),
+            "source": candidate["source"],
+            "image": image
+        })
+
+        audit.append({
+            "headline": candidate["headline"],
+            "score": round(candidate["score"], 3),
+            "feeds": candidate["feeds"],
+            "section": candidate["section"],
+            "published_at": candidate["published_at"]
+        })
+
+        print(
+            "Selected:",
+            candidate["headline"],
+            "| score:",
+            round(candidate["score"], 3),
+            "| feeds:",
+            ", ".join(candidate["feeds"])
+        )
+
+    return stories, audit
 
 
 # ============================================
@@ -502,11 +669,13 @@ def get_or_create_estimate(target_date):
 
     print("Creating a fresh estimate.")
 
-    stories = get_estimated_stories()
+    stories, selection_audit = get_estimated_stories()
 
     estimate = {
         "date": target_date.isoformat(),
         "estimated_at": now_eastern().isoformat(),
+        "prediction_method": "Multi-feed ABC editorial signal scoring",
+        "selection_audit": selection_audit,
         "stories": stories
     }
 
