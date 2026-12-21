@@ -764,70 +764,52 @@ def get_or_create_estimate(target_date):
 # ACTUAL WORLD NEWS TONIGHT HEADLINES
 # ============================================
 
-def get_actual_episode(target_date):
-
-    print("Checking ABC episode guide...")
-
-    response = session.get(
-        ABC_URL,
-        timeout=35
-    )
-
-    response.raise_for_status()
-
-    soup = BeautifulSoup(
-        response.text,
-        "html.parser"
-    )
-
-    page_text = soup.get_text(
-        " ",
-        strip=True
-    )
-
+def parse_episode_headlines(page_text, target_date):
+    """Extract three distinct headlines for the requested ABC episode."""
     pattern = (
-        r"\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),"
-        r"\s+([A-Z][a-z]{2}\s+\d{1,2},\s+\d{4})\s+"
-        r"(.*?)\s+TV-PG\b"
+        r"\\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),"
+        r"\\s+([A-Z][a-z]{2}\\s+\\d{1,2},\\s+\\d{4})\\s+"
+        r"(.*?)\\s+TV-PG\\b"
     )
 
     for match in re.finditer(pattern, page_text):
-
         try:
-            episode_date = datetime.strptime(
-                match.group(1),
-                "%b %d, %Y"
-            ).date()
-
+            episode_date = datetime.strptime(match.group(1), "%b %d, %Y").date()
         except ValueError:
             continue
-
         if episode_date != target_date:
             continue
 
-        headlines = [
-            clean_text(part).rstrip(".")
-            for part in match.group(2).split(";")
-            if clean_text(part)
-        ]
+        headlines = []
+        seen = set()
+        for part in match.group(2).split(";"):
+            headline = clean_text(part).rstrip(".")
+            key = re.sub(r"[^a-z0-9]+", " ", headline.lower()).strip()
+            if len(headline) <= 12 or not key or key in seen:
+                continue
+            seen.add(key)
+            headlines.append(headline)
 
-        headlines = [
-            headline
-            for headline in headlines
-            if len(headline) > 12
-        ]
+        if len(headlines) >= 3:
+            return headlines[:3]
 
-        if len(headlines) < 3:
-            continue
+    return None
 
-        print("Found today's ABC broadcast headlines.")
 
-        return headlines[:3], ABC_URL
+def get_actual_episode(target_date):
+    print("Checking ABC episode guide...")
+    response = session.get(ABC_URL, timeout=35)
+    response.raise_for_status()
+    soup = BeautifulSoup(response.text, "html.parser")
+    page_text = soup.get_text(" ", strip=True)
+    headlines = parse_episode_headlines(page_text, target_date)
 
-    print("Today's broadcast is not available yet.")
+    if headlines:
+        print("Found three distinct ABC broadcast headlines.")
+        return headlines, ABC_URL
 
+    print("Today's broadcast is not available with three distinct headlines.")
     return None, None
-
 
 # ============================================
 # ACCURACY COMPARISON
