@@ -198,7 +198,7 @@ class RecoveryTests(unittest.TestCase):
     def test_recovery_uses_frozen_estimate(self):
         from datetime import timedelta
         target = updater.now_eastern().date() - timedelta(days=1)
-        estimate = {"date": target.isoformat(), "stories": [
+        estimate = {"date": target.isoformat(), "estimated_at": updater.now_eastern().replace(hour=19, minute=0).isoformat(), "stories": [
             {"headline": "First"}, {"headline": "Second"}, {"headline": "Third"}
         ]}
         current = {"date": target.isoformat(), "edition_type": "estimate", "estimate": estimate}
