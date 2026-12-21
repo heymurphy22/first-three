@@ -651,6 +651,18 @@ async function loadNews() {
       currentEdition = key;
     }
 
+    // Label the edition actually displayed, even before tonight's edition exists.
+    const editionDate = document.getElementById("current-date");
+    if (editionDate && data.date) {
+      const parsed = new Date(data.date + "T12:00:00Z");
+      if (!Number.isNaN(parsed.getTime())) {
+        const label = new Intl.DateTimeFormat("en-US", {
+          weekday: "long", month: "long", day: "numeric", year: "numeric",
+          timeZone: "America/New_York"
+        }).format(parsed).toUpperCase();
+        editionDate.textContent = "EDITION · " + label;
+      }
+    }
     updateTimestamp(data);
 
 
