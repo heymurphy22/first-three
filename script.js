@@ -475,10 +475,10 @@ function renderAccuracy(data) {
   }
 
   if (accuracy && accuracy.testing === true) {
-    number.textContent = "100%";
+    number.textContent = "NOT SCORED";
 
     note.textContent =
-      "Temporary display while the article and broadcast comparison system is being tested.";
+      "Accuracy is not scored while the comparison system is being tested.";
 
     const testing = document.createElement("div");
     testing.className = "ft-testing-label";
@@ -612,8 +612,10 @@ async function loadNews() {
       date: data.date,
       edition_type: data.edition_type,
       headlines: data.stories.map(story => story.headline),
-      sources: data.stories.map(story => story.source),
-      image: data.stories[0].image,
+      stories: data.stories,
+      broadcast_status: data.broadcast_status,
+      broadcast_note: data.broadcast_note,
+      preemption_reason: data.preemption_reason,
       accuracy: data.accuracy
     });
 
