@@ -396,20 +396,12 @@
     }
 
     if (/pentagon/.test(text) && /cuba|cuban/.test(text)) {
-      return [
-        {
-          name: "The Pentagon, Arlington, Virginia",
-          lat: 38.8719,
-          lng: -77.0563,
-          context: "U.S. military planning."
-        },
-        {
-          name: "Cuba",
-          lat: 21.5218,
-          lng: -77.7812,
-          context: "Country identified as the potential operation's target."
-        }
-      ];
+      return [{
+        name: "Cuba",
+        lat: 21.5218,
+        lng: -77.7812,
+        context: "Country identified as the focus of the story."
+      }];
     }
 
     if (/epstein/.test(headline) && /garcia/.test(text)) {
@@ -519,7 +511,7 @@
         });
       });
 
-      count.textContent = mappedStories.length + " MAPPED LOCATIONS";
+      count.textContent = mappedStories.length + " MAPPED ARTICLES";
 
       if (!mappedStories.length) {
         mapContainer.replaceChildren();
