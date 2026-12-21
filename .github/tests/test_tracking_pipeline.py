@@ -18,6 +18,18 @@ updater = load_module("first_three_updater", ".github/scripts/update_news.py")
 
 
 class StoryDeduplicationTests(unittest.TestCase):
+    def test_episode_guide_is_not_a_story_identity(self):
+        guide = "https://abc.com/show/example/episode-guide"
+        self.assertEqual(tracker.canonical_url(guide), "")
+        first = {"headline": "Storm threatens holiday travel", "source": guide}
+        second = {"headline": "Cuba faces mounting US pressure", "source": guide}
+        self.assertFalse(tracker.same_story_topic(first, second))
+
+    def test_exact_headline_without_topic_tokens_can_be_found(self):
+        first = {"headline": "The latest news", "source": ""}
+        second = {"headline": "The latest news", "source": ""}
+        self.assertIs(tracker.find_existing_story(first, [second]), second)
+
     def test_amp_and_canonical_abc_urls_share_identity(self):
         first = "https://abcnews.com/amp/International/example/story?id=139050930"
         second = "https://abcnews.com/International/example/story?id=139050930"
