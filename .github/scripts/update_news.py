@@ -785,7 +785,13 @@ def parse_episode_headlines(page_text, target_date):
         for part in match.group(2).split(";"):
             headline = clean_text(part).rstrip(".")
             key = re.sub(r"[^a-z0-9]+", " ", headline.lower()).strip()
-            if len(headline) <= 12 or not key or key in seen:
+            if len(headline) <= 12 or not key:
+                continue
+            if any(
+                key == previous
+                or difflib.SequenceMatcher(None, key, previous).ratio() >= 0.94
+                for previous in seen
+            ):
                 continue
             seen.add(key)
             headlines.append(headline)
