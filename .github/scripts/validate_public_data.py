@@ -1,0 +1,37 @@
+"""Validate generated public data before it is published."""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def read(name):
+    return json.loads((ROOT / name).read_text(encoding="utf-8"))
+
+
+def main():
+    news = read("news.json")
+    stories = news.get("stories")
+    if not news.get("date") or not isinstance(stories, list) or len(stories) != 3:
+        raise ValueError("Current edition must have a date and exactly three stories")
+    headlines = []
+    for story in stories:
+        if not isinstance(story, dict) or not str(story.get("headline") or "").strip():
+            raise ValueError("Current edition contains a missing headline")
+        if not str(story.get("source") or "").strip():
+            raise ValueError("Current edition contains a missing source")
+        headlines.append(story["headline"].strip().casefold())
+    if len(set(headlines)) != 3:
+        raise ValueError("Current edition contains duplicate headlines")
+    for name, key in (
+        ("edition-archive.json", "editions"),
+        ("story-tracker.json", "stories"),
+        ("source-comparison.json", "stories"),
+    ):
+        if not isinstance(read(name).get(key), list):
+            raise ValueError(f"{name} has an invalid {key} collection")
+    print("Public data integrity checks passed.")
+
+
+if __name__ == "__main__":
+    main()
