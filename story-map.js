@@ -438,7 +438,7 @@
       }
     });
 
-    return unique.slice(0, 5);
+    return unique.slice(0, 1);
   }
 
   function makePopup(story, place) {
