@@ -17,6 +17,12 @@ on:
     - cron: '2-57/5 0-1 * * *'
       timezone: "America/New_York"
 
+    # Recover a missed previous-evening broadcast after upstream delays.
+    - cron: '15 8 * * *'
+      timezone: "America/New_York"
+    - cron: '15 12 * * *'
+      timezone: "America/New_York"
+
     # Final confirmation check at 2:00 AM Eastern.
     - cron: '0 2 * * *'
       timezone: "America/New_York"
@@ -69,7 +75,17 @@ jobs:
 
       - name: Update First Three
         if: github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh images]')
-        run: python .github/scripts/update_news.py
+        shell: bash
+        run: |
+          set -e
+          for attempt in 1 2 3; do
+            if python .github/scripts/update_news.py; then
+              exit 0
+            fi
+            echo "News update failed (attempt $attempt of 3)."
+            if [ "$attempt" -lt 3 ]; then sleep $((attempt * 20)); fi
+          done
+          exit 1
 
       - name: Update Source Comparison when edition changes
         if: github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh images]')
