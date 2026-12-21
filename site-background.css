@@ -724,3 +724,77 @@ html:root .stories-section > #ft-accuracy .ft-accuracy-note {
     height: 26px !important;
   }
 }
+
+
+/* Broadcast status progression: three equal steps, with only the current
+   edition state highlighted in gold. */
+html:root .stories-section .section-heading {
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  grid-template-rows: auto auto !important;
+  align-items: center !important;
+}
+html:root .stories-section .section-heading .section-kicker {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  min-width: 0;
+}
+html:root .stories-section .section-heading .ft-share-edition {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  justify-self: end !important;
+}
+html:root .stories-section .section-heading #ft-broadcast-status {
+  grid-column: 1 / -1 !important;
+  grid-row: 2 !important;
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 14px 0 0 !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(199,166,107,.28) !important;
+  background: transparent !important;
+}
+html:root #ft-broadcast-status .ft-broadcast-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  width: 100%;
+}
+html:root #ft-broadcast-status .ft-broadcast-step {
+  display: flex;
+  min-width: 0;
+  min-height: 48px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 8px;
+  border: 1px solid rgba(199,166,107,.22);
+  border-radius: 8px;
+  background: rgba(255,255,255,.025);
+  color: #aeb0b8;
+  font: 700 11px/1.35 "DM Sans", sans-serif;
+  letter-spacing: .25px;
+  text-align: center;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+html:root #ft-broadcast-status .ft-broadcast-step.is-active {
+  border-color: #c7a66b;
+  background: linear-gradient(145deg, #d8b979, #bd9653);
+  color: #17181c;
+  box-shadow: 0 3px 12px rgba(199,166,107,.18);
+}
+@media (max-width: 560px) {
+  html:root .stories-section .section-heading {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    gap: 12px 8px !important;
+  }
+  html:root #ft-broadcast-status .ft-broadcast-steps {
+    gap: 6px;
+  }
+  html:root #ft-broadcast-status .ft-broadcast-step {
+    min-height: 46px;
+    padding: 8px 4px;
+    font-size: 9px;
+    line-height: 1.3;
+  }
+}
