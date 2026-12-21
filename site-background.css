@@ -270,3 +270,17 @@ html:root .stories-section .section-heading #ft-accuracy {
 html:root .stories-section .section-heading #ft-accuracy .ft-comparison {
   text-align: left;
 }
+
+/* Two independent, centered panels. */
+html:root .stories-section .section-heading {
+  width: 100%; max-width: 680px; box-sizing: border-box;
+  margin: 0 auto 16px; justify-content: center; text-align: center;
+}
+html:root .stories-section > #ft-accuracy {
+  width: 100%; max-width: 680px; box-sizing: border-box;
+  margin: 0 auto 24px; padding: 20px;
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 16px; box-shadow: 0 12px 35px rgba(0,0,0,.22);
+  text-align: center;
+}
+html:root .stories-section > #ft-accuracy .ft-comparison { text-align: left; }
