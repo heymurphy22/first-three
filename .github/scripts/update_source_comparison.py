@@ -89,7 +89,11 @@ def words(value):
 
 
 def build_queries(headline, domain):
-    terms = list(words(headline))
+    # Preserve headline order rather than relying on randomized set iteration.
+    terms = list(dict.fromkeys(
+        word for word in normalize(headline).split()
+        if len(word) > 2 and word not in STOP_WORDS
+    ))
 
     queries = []
 
