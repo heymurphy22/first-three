@@ -632,7 +632,7 @@
         const item = makeElement("div", "timeline-entry");
 
         item.appendChild(
-          makeElement("div", "timeline-date", formatDate(entry.date))
+          makeElement("div", "timeline-date", formatDate(entry.date) + (entry.edition_type === "preempted" ? " · PREEMPTED ESTIMATE" : entry.edition_type === "estimate" ? " · ESTIMATE" : entry.edition_type === "broadcast" ? " · BROADCAST" : ""))
         );
 
         item.appendChild(
