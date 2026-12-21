@@ -329,6 +329,7 @@ def main():
 
     output = {
         "version": 2,
+        "edition_date": news.get("date", ""),
         "updated_at": datetime.now(EASTERN).isoformat(),
         "stories": comparisons
     }
