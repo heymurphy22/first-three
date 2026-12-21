@@ -9,7 +9,7 @@ import hashlib
 
 from datetime import datetime, date, timedelta
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlparse, parse_qs
 from difflib import SequenceMatcher
 from zoneinfo import ZoneInfo
 
@@ -80,13 +80,180 @@ def canonical_url(value):
         if parsed.scheme not in ("http", "https"):
             return ""
 
-        return (
-            parsed.netloc.lower().removeprefix("www.")
-            + parsed.path.rstrip("/").lower()
-        )
+        # ABC sometimes publishes the same article at /amp/ and non-AMP
+        # URLs. Its numeric story ID is the stable identity across both.
+        query = parse_qs(parsed.query)
+        story_id = (query.get("id") or [""])[0]
+        if not story_id:
+            match = re.search(r"-(\\d{6,})$", parsed.path)
+            story_id = match.group(1) if match else ""
+
+        host = parsed.netloc.lower().removeprefix("www.")
+        if story_id and host.endswith("abcnews.com"):
+            return f"abcnews.com/story/{story_id}"
+
+        path = re.sub(r"/amp(?=/)", "", parsed.path, flags=re.IGNORECASE)
+        return host + path.rstrip("/").lower()
 
     except Exception:
         return ""
+
+
+TOPIC_STOP_WORDS = {
+    "the", "and", "for", "with", "from", "that", "this", "into",
+    "after", "before", "over", "under", "about", "while", "when",
+    "where", "what", "who", "why", "how", "its", "their", "they",
+    "them", "there", "here", "have", "has", "had", "was", "were",
+    "are", "is", "be", "been", "being", "will", "would", "could",
+    "should", "may", "might", "can", "not", "but", "than", "then",
+    "also", "just", "more", "most", "some", "many", "much", "one",
+    "two", "three", "new", "latest", "live", "video", "photos",
+    "official", "officials", "said", "says", "say", "according",
+    "report", "reports", "reported", "news", "abc", "us", "u.s",
+    "government", "administration", "potential", "related", "week",
+    "high", "level", "into", "being", "their", "which", "whose"
+}
+
+
+TOPIC_ALIASES = {
+    "cubans": "cuba",
+    "cuban": "cuba",
+    "israeli": "israel",
+    "israelis": "israel",
+    "russians": "russia",
+    "russian": "russia",
+    "ukrainian": "ukraine",
+    "ukrainians": "ukraine",
+    "americans": "america",
+    "american": "america",
+    "chinese": "china",
+    "iranian": "iran",
+    "iranians": "iran",
+    "palestinian": "palestine",
+    "palestinians": "palestine"
+}
+
+
+def topic_tokens(story):
+    text = " ".join([
+        str(story.get("headline", "")),
+        str(story.get("description", ""))
+    ]).lower()
+    words = re.findall(r"[a-z0-9]+", text)
+    tokens = set()
+
+    for word in words:
+        if word in TOPIC_STOP_WORDS or len(word) < 3:
+            continue
+
+        word = TOPIC_ALIASES.get(word, word)
+
+        # Light singularization catches simple headline variants.
+        if word.endswith("ies") and len(word) > 5:
+            word = word[:-3] + "y"
+        elif word.endswith("s") and not word.endswith(("ss", "us")) and len(word) > 4:
+            word = word[:-1]
+
+        tokens.add(word)
+
+    return tokens
+
+
+def topic_similarity(first, second):
+    first_tokens = topic_tokens(first)
+    second_tokens = topic_tokens(second)
+
+    if not first_tokens or not second_tokens:
+        return 0.0, 0
+
+    shared = first_tokens & second_tokens
+    union = first_tokens | second_tokens
+    return len(shared) / len(union), len(shared)
+
+
+def same_story_topic(first, second):
+    first_url = canonical_url(first.get("source", ""))
+    second_url = canonical_url(second.get("source", ""))
+
+    if first_url and second_url and first_url == second_url:
+        return True
+
+    score, shared_count = topic_similarity(first, second)
+
+    # Topic-based merging is deliberately conservative. It needs several
+    # meaningful shared terms, not merely a broad category such as politics.
+    if shared_count < 3 or score < 0.24:
+        return False
+
+    first_date = parse_date(
+        first.get("last_seen_date") or first.get("last_seen") or first.get("date")
+    )
+    second_date = parse_date(
+        second.get("last_seen_date") or second.get("last_seen") or second.get("date")
+    )
+
+    # Similar-topic coverage is one developing story only when it is close
+    # in time. Identical ABC article IDs can still merge across any interval.
+    if first_date and second_date and abs((first_date - second_date).days) > 14:
+        return False
+
+    return True
+
+
+def merge_story_records(keeper, duplicate):
+    # Combine timelines without allowing an estimate to overwrite a broadcast.
+    entries = list(keeper.get("timeline", [])) + list(duplicate.get("timeline", []))
+    merged = {}
+
+    for entry in entries:
+        key = (entry.get("date", ""), entry.get("edition_type", ""))
+        old = merged.get(key)
+
+        if old is None or len(str(entry)) > len(str(old)):
+            merged[key] = entry
+
+    # If both records have an entry for the same date, keep the broadcast.
+    by_date = {}
+    for entry in merged.values():
+        day = entry.get("date", "")
+        old = by_date.get(day)
+        if old is None or (
+            entry.get("edition_type") == "broadcast"
+            and old.get("edition_type") != "broadcast"
+        ):
+            by_date[day] = entry
+
+    keeper["timeline"] = sorted(
+        by_date.values(),
+        key=lambda item: item.get("date", "")
+    )
+
+    first_dates = [
+        value for value in (
+            keeper.get("first_seen"),
+            duplicate.get("first_seen")
+        ) if parse_date(value)
+    ]
+    if first_dates:
+        keeper["first_seen"] = min(first_dates)
+
+    latest = max(
+        [keeper, duplicate],
+        key=lambda item: (
+            parse_date(item.get("last_seen_date") or item.get("last_seen"))
+            or date.min
+        )
+    )
+
+    for field in ("headline", "description", "source", "image",
+                  "last_seen", "last_seen_date", "status"):
+        if latest.get(field):
+            keeper[field] = latest[field]
+
+    if not keeper.get("image"):
+        keeper["image"] = duplicate.get("image", "")
+
+    return keeper
 
 
 def headline_similarity(first, second):
@@ -151,43 +318,22 @@ def parse_date(value):
 # ============================================
 
 def find_existing_story(story, tracked_stories):
-    incoming_source = canonical_url(
-        story.get("source", "")
-    )
-
-    incoming_headline = story.get("headline", "")
-
     best_story = None
-    best_score = 0
+    best_score = 0.0
 
     for existing in tracked_stories:
+        if same_story_topic(story, existing):
+            score, _ = topic_similarity(story, existing)
 
-        existing_source = canonical_url(
-            existing.get("source", "")
-        )
+            # Exact article identity outranks topic similarity.
+            if canonical_url(story.get("source", "")) == canonical_url(existing.get("source", "")):
+                return existing
 
-        # An identical article URL is the strongest match.
-        if (
-            incoming_source
-            and existing_source
-            and incoming_source == existing_source
-        ):
-            return existing
+            if score > best_score:
+                best_score = score
+                best_story = existing
 
-        score = headline_similarity(
-            incoming_headline,
-            existing.get("headline", "")
-        )
-
-        if score > best_score:
-            best_score = score
-            best_story = existing
-
-    # Avoid merging unrelated stories based on weak similarities.
-    if best_score >= 0.72:
-        return best_story
-
-    return None
+    return best_story
 
 
 # ============================================
@@ -411,6 +557,26 @@ def main():
         )
 
     changed = False
+
+    # Clean up duplicates already present in the tracker before adding
+    # today's stories. This also repairs older records created before topic
+    # matching and stable ABC article-ID matching were introduced.
+    deduplicated = []
+    for story in tracked_stories:
+        match = None
+        for existing in deduplicated:
+            if same_story_topic(story, existing):
+                match = existing
+                break
+
+        if match:
+            merge_story_records(match, story)
+            print("Merged duplicate tracked story:", story.get("headline", ""))
+            changed = True
+        else:
+            deduplicated.append(story)
+
+    tracked_stories = deduplicated
 
     for incoming in incoming_stories:
         headline = incoming.get("headline", "").strip()
