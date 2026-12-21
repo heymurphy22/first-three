@@ -67,25 +67,36 @@ def clean_text(value):
 
 def read_json(path):
     try:
-        data = json.loads(
-            path.read_text(encoding="utf-8")
-        )
-        return data if isinstance(data, dict) else {}
-
-    except (OSError, json.JSONDecodeError):
+        raw = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
         return {}
+
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError as error:
+        raise RuntimeError(
+            f"Refusing to continue: {path} contains invalid JSON "
+            f"(line {error.lineno}, column {error.colno})."
+        ) from error
+
+    if not isinstance(data, dict):
+        raise RuntimeError(
+            f"Refusing to continue: {path} must contain a JSON object."
+        )
+
+    return data
 
 
 def save_json(path, data):
-    path.write_text(
-        json.dumps(
-            data,
-            indent=2,
-            ensure_ascii=False
-        ) + "\n",
-        encoding="utf-8"
-    )
+    serialized = json.dumps(
+        data,
+        indent=2,
+        ensure_ascii=False
+    ) + "\n"
 
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(serialized, encoding="utf-8")
+    temporary.replace(path)
 
 def valid_image_url(url):
     if not url:
