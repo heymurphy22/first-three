@@ -956,7 +956,8 @@ def publish_actual(estimate, actuals, episode_url):
 
 def in_edition_window(now):
 
-    if now.hour < 2:
+    # The 2:00 AM run is the final check for the previous evening's edition.
+    if now.hour < 2 or (now.hour == 2 and now.minute == 0):
         return True
 
     if now.hour > 18:
@@ -974,8 +975,9 @@ def main():
 
     target_date = now.date()
 
-    # The overnight checks belong to the previous evening.
-    if now.hour < 2:
+    # Overnight checks, including the exact 2:00 AM final check,
+    # belong to the previous evening's edition.
+    if now.hour < 2 or (now.hour == 2 and now.minute == 0):
         target_date -= timedelta(days=1)
 
     print("Eastern time:", now.isoformat())
@@ -1023,6 +1025,11 @@ def main():
                 "Previous day's preemption is already published; "
                 "continuing normally."
             )
+
+            # At the 2:00 AM final-check boundary, a preempted edition
+            # is already finalized and must not be processed a second time.
+            if now.hour == 2 and now.minute == 0:
+                return
 
     # A preemption for the active edition takes priority
     # over normal episode-guide polling.
