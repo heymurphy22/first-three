@@ -609,10 +609,12 @@ let newsRequestInFlight = false;
 async function loadNews() {
   if (newsRequestInFlight) return;
   newsRequestInFlight = true;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
   try {
     const response = await fetch(
       `news.json?v=${Date.now()}`,
-      { cache: "no-store" }
+      { cache: "no-store", signal: controller.signal }
     );
 
     if (!response.ok) {
@@ -679,6 +681,7 @@ async function loadNews() {
         : "EDITION UNAVAILABLE · RETRYING AUTOMATICALLY";
     }
   } finally {
+    clearTimeout(timeout);
     newsRequestInFlight = false;
   }
 }
