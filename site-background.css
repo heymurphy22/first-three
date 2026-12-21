@@ -1132,3 +1132,27 @@ button:active,
     transition-duration: .01ms !important;
   }
 }
+
+/* FIRST THREE — repeating scroll reveals, shared by every page */
+html.ft-motion-enabled .ft-motion-item {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  filter: blur(2px);
+  transition: opacity .62s cubic-bezier(.2,.75,.25,1),
+              transform .68s cubic-bezier(.2,.75,.25,1),
+              filter .62s ease;
+  will-change: opacity, transform;
+}
+html.ft-motion-enabled .ft-motion-item.ft-motion-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+}
+html.ft-motion-enabled .ft-motion-item:nth-of-type(2n).ft-motion-visible { transition-delay: 35ms; }
+html.ft-motion-enabled .ft-motion-item:nth-of-type(3n).ft-motion-visible { transition-delay: 65ms; }
+@media (prefers-reduced-motion: reduce) {
+  html.ft-motion-enabled .ft-motion-item,
+  html.ft-motion-enabled .ft-motion-item.ft-motion-visible {
+    opacity: 1; transform: none; filter: none; transition: none;
+  }
+}
