@@ -525,3 +525,63 @@ html:root .stories-section > #ft-accuracy .ft-accuracy-title {
     padding-bottom: 14px;
   }
 }
+
+
+/* Final homepage panel typography and divider normalization. */
+html:root .stories-section .section-heading .section-kicker,
+html:root .stories-section > #ft-accuracy .ft-accuracy-title {
+  color: var(--gold-light) !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  line-height: 1.5 !important;
+  letter-spacing: 1.2px !important;
+  text-transform: uppercase;
+}
+html:root .stories-section .section-heading #ft-broadcast-status {
+  gap: 0 !important;
+  margin-top: 2px !important;
+  padding-top: 0 !important;
+  border-top: 0 !important;
+}
+html:root .stories-section .section-heading #ft-broadcast-status strong,
+html:root .stories-section > #ft-accuracy .ft-accuracy-title {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 0 9px !important;
+  padding: 0 0 11px !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(199,166,107,.2) !important;
+  color: var(--gold-light) !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  line-height: 1.5 !important;
+  letter-spacing: 1.2px !important;
+}
+html:root .stories-section .section-heading #ft-broadcast-status p,
+html:root .stories-section > #ft-accuracy .ft-accuracy-number {
+  margin: 0 !important;
+  color: var(--ink) !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+  letter-spacing: normal !important;
+}
+html:root .stories-section > #ft-accuracy .ft-accuracy-note {
+  margin: 4px 0 0 !important;
+  color: var(--muted) !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+}
+@media (max-width: 560px) {
+  html:root .stories-section .section-heading #ft-broadcast-status strong,
+  html:root .stories-section > #ft-accuracy .ft-accuracy-title {
+    padding-bottom: 11px !important;
+    margin-bottom: 9px !important;
+  }
+}
