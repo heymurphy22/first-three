@@ -563,6 +563,50 @@ def main():
 
     changed = False
 
+    # The Story Tracker is a record of confirmed broadcasts only.
+    # Remove estimate-only entries and remove estimate timeline points from
+    # stories that were later confirmed.
+    confirmed_only = []
+    for story in tracked_stories:
+        timeline = story.get("timeline", [])
+        confirmed_timeline = [
+            entry for entry in timeline
+            if entry.get("edition_type") == "broadcast"
+        ]
+
+        if not confirmed_timeline:
+            print("Removed unconfirmed estimate from Story Tracker:",
+                  story.get("headline", ""))
+            changed = True
+            continue
+
+        if len(confirmed_timeline) != len(timeline):
+            story["timeline"] = confirmed_timeline
+            story["first_seen"] = min(
+                entry.get("date", "")
+                for entry in confirmed_timeline
+                if entry.get("date")
+            )
+            changed = True
+
+        confirmed_only.append(story)
+
+    tracked_stories = confirmed_only
+
+    # Never add estimated stories. Save any cleanup above, then stop.
+    if edition_type != "broadcast":
+        if changed:
+            tracker = {
+                "version": 1,
+                "updated_at": datetime.now(EASTERN).isoformat(),
+                "stories": tracked_stories
+            }
+            save_json(TRACKER_FILE, tracker)
+            print("Removed estimates. Story Tracker saved.")
+        else:
+            print("Estimated edition ignored. Story Tracker unchanged.")
+        return
+
     # Clean up duplicates already present in the tracker before adding
     # today's stories. This also repairs older records created before topic
     # matching and stable ABC article-ID matching were introduced.

@@ -1,49 +1,7 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T23:26:45.208314-05:00",
+  "updated_at": "2026-12-21T04:35:43.020Z",
   "stories": [
-    {
-      "id": "c7ff098b93b8",
-      "headline": "Sen. Reed says 'critical issues' need to be addressed after Senate fails to pass NDAA",
-      "description": "The annual proposed defense policy bill failed to pass in the Senate early Sunday.",
-      "source": "https://abcnews.com/Politics/sen-jack-reed-critical-issues-addressed-after-senate/story?id=139071938",
-      "image": "https://i.abcnewsfe.com/a/d42532e9-a68d-4d94-9788-b5dae2dc40b8/TW_reed_abc_cw_20261220_1797781267961_hpMain_16x9.jpg?w=1600",
-      "first_seen": "2026-12-20",
-      "last_seen": "2026-12-20",
-      "last_seen_date": "2026-12-20",
-      "status": "Developing",
-      "timeline": [
-        {
-          "date": "2026-12-20",
-          "headline": "Sen. Reed says 'critical issues' need to be addressed after Senate fails to pass NDAA",
-          "description": "The annual proposed defense policy bill failed to pass in the Senate early Sunday.",
-          "source": "https://abcnews.com/Politics/sen-jack-reed-critical-issues-addressed-after-senate/story?id=139071938",
-          "image": "https://i.abcnewsfe.com/a/d42532e9-a68d-4d94-9788-b5dae2dc40b8/TW_reed_abc_cw_20261220_1797781267961_hpMain_16x9.jpg?w=1600",
-          "edition_type": "estimate"
-        }
-      ]
-    },
-    {
-      "id": "8f72ebf392e0",
-      "headline": "Intended as rallying cry, Vance's Turning Point USA speech derailed by boos",
-      "description": "A speech intended as a \"rallying cry for young Americans\" turned into chaos as soon as Vice President JD Vance went on stage at a Turning Point USA event Saturday.",
-      "source": "https://abcnews.com/Politics/vance-spars-hecklers-addresses-turning-point-usa-crowd/story?id=139065474",
-      "image": "https://i.abcnewsfe.com/a/3e151e81-3e0e-4cf9-b4ba-7e036f98cfd3/vance-gty-jt-261219_1797713657559_hpMain_16x9.jpg?w=1600",
-      "first_seen": "2026-12-20",
-      "last_seen": "2026-12-20",
-      "last_seen_date": "2026-12-20",
-      "status": "Developing",
-      "timeline": [
-        {
-          "date": "2026-12-20",
-          "headline": "Intended as rallying cry, Vance's Turning Point USA speech derailed by boos",
-          "description": "A speech intended as a \"rallying cry for young Americans\" turned into chaos as soon as Vice President JD Vance went on stage at a Turning Point USA event Saturday.",
-          "source": "https://abcnews.com/Politics/vance-spars-hecklers-addresses-turning-point-usa-crowd/story?id=139065474",
-          "image": "https://i.abcnewsfe.com/a/3e151e81-3e0e-4cf9-b4ba-7e036f98cfd3/vance-gty-jt-261219_1797713657559_hpMain_16x9.jpg?w=1600",
-          "edition_type": "estimate"
-        }
-      ]
-    },
     {
       "id": "dc59d7b3fe00",
       "headline": "Massive storm threatens holiday travel",
@@ -87,45 +45,16 @@
       ]
     },
     {
-      "id": "8385b72126d0",
-      "headline": "Luigi Mangione sentenced to 35 years for killing of UnitedHealthcare CEO",
-      "description": "After admitting to stalking and killing UnitedHealthcare CEO Brian Thompson, Luigi Mangione will learn on Friday whether he could spend the rest of his life in prison.",
-      "source": "https://abcnews.com/US/luigi-mangione-sentenced-killing-unitedhealthcare-ceo/story?id=139006090",
-      "image": "https://i.abcnewsfe.com/a/940057eb-073a-44bb-a63b-69198098c71a/luigi-crying-rt-jt-261218_1797633529606_hpMain_16x9.jpg?w=1600",
-      "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
-      "last_seen_date": "2026-12-19",
-      "status": "Developing",
-      "timeline": [
-        {
-          "date": "2026-12-19",
-          "headline": "Luigi Mangione sentenced to 35 years for killing of UnitedHealthcare CEO",
-          "description": "After admitting to stalking and killing UnitedHealthcare CEO Brian Thompson, Luigi Mangione will learn on Friday whether he could spend the rest of his life in prison.",
-          "source": "https://abcnews.com/US/luigi-mangione-sentenced-killing-unitedhealthcare-ceo/story?id=139006090",
-          "image": "https://i.abcnewsfe.com/a/940057eb-073a-44bb-a63b-69198098c71a/luigi-crying-rt-jt-261218_1797633529606_hpMain_16x9.jpg?w=1600",
-          "edition_type": "estimate"
-        }
-      ]
-    },
-    {
       "id": "5a0a497db00f",
       "headline": "Mounting US pressure on Cuban government",
       "description": "The Trump administration is increasing pressure on Cuba, while Pentagon officials review options related to a potential military operation.",
       "source": "https://abcnews.com/amp/International/pentagon-ramps-military-planning-potential-operation-targeting-cuba/story?id=139050930",
       "image": "https://s.abcnews.com/images/GMA/261219_gma_portnoy_cuba1_hpMain_16x9_992.jpg",
-      "first_seen": "2026-12-19",
+      "first_seen": "2026-12-20",
       "last_seen": "2026-12-20",
       "last_seen_date": "2026-12-20",
       "status": "Updated",
       "timeline": [
-        {
-          "date": "2026-12-19",
-          "headline": "Pentagon ramps up military planning for potential operation targeting Cuba: Officials",
-          "description": "High-level Pentagon officials held a meeting this week to review and update plans related to a potential military operation targeting Cuba, two U.S. officials said.",
-          "source": "https://abcnews.com/International/pentagon-ramps-military-planning-potential-operation-targeting-cuba/story?id=139050930",
-          "image": "https://i.abcnewsfe.com/a/249e6783-c326-4044-825c-c5ef56d2cf94/AP25126688657113_1797641805368_hpMain_16x9.jpg?w=1600",
-          "edition_type": "estimate"
-        },
         {
           "date": "2026-12-20",
           "headline": "Mounting US pressure on Cuban government",
@@ -133,90 +62,6 @@
           "source": "https://abcnews.com/amp/International/pentagon-ramps-military-planning-potential-operation-targeting-cuba/story?id=139050930",
           "image": "https://s.abcnews.com/images/GMA/261219_gma_portnoy_cuba1_hpMain_16x9_992.jpg",
           "edition_type": "broadcast"
-        }
-      ]
-    },
-    {
-      "id": "8a4895d17a51",
-      "headline": "Epstein victims sue under new law; Rep. Garcia demands additional records",
-      "description": "Garcia is demanding more Epstein records, including documents involving Trump.",
-      "source": "https://abcnews.com/Politics/epstein-victims-sue-new-law-rep-garcia-demands/story?id=139040339",
-      "image": "https://i.abcnewsfe.com/a/c83698b9-fec5-44c1-8cd9-ec33802e725a/robert-garcia-gty-jt-261218_1797623538078_hpMain_16x9.jpg?w=1600",
-      "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
-      "last_seen_date": "2026-12-19",
-      "status": "Developing",
-      "timeline": [
-        {
-          "date": "2026-12-19",
-          "headline": "Epstein victims sue under new law; Rep. Garcia demands additional records",
-          "description": "Garcia is demanding more Epstein records, including documents involving Trump.",
-          "source": "https://abcnews.com/Politics/epstein-victims-sue-new-law-rep-garcia-demands/story?id=139040339",
-          "image": "https://i.abcnewsfe.com/a/c83698b9-fec5-44c1-8cd9-ec33802e725a/robert-garcia-gty-jt-261218_1797623538078_hpMain_16x9.jpg?w=1600",
-          "edition_type": "estimate"
-        }
-      ]
-    },
-    {
-      "id": "41c28a19285d",
-      "headline": "4 arrested in connection with fatal shooting of teen camping with friends",
-      "description": "The victim, 19-year-old Carey Washington \"Wash\" Vinson, was camping with friends when he was struck by gunfire near the Blackwater River in Florida.",
-      "source": "https://abcnews.com/US/3-arrested1-sought-connection-fatal-shooting-teen-camping/story?id=139054581",
-      "image": "https://i.abcnewsfe.com/a/c337004d-03f9-4f03-8060-2d732e3e2030/campground-shooting-ht-jt-261219_1797700512556_hpMain_16x9.jpg?w=1600",
-      "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
-      "last_seen_date": "2026-12-19",
-      "status": "Developing",
-      "timeline": [
-        {
-          "date": "2026-12-19",
-          "headline": "4 arrested in connection with fatal shooting of teen camping with friends",
-          "description": "The victim, 19-year-old Carey Washington \"Wash\" Vinson, was camping with friends when he was struck by gunfire near the Blackwater River in Florida.",
-          "source": "https://abcnews.com/US/3-arrested1-sought-connection-fatal-shooting-teen-camping/story?id=139054581",
-          "image": "https://i.abcnewsfe.com/a/c337004d-03f9-4f03-8060-2d732e3e2030/campground-shooting-ht-jt-261219_1797700512556_hpMain_16x9.jpg?w=1600",
-          "edition_type": "estimate"
-        }
-      ]
-    },
-    {
-      "id": "ceffaac2bcca",
-      "headline": "Woman who went missing ahead of family cruise found dead in retention pond",
-      "description": "Nancy Keck, 76, was found dead inside her vehicle in a retention pond near Lake Monroe on Friday, days after she was last seen, police said.",
-      "source": "https://abcnews.com/US/woman-missing-ahead-family-cruise-found-dead-florida/story?id=139064944",
-      "image": "https://i.abcnewsfe.com/a/d3bafcc4-6a24-4d2c-96e9-64a83dd559af/nancy-keck-ht-jt-261219_1797710793451_hpMain_16x9.jpg?w=1600",
-      "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
-      "last_seen_date": "2026-12-19",
-      "status": "Developing",
-      "timeline": [
-        {
-          "date": "2026-12-19",
-          "headline": "Woman who went missing ahead of family cruise found dead in retention pond",
-          "description": "Nancy Keck, 76, was found dead inside her vehicle in a retention pond near Lake Monroe on Friday, days after she was last seen, police said.",
-          "source": "https://abcnews.com/US/woman-missing-ahead-family-cruise-found-dead-florida/story?id=139064944",
-          "image": "https://i.abcnewsfe.com/a/d3bafcc4-6a24-4d2c-96e9-64a83dd559af/nancy-keck-ht-jt-261219_1797710793451_hpMain_16x9.jpg?w=1600",
-          "edition_type": "estimate"
-        }
-      ]
-    },
-    {
-      "id": "03c2c5f56c76",
-      "headline": "Romanian president blames Russia for drone attacks on 3 ships in Black Sea",
-      "description": "There were drone attacks on three commercial vessels in the Black Sea.",
-      "source": "https://abcnews.com/International/wireStory/romanian-president-blames-russia-drone-attacks-3-ships-139059914",
-      "image": "https://i.abcnewsfe.com/a/b13e830b-0e61-43f8-ad30-e4ca34571409/wirestory_1f1bd3bebc6cd421f1bbafe7d17d3b2b_16x9.jpg?w=1600",
-      "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
-      "last_seen_date": "2026-12-19",
-      "status": "Developing",
-      "timeline": [
-        {
-          "date": "2026-12-19",
-          "headline": "Romanian president blames Russia for drone attacks on 3 ships in Black Sea",
-          "description": "There were drone attacks on three commercial vessels in the Black Sea.",
-          "source": "https://abcnews.com/International/wireStory/romanian-president-blames-russia-drone-attacks-3-ships-139059914",
-          "image": "https://i.abcnewsfe.com/a/b13e830b-0e61-43f8-ad30-e4ca34571409/wirestory_1f1bd3bebc6cd421f1bbafe7d17d3b2b_16x9.jpg?w=1600",
-          "edition_type": "estimate"
         }
       ]
     }
