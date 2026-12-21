@@ -489,3 +489,24 @@ html:root .stories-section > #stories {
     margin-top: 8px;
   }
 }
+
+/* Keep the paired homepage panels visually consistent. */
+html:root .stories-section .section-heading,
+html:root .stories-section > #ft-accuracy {
+  border: 1px solid rgba(199,166,107,.28) !important;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #202229, #191b20) !important;
+}
+html:root .stories-section .section-heading #ft-broadcast-status {
+  border-top: 1px solid rgba(199,166,107,.2);
+}
+html:root .stories-section > #ft-accuracy {
+  justify-content: flex-start;
+}
+html:root .stories-section > #ft-accuracy .ft-accuracy-title {
+  width: 100%;
+  box-sizing: border-box;
+  padding-bottom: 11px;
+  margin: 0 0 2px;
+  border-bottom: 1px solid rgba(199,166,107,.2);
+}
