@@ -181,11 +181,6 @@ def same_story_topic(first, second):
 
     score, shared_count = topic_similarity(first, second)
 
-    # Topic-based merging is deliberately conservative. It needs several
-    # meaningful shared terms, not merely a broad category such as politics.
-    if shared_count < 3 or score < 0.24:
-        return False
-
     first_date = parse_date(
         first.get("last_seen_date") or first.get("last_seen") or first.get("date")
     )
@@ -193,12 +188,27 @@ def same_story_topic(first, second):
         second.get("last_seen_date") or second.get("last_seen") or second.get("date")
     )
 
-    # Similar-topic coverage is one developing story only when it is close
-    # in time. Identical ABC article IDs can still merge across any interval.
+    # Exact article identity can merge across any interval; topic matches
+    # remain time-bounded to avoid merging unrelated recurrences.
     if first_date and second_date and abs((first_date - second_date).days) > 14:
         return False
 
-    return True
+    first_headline = normalize(first.get("headline", ""))
+    second_headline = normalize(second.get("headline", ""))
+    if first_headline and second_headline:
+        headline_score = SequenceMatcher(None, first_headline, second_headline).ratio()
+        if headline_score >= 0.92 and min(len(first_headline.split()), len(second_headline.split())) >= 3:
+            return True
+
+    # Long descriptions dilute Jaccard similarity, so also compare the
+    # shared terms with the smaller token set.
+    first_tokens = topic_tokens(first)
+    second_tokens = topic_tokens(second)
+    if shared_count < 3 or not first_tokens or not second_tokens:
+        return False
+
+    overlap = shared_count / min(len(first_tokens), len(second_tokens))
+    return score >= 0.16 and overlap >= 0.62
 
 
 def merge_story_records(keeper, duplicate):
@@ -232,11 +242,15 @@ def merge_story_records(keeper, duplicate):
     if first_dates:
         keeper["first_seen"] = min(first_dates)
 
+    # On the same date, prefer a real ABC article URL over a generic
+    # episode-guide link, then retain the richest available metadata.
     latest = max(
         [keeper, duplicate],
         key=lambda item: (
-            parse_date(item.get("last_seen_date") or item.get("last_seen"))
-            or date.min
+            parse_date(item.get("last_seen_date") or item.get("last_seen")) or date.min,
+            int(urlparse(item.get("source", "")).netloc.lower().endswith("abcnews.com")),
+            len(str(item.get("description", ""))),
+            int(bool(item.get("image")))
         )
     )
 
@@ -329,6 +343,28 @@ def find_existing_story(story, tracked_stories):
                 best_story = existing
 
     return best_story
+
+
+def deduplicate_stories(stories):
+    """Merge duplicate records without discarding their edition timelines."""
+    deduplicated = []
+    merged_count = 0
+
+    for story in stories:
+        match = next(
+            (existing for existing in deduplicated
+             if same_story_topic(story, existing)),
+            None
+        )
+        if match is None:
+            deduplicated.append(story)
+            continue
+
+        merge_story_records(match, story)
+        merged_count += 1
+        print("Merged duplicate tracked story:", story.get("headline", ""))
+
+    return deduplicated, merged_count
 
 
 # ============================================
@@ -640,6 +676,11 @@ def main():
                 changed = True
                 print("Restored preempted estimate:", incoming["headline"])
 
+    # Repair duplicates on every run, including estimates and preemptions.
+    tracked_stories, merged_count = deduplicate_stories(tracked_stories)
+    if merged_count:
+        changed = True
+
     is_preempted = news.get("broadcast_status") == "preempted"
     if edition_type != "broadcast" and not is_preempted:
         if changed:
@@ -682,27 +723,7 @@ def main():
         print("Preempted estimates saved without implying a broadcast.")
         return
 
-    # Clean up duplicates already present in the tracker before adding
-    # today's stories. This also repairs older records created before topic
-    # matching and stable ABC article-ID matching were introduced.
-    deduplicated = []
-    for story in tracked_stories:
-        match = None
-        for existing in deduplicated:
-            if same_story_topic(story, existing):
-                match = existing
-                break
-
-        if match:
-            merge_story_records(match, story)
-            print("Merged duplicate tracked story:", story.get("headline", ""))
-            changed = True
-        else:
-            deduplicated.append(story)
-
-    tracked_stories = deduplicated
-
-    for incoming in incoming_stories:
+remove old dedupe pass    for incoming in incoming_stories:
         headline = incoming.get("headline", "").strip()
 
         if len(headline) < 10:
