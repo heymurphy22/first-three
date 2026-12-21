@@ -706,8 +706,10 @@ function renderBroadcastStatus(data) {
     panel = document.createElement("section");
     panel.id = "ft-broadcast-status";
     panel.setAttribute("aria-label", "Broadcast status");
-    stories.parentNode.insertBefore(panel, stories);
   }
+  const heading = document.querySelector(".stories-section .section-heading");
+  if (heading && panel.parentElement !== heading) heading.appendChild(panel);
+  else if (!heading && !panel.parentElement) stories.parentNode.insertBefore(panel, stories);
   const label = document.createElement("strong");
   label.textContent = "BROADCAST STATUS";
   const status = document.createElement("p");
