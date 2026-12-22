@@ -1489,6 +1489,11 @@ def main():
     if current.get("date") == target_date.isoformat():
         stories = current.get("stories", [])
         before = [story.get("image", "") for story in stories]
+        if current.get("edition_type") == "broadcast":
+            for story in stories:
+                image = story.get("image", "")
+                if image and not verified_story_image(story.get("headline", ""), story.get("source", ""), image):
+                    story["image"] = ""
         unique_story_images(stories)
         if before != [story.get("image", "") for story in stories]:
             save_json(OUTPUT, current)
