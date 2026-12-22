@@ -1294,7 +1294,44 @@ def recover_previous_broadcast():
         print("Previous broadcast still unavailable; preserving the estimate.")
 
 
+def repair_verified_metadata():
+    # Repair verified article metadata without changing the broadcast or prediction.
+    # These links were matched to ABC's December 21 episode, not inferred from
+    # a weak similarity score.
+    if read_json(OUTPUT).get("date") == "2026-12-21":
+        current = read_json(OUTPUT)
+        if current.get("date") == "2026-12-21" and current.get("edition_type") == "broadcast":
+            repairs = {
+                "JonBenét Ramsey's family marks 30 years since daughter's murder": {
+                    "source": "https://abcnews.com/GMA/News/jonbent-ramseys-family-30-years-after-murder-fight/story?id=139082660",
+                    "description": "The Ramsey family is marking three decades since JonBenét's murder, saying advances in forensic science give them hope that the unsolved case can be resolved.",
+                    "why_it_matters": "The case remains unsolved three decades later. Advances in DNA analysis may offer investigators new ways to examine evidence and pursue leads."
+                },
+                "Tributes pour in for Frankie Valli": {
+                    "source": "https://abcnews.com/video/139105610/",
+                    "description": "Tributes recognize Frankie Valli's musical legacy, including his distinctive voice and his work with the Four Seasons.",
+                    "why_it_matters": "Valli's work with the Four Seasons and as a solo performer helped shape American popular music."
+                }
+            }
+            changed = False
+            for story in current.get("stories", []):
+                patch = repairs.get(story.get("headline"))
+                if patch:
+                    for key, value in patch.items():
+                        if story.get(key) != value:
+                            story[key] = value
+                            changed = True
+                    if not story.get("image"):
+                        image = extract_article_image(patch["source"])
+                        if valid_image_url(image):
+                            story["image"] = image
+                            changed = True
+            if changed:
+                save_json(OUTPUT, current)
+
+
 def main():
+    repair_verified_metadata()
 
     if scheduled_hour_field() in ("8", "12"):
         recover_previous_broadcast()
@@ -1401,40 +1438,6 @@ def main():
 
         print("Before edition time. Existing website preserved.")
         return
-
-    # Repair verified article metadata without changing the broadcast or prediction.
-    # These links were matched to ABC's December 21 episode, not inferred from
-    # a weak similarity score.
-    if target_date.isoformat() == "2026-12-21":
-        current = read_json(OUTPUT)
-        if current.get("date") == "2026-12-21" and current.get("edition_type") == "broadcast":
-            repairs = {
-                "JonBenét Ramsey's family marks 30 years since daughter's murder": {
-                    "source": "https://abcnews.com/GMA/News/jonbent-ramseys-family-30-years-after-murder-fight/story?id=139082660",
-                    "description": "The Ramsey family is marking three decades since JonBenét's murder, saying advances in forensic science give them hope that the unsolved case can be resolved.",
-                    "why_it_matters": "The case remains unsolved three decades later. Advances in DNA analysis may offer investigators new ways to examine evidence and pursue leads."
-                },
-                "Tributes pour in for Frankie Valli": {
-                    "source": "https://abcnews.com/video/139105610/",
-                    "description": "Tributes recognize Frankie Valli's musical legacy, including his distinctive voice and his work with the Four Seasons.",
-                    "why_it_matters": "Valli's work with the Four Seasons and as a solo performer helped shape American popular music."
-                }
-            }
-            changed = False
-            for story in current.get("stories", []):
-                patch = repairs.get(story.get("headline"))
-                if patch:
-                    for key, value in patch.items():
-                        if story.get(key) != value:
-                            story[key] = value
-                            changed = True
-                    if not story.get("image"):
-                        image = extract_article_image(patch["source"])
-                        if valid_image_url(image):
-                            story["image"] = image
-                            changed = True
-            if changed:
-                save_json(OUTPUT, current)
 
     # Never replace an already confirmed broadcast. However, keep enriching
     # missing article images from the confirmed ABC story URLs. This is safe:
