@@ -936,15 +936,28 @@ def compare_headlines(estimates, actuals):
 # ============================================
 
 def find_matching_estimate(headline, estimates):
+    # Require distinctive shared terms, not just similar sentence structure.
     ranked = sorted(
         ((story_similarity(headline, s.get("headline", "")), s) for s in estimates),
         key=lambda pair: pair[0], reverse=True
     )
-    if not ranked or ranked[0][0] < 0.60:
+    if not ranked or ranked[0][0] < 0.75:
         return None
-    if len(ranked) > 1 and ranked[0][0] - ranked[1][0] < 0.15:
+    if len(ranked) > 1 and ranked[0][0] - ranked[1][0] < 0.20:
         return None
     return ranked[0][1]
+
+
+def unique_story_images(stories):
+    """Never show the same image for two different headlines."""
+    seen = set()
+    for story in stories:
+        image = story.get("image", "")
+        key = urlparse(image).path if image else ""
+        if key and key in seen:
+            story["image"] = ""
+        elif key:
+            seen.add(key)
 
 
 # ============================================
@@ -1123,6 +1136,8 @@ def publish_estimate(estimate):
         and existing.get("stories") == estimate["stories"]
         and existing.get("broadcast_status") != "preempted"
     )
+
+    unique_story_images(stories)
 
     data = {
         "date": estimate["date"],
@@ -1438,6 +1453,15 @@ def main():
 
         print("Before edition time. Existing website preserved.")
         return
+
+    # Deduplicate presentation images before preserving a confirmed edition.
+    current = read_json(OUTPUT)
+    if current.get("date") == target_date.isoformat():
+        stories = current.get("stories", [])
+        before = [story.get("image", "") for story in stories]
+        unique_story_images(stories)
+        if before != [story.get("image", "") for story in stories]:
+            save_json(OUTPUT, current)
 
     # Never replace an already confirmed broadcast. However, keep enriching
     # missing article images from the confirmed ABC story URLs. This is safe:
