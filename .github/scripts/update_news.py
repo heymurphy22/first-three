@@ -1165,7 +1165,7 @@ def publish_estimate(estimate):
         and existing.get("broadcast_status") != "preempted"
     )
 
-    unique_story_images(stories)
+    unique_story_images(estimate["stories"])
 
     data = {
         "date": estimate["date"],
