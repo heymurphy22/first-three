@@ -1,7 +1,7 @@
 {
   "version": 2,
   "edition_date": "2026-12-21",
-  "updated_at": "2026-12-22T00:47:52.918287-05:00",
+  "updated_at": "2026-12-22T08:09:11.131621-05:00",
   "stories": [
     {
       "headline": "JonBenét Ramsey's family marks 30 years since daughter's murder",
@@ -50,7 +50,7 @@
         {
           "name": "REUTERS",
           "domain": "reuters.com",
-          "status": "not_found",
+          "status": "unverified",
           "headline": "",
           "link": "",
           "published_at": "",

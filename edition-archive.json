@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T00:47:53.027395-05:00",
+  "updated_at": "2026-12-22T08:09:11.231081-05:00",
   "total_editions": 3,
   "editions": [
     {
@@ -45,9 +45,9 @@
         {
           "category": "01 / LEAD STORY",
           "headline": "JonBenét Ramsey's family marks 30 years since daughter's murder",
-          "description": "",
-          "source": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide",
-          "image": ""
+          "description": "The Ramsey family is marking three decades since JonBenét's murder, saying advances in forensic science give them hope that the unsolved case can be resolved.",
+          "source": "https://abcnews.com/GMA/News/jonbent-ramseys-family-30-years-after-murder-fight/story?id=139082660",
+          "image": "https://i.abcnewsfe.com/a/67335b69-b087-4aad-b95b-9a3a898b0964/jb-hula-hoop-main-ht-ay-210111_1610386936592_hpMain_2_16x9.jpg?w=1600"
         },
         {
           "category": "02 / SECOND STORY",
@@ -59,9 +59,9 @@
         {
           "category": "03 / THIRD STORY",
           "headline": "Tributes pour in for Frankie Valli",
-          "description": "The main force of several hundred troops heading soon to the U.S. base at Guantanamo Bay, Cuba, for training exercises will be Marines, according to two sources.",
-          "source": "https://abcnews.com/Politics/marines-guantanamo-bay-training-exercises/story?id=139103652",
-          "image": "https://i.abcnewsfe.com/a/42ceed84-6dce-4ba9-9ef4-a1b4aa23f2f4/Guantanamo-Bay-4-ht-gmh-261221_1797890142781_hpMain_16x9.jpg?w=1600"
+          "description": "Tributes recognize Frankie Valli's musical legacy, including his distinctive voice and his work with the Four Seasons.",
+          "source": "https://abcnews.com/video/139105610/",
+          "image": "https://i.abcnewsfe.com/a/32272e5f-d08f-4297-99ca-11d8d759dad2/261221_wn_muir_hpMain_16x9.jpg?w=992"
         }
       ]
     },
