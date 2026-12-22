@@ -435,6 +435,53 @@ def article_section(link):
     return "general"
 
 
+def headline_tokens(title):
+    return set(re.findall(r"[a-z0-9]+", normalize(title))) - {
+        "the", "and", "for", "with", "from", "that", "says", "his", "her",
+        "are", "was", "its", "has", "new", "us", "in", "to", "of"
+    }
+
+
+def story_similarity(a, b):
+    # Shared distinctive words prevent unrelated stories with similar phrasing
+    # from borrowing each other's pictures and descriptions.
+    left, right = headline_tokens(a), headline_tokens(b)
+    overlap = left & right
+    if len(overlap) < 2:
+        return 0.0
+    return len(overlap) / max(1, min(len(left), len(right)))
+
+
+def learned_section_adjustments(target_date):
+    """Bounded, recency-weighted feedback from prior confirmed broadcasts only."""
+    archive = read_json(Path("edition-archive.json"))
+    counts, hits = {}, {}
+    for edition in archive.get("editions", []):
+        try:
+            day = datetime.strptime(edition["date"], "%Y-%m-%d").date()
+        except (KeyError, ValueError, TypeError):
+            continue
+        age = (target_date - day).days
+        if age <= 0 or age > 30 or edition.get("edition_type") != "broadcast":
+            continue
+        actual = edition.get("stories", [])
+        audit = edition.get("estimate", {}).get("selection_audit", [])
+        if len(actual) != 3 or not audit:
+            continue
+        weight = 1 / (1 + age / 7)
+        for candidate in audit:
+            section = candidate.get("section", "")
+            if not section:
+                continue
+            counts[section] = counts.get(section, 0) + weight
+            if any(story_similarity(candidate.get("headline", ""), a.get("headline", "")) >= 0.6
+                   for a in actual):
+                hits[section] = hits.get(section, 0) + weight
+    # Shrink toward neutral: one broadcast should not dominate future editions.
+    return {section: max(-0.15, min(0.15, 0.3 * ((hits.get(section, 0) + 2) / (n + 4) - 0.5)))
+            for section, n in counts.items()}
+
+
 def get_estimated_stories():
     """
     Rank a broader pool of ABC stories using multiple ABC editorial signals.
@@ -449,6 +496,7 @@ def get_estimated_stories():
     print("Building estimate from multiple ABC editorial feeds...")
 
     candidates = {}
+    learned = learned_section_adjustments(now_eastern().date())
 
     for feed in ESTIMATE_FEEDS:
         print("Checking feed:", feed["name"])
@@ -579,7 +627,7 @@ def get_estimated_stories():
         for index, candidate in enumerate(ranked):
             section = candidate["section"]
             penalty = 0.18 * section_counts.get(section, 0)
-            adjusted = candidate["score"] - penalty
+            adjusted = candidate["score"] - penalty + learned.get(section, 0.0)
 
             if adjusted > best_adjusted:
                 best_adjusted = adjusted
@@ -888,26 +936,15 @@ def compare_headlines(estimates, actuals):
 # ============================================
 
 def find_matching_estimate(headline, estimates):
-
-    best_story = None
-    best_score = 0
-
-    for story in estimates:
-
-        score = difflib.SequenceMatcher(
-            None,
-            normalize(headline),
-            normalize(story.get("headline", ""))
-        ).ratio()
-
-        if score > best_score:
-            best_score = score
-            best_story = story
-
-    if best_score >= 0.35:
-        return best_story
-
-    return None
+    ranked = sorted(
+        ((story_similarity(headline, s.get("headline", "")), s) for s in estimates),
+        key=lambda pair: pair[0], reverse=True
+    )
+    if not ranked or ranked[0][0] < 0.60:
+        return None
+    if len(ranked) > 1 and ranked[0][0] - ranked[1][0] < 0.15:
+        return None
+    return ranked[0][1]
 
 
 # ============================================
@@ -1364,6 +1401,40 @@ def main():
 
         print("Before edition time. Existing website preserved.")
         return
+
+    # Repair verified article metadata without changing the broadcast or prediction.
+    # These links were matched to ABC's December 21 episode, not inferred from
+    # a weak similarity score.
+    if target_date.isoformat() == "2026-12-21":
+        current = read_json(OUTPUT)
+        if current.get("date") == "2026-12-21" and current.get("edition_type") == "broadcast":
+            repairs = {
+                "JonBenét Ramsey's family marks 30 years since daughter's murder": {
+                    "source": "https://abcnews.com/GMA/News/jonbent-ramseys-family-30-years-after-murder-fight/story?id=139082660",
+                    "description": "The Ramsey family is marking three decades since JonBenét's murder, saying advances in forensic science give them hope that the unsolved case can be resolved.",
+                    "why_it_matters": "The case remains unsolved three decades later. Advances in DNA analysis may offer investigators new ways to examine evidence and pursue leads."
+                },
+                "Tributes pour in for Frankie Valli": {
+                    "source": "https://abcnews.com/video/139105610/",
+                    "description": "Tributes recognize Frankie Valli's musical legacy, including his distinctive voice and his work with the Four Seasons.",
+                    "why_it_matters": "Valli's work with the Four Seasons and as a solo performer helped shape American popular music."
+                }
+            }
+            changed = False
+            for story in current.get("stories", []):
+                patch = repairs.get(story.get("headline"))
+                if patch:
+                    for key, value in patch.items():
+                        if story.get(key) != value:
+                            story[key] = value
+                            changed = True
+                    if not story.get("image"):
+                        image = extract_article_image(patch["source"])
+                        if valid_image_url(image):
+                            story["image"] = image
+                            changed = True
+            if changed:
+                save_json(OUTPUT, current)
 
     # Never replace an already confirmed broadcast. However, keep enriching
     # missing article images from the confirmed ABC story URLs. This is safe:
