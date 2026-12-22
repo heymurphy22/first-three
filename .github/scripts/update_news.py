@@ -948,6 +948,34 @@ def find_matching_estimate(headline, estimates):
     return ranked[0][1]
 
 
+def verified_story_image(headline, source, candidate):
+    """Use an image only when its source page identifies the same story."""
+    if not candidate or not source or not valid_image_url(candidate):
+        return ""
+    try:
+        response = session.get(source, timeout=20)
+        response.raise_for_status()
+        soup = BeautifulSoup(response.text, "html.parser")
+        tag = soup.find("meta", property="og:title")
+        title = tag.get("content", "") if tag else ""
+        if not title and soup.title:
+            title = soup.title.get_text(" ", strip=True)
+        if story_similarity(headline, title) < 0.60:
+            return ""
+        # Require the image to be explicitly attached to this source page.
+        for attrs in ({"property": "og:image"}, {"property": "og:image:secure_url"},
+                      {"name": "twitter:image"}, {"name": "twitter:image:src"}):
+            meta = soup.find("meta", attrs=attrs)
+            if meta and meta.get("content"):
+                image = urljoin(response.url, meta["content"])
+                if urlparse(image).path == urlparse(candidate).path:
+                    return candidate
+        return ""
+    except Exception as error:
+        print("Image verification failed:", error)
+        return ""
+
+
 def unique_story_images(stories):
     """Never show the same image for two different headlines."""
     seen = set()
@@ -1198,6 +1226,8 @@ def publish_actual(estimate, actuals, episode_url):
         if matching_story:
             image = matching_story.get("image", "")
             source = matching_story.get("source", episode_url)
+
+        image = verified_story_image(headline, source, image)
 
         stories.append({
             "category": LABELS[index],
@@ -1486,7 +1516,7 @@ def main():
 
             image = extract_article_image(article_url)
 
-            if valid_image_url(image):
+            if verified_story_image(story.get("headline", ""), article_url, image):
                 story["image"] = image
                 images_changed = True
                 print("Added article image for:", story.get("headline", ""))
