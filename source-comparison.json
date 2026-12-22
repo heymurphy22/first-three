@@ -1,100 +1,28 @@
 {
   "version": 2,
-  "edition_date": "2026-12-20",
-  "updated_at": "2026-12-21T10:18:38.469693-05:00",
+  "edition_date": "2026-12-21",
+  "updated_at": "2026-12-22T00:47:52.918287-05:00",
   "stories": [
     {
-      "headline": "Israeli anti-government protests turn violent",
+      "headline": "JonBenét Ramsey's family marks 30 years since daughter's murder",
       "sources": [
         {
           "name": "ASSOCIATED PRESS",
           "domain": "apnews.com",
-          "status": "matched",
-          "headline": "Youth-led anti-government protests in Morocco turn deadly, with 2 killed in a small town - AP News",
-          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQQzRzYU1Gdzg1Sl9hTF9IUjByZjg4NTQ2U05HRGFCcGhqVG5BNk1pRGQ4R2J5Q1pRX0RyZWgzWEwzNDZHSFVrOE02ZmlPazV2Y2l3ZGMwSnp4UFpuNlNabzJKRXJvT0l2SHFNTnBkNW1tbDF0eHZQWkFHZlNxWC03aTRn?oc=5",
-          "published_at": "2025-10-01T07:00:00+00:00",
-          "search_url": "https://news.google.com/search?q=site%3Aapnews.com+Israeli+anti-government+protests+turn+violent&hl=en-US&gl=US&ceid=US%3Aen",
-          "match_score": 0.579
+          "status": "not_found",
+          "headline": "",
+          "link": "",
+          "published_at": "",
+          "search_url": "https://news.google.com/search?q=site%3Aapnews.com+JonBen%C3%A9t+Ramsey%27s+family+marks+30+years+since+daughter%27s+murder&hl=en-US&gl=US&ceid=US%3Aen"
         },
         {
           "name": "REUTERS",
           "domain": "reuters.com",
-          "status": "matched",
-          "headline": "Israeli PM Eisenkot vows crackdown as 'racist' anti-government protests turn violent - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPMGJnVjY2LTlIX1pURmw4amhkNWh3cjRXVjEzNVNoSWUwdkNRWnltR1N6SzdUYUJ1SDhtTVVBb2h6MjEtbV9QaWlpT2FyZEl3d1FzWkVUckl4LV8zTDh1Vkx5QmVVZDVmdGJsbExJUDdKZjRsT2VySTZZdXpIVFhINVhlYnJkb2Y2RkJrTXJmMmtPMHlETVZRcmhfSUF1OThlVnpVNVgtXzhjajhGTG5qQkxZX3lYZGNEZExrNDNEdnpjYkxnVnZSSmxwTnZlZw?oc=5",
-          "published_at": "2026-12-16T10:46:09+00:00",
-          "search_url": "https://news.google.com/search?q=site%3Areuters.com+Israeli+anti-government+protests+turn+violent&hl=en-US&gl=US&ceid=US%3Aen",
-          "match_score": 0.859
-        },
-        {
-          "name": "CBS NEWS",
-          "domain": "cbsnews.com",
-          "status": "matched",
-          "headline": "Iran blames CIA for anti-government protests; U.S. denies any role - CBS News",
-          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxORE9FSk1adWM3N0pnMEo1cWZTbVY0MjlfODVfRjlRdWNaUUJNTThvcXlIaVZlMWhEdm9VY2VjODZLZ2Y3QXpfbkFIVThueUdsc3V4enNLYjFrenpMOWswTi1ydGR5djBsbXV5U0U4dUVfWW1COWZGWGxPVkpnUFdQOFZ2cXRRUzZlWUU5bDJXZmdXTWFYWGstUkl3?oc=5",
-          "published_at": "2018-01-04T08:00:00+00:00",
-          "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+Israeli+anti-government+protests+turn+violent&hl=en-US&gl=US&ceid=US%3Aen",
-          "match_score": 0.474
-        }
-      ]
-    },
-    {
-      "headline": "Massive storm threatens holiday travel",
-      "sources": [
-        {
-          "name": "ASSOCIATED PRESS",
-          "domain": "apnews.com",
-          "status": "matched",
-          "headline": "A massive storm threatens travel ahead of Christmas across the Eastern half of the US - AP News",
-          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQQnd3RkpKSlBqNTBNNlVORFBhODFqZWc2QkdpSlpFbnZMdW55RHlrVkphYnBwUTVsTk1GRHNZSHZtRkVlMTA3RUJMUm1CVnJDMDJSaUx5WlF2OUtIeDhyckZ2Wm9pUm4zN3o4UzRPTVJoYmJNd203SWZPdVktQTZzTTA3VWVmWl92b2lFQm1QbWdsbEFVRllTNV9B?oc=5",
-          "published_at": "2026-12-19T20:37:00+00:00",
-          "search_url": "https://news.google.com/search?q=site%3Aapnews.com+Massive+storm+threatens+holiday+travel&hl=en-US&gl=US&ceid=US%3Aen",
-          "match_score": 0.669
-        },
-        {
-          "name": "REUTERS",
-          "domain": "reuters.com",
-          "status": "matched",
-          "headline": "Winter storm threatens record snowfall in parts of US - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQRUpFWTJtZVlNLWpKdy10Y2xRUnZnXzNEMGk0REpSNGExdjMzc2FObktQdlV0ZFFGSkt2NGZHV2l1OUxVYnMzeExXa3FvRWFuTmxadGFwZHhnZFJPV2RxcENyV00tcEptUS1CcWlidzdRZkJubnpVNnRSRmJUWS01WmtUTmZ1ejBuVHpfR0ZzdU8zS292V2ZFYUZCcmZmaXpJ?oc=5",
-          "published_at": "2023-02-22T08:00:00+00:00",
-          "search_url": "https://news.google.com/search?q=site%3Areuters.com+Massive+storm+threatens+holiday+travel&hl=en-US&gl=US&ceid=US%3Aen",
-          "match_score": 0.396
-        },
-        {
-          "name": "CBS NEWS",
-          "domain": "cbsnews.com",
-          "status": "matched",
-          "headline": "Cross-country storm threatens holiday travel ahead of Christmas. Maps show latest forecast. - CBS News",
-          "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE43bUZieVhwRVJwRmJseGRHLTFDSXlvNW5pVnRoS3RaUndEUFdWcjR0ZEIwRVZSUWp6Rmh6Qjdib3RraFRHNWx1TXpxT3p1NHlucE8yVTJYOWxMLUhtbXo0RHkxNEp5WE5YNUJ4RmozLWNJdUZjSkdTSmxybw?oc=5",
-          "published_at": "2026-12-19T21:50:00+00:00",
-          "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+Massive+storm+threatens+holiday+travel&hl=en-US&gl=US&ceid=US%3Aen",
-          "match_score": 0.654
-        }
-      ]
-    },
-    {
-      "headline": "Mounting US pressure on Cuban government",
-      "sources": [
-        {
-          "name": "ASSOCIATED PRESS",
-          "domain": "apnews.com",
-          "status": "matched",
-          "headline": "Deadly shooting in Cuban waters highlights obsessions with counter-revolution as US pressure mounts - AP News",
-          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOZlpJVG5SN0x5enM5X2ROR3l1X2d4UzNhSXFHY2lxaXc2Xy1jeWttWUc4a2xOOWV3ZnNIX0xLY0w4ZVc5QUJKWDBFZi1NMHViOE93N0V1YWJBaHEybWxpSjFrdC1WLUREX1hmcWtBNXpPODlCWHhpMGU1eFNzNXZsQ2dpeVdHcFZOZGVNTFFOOXo5SnZqZTlnTlV2WTgzLWp1b1JjaTNOWjM?oc=5",
-          "published_at": "2026-02-26T08:00:00+00:00",
-          "search_url": "https://news.google.com/search?q=site%3Aapnews.com+Mounting+US+pressure+on+Cuban+government&hl=en-US&gl=US&ceid=US%3Aen",
-          "match_score": 0.408
-        },
-        {
-          "name": "REUTERS",
-          "domain": "reuters.com",
-          "status": "matched",
-          "headline": "Paraguay's president resigns under mounting pressure from bank collapse - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4yM0xZaGpORE8xUFdwZk1La0RzRnY5R05Ca2tRdmdGTGJsZXp6VW00UUZxcVM1QWZBMGFISUJZelptT1RkU2JmQ3VNa3dEcGhoQjNDSHNuYXpYNkNSUTNENWljRFhuenc?oc=5",
-          "published_at": "2026-11-05T08:00:00+00:00",
-          "search_url": "https://news.google.com/search?q=site%3Areuters.com+Mounting+US+pressure+on+Cuban+government&hl=en-US&gl=US&ceid=US%3Aen",
-          "match_score": 0.443
+          "status": "not_found",
+          "headline": "",
+          "link": "",
+          "published_at": "",
+          "search_url": "https://news.google.com/search?q=site%3Areuters.com+JonBen%C3%A9t+Ramsey%27s+family+marks+30+years+since+daughter%27s+murder&hl=en-US&gl=US&ceid=US%3Aen"
         },
         {
           "name": "CBS NEWS",
@@ -103,7 +31,71 @@
           "headline": "",
           "link": "",
           "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+Mounting+US+pressure+on+Cuban+government&hl=en-US&gl=US&ceid=US%3Aen"
+          "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+JonBen%C3%A9t+Ramsey%27s+family+marks+30+years+since+daughter%27s+murder&hl=en-US&gl=US&ceid=US%3Aen"
+        }
+      ]
+    },
+    {
+      "headline": "US Marines to be sent to Guantanamo, sources say",
+      "sources": [
+        {
+          "name": "ASSOCIATED PRESS",
+          "domain": "apnews.com",
+          "status": "not_found",
+          "headline": "",
+          "link": "",
+          "published_at": "",
+          "search_url": "https://news.google.com/search?q=site%3Aapnews.com+US+Marines+to+be+sent+to+Guantanamo%2C+sources+say&hl=en-US&gl=US&ceid=US%3Aen"
+        },
+        {
+          "name": "REUTERS",
+          "domain": "reuters.com",
+          "status": "not_found",
+          "headline": "",
+          "link": "",
+          "published_at": "",
+          "search_url": "https://news.google.com/search?q=site%3Areuters.com+US+Marines+to+be+sent+to+Guantanamo%2C+sources+say&hl=en-US&gl=US&ceid=US%3Aen"
+        },
+        {
+          "name": "CBS NEWS",
+          "domain": "cbsnews.com",
+          "status": "not_found",
+          "headline": "",
+          "link": "",
+          "published_at": "",
+          "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+US+Marines+to+be+sent+to+Guantanamo%2C+sources+say&hl=en-US&gl=US&ceid=US%3Aen"
+        }
+      ]
+    },
+    {
+      "headline": "Tributes pour in for Frankie Valli",
+      "sources": [
+        {
+          "name": "ASSOCIATED PRESS",
+          "domain": "apnews.com",
+          "status": "not_found",
+          "headline": "",
+          "link": "",
+          "published_at": "",
+          "search_url": "https://news.google.com/search?q=site%3Aapnews.com+Tributes+pour+in+for+Frankie+Valli&hl=en-US&gl=US&ceid=US%3Aen"
+        },
+        {
+          "name": "REUTERS",
+          "domain": "reuters.com",
+          "status": "not_found",
+          "headline": "",
+          "link": "",
+          "published_at": "",
+          "search_url": "https://news.google.com/search?q=site%3Areuters.com+Tributes+pour+in+for+Frankie+Valli&hl=en-US&gl=US&ceid=US%3Aen"
+        },
+        {
+          "name": "CBS NEWS",
+          "domain": "cbsnews.com",
+          "status": "not_found",
+          "headline": "",
+          "link": "",
+          "published_at": "",
+          "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+Tributes+pour+in+for+Frankie+Valli&hl=en-US&gl=US&ceid=US%3Aen"
         }
       ]
     }

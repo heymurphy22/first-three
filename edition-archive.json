@@ -1,8 +1,70 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T10:18:38.607341-05:00",
-  "total_editions": 2,
+  "updated_at": "2026-12-22T00:47:53.027395-05:00",
+  "total_editions": 3,
   "editions": [
+    {
+      "date": "2026-12-21",
+      "display_date": "Monday, December 21, 2026",
+      "edition_type": "broadcast",
+      "edition_label": "WORLD NEWS TONIGHT",
+      "broadcast_status": "confirmed",
+      "broadcast_note": "",
+      "preemption_reason": "",
+      "updated_at": "2026-12-22T05:47:43.366150+00:00",
+      "archived_at": "2026-12-22T00:47:53.027374-05:00",
+      "source_url": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide",
+      "accuracy": {
+        "percentage": 33,
+        "matched": 1,
+        "total": 3,
+        "label": "33% ACCURACY",
+        "testing": false,
+        "comparisons": [
+          {
+            "estimated": "Marines to be sent to Guantanamo Bay for training exercises amid US pressure campaign",
+            "actual_match": "US Marines to be sent to Guantanamo, sources say",
+            "similarity": 61,
+            "matched": true
+          },
+          {
+            "estimated": "Judge recommends Luigi Mangione serve his sentence at a prison close to home",
+            "actual_match": null,
+            "similarity": 37,
+            "matched": false
+          },
+          {
+            "estimated": "Greenland government prepared for the US to capture its prime minister like Venezuela's Maduro",
+            "actual_match": null,
+            "similarity": 29,
+            "matched": false
+          }
+        ]
+      },
+      "stories": [
+        {
+          "category": "01 / LEAD STORY",
+          "headline": "JonBenét Ramsey's family marks 30 years since daughter's murder",
+          "description": "",
+          "source": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide",
+          "image": ""
+        },
+        {
+          "category": "02 / SECOND STORY",
+          "headline": "US Marines to be sent to Guantanamo, sources say",
+          "description": "The main force of several hundred troops heading soon to the U.S. base at Guantanamo Bay, Cuba, for training exercises will be Marines, according to two sources.",
+          "source": "https://abcnews.com/Politics/marines-guantanamo-bay-training-exercises/story?id=139103652",
+          "image": "https://i.abcnewsfe.com/a/42ceed84-6dce-4ba9-9ef4-a1b4aa23f2f4/Guantanamo-Bay-4-ht-gmh-261221_1797890142781_hpMain_16x9.jpg?w=1600"
+        },
+        {
+          "category": "03 / THIRD STORY",
+          "headline": "Tributes pour in for Frankie Valli",
+          "description": "The main force of several hundred troops heading soon to the U.S. base at Guantanamo Bay, Cuba, for training exercises will be Marines, according to two sources.",
+          "source": "https://abcnews.com/Politics/marines-guantanamo-bay-training-exercises/story?id=139103652",
+          "image": "https://i.abcnewsfe.com/a/42ceed84-6dce-4ba9-9ef4-a1b4aa23f2f4/Guantanamo-Bay-4-ht-gmh-261221_1797890142781_hpMain_16x9.jpg?w=1600"
+        }
+      ]
+    },
     {
       "date": "2026-12-20",
       "display_date": "Sunday, December 20, 2026",

@@ -1,7 +1,49 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T03:13:24.373156-05:00",
+  "updated_at": "2026-12-22T00:47:52.984359-05:00",
   "stories": [
+    {
+      "id": "4c58d1ae34f5",
+      "headline": "JonBenét Ramsey's family marks 30 years since daughter's murder",
+      "description": "",
+      "source": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide",
+      "image": "",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "last_seen_date": "2026-12-21",
+      "status": "Developing",
+      "timeline": [
+        {
+          "date": "2026-12-21",
+          "headline": "JonBenét Ramsey's family marks 30 years since daughter's murder",
+          "description": "",
+          "source": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide",
+          "image": "",
+          "edition_type": "broadcast"
+        }
+      ]
+    },
+    {
+      "id": "c43c93bbd651",
+      "headline": "Tributes pour in for Frankie Valli",
+      "description": "The main force of several hundred troops heading soon to the U.S. base at Guantanamo Bay, Cuba, for training exercises will be Marines, according to two sources.",
+      "source": "https://abcnews.com/Politics/marines-guantanamo-bay-training-exercises/story?id=139103652",
+      "image": "https://i.abcnewsfe.com/a/42ceed84-6dce-4ba9-9ef4-a1b4aa23f2f4/Guantanamo-Bay-4-ht-gmh-261221_1797890142781_hpMain_16x9.jpg?w=1600",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "last_seen_date": "2026-12-21",
+      "status": "Developing",
+      "timeline": [
+        {
+          "date": "2026-12-21",
+          "headline": "Tributes pour in for Frankie Valli",
+          "description": "The main force of several hundred troops heading soon to the U.S. base at Guantanamo Bay, Cuba, for training exercises will be Marines, according to two sources.",
+          "source": "https://abcnews.com/Politics/marines-guantanamo-bay-training-exercises/story?id=139103652",
+          "image": "https://i.abcnewsfe.com/a/42ceed84-6dce-4ba9-9ef4-a1b4aa23f2f4/Guantanamo-Bay-4-ht-gmh-261221_1797890142781_hpMain_16x9.jpg?w=1600",
+          "edition_type": "broadcast"
+        }
+      ]
+    },
     {
       "id": "dc59d7b3fe00",
       "headline": "Massive storm threatens holiday travel",
