@@ -1,119 +1,38 @@
 {
-  "date": "2026-12-22",
-  "display_date": "Tuesday, December 22, 2026",
-  "edition_type": "broadcast",
-  "edition_label": "WORLD NEWS TONIGHT",
-  "updated_at": "2026-12-23T05:48:23.673525+00:00",
-  "source_url": "https://abc.com/episode/140a8638-beb3-43da-b192-5af266415980/playlist/PL553044961",
+  "date": "2026-12-23",
+  "display_date": "Wednesday, December 23, 2026",
+  "edition_type": "estimate",
+  "edition_label": "ABC NEWS TOP STORIES",
+  "updated_at": "2026-12-23T23:30:53.738870+00:00",
   "stories": [
     {
       "category": "01 / LEAD STORY",
-      "headline": "Film icon and Oscar-winning director Clint Eastwood dies at 96",
-      "description": "Clint Eastwood, the actor and Oscar-winning director whose career spanned eight decades, has died at 96. His representatives said he died peacefully at his ranch in Carmel, California.",
-      "source": "https://abcnews.com/GMA/Culture/clint-eastwood-dead-96/story?id=17454733",
-      "image": "https://i.abcnewsfe.com/a/02276141-449d-44cd-8452-a63b67cb1f70/clint-eastwood-3-ap-gmh-261222_1797992132360_hpMain_16x9.jpg?w=992",
-      "why_it_matters": "Eastwood's work as an actor and director helped shape American film for generations. His death marks the loss of one of Hollywood's most influential figures."
+      "headline": "Republican senator says Congress would have to authorize military action against Cuba",
+      "description": "The U.S. is conducting exercises near the island as part of a pressure campaign.",
+      "source": "https://abcnews.com/Politics/republican-senator-congress-authorize-military-action-cuba-amid/story?id=139148685",
+      "image": "https://i.abcnewsfe.com/a/8d3d2e5e-8fb0-4ee2-b772-93342b81a01a/moran-gty-jef-261223_1798044377390_hpMain_16x9.jpg?w=1600"
     },
     {
       "category": "02 / SECOND STORY",
-      "headline": "Snow, ice and damaging winds threaten holiday travel",
-      "description": "A powerful winter storm sweeping east is disrupting holiday travel as airports brace for one of the busiest travel days of the year.",
-      "source": "https://abcnews.com/video/139132528/",
-      "image": "https://i.abcnewsfe.com/a/32d1f464-64d3-4ac5-bc6c-a80ab7acc564/261222_wn_rivers_hpMain_16x9.jpg?w=992",
-      "why_it_matters": "The storm could disrupt flights, road travel and holiday plans across multiple regions. Travelers should monitor forecasts and local advisories as conditions change."
+      "headline": "State declares state of emergency ahead of holiday storm",
+      "description": "Heavy snow and strong winds threatened more travel disruption in parts of the Midwest on Wednesday morning and elsewhere this week.",
+      "source": "https://abcnews.com/US/holiday-christmas-forecast-snow-northeast-midwest-rain/story?id=139142805",
+      "image": "https://i.abcnewsfe.com/a/34f13f73-8150-4ee7-bf92-7b28c8b2a397/Snow-DB-261223_1798029612751_hpMain_16x9.jpg?w=1600"
     },
     {
       "category": "03 / THIRD STORY",
-      "headline": "Founder of 'SantaCon' in NYC pleads guilty to tax fraud",
-      "description": "Prosecutors said Stefan Pildes used more than $1 million in charitable funds to pay for luxury vacations and renovations to his lakefront home.",
-      "source": "https://abcnews.com/video/139132521/",
-      "image": "https://i.abcnewsfe.com/a/ca69d034-22c6-4144-9d82-d1b05eb91cc1/261222_wn_katersky_hpMain_16x9.jpg?w=992",
-      "why_it_matters": "The guilty plea puts a spotlight on the oversight of charitable organizations and the misuse of donated money. It also raises questions about accountability when funds intended for public causes are diverted."
+      "headline": "How to watch the last supermoon of the year",
+      "description": "The last supermoon of the year will soon shine in December skies",
+      "source": "https://abcnews.com/Technology/wireStory/watch-supermoon-year-139148438",
+      "image": "https://i.abcnewsfe.com/a/e65bf927-597d-48b5-81ef-0cf7bcb28141/wirestory_c08c9970a28670b957cf363626a2db52_16x9.jpg?w=1600"
     }
   ],
-  "estimate": {
-    "date": "2026-12-22",
-    "estimated_at": "2026-12-22T18:30:53.081460-05:00",
-    "prediction_method": "Multi-feed ABC editorial signal scoring",
-    "selection_audit": [
-      {
-        "headline": "Ukraine hit with strikes in Kyiv and Zaporizhzhia ahead of Christmas ceasefire",
-        "score": 1.35,
-        "feeds": [
-          "ABC Top Stories"
-        ],
-        "section": "international",
-        "published_at": "2026-12-22T18:01:24-05:00"
-      },
-      {
-        "headline": "Georgia judge overturns victory of state House candidate after eligibility challenge",
-        "score": 1.17,
-        "feeds": [
-          "ABC Top Stories",
-          "ABC Politics"
-        ],
-        "section": "politics",
-        "published_at": "2026-12-22T13:58:48-05:00"
-      },
-      {
-        "headline": "NBA awards expansion franchise to Las Vegas, which will join for 2029-30 season",
-        "score": 1.125,
-        "feeds": [
-          "ABC Top Stories"
-        ],
-        "section": "sports",
-        "published_at": "2026-12-22T17:42:32-05:00"
-      }
-    ],
-    "stories": [
-      {
-        "category": "01 / LEAD STORY",
-        "headline": "Ukraine hit with strikes in Kyiv and Zaporizhzhia ahead of Christmas ceasefire",
-        "description": "A ballistic missile attack in Kyiv has resulted in damage across the Ukrainian capital, according to the city's mayor.",
-        "source": "https://abcnews.com/International/damage-ballistic-missile-attack-reported-kyiv-mayor/story?id=139130856",
-        "image": "https://i.abcnewsfe.com/a/e5d9261d-c3f8-40c7-96f0-a94ded521bce/kyiv-1-epa-gmh-261222_1797976810569_hpMain_16x9.jpg?w=1600"
-      },
-      {
-        "category": "02 / SECOND STORY",
-        "headline": "Georgia judge overturns victory of state House candidate after eligibility challenge",
-        "description": "A Georgia judge has overturned the election of a Democratic state House candidate and declared the Republican incumbent the only qualified candidate",
-        "source": "https://abcnews.com/Politics/wireStory/georgia-judge-overturns-victory-democratic-state-house-candidate-139124802",
-        "image": "https://i.abcnewsfe.com/a/cf49ca92-0eab-4b3d-b14f-fb39da891902/wirestory_31337806f2564703ba51a1827926a8dc_16x9.jpg?w=1600"
-      },
-      {
-        "category": "03 / THIRD STORY",
-        "headline": "NBA awards expansion franchise to Las Vegas, which will join for 2029-30 season",
-        "description": "Las Vegas’ decades-long pursuit of having an NBA franchise is finally over, after the league board of governors voted Tuesday to accept a $13 billion bid from a group led by Walmart heiress Nancy Walton Laurie to bring a team to the U.S. casino capital",
-        "source": "https://abcnews.com/Sports/wireStory/nba-awards-expansion-franchise-las-vegas-join-2029-139131098",
-        "image": "https://i.abcnewsfe.com/a/0e6e7d10-1ee5-4fcf-9c4b-0394a46fbbda/wirestory_0ffabdb2e6115b428c1a1237c3e70e6e_16x9.jpg?w=1600"
-      }
-    ]
-  },
   "accuracy": {
-    "percentage": 0,
+    "percentage": null,
     "matched": 0,
     "total": 3,
-    "label": "0% ACCURACY",
+    "label": "AWAITING BROADCAST",
     "testing": false,
-    "comparisons": [
-      {
-        "estimated": "Ukraine hit with strikes in Kyiv and Zaporizhzhia ahead of Christmas ceasefire",
-        "actual_match": null,
-        "similarity": 32,
-        "matched": false
-      },
-      {
-        "estimated": "Georgia judge overturns victory of state House candidate after eligibility challenge",
-        "actual_match": null,
-        "similarity": 33,
-        "matched": false
-      },
-      {
-        "estimated": "NBA awards expansion franchise to Las Vegas, which will join for 2029-30 season",
-        "actual_match": null,
-        "similarity": 33,
-        "matched": false
-      }
-    ]
+    "comparisons": []
   }
 }
