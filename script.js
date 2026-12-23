@@ -362,30 +362,25 @@ function renderStories(stories) {
       ? "story-card lead-card"
       : "story-card secondary-card";
 
-    if (index === 0) {
-      if (story.image && safeUrl(story.image)) {
-        const img = document.createElement("img");
-
-        img.src = story.image;
-        img.alt = story.image_alt || ("Photograph illustrating: " + (story.headline || "the lead story"));
-        img.loading = "eager";
-        img.decoding = "async";
-        img.referrerPolicy = "no-referrer";
-        img.style.display = "block";
-        img.style.width = "100%";
-        img.style.height = "auto";
-        img.style.minHeight = "250px";
-        img.style.maxHeight = "560px";
-        img.style.objectFit = "cover";
-
-        img.onerror = () => {
-          img.replaceWith(fallbackImage());
-        };
-
-        card.appendChild(img);
-      } else {
-        card.appendChild(fallbackImage());
-      }
+    // Every story gets its own verified image, not just the lead story.
+    if (story.image && safeUrl(story.image)) {
+      const img = document.createElement("img");
+      img.className = "story-image";
+      img.src = story.image;
+      img.alt = story.image_alt || ("Photograph illustrating: " + (story.headline || "this story"));
+      img.loading = index === 0 ? "eager" : "lazy";
+      img.decoding = "async";
+      img.referrerPolicy = "no-referrer";
+      img.style.display = "block";
+      img.style.width = "100%";
+      img.style.height = index === 0 ? "auto" : "260px";
+      img.style.minHeight = index === 0 ? "250px" : "180px";
+      img.style.maxHeight = index === 0 ? "560px" : "300px";
+      img.style.objectFit = "cover";
+      img.onerror = () => img.replaceWith(fallbackImage());
+      card.appendChild(img);
+    } else {
+      card.appendChild(fallbackImage());
     }
 
     const content = document.createElement("div");
