@@ -150,7 +150,15 @@ class BroadcastPipelineTests(unittest.TestCase):
                     ]
                 }
                 actuals = [story["headline"] for story in estimate["stories"]]
-                updater.publish_actual(estimate, actuals, "https://abc.com/world-news-tonight")
+                def fake_story_page(headline):
+                    slug = updater.normalize(headline).replace(" ", "-")
+                    return (
+                        "https://abcnews.com/video/" + slug,
+                        "ABC News reports the confirmed details of " + headline + " in this broadcast story.",
+                        "https://images.example.com/" + slug + ".jpg"
+                    )
+                with patch.object(updater, "find_abc_story_page", side_effect=fake_story_page):
+                    updater.publish_actual(estimate, actuals, "https://abc.com/world-news-tonight")
                 published = updater.read_json(updater.OUTPUT)
                 self.assertEqual(published["edition_type"], "broadcast")
                 self.assertEqual(len(published["stories"]), 3)
