@@ -1,51 +1,19 @@
 {
   "version": 2,
-  "edition_date": "2026-12-21",
-  "updated_at": "2026-12-22T08:09:11.131621-05:00",
+  "edition_date": "2026-12-22",
+  "updated_at": "2026-12-23T00:51:52.567247-05:00",
   "stories": [
     {
-      "headline": "JonBenét Ramsey's family marks 30 years since daughter's murder",
+      "headline": "Film icon and Oscar-winning director Clint Eastwood dies at 96",
       "sources": [
         {
           "name": "ASSOCIATED PRESS",
           "domain": "apnews.com",
-          "status": "not_found",
+          "status": "unverified",
           "headline": "",
           "link": "",
           "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Aapnews.com+JonBen%C3%A9t+Ramsey%27s+family+marks+30+years+since+daughter%27s+murder&hl=en-US&gl=US&ceid=US%3Aen"
-        },
-        {
-          "name": "REUTERS",
-          "domain": "reuters.com",
-          "status": "not_found",
-          "headline": "",
-          "link": "",
-          "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Areuters.com+JonBen%C3%A9t+Ramsey%27s+family+marks+30+years+since+daughter%27s+murder&hl=en-US&gl=US&ceid=US%3Aen"
-        },
-        {
-          "name": "CBS NEWS",
-          "domain": "cbsnews.com",
-          "status": "not_found",
-          "headline": "",
-          "link": "",
-          "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+JonBen%C3%A9t+Ramsey%27s+family+marks+30+years+since+daughter%27s+murder&hl=en-US&gl=US&ceid=US%3Aen"
-        }
-      ]
-    },
-    {
-      "headline": "US Marines to be sent to Guantanamo, sources say",
-      "sources": [
-        {
-          "name": "ASSOCIATED PRESS",
-          "domain": "apnews.com",
-          "status": "not_found",
-          "headline": "",
-          "link": "",
-          "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Aapnews.com+US+Marines+to+be+sent+to+Guantanamo%2C+sources+say&hl=en-US&gl=US&ceid=US%3Aen"
+          "search_url": "https://news.google.com/search?q=site%3Aapnews.com+Film+icon+and+Oscar-winning+director+Clint+Eastwood+dies+at+96&hl=en-US&gl=US&ceid=US%3Aen"
         },
         {
           "name": "REUTERS",
@@ -54,48 +22,80 @@
           "headline": "",
           "link": "",
           "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Areuters.com+US+Marines+to+be+sent+to+Guantanamo%2C+sources+say&hl=en-US&gl=US&ceid=US%3Aen"
+          "search_url": "https://news.google.com/search?q=site%3Areuters.com+Film+icon+and+Oscar-winning+director+Clint+Eastwood+dies+at+96&hl=en-US&gl=US&ceid=US%3Aen"
         },
         {
           "name": "CBS NEWS",
           "domain": "cbsnews.com",
-          "status": "not_found",
+          "status": "unverified",
           "headline": "",
           "link": "",
           "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+US+Marines+to+be+sent+to+Guantanamo%2C+sources+say&hl=en-US&gl=US&ceid=US%3Aen"
+          "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+Film+icon+and+Oscar-winning+director+Clint+Eastwood+dies+at+96&hl=en-US&gl=US&ceid=US%3Aen"
         }
       ]
     },
     {
-      "headline": "Tributes pour in for Frankie Valli",
+      "headline": "Snow, ice and damaging winds threaten holiday travel",
       "sources": [
         {
           "name": "ASSOCIATED PRESS",
           "domain": "apnews.com",
-          "status": "not_found",
+          "status": "unverified",
           "headline": "",
           "link": "",
           "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Aapnews.com+Tributes+pour+in+for+Frankie+Valli&hl=en-US&gl=US&ceid=US%3Aen"
+          "search_url": "https://news.google.com/search?q=site%3Aapnews.com+Snow%2C+ice+and+damaging+winds+threaten+holiday+travel&hl=en-US&gl=US&ceid=US%3Aen"
         },
         {
           "name": "REUTERS",
           "domain": "reuters.com",
-          "status": "not_found",
+          "status": "unverified",
           "headline": "",
           "link": "",
           "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Areuters.com+Tributes+pour+in+for+Frankie+Valli&hl=en-US&gl=US&ceid=US%3Aen"
+          "search_url": "https://news.google.com/search?q=site%3Areuters.com+Snow%2C+ice+and+damaging+winds+threaten+holiday+travel&hl=en-US&gl=US&ceid=US%3Aen"
         },
         {
           "name": "CBS NEWS",
           "domain": "cbsnews.com",
-          "status": "not_found",
+          "status": "unverified",
           "headline": "",
           "link": "",
           "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+Tributes+pour+in+for+Frankie+Valli&hl=en-US&gl=US&ceid=US%3Aen"
+          "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+Snow%2C+ice+and+damaging+winds+threaten+holiday+travel&hl=en-US&gl=US&ceid=US%3Aen"
+        }
+      ]
+    },
+    {
+      "headline": "Founder of 'SantaCon' in NYC pleads guilty to tax fraud",
+      "sources": [
+        {
+          "name": "ASSOCIATED PRESS",
+          "domain": "apnews.com",
+          "status": "unverified",
+          "headline": "",
+          "link": "",
+          "published_at": "",
+          "search_url": "https://news.google.com/search?q=site%3Aapnews.com+Founder+of+%27SantaCon%27+in+NYC+pleads+guilty+to+tax+fraud&hl=en-US&gl=US&ceid=US%3Aen"
+        },
+        {
+          "name": "REUTERS",
+          "domain": "reuters.com",
+          "status": "unverified",
+          "headline": "",
+          "link": "",
+          "published_at": "",
+          "search_url": "https://news.google.com/search?q=site%3Areuters.com+Founder+of+%27SantaCon%27+in+NYC+pleads+guilty+to+tax+fraud&hl=en-US&gl=US&ceid=US%3Aen"
+        },
+        {
+          "name": "CBS NEWS",
+          "domain": "cbsnews.com",
+          "status": "unverified",
+          "headline": "",
+          "link": "",
+          "published_at": "",
+          "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+Founder+of+%27SantaCon%27+in+NYC+pleads+guilty+to+tax+fraud&hl=en-US&gl=US&ceid=US%3Aen"
         }
       ]
     }

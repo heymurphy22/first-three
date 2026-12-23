@@ -1,38 +1,116 @@
 {
   "date": "2026-12-22",
   "display_date": "Tuesday, December 22, 2026",
-  "edition_type": "estimate",
-  "edition_label": "ABC NEWS TOP STORIES",
-  "updated_at": "2026-12-22T23:30:53.188772+00:00",
+  "edition_type": "broadcast",
+  "edition_label": "WORLD NEWS TONIGHT",
+  "updated_at": "2026-12-23T05:48:23.673525+00:00",
+  "source_url": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide",
   "stories": [
     {
       "category": "01 / LEAD STORY",
-      "headline": "Ukraine hit with strikes in Kyiv and Zaporizhzhia ahead of Christmas ceasefire",
-      "description": "A ballistic missile attack in Kyiv has resulted in damage across the Ukrainian capital, according to the city's mayor.",
-      "source": "https://abcnews.com/International/damage-ballistic-missile-attack-reported-kyiv-mayor/story?id=139130856",
-      "image": "https://i.abcnewsfe.com/a/e5d9261d-c3f8-40c7-96f0-a94ded521bce/kyiv-1-epa-gmh-261222_1797976810569_hpMain_16x9.jpg?w=1600"
+      "headline": "Film icon and Oscar-winning director Clint Eastwood dies at 96",
+      "description": "",
+      "source": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide",
+      "image": ""
     },
     {
       "category": "02 / SECOND STORY",
-      "headline": "Georgia judge overturns victory of state House candidate after eligibility challenge",
-      "description": "A Georgia judge has overturned the election of a Democratic state House candidate and declared the Republican incumbent the only qualified candidate",
-      "source": "https://abcnews.com/Politics/wireStory/georgia-judge-overturns-victory-democratic-state-house-candidate-139124802",
-      "image": "https://i.abcnewsfe.com/a/cf49ca92-0eab-4b3d-b14f-fb39da891902/wirestory_31337806f2564703ba51a1827926a8dc_16x9.jpg?w=1600"
+      "headline": "Snow, ice and damaging winds threaten holiday travel",
+      "description": "",
+      "source": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide",
+      "image": ""
     },
     {
       "category": "03 / THIRD STORY",
-      "headline": "NBA awards expansion franchise to Las Vegas, which will join for 2029-30 season",
-      "description": "Las Vegas’ decades-long pursuit of having an NBA franchise is finally over, after the league board of governors voted Tuesday to accept a $13 billion bid from a group led by Walmart heiress Nancy Walton Laurie to bring a team to the U.S. casino capital",
-      "source": "https://abcnews.com/Sports/wireStory/nba-awards-expansion-franchise-las-vegas-join-2029-139131098",
-      "image": "https://i.abcnewsfe.com/a/0e6e7d10-1ee5-4fcf-9c4b-0394a46fbbda/wirestory_0ffabdb2e6115b428c1a1237c3e70e6e_16x9.jpg?w=1600"
+      "headline": "Founder of 'SantaCon' in NYC pleads guilty to tax fraud",
+      "description": "",
+      "source": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide",
+      "image": ""
     }
   ],
+  "estimate": {
+    "date": "2026-12-22",
+    "estimated_at": "2026-12-22T18:30:53.081460-05:00",
+    "prediction_method": "Multi-feed ABC editorial signal scoring",
+    "selection_audit": [
+      {
+        "headline": "Ukraine hit with strikes in Kyiv and Zaporizhzhia ahead of Christmas ceasefire",
+        "score": 1.35,
+        "feeds": [
+          "ABC Top Stories"
+        ],
+        "section": "international",
+        "published_at": "2026-12-22T18:01:24-05:00"
+      },
+      {
+        "headline": "Georgia judge overturns victory of state House candidate after eligibility challenge",
+        "score": 1.17,
+        "feeds": [
+          "ABC Top Stories",
+          "ABC Politics"
+        ],
+        "section": "politics",
+        "published_at": "2026-12-22T13:58:48-05:00"
+      },
+      {
+        "headline": "NBA awards expansion franchise to Las Vegas, which will join for 2029-30 season",
+        "score": 1.125,
+        "feeds": [
+          "ABC Top Stories"
+        ],
+        "section": "sports",
+        "published_at": "2026-12-22T17:42:32-05:00"
+      }
+    ],
+    "stories": [
+      {
+        "category": "01 / LEAD STORY",
+        "headline": "Ukraine hit with strikes in Kyiv and Zaporizhzhia ahead of Christmas ceasefire",
+        "description": "A ballistic missile attack in Kyiv has resulted in damage across the Ukrainian capital, according to the city's mayor.",
+        "source": "https://abcnews.com/International/damage-ballistic-missile-attack-reported-kyiv-mayor/story?id=139130856",
+        "image": "https://i.abcnewsfe.com/a/e5d9261d-c3f8-40c7-96f0-a94ded521bce/kyiv-1-epa-gmh-261222_1797976810569_hpMain_16x9.jpg?w=1600"
+      },
+      {
+        "category": "02 / SECOND STORY",
+        "headline": "Georgia judge overturns victory of state House candidate after eligibility challenge",
+        "description": "A Georgia judge has overturned the election of a Democratic state House candidate and declared the Republican incumbent the only qualified candidate",
+        "source": "https://abcnews.com/Politics/wireStory/georgia-judge-overturns-victory-democratic-state-house-candidate-139124802",
+        "image": "https://i.abcnewsfe.com/a/cf49ca92-0eab-4b3d-b14f-fb39da891902/wirestory_31337806f2564703ba51a1827926a8dc_16x9.jpg?w=1600"
+      },
+      {
+        "category": "03 / THIRD STORY",
+        "headline": "NBA awards expansion franchise to Las Vegas, which will join for 2029-30 season",
+        "description": "Las Vegas’ decades-long pursuit of having an NBA franchise is finally over, after the league board of governors voted Tuesday to accept a $13 billion bid from a group led by Walmart heiress Nancy Walton Laurie to bring a team to the U.S. casino capital",
+        "source": "https://abcnews.com/Sports/wireStory/nba-awards-expansion-franchise-las-vegas-join-2029-139131098",
+        "image": "https://i.abcnewsfe.com/a/0e6e7d10-1ee5-4fcf-9c4b-0394a46fbbda/wirestory_0ffabdb2e6115b428c1a1237c3e70e6e_16x9.jpg?w=1600"
+      }
+    ]
+  },
   "accuracy": {
-    "percentage": null,
+    "percentage": 0,
     "matched": 0,
     "total": 3,
-    "label": "AWAITING BROADCAST",
+    "label": "0% ACCURACY",
     "testing": false,
-    "comparisons": []
+    "comparisons": [
+      {
+        "estimated": "Ukraine hit with strikes in Kyiv and Zaporizhzhia ahead of Christmas ceasefire",
+        "actual_match": null,
+        "similarity": 32,
+        "matched": false
+      },
+      {
+        "estimated": "Georgia judge overturns victory of state House candidate after eligibility challenge",
+        "actual_match": null,
+        "similarity": 33,
+        "matched": false
+      },
+      {
+        "estimated": "NBA awards expansion franchise to Las Vegas, which will join for 2029-30 season",
+        "actual_match": null,
+        "similarity": 33,
+        "matched": false
+      }
+    ]
   }
 }

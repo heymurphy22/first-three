@@ -1,8 +1,70 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T08:09:11.231081-05:00",
-  "total_editions": 3,
+  "updated_at": "2026-12-23T00:51:52.674843-05:00",
+  "total_editions": 4,
   "editions": [
+    {
+      "date": "2026-12-22",
+      "display_date": "Tuesday, December 22, 2026",
+      "edition_type": "broadcast",
+      "edition_label": "WORLD NEWS TONIGHT",
+      "broadcast_status": "confirmed",
+      "broadcast_note": "",
+      "preemption_reason": "",
+      "updated_at": "2026-12-23T05:48:23.673525+00:00",
+      "archived_at": "2026-12-23T00:51:52.674827-05:00",
+      "source_url": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide",
+      "accuracy": {
+        "percentage": 0,
+        "matched": 0,
+        "total": 3,
+        "label": "0% ACCURACY",
+        "testing": false,
+        "comparisons": [
+          {
+            "estimated": "Ukraine hit with strikes in Kyiv and Zaporizhzhia ahead of Christmas ceasefire",
+            "actual_match": null,
+            "similarity": 32,
+            "matched": false
+          },
+          {
+            "estimated": "Georgia judge overturns victory of state House candidate after eligibility challenge",
+            "actual_match": null,
+            "similarity": 33,
+            "matched": false
+          },
+          {
+            "estimated": "NBA awards expansion franchise to Las Vegas, which will join for 2029-30 season",
+            "actual_match": null,
+            "similarity": 33,
+            "matched": false
+          }
+        ]
+      },
+      "stories": [
+        {
+          "category": "01 / LEAD STORY",
+          "headline": "Film icon and Oscar-winning director Clint Eastwood dies at 96",
+          "description": "",
+          "source": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide",
+          "image": ""
+        },
+        {
+          "category": "02 / SECOND STORY",
+          "headline": "Snow, ice and damaging winds threaten holiday travel",
+          "description": "",
+          "source": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide",
+          "image": ""
+        },
+        {
+          "category": "03 / THIRD STORY",
+          "headline": "Founder of 'SantaCon' in NYC pleads guilty to tax fraud",
+          "description": "",
+          "source": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide",
+          "image": ""
+        }
+      ]
+    },
     {
       "date": "2026-12-21",
       "display_date": "Monday, December 21, 2026",
