@@ -452,35 +452,76 @@ def story_similarity(a, b):
     return len(overlap) / max(1, min(len(left), len(right)))
 
 
-def learned_section_adjustments(target_date):
-    """Bounded, recency-weighted feedback from prior confirmed broadcasts only."""
+def learned_feed_adjustments(target_date):
+    """
+    Learn which ABC feeds tend to surface the next broadcast's stories.
+
+    Only confirmed, non-preempted broadcasts are training examples. Newer
+    examples count more, and each candidate is matched at most once. Feed
+    multipliers stay between 0.75x and 1.25x so a small archive cannot
+    overpower live editorial signals.
+    """
     archive = read_json(Path("edition-archive.json"))
-    counts, hits = {}, {}
+    feed_seen, feed_hits = {}, {}
+    total_seen = 0.0
+    total_hits = 0.0
+
     for edition in archive.get("editions", []):
+        if edition.get("edition_type") != "broadcast":
+            continue
+        if edition.get("broadcast_status") == "preempted":
+            continue
         try:
             day = datetime.strptime(edition["date"], "%Y-%m-%d").date()
         except (KeyError, ValueError, TypeError):
             continue
         age = (target_date - day).days
-        if age <= 0 or age > 30 or edition.get("edition_type") != "broadcast":
+        if age <= 0 or age > 45:
             continue
-        actual = edition.get("stories", [])
-        audit = edition.get("estimate", {}).get("selection_audit", [])
-        if len(actual) != 3 or not audit:
-            continue
-        weight = 1 / (1 + age / 7)
-        for candidate in audit:
-            section = candidate.get("section", "")
-            if not section:
-                continue
-            counts[section] = counts.get(section, 0) + weight
-            if any(story_similarity(candidate.get("headline", ""), a.get("headline", "")) >= 0.6
-                   for a in actual):
-                hits[section] = hits.get(section, 0) + weight
-    # Shrink toward neutral: one broadcast should not dominate future editions.
-    return {section: max(-0.15, min(0.15, 0.3 * ((hits.get(section, 0) + 2) / (n + 4) - 0.5)))
-            for section, n in counts.items()}
 
+        actual = edition.get("stories", [])
+        if len(actual) != 3:
+            continue
+        estimate = edition.get("estimate", {})
+        audit = estimate.get("candidate_pool") or estimate.get("selection_audit", [])
+        if not audit:
+            continue
+
+        weight = 1 / (1 + age / 10)
+        used_actual = set()
+        for candidate in audit:
+            headline = candidate.get("headline", "")
+            best_index, best_score = None, 0.0
+            for index, story in enumerate(actual):
+                if index in used_actual:
+                    continue
+                score = story_similarity(headline, story.get("headline", ""))
+                if score > best_score:
+                    best_index, best_score = index, score
+            hit = best_index is not None and best_score >= 0.6
+            if hit:
+                used_actual.add(best_index)
+
+            feeds = candidate.get("feeds", [])
+            if not isinstance(feeds, list):
+                continue
+            for feed_name in set(feeds):
+                feed_seen[feed_name] = feed_seen.get(feed_name, 0.0) + weight
+                total_seen += weight
+                if hit:
+                    feed_hits[feed_name] = feed_hits.get(feed_name, 0.0) + weight
+                    total_hits += weight
+
+    if not total_seen:
+        return {}
+
+    baseline = (total_hits + 2.0) / (total_seen + 6.0)
+    adjustments = {}
+    for feed_name, seen in feed_seen.items():
+        rate = (feed_hits.get(feed_name, 0.0) + 1.0) / (seen + 4.0)
+        ratio = rate / max(baseline, 0.05)
+        adjustments[feed_name] = max(0.75, min(1.25, ratio ** 0.35))
+    return adjustments
 
 def get_estimated_stories():
     """
@@ -496,7 +537,7 @@ def get_estimated_stories():
     print("Building estimate from multiple ABC editorial feeds...")
 
     candidates = {}
-    learned = learned_section_adjustments(now_eastern().date())
+    learned = learned_feed_adjustments(now_eastern().date())
 
     for feed in ESTIMATE_FEEDS:
         print("Checking feed:", feed["name"])
@@ -562,7 +603,7 @@ def get_estimated_stories():
 
             # Feed position is a useful but imperfect prominence signal.
             position_score = 1 / (1 + (rank * 0.10))
-            contribution = feed["weight"] * position_score * freshness
+            contribution = feed["weight"] * position_score * freshness * learned.get(feed["name"], 1.0)
 
             if canonical not in candidates:
                 candidates[canonical] = {
@@ -627,7 +668,7 @@ def get_estimated_stories():
         for index, candidate in enumerate(ranked):
             section = candidate["section"]
             penalty = 0.18 * section_counts.get(section, 0)
-            adjusted = candidate["score"] - penalty + learned.get(section, 0.0)
+            adjusted = candidate["score"] - penalty
 
             if adjusted > best_adjusted:
                 best_adjusted = adjusted
@@ -644,6 +685,24 @@ def get_estimated_stories():
             "ABC feeds did not provide three eligible stories. "
             "Existing edition will be preserved."
         )
+
+    # Preserve a compact record of the full candidate pool. Once the
+    # broadcast is confirmed, this becomes the training set for future runs.
+    candidate_pool = [
+        {
+            "headline": candidate["headline"],
+            "score": round(candidate["score"], 3),
+            "feeds": candidate["feeds"],
+            "section": candidate["section"],
+            "best_rank": candidate["best_rank"],
+            "published_at": candidate["published_at"]
+        }
+        for candidate in sorted(
+            candidates.values(),
+            key=lambda item: item["score"],
+            reverse=True
+        )[:40]
+    ]
 
     stories = []
     audit = []
@@ -682,7 +741,7 @@ def get_estimated_stories():
             ", ".join(candidate["feeds"])
         )
 
-    return stories, audit
+    return stories, audit, candidate_pool
 
 
 # ============================================
@@ -790,13 +849,14 @@ def get_or_create_estimate(target_date):
 
     print("Creating a fresh estimate.")
 
-    stories, selection_audit = get_estimated_stories()
+    stories, selection_audit, candidate_pool = get_estimated_stories()
 
     estimate = {
         "date": target_date.isoformat(),
         "estimated_at": now_eastern().isoformat(),
         "prediction_method": "Multi-feed ABC editorial signal scoring",
         "selection_audit": selection_audit,
+        "candidate_pool": candidate_pool,
         "stories": stories
     }
 
