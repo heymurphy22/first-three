@@ -1398,6 +1398,8 @@ def publish_actual(estimate, actuals, episode_url):
 # MAIN SCHEDULE
 # ============================================
 
+# Keep scheduled and manually recovered runs on the same edition safeguards.
+
 def scheduled_hour_field():
 
     schedule = os.environ.get(
