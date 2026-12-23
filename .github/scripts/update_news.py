@@ -1198,6 +1198,73 @@ def publish_estimate(estimate):
         print("Estimate is unchanged. No data file write needed.")
 
 
+def find_abc_story_page(headline):
+    """Resolve a broadcast headline to its own ABC News article/video page."""
+    pages = (
+        "https://abcnews.com/video",
+        "https://abcnews.com/world-news-tonight-with-david-muir",
+    )
+    candidates = []
+    for page_url in pages:
+        try:
+            response = session.get(page_url, timeout=25)
+            response.raise_for_status()
+            soup = BeautifulSoup(response.text, "html.parser")
+            for link in soup.find_all("a", href=True):
+                label = clean_text(link.get_text(" ", strip=True))
+                href = urljoin(response.url, link["href"])
+                parsed = urlparse(href)
+                if parsed.hostname not in ("abcnews.com", "www.abcnews.com"):
+                    continue
+                score = story_similarity(headline, label)
+                if score >= 0.58:
+                    candidates.append((score, href))
+        except Exception as error:
+            print("ABC story lookup failed:", page_url, error)
+
+    seen = set()
+    for score, href in sorted(candidates, reverse=True):
+        if href in seen:
+            continue
+        seen.add(href)
+        try:
+            response = session.get(href, timeout=20)
+            response.raise_for_status()
+            soup = BeautifulSoup(response.text, "html.parser")
+            title_tag = soup.find("meta", property="og:title")
+            page_title = clean_text(title_tag.get("content", "")) if title_tag else ""
+            if not page_title and soup.title:
+                page_title = clean_text(soup.title.get_text(" ", strip=True))
+            if story_similarity(headline, page_title) < 0.58:
+                continue
+            source = response.url
+            description = article_description(source)
+            image = extract_article_image(source)
+            if usable_description(description) and valid_image_url(image):
+                return source, description, image
+        except Exception as error:
+            print("ABC candidate rejected:", href, error)
+    return "", "", ""
+
+
+def build_why_it_matters(headline, description):
+    """Create a restrained impact note from the confirmed story topic."""
+    text = (headline + " " + description).lower()
+    if any(term in text for term in ("storm", "snow", "ice", "weather", "wind", "travel")):
+        return "The conditions could affect travel, public safety and daily plans. Forecasts and local advisories will matter as the system develops."
+    if any(term in text for term in ("pleads guilty", "guilty", "fraud", "tax", "misused", "charitable funds")):
+        return "The case raises questions about accountability and oversight, and about how the affected funds or institutions can be protected."
+    if any(term in text for term in ("dies", "died", "death", "dead at")):
+        return "The story marks the loss of a prominent figure and brings renewed attention to the person's work and lasting public legacy."
+    if any(term in text for term in ("election", "judge", "court", "ruling", "lawsuit")):
+        return "The outcome could affect the people and institutions involved, while setting up the next steps in the legal or political process."
+    if any(term in text for term in ("war", "strike", "military", "troops", "iran", "ukraine")):
+        return "The development could shape regional security and the decisions facing governments and civilians in the area."
+    if any(term in text for term in ("president", "administration", "congress", "senate", "federal", "policy")):
+        return "The decision could have consequences beyond the immediate announcement, affecting public policy and the people subject to it."
+    return "This development adds important context to the day's news. Its significance will depend on what happens next and how the people involved are affected."
+
+
 # ============================================
 # PUBLISH ACTUAL BROADCAST
 # ============================================
@@ -1205,41 +1272,47 @@ def publish_estimate(estimate):
 def publish_actual(estimate, actuals, episode_url):
 
     now = now_eastern()
-
-    accuracy = compare_headlines(
-        estimate["stories"],
-        actuals
-    )
-
+    accuracy = compare_headlines(estimate["stories"], actuals)
     stories = []
 
     for index, headline in enumerate(actuals[:3]):
+        matching_story = find_matching_estimate(headline, estimate["stories"])
+        source, description, image = find_abc_story_page(headline)
 
-        matching_story = find_matching_estimate(
-            headline,
-            estimate["stories"]
-        )
+        # An estimated story may supply metadata only when its headline is a
+        # strong match and its own source page independently verifies it.
+        if not source and matching_story:
+            candidate_source = matching_story.get("source", "")
+            candidate_image = extract_article_image(candidate_source)
+            if story_similarity(headline, matching_story.get("headline", "")) >= 0.75:
+                verified = verified_story_image(headline, candidate_source, candidate_image)
+                candidate_description = article_description(candidate_source)
+                if verified and usable_description(candidate_description):
+                    source, description, image = candidate_source, candidate_description, verified
 
-        image = ""
-        source = episode_url
+        if not source or not usable_description(description) or not valid_image_url(image):
+            raise RuntimeError(
+                "Refusing to publish incomplete broadcast metadata for: " + headline
+            )
 
-        if matching_story:
-            image = matching_story.get("image", "")
-            source = matching_story.get("source", episode_url)
-
-        image = verified_story_image(headline, source, image)
+        why = (
+            matching_story.get("why_it_matters", "")
+            if matching_story and story_similarity(headline, matching_story.get("headline", "")) >= 0.75
+            else ""
+        ) or build_why_it_matters(headline, description)
 
         stories.append({
             "category": LABELS[index],
             "headline": headline,
-            "description": (
-                matching_story.get("description", "")
-                if matching_story and usable_description(matching_story.get("description", ""))
-                else article_description(source) if source != episode_url else ""
-            ),
+            "description": description,
             "source": source,
-            "image": image
+            "image": image,
+            "why_it_matters": why
         })
+
+    unique_story_images(stories)
+    if any(not story.get("image") for story in stories):
+        raise RuntimeError("Refusing to publish broadcast with missing or duplicate story images.")
 
     data = {
         "date": estimate["date"],
@@ -1256,12 +1329,8 @@ def publish_actual(estimate, actuals, episode_url):
         "accuracy": accuracy
     }
 
-    save_json(
-        OUTPUT,
-        data
-    )
-
-    print("Actual broadcast published.")
+    save_json(OUTPUT, data)
+    print("Actual broadcast published with verified story metadata.")
     print("Accuracy:", accuracy["percentage"], "%")
 
 
