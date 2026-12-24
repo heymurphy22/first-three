@@ -1393,6 +1393,14 @@ def publish_actual(estimate, actuals, episode_url):
             else ""
         ) or build_why_it_matters(headline, description)
 
+        image_path = urlparse(image).path
+        if source in used_sources or image_path in used_image_paths:
+            raise RuntimeError(
+                "ABC returned no distinct verified image for broadcast story: " + headline
+            )
+        used_sources.add(source)
+        used_image_paths.add(image_path)
+
         stories.append({
             "category": LABELS[index],
             "headline": headline,
