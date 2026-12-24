@@ -721,6 +721,14 @@ def get_estimated_stories():
         used_sources.add(source)
         used_image_paths.add(image_path)
 
+        image_path = urlparse(image).path
+        if source in used_sources or image_path in used_image_paths:
+            raise RuntimeError(
+                "ABC returned no distinct verified image for broadcast story: " + headline
+            )
+        used_sources.add(source)
+        used_image_paths.add(image_path)
+
         stories.append({
             "category": LABELS[index],
             "headline": candidate["headline"],
