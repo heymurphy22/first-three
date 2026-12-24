@@ -713,6 +713,14 @@ def get_estimated_stories():
             candidate["rss_image"]
         )
 
+        image_path = urlparse(image).path
+        if source in used_sources or image_path in used_image_paths:
+            raise RuntimeError(
+                "ABC returned no distinct verified image for broadcast story: " + headline
+            )
+        used_sources.add(source)
+        used_image_paths.add(image_path)
+
         stories.append({
             "category": LABELS[index],
             "headline": candidate["headline"],
@@ -1258,8 +1266,10 @@ def publish_estimate(estimate):
         print("Estimate is unchanged. No data file write needed.")
 
 
-def find_abc_story_page(headline):
-    """Resolve a broadcast headline to its own ABC News article/video page."""
+def find_abc_story_page(headline, excluded_sources=None, excluded_images=None):
+    """Resolve a headline to a distinct ABC page and an image unique to this edition."""
+    excluded_sources = set(excluded_sources or ())
+    excluded_images = set(excluded_images or ())
     pages = (
         "https://abcnews.com/video",
         "https://abcnews.com/world-news-tonight-with-david-muir",
@@ -1277,7 +1287,7 @@ def find_abc_story_page(headline):
                 if parsed.hostname not in ("abcnews.com", "www.abcnews.com"):
                     continue
                 score = story_similarity(headline, label)
-                if score >= 0.58:
+                if score >= 0.58 and href not in excluded_sources:
                     candidates.append((score, href))
         except Exception as error:
             print("ABC story lookup failed:", page_url, error)
@@ -1300,7 +1310,9 @@ def find_abc_story_page(headline):
             source = response.url
             description = article_description(source)
             image = extract_article_image(source)
-            if usable_description(description) and valid_image_url(image):
+            image_key = urlparse(image).path if image else ""
+            if (usable_description(description) and valid_image_url(image)
+                    and image_key not in excluded_images):
                 return source, description, image
         except Exception as error:
             print("ABC candidate rejected:", href, error)
@@ -1334,10 +1346,22 @@ def publish_actual(estimate, actuals, episode_url):
     now = now_eastern()
     accuracy = compare_headlines(estimate["stories"], actuals)
     stories = []
+    used_sources = set()
+    used_image_paths = set()
 
     for index, headline in enumerate(actuals[:3]):
         matching_story = find_matching_estimate(headline, estimate["stories"])
         source, description, image = find_abc_story_page(headline)
+
+        # A broad ABC landing page can match more than one headline. If its
+        # image/source has already been assigned, resolve this headline again
+        # while excluding earlier stories instead of publishing a duplicate.
+        image_path = urlparse(image).path if image else ""
+        if source in used_sources or image_path in used_image_paths:
+            source, description, image = find_abc_story_page(
+                headline, used_sources, used_image_paths
+            )
+            image_path = urlparse(image).path if image else ""
 
         # An estimated story may supply metadata only when its headline is a
         # strong match and its own source page independently verifies it.
@@ -1372,7 +1396,11 @@ def publish_actual(estimate, actuals, episode_url):
 
     unique_story_images(stories)
     if any(not story.get("image") for story in stories):
-        raise RuntimeError("Refusing to publish broadcast with missing or duplicate story images.")
+        missing = [story["headline"] for story in stories if not story.get("image")]
+        raise RuntimeError(
+            "Refusing to publish broadcast with missing or duplicate story images: "
+            + " | ".join(missing)
+        )
 
     data = {
         "date": estimate["date"],
