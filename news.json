@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-23",
-  "display_date": "Wednesday, December 23, 2026",
+  "date": "2026-12-24",
+  "display_date": "Thursday, December 24, 2026",
   "edition_type": "estimate",
   "edition_label": "ABC NEWS TOP STORIES",
-  "updated_at": "2026-12-23T23:30:53.738870+00:00",
+  "updated_at": "2026-12-24T23:33:06.651398+00:00",
   "stories": [
     {
       "category": "01 / LEAD STORY",
-      "headline": "Republican senator says Congress would have to authorize military action against Cuba",
-      "description": "The U.S. is conducting exercises near the island as part of a pressure campaign.",
-      "source": "https://abcnews.com/Politics/republican-senator-congress-authorize-military-action-cuba-amid/story?id=139148685",
-      "image": "https://i.abcnewsfe.com/a/8d3d2e5e-8fb0-4ee2-b772-93342b81a01a/moran-gty-jef-261223_1798044377390_hpMain_16x9.jpg?w=1600"
+      "headline": "Hundreds of flights cancelled as Christmas Eve storm batters the East Coast",
+      "description": "A powerful storm system is bringing heavy rain, strong winds and the threat of dangerous flash flooding to parts of the East Coast on Christmas Eve.",
+      "source": "https://abcnews.com/US/holiday-christmas-forecast-snow-northeast-midwest-rain/story?id=139142805",
+      "image": "https://i.abcnewsfe.com/a/35f3f17e-0896-4cb3-887a-bead177c0ac9/rain-6-abc-gmh-261224_1798136560358_hpMain_16x9.jpg?w=1600"
     },
     {
       "category": "02 / SECOND STORY",
-      "headline": "State declares state of emergency ahead of holiday storm",
-      "description": "Heavy snow and strong winds threatened more travel disruption in parts of the Midwest on Wednesday morning and elsewhere this week.",
-      "source": "https://abcnews.com/US/holiday-christmas-forecast-snow-northeast-midwest-rain/story?id=139142805",
-      "image": "https://i.abcnewsfe.com/a/34f13f73-8150-4ee7-bf92-7b28c8b2a397/Snow-DB-261223_1798029612751_hpMain_16x9.jpg?w=1600"
+      "headline": "Wildlife officials were left in the dark when Trump upended an endangered species law",
+      "description": "Government documents show wildlife officials charged with overseeing the Endangered Species Act were surprised by a Trump administration proposal to drastically change how the landmark law is enforced",
+      "source": "https://abcnews.com/Politics/wireStory/us-wildlife-officials-left-dark-trump-upended-endangered-139173612",
+      "image": "https://i.abcnewsfe.com/a/effd08cc-5dfc-45c6-8660-95899f92757a/wirestory_dcdd917434f10ae120f66641317e066a_16x9.jpg?w=1600"
     },
     {
       "category": "03 / THIRD STORY",
-      "headline": "How to watch the last supermoon of the year",
-      "description": "The last supermoon of the year will soon shine in December skies",
-      "source": "https://abcnews.com/Technology/wireStory/watch-supermoon-year-139148438",
-      "image": "https://i.abcnewsfe.com/a/e65bf927-597d-48b5-81ef-0cf7bcb28141/wirestory_c08c9970a28670b957cf363626a2db52_16x9.jpg?w=1600"
+      "headline": "Judge tosses lawsuit challenging Trump’s planned presidential library tower in Miami",
+      "description": "A federal judge has turned away the latest attempt to block Donald Trump’s future presidential library in Miami, ruling that a group of local residents doesn’t have standing to sue over the planned 47-story monument to the Republican’s legacy",
+      "source": "https://abcnews.com/Politics/wireStory/judge-throws-lawsuit-challenging-donald-trumps-planned-presidential-139170429",
+      "image": "https://i.abcnewsfe.com/a/094f31f3-135f-4871-b344-17da13e29c76/wirestory_cf0760e53fa3150ac2be33a0fef4d97f_16x9.jpg?w=1600"
     }
   ],
   "accuracy": {
