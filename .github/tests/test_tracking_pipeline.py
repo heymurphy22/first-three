@@ -121,6 +121,22 @@ class BroadcastPipelineTests(unittest.TestCase):
         )
         self.assertIsNone(updater.parse_episode_headlines(text, date(2026, 12, 20)))
 
+    def test_parser_rejoins_semicolon_fragments_matching_one_abc_video_title(self):
+        fragments = [
+            "Trump signs massive farm bill",
+            "criticizes bipartisan bill to control AI chip exports",
+            "Winter storm disrupts holiday travel"
+        ]
+        merged = updater.merge_compound_headlines(
+            fragments,
+            ["Trump signs massive farm bill; criticizes bipartisan bill to control AI chip exports"]
+        )
+        self.assertEqual(len(merged), 2)
+        self.assertEqual(
+            merged[0],
+            "Trump signs massive farm bill; criticizes bipartisan bill to control AI chip exports"
+        )
+
     def test_accuracy_matching_never_reuses_an_actual_story(self):
         estimates = [
             {"headline": "Storm threatens holiday travel"},
