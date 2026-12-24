@@ -1435,6 +1435,7 @@ def publish_actual(estimate, actuals, episode_url):
 # ============================================
 
 # Keep scheduled and manually recovered runs on the same edition safeguards.
+# Broadcast image assignments are unique per confirmed story.
 
 def scheduled_hour_field():
 
