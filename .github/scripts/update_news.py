@@ -1297,6 +1297,15 @@ def find_abc_story_page(headline, excluded_sources=None, excluded_images=None):
                 and urlparse(image).path not in excluded_images):
             return source, description, image
 
+    def specific_page_match(left_text, right_text):
+        left_tokens = headline_tokens(left_text)
+        right_tokens = headline_tokens(right_text)
+        shared = len(left_tokens & right_tokens)
+        return (
+            shared >= 3
+            and shared / max(1, len(left_tokens), len(right_tokens)) >= 0.50
+        )
+
     pages = (
         "https://abcnews.com/video",
         "https://abcnews.com/world-news-tonight-with-david-muir",
@@ -1313,8 +1322,10 @@ def find_abc_story_page(headline, excluded_sources=None, excluded_images=None):
                 parsed = urlparse(href)
                 if parsed.hostname not in ("abcnews.com", "www.abcnews.com"):
                     continue
-                score = story_similarity(headline, label)
-                if score >= 0.58 and href not in excluded_sources:
+                if specific_page_match(headline, label) and href not in excluded_sources:
+                    score = len(headline_tokens(headline) & headline_tokens(label)) / max(
+                        1, len(headline_tokens(headline)), len(headline_tokens(label))
+                    )
                     candidates.append((score, href))
         except Exception as error:
             print("ABC story lookup failed:", page_url, error)
@@ -1332,7 +1343,7 @@ def find_abc_story_page(headline, excluded_sources=None, excluded_images=None):
             page_title = clean_text(title_tag.get("content", "")) if title_tag else ""
             if not page_title and soup.title:
                 page_title = clean_text(soup.title.get_text(" ", strip=True))
-            if story_similarity(headline, page_title) < 0.58:
+            if not specific_page_match(headline, page_title):
                 continue
             source = response.url
             description = article_description(source)
