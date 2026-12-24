@@ -1500,6 +1500,20 @@ def publish_actual(estimate, actuals, episode_url):
     print("Accuracy:", accuracy["percentage"], "%")
 
 
+def try_publish_actual(estimate, actuals, episode_url):
+    """Publish only when all broadcast metadata is verified; otherwise retry later."""
+    try:
+        publish_actual(estimate, actuals, episode_url)
+        return True
+    except RuntimeError as error:
+        print(
+            "ABC returned three headlines, but verified story metadata is incomplete. "
+            "Keeping the existing estimate; the next scheduled check will retry:",
+            error
+        )
+        return False
+
+
 # ============================================
 # MAIN SCHEDULE
 # ============================================
@@ -1572,7 +1586,8 @@ def recover_previous_broadcast():
         return
     actuals, episode_url = get_actual_episode(target)
     if actuals and len(actuals) >= 3:
-        publish_actual(estimate, actuals, episode_url)
+        if not try_publish_actual(estimate, actuals, episode_url):
+            print("Previous broadcast metadata is incomplete; preserving the estimate.")
     else:
         print("Previous broadcast still unavailable; preserving the estimate.")
 
@@ -1797,12 +1812,12 @@ def main():
 
     if actuals and len(actuals) >= 3:
 
-        publish_actual(
-            estimate,
-            actuals,
-            episode_url
-        )
+        if try_publish_actual(estimate, actuals, episode_url):
+            return
 
+        # Incomplete metadata is an upstream publishing delay, not a reason
+        # to fail the whole workflow or discard the last good estimate.
+        publish_estimate(estimate)
         return
 
     # If no broadcast has been published, show the estimate.
