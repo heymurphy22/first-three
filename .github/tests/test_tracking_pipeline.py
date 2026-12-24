@@ -167,6 +167,41 @@ class BroadcastPipelineTests(unittest.TestCase):
             finally:
                 updater.OUTPUT = original_output
 
+    def test_broadcast_retries_duplicate_image_with_exclusions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            original_output = updater.OUTPUT
+            updater.OUTPUT = Path(directory) / "news.json"
+            try:
+                estimate = {
+                    "date": "2026-12-20",
+                    "stories": [
+                        {"headline": "First confirmed story"},
+                        {"headline": "Second confirmed story"},
+                        {"headline": "Third confirmed story"}
+                    ]
+                }
+                calls = {}
+                def fake_story_page(headline, excluded_sources=None, excluded_images=None):
+                    calls[headline] = calls.get(headline, 0) + 1
+                    slug = updater.normalize(headline).replace(" ", "-")
+                    image = "https://images.example.com/" + slug + ".jpg"
+                    if headline == "Second confirmed story" and not excluded_images:
+                        image = "https://images.example.com/first-confirmed-story.jpg"
+                    return (
+                        "https://abcnews.com/video/" + slug,
+                        "ABC News reports confirmed details about " + headline + " for viewers.",
+                        image
+                    )
+                actuals = [story["headline"] for story in estimate["stories"]]
+                with patch.object(updater, "find_abc_story_page", side_effect=fake_story_page):
+                    updater.publish_actual(estimate, actuals, "https://abc.com/world-news-tonight")
+                published = updater.read_json(updater.OUTPUT)
+                images = [updater.urlparse(story["image"]).path for story in published["stories"]]
+                self.assertEqual(len(images), len(set(images)))
+                self.assertEqual(calls["Second confirmed story"], 2)
+            finally:
+                updater.OUTPUT = original_output
+
     def test_estimate_cannot_replace_confirmed_broadcast(self):
         with tempfile.TemporaryDirectory() as directory:
             original_output = updater.OUTPUT
