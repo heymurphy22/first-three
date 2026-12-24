@@ -218,6 +218,24 @@ class BroadcastPipelineTests(unittest.TestCase):
             finally:
                 updater.OUTPUT = original_output
 
+    def test_incomplete_broadcast_metadata_preserves_estimate_for_retry(self):
+        estimate = {
+            "date": "2026-12-20",
+            "stories": [{"headline": "First"}, {"headline": "Second"}, {"headline": "Third"}]
+        }
+        with patch.object(
+            updater,
+            "publish_actual",
+            side_effect=RuntimeError("missing verified image")
+        ) as publish:
+            result = updater.try_publish_actual(
+                estimate,
+                ["First", "Second", "Third"],
+                "https://abcnews.com/world-news-tonight"
+            )
+        self.assertFalse(result)
+        publish.assert_called_once()
+
     def test_estimate_cannot_replace_confirmed_broadcast(self):
         with tempfile.TemporaryDirectory() as directory:
             original_output = updater.OUTPUT
