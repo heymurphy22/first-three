@@ -926,6 +926,23 @@ def parse_episode_headlines(page_text, target_date):
     return None
 
 
+def merge_compound_headlines(headlines, video_titles):
+    """Rejoin adjacent semicolon fragments when ABC lists them as one video title."""
+    normalized_titles = {normalize(title) for title in video_titles if title}
+    merged = []
+    index = 0
+    while index < len(headlines):
+        if index + 1 < len(headlines):
+            combined = headlines[index] + "; " + headlines[index + 1]
+            if normalize(combined) in normalized_titles:
+                merged.append(combined)
+                index += 2
+                continue
+        merged.append(headlines[index])
+        index += 1
+    return merged
+
+
 def get_actual_episode(target_date):
     print("Checking ABC episode guide...")
     response = session.get(ABC_URL, timeout=35)
@@ -935,8 +952,23 @@ def get_actual_episode(target_date):
     headlines = parse_episode_headlines(page_text, target_date)
 
     if headlines:
+        try:
+            video_response = session.get("https://abcnews.com/video", timeout=25)
+            video_response.raise_for_status()
+            video_soup = BeautifulSoup(video_response.text, "html.parser")
+            video_titles = [
+                clean_text(link.get_text(" ", strip=True))
+                for link in video_soup.find_all("a", href=True)
+            ]
+            headlines = merge_compound_headlines(headlines, video_titles)
+        except Exception as error:
+            print("ABC video-title cross-check unavailable:", error)
+
+    if headlines and len(headlines) >= 3:
         print("Found three distinct ABC broadcast headlines.")
-        return headlines, ABC_URL
+        return headlines[:3], ABC_URL
+    if headlines:
+        print("Episode guide fragments merged into fewer than three distinct stories; preserving estimate.")
 
     print("Today's broadcast is not available with three distinct headlines.")
     return None, None
