@@ -706,25 +706,26 @@ def get_estimated_stories():
 
     stories = []
     audit = []
+    used_sources = set()
+    used_image_paths = set()
 
     for index, candidate in enumerate(selected):
+        source = candidate["source"]
+        headline = candidate["headline"]
         image = get_story_image(
-            candidate["source"],
+            source,
             candidate["rss_image"]
         )
 
-        image_path = urlparse(image).path
-        if source in used_sources or image_path in used_image_paths:
+        if not valid_image_url(image):
             raise RuntimeError(
-                "ABC returned no distinct verified image for broadcast story: " + headline
+                "ABC did not provide a verified image for estimate story: " + headline
             )
-        used_sources.add(source)
-        used_image_paths.add(image_path)
 
         image_path = urlparse(image).path
         if source in used_sources or image_path in used_image_paths:
             raise RuntimeError(
-                "ABC returned no distinct verified image for broadcast story: " + headline
+                "ABC returned no distinct verified image for estimate story: " + headline
             )
         used_sources.add(source)
         used_image_paths.add(image_path)
