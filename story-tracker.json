@@ -1,7 +1,70 @@
 {
   "version": 1,
-  "updated_at": "2026-12-23T00:51:52.638405-05:00",
+  "updated_at": "2026-12-24T23:26:31.683985-05:00",
   "stories": [
+    {
+      "id": "859e6868e3a2",
+      "headline": "Celebrations on Christmas Eve globally",
+      "description": "Sights and sounds of Christmas as global celebrations get underway.",
+      "source": "https://abcnews.com/video/139175854/",
+      "image": "https://i.abcnewsfe.com/a/c26c037e-a67e-4cd1-b80d-df57bccb024d/261224_wn_hasan_hpMain_16x9.jpg?w=992",
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "last_seen_date": "2026-12-24",
+      "status": "Developing",
+      "timeline": [
+        {
+          "date": "2026-12-24",
+          "headline": "Celebrations on Christmas Eve globally",
+          "description": "Sights and sounds of Christmas as global celebrations get underway.",
+          "source": "https://abcnews.com/video/139175854/",
+          "image": "https://i.abcnewsfe.com/a/c26c037e-a67e-4cd1-b80d-df57bccb024d/261224_wn_hasan_hpMain_16x9.jpg?w=992",
+          "edition_type": "broadcast"
+        }
+      ]
+    },
+    {
+      "id": "7db771a379ab",
+      "headline": "Pres. Trump to sign sweeping Al chip bill",
+      "description": "Pres. Trump saying he'll sign new regulations on the export of powerful Al chips, as OpenAI CEO Sam Altman calls for more government guardrails.",
+      "source": "https://abcnews.com/video/139176183/",
+      "image": "https://i.abcnewsfe.com/a/7407ee9f-2806-4b64-a3d7-624f4975d8ae/261224_wn_portnoy_hpMain_16x9.jpg?w=992",
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "last_seen_date": "2026-12-24",
+      "status": "Developing",
+      "timeline": [
+        {
+          "date": "2026-12-24",
+          "headline": "Pres. Trump to sign sweeping Al chip bill",
+          "description": "Pres. Trump saying he'll sign new regulations on the export of powerful Al chips, as OpenAI CEO Sam Altman calls for more government guardrails.",
+          "source": "https://abcnews.com/video/139176183/",
+          "image": "https://i.abcnewsfe.com/a/7407ee9f-2806-4b64-a3d7-624f4975d8ae/261224_wn_portnoy_hpMain_16x9.jpg?w=992",
+          "edition_type": "broadcast"
+        }
+      ]
+    },
+    {
+      "id": "d106a5d56d10",
+      "headline": "Deadly holiday storm slams East Coast",
+      "description": "The Northeast slammed as a deadly holiday storm brought heavy wind, rain and dangerous flash flooding.",
+      "source": "https://abcnews.com/video/139176513/",
+      "image": "https://i.abcnewsfe.com/a/4ac01716-8264-4c27-8e06-eda9383796a1/261224_wn_lopez_hpMain_16x9.jpg?w=992",
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "last_seen_date": "2026-12-24",
+      "status": "Developing",
+      "timeline": [
+        {
+          "date": "2026-12-24",
+          "headline": "Deadly holiday storm slams East Coast",
+          "description": "The Northeast slammed as a deadly holiday storm brought heavy wind, rain and dangerous flash flooding.",
+          "source": "https://abcnews.com/video/139176513/",
+          "image": "https://i.abcnewsfe.com/a/4ac01716-8264-4c27-8e06-eda9383796a1/261224_wn_lopez_hpMain_16x9.jpg?w=992",
+          "edition_type": "broadcast"
+        }
+      ]
+    },
     {
       "id": "dc59d7b3fe00",
       "headline": "Snow, ice and damaging winds threaten holiday travel",

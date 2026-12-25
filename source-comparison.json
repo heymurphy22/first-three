@@ -1,101 +1,102 @@
 {
   "version": 2,
-  "edition_date": "2026-12-22",
-  "updated_at": "2026-12-23T00:51:52.567247-05:00",
+  "edition_date": "2026-12-24",
+  "updated_at": "2026-12-24T23:26:31.550171-05:00",
   "stories": [
     {
-      "headline": "Film icon and Oscar-winning director Clint Eastwood dies at 96",
+      "headline": "Celebrations on Christmas Eve globally",
       "sources": [
         {
           "name": "ASSOCIATED PRESS",
           "domain": "apnews.com",
-          "status": "unverified",
+          "status": "not_found",
           "headline": "",
           "link": "",
           "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Aapnews.com+Film+icon+and+Oscar-winning+director+Clint+Eastwood+dies+at+96&hl=en-US&gl=US&ceid=US%3Aen"
+          "search_url": "https://news.google.com/search?q=site%3Aapnews.com+Celebrations+on+Christmas+Eve+globally&hl=en-US&gl=US&ceid=US%3Aen"
         },
         {
           "name": "REUTERS",
           "domain": "reuters.com",
-          "status": "unverified",
+          "status": "not_found",
           "headline": "",
           "link": "",
           "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Areuters.com+Film+icon+and+Oscar-winning+director+Clint+Eastwood+dies+at+96&hl=en-US&gl=US&ceid=US%3Aen"
+          "search_url": "https://news.google.com/search?q=site%3Areuters.com+Celebrations+on+Christmas+Eve+globally&hl=en-US&gl=US&ceid=US%3Aen"
         },
         {
           "name": "CBS NEWS",
           "domain": "cbsnews.com",
-          "status": "unverified",
+          "status": "not_found",
           "headline": "",
           "link": "",
           "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+Film+icon+and+Oscar-winning+director+Clint+Eastwood+dies+at+96&hl=en-US&gl=US&ceid=US%3Aen"
+          "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+Celebrations+on+Christmas+Eve+globally&hl=en-US&gl=US&ceid=US%3Aen"
         }
       ]
     },
     {
-      "headline": "Snow, ice and damaging winds threaten holiday travel",
+      "headline": "Pres. Trump to sign sweeping Al chip bill",
       "sources": [
         {
           "name": "ASSOCIATED PRESS",
           "domain": "apnews.com",
-          "status": "unverified",
+          "status": "not_found",
           "headline": "",
           "link": "",
           "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Aapnews.com+Snow%2C+ice+and+damaging+winds+threaten+holiday+travel&hl=en-US&gl=US&ceid=US%3Aen"
+          "search_url": "https://news.google.com/search?q=site%3Aapnews.com+Pres.+Trump+to+sign+sweeping+Al+chip+bill&hl=en-US&gl=US&ceid=US%3Aen"
         },
         {
           "name": "REUTERS",
           "domain": "reuters.com",
-          "status": "unverified",
+          "status": "not_found",
           "headline": "",
           "link": "",
           "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Areuters.com+Snow%2C+ice+and+damaging+winds+threaten+holiday+travel&hl=en-US&gl=US&ceid=US%3Aen"
+          "search_url": "https://news.google.com/search?q=site%3Areuters.com+Pres.+Trump+to+sign+sweeping+Al+chip+bill&hl=en-US&gl=US&ceid=US%3Aen"
         },
         {
           "name": "CBS NEWS",
           "domain": "cbsnews.com",
-          "status": "unverified",
-          "headline": "",
-          "link": "",
-          "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+Snow%2C+ice+and+damaging+winds+threaten+holiday+travel&hl=en-US&gl=US&ceid=US%3Aen"
+          "status": "matched",
+          "headline": "Trump to sign first farm bill since 2018 - CBS News",
+          "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBISDVwbmk1d2FmSEVrbFZkYnNxSms4dXRqOXpLYXZIMXh5WnRlNWhxSFYzanBySWxMT1lEQTNDVy13UTdYU1FpR0QwUk5OZ2RFdFRSaC16NTVRdmtXVlhj?oc=5",
+          "published_at": "2026-12-22T21:00:00+00:00",
+          "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+Pres.+Trump+to+sign+sweeping+Al+chip+bill&hl=en-US&gl=US&ceid=US%3Aen",
+          "match_score": 0.466
         }
       ]
     },
     {
-      "headline": "Founder of 'SantaCon' in NYC pleads guilty to tax fraud",
+      "headline": "Deadly holiday storm slams East Coast",
       "sources": [
         {
           "name": "ASSOCIATED PRESS",
           "domain": "apnews.com",
-          "status": "unverified",
+          "status": "not_found",
           "headline": "",
           "link": "",
           "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Aapnews.com+Founder+of+%27SantaCon%27+in+NYC+pleads+guilty+to+tax+fraud&hl=en-US&gl=US&ceid=US%3Aen"
+          "search_url": "https://news.google.com/search?q=site%3Aapnews.com+Deadly+holiday+storm+slams+East+Coast&hl=en-US&gl=US&ceid=US%3Aen"
         },
         {
           "name": "REUTERS",
           "domain": "reuters.com",
-          "status": "unverified",
+          "status": "not_found",
           "headline": "",
           "link": "",
           "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Areuters.com+Founder+of+%27SantaCon%27+in+NYC+pleads+guilty+to+tax+fraud&hl=en-US&gl=US&ceid=US%3Aen"
+          "search_url": "https://news.google.com/search?q=site%3Areuters.com+Deadly+holiday+storm+slams+East+Coast&hl=en-US&gl=US&ceid=US%3Aen"
         },
         {
           "name": "CBS NEWS",
           "domain": "cbsnews.com",
-          "status": "unverified",
+          "status": "not_found",
           "headline": "",
           "link": "",
           "published_at": "",
-          "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+Founder+of+%27SantaCon%27+in+NYC+pleads+guilty+to+tax+fraud&hl=en-US&gl=US&ceid=US%3Aen"
+          "search_url": "https://news.google.com/search?q=site%3Acbsnews.com+Deadly+holiday+storm+slams+East+Coast&hl=en-US&gl=US&ceid=US%3Aen"
         }
       ]
     }

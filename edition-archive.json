@@ -1,8 +1,70 @@
 {
   "version": 1,
-  "updated_at": "2026-12-23T12:51:27.663129-05:00",
-  "total_editions": 4,
+  "updated_at": "2026-12-24T23:26:31.741184-05:00",
+  "total_editions": 5,
   "editions": [
+    {
+      "date": "2026-12-24",
+      "display_date": "Thursday, December 24, 2026",
+      "edition_type": "broadcast",
+      "edition_label": "WORLD NEWS TONIGHT",
+      "broadcast_status": "confirmed",
+      "broadcast_note": "",
+      "preemption_reason": "",
+      "updated_at": "2026-12-25T04:26:13.034107+00:00",
+      "archived_at": "2026-12-24T23:26:31.741151-05:00",
+      "source_url": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide",
+      "accuracy": {
+        "percentage": 0,
+        "matched": 0,
+        "total": 3,
+        "label": "0% ACCURACY",
+        "testing": false,
+        "comparisons": [
+          {
+            "estimated": "Hundreds of flights cancelled as Christmas Eve storm batters the East Coast",
+            "actual_match": null,
+            "similarity": 45,
+            "matched": false
+          },
+          {
+            "estimated": "Wildlife officials were left in the dark when Trump upended an endangered species law",
+            "actual_match": null,
+            "similarity": 27,
+            "matched": false
+          },
+          {
+            "estimated": "Judge tosses lawsuit challenging Trump’s planned presidential library tower in Miami",
+            "actual_match": null,
+            "similarity": 29,
+            "matched": false
+          }
+        ]
+      },
+      "stories": [
+        {
+          "category": "01 / LEAD STORY",
+          "headline": "Celebrations on Christmas Eve globally",
+          "description": "Sights and sounds of Christmas as global celebrations get underway.",
+          "source": "https://abcnews.com/video/139175854/",
+          "image": "https://i.abcnewsfe.com/a/c26c037e-a67e-4cd1-b80d-df57bccb024d/261224_wn_hasan_hpMain_16x9.jpg?w=992"
+        },
+        {
+          "category": "02 / SECOND STORY",
+          "headline": "Pres. Trump to sign sweeping Al chip bill",
+          "description": "Pres. Trump saying he'll sign new regulations on the export of powerful Al chips, as OpenAI CEO Sam Altman calls for more government guardrails.",
+          "source": "https://abcnews.com/video/139176183/",
+          "image": "https://i.abcnewsfe.com/a/7407ee9f-2806-4b64-a3d7-624f4975d8ae/261224_wn_portnoy_hpMain_16x9.jpg?w=992"
+        },
+        {
+          "category": "03 / THIRD STORY",
+          "headline": "Deadly holiday storm slams East Coast",
+          "description": "The Northeast slammed as a deadly holiday storm brought heavy wind, rain and dangerous flash flooding.",
+          "source": "https://abcnews.com/video/139176513/",
+          "image": "https://i.abcnewsfe.com/a/4ac01716-8264-4c27-8e06-eda9383796a1/261224_wn_lopez_hpMain_16x9.jpg?w=992"
+        }
+      ]
+    },
     {
       "date": "2026-12-22",
       "display_date": "Tuesday, December 22, 2026",
