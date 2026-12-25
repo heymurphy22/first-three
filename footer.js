@@ -8,8 +8,8 @@
       <a class="ft-footer-brand" href="index.html" aria-label="FIRST THREE home">FIRST THREE</a>
       <p class="ft-footer-tagline">THE DAILY EDITION · INDEPENDENT NEWS COMMENTARY</p>
       <nav class="ft-footer-links" aria-label="Legal and site links">
-        <a href="terms.html">Terms of Use</a>
-        <a href="privacy.html">Privacy Policy</a>
+        <a href="/first-three/terms/">Terms of Use</a>
+        <a href="/first-three/privacy/">Privacy Policy</a>
         <a href="sources.html">Source Directory</a>
         <a href="index.html">Home</a>
       </nav>
