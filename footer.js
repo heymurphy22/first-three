@@ -27,6 +27,7 @@
             <a href="/first-three/editorial-standards/">Editorial Standards</a>
             <a href="/first-three/copyright/">Copyright &amp; Takedown</a>
             <a href="/first-three/disclaimer/">Disclaimer</a>
+            <a href="https://github.com/heymurphy22/first-three/security/policy" target="_blank" rel="noopener noreferrer">Security Reporting</a>
           </div>
         </nav>
       </div>
