@@ -19,6 +19,25 @@ updater = load_module("first_three_updater", ".github/scripts/update_news.py")
 
 
 class StoryDeduplicationTests(unittest.TestCase):
+    def test_related_cuba_coverage_connects_to_same_developing_thread(self):
+        first = {
+            "headline": "Mounting US pressure on Cuban government",
+            "description": "Pentagon officials review options involving Cuba.",
+            "last_seen_date": "2026-12-20"
+        }
+        second = {
+            "headline": "Trinidad and Tobago pulls diplomats from Cuba amid fears of US military intervention",
+            "description": "The diplomatic move follows rising regional tension.",
+            "last_seen_date": "2026-12-25"
+        }
+        self.assertEqual(tracker.story_series(first), "cuba-us-relations")
+        self.assertTrue(tracker.same_story_topic(first, second))
+
+    def test_unrelated_cuba_culture_story_does_not_join_policy_thread(self):
+        policy = {"headline": "US military pressure on Cuba", "last_seen_date": "2026-12-20"}
+        culture = {"headline": "Cuban musicians celebrate holiday concert", "last_seen_date": "2026-12-21"}
+        self.assertFalse(tracker.same_story_topic(policy, culture))
+
     def test_episode_guide_is_not_a_story_identity(self):
         guide = "https://abc.com/show/example/episode-guide"
         self.assertEqual(tracker.canonical_url(guide), "")
