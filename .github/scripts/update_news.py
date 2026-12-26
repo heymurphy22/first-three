@@ -285,30 +285,6 @@ def article_description(url):
     return ""
 
 
-def enrich_descriptions():
-    # Repair presentation metadata in both current and archived editions.
-    # Never change headlines, sources, predictions or scores.
-    for path in (OUTPUT, Path("edition-archive.json")):
-        data = read_json(path)
-        if not data:
-            continue
-        editions = data.get("editions", []) if path.name == "edition-archive.json" else [data]
-        changed = False
-        for edition in editions:
-            for story in edition.get("stories", []):
-                if usable_description(story.get("description", "")):
-                    continue
-                url = story.get("source", "")
-                if not valid_article(story.get("headline", ""), "", url):
-                    continue
-                description = article_description(url)
-                if description:
-                    story["description"] = description
-                    changed = True
-        if changed:
-            save_json(path, data)
-
-
 def get_story_image(article_url, rss_image=""):
     # A generic ABC placeholder is not a story photograph. Prefer a
     # story-specific article image, then a story-specific feed image.
@@ -1693,8 +1669,6 @@ def main():
     if scheduled_hour_field() in ("8", "12"):
         recover_previous_broadcast()
         return
-
-    enrich_descriptions()
     enrich_story_metadata()
     now = now_eastern()
 

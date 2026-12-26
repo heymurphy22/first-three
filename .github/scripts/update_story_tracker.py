@@ -298,20 +298,6 @@ def merge_story_records(keeper, duplicate):
     return keeper
 
 
-def headline_similarity(first, second):
-    first = normalize(first)
-    second = normalize(second)
-
-    if not first or not second:
-        return 0
-
-    return SequenceMatcher(
-        None,
-        first,
-        second
-    ).ratio()
-
-
 def make_story_id(story):
     original = (
         canonical_url(story.get("source", ""))
