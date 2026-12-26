@@ -182,7 +182,7 @@ def story_series(story):
         str(story.get("description", ""))
     )))
     tokens = set(text.split())
-    if "cuba" in tokens and tokens.intersection({
+    if tokens.intersection({"cuba", "cuban", "cubans"}) and tokens.intersection({
         "us", "military", "diplomat", "diplomats", "intervention",
         "pentagon", "pressure", "troops", "embassy"
     }):
