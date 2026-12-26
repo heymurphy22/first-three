@@ -21,11 +21,9 @@
   <script>
     (function () {
       try {
-        if (localStorage.getItem("firstThreeTheme") === "dark") {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
-
-        if (localStorage.getItem("firstThreeWelcomeDismissed") === "true") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        if (localStorage.getItem("firstThreeStorageConsent") === "accepted" &&
+            localStorage.getItem("firstThreeWelcomeDismissed") === "true") {
           document.documentElement.classList.add("welcome-dismissed");
         }
       } catch (error) {
@@ -595,7 +593,9 @@
 
       function saveDismissal() {
         try {
-          localStorage.setItem(STORAGE_KEY, "true");
+          if (localStorage.getItem("firstThreeStorageConsent") === "accepted") {
+            localStorage.setItem(STORAGE_KEY, "true");
+          }
         } catch (error) {
           console.warn("FIRST THREE: Could not save popup preference.");
         }
@@ -612,7 +612,9 @@
       let alreadyDismissed = false;
 
       try {
-        alreadyDismissed = localStorage.getItem(STORAGE_KEY) === "true";
+        alreadyDismissed =
+          localStorage.getItem("firstThreeStorageConsent") === "accepted" &&
+          localStorage.getItem(STORAGE_KEY) === "true";
       } catch (error) {
         console.warn("FIRST THREE: Could not read popup preference.");
       }
