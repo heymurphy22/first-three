@@ -144,11 +144,11 @@
     function unlock() {
       gate.style.display = "none";
       dashboard.style.display = "block";
-      sessionStorage.setItem("firstThreeMissionControlUnlocked", "yes");
+      if (localStorage.getItem("firstThreeStorageConsent") === "accepted") sessionStorage.setItem("firstThreeMissionControlUnlocked", "yes");
       loadEdition();
     }
     function lock() {
-      sessionStorage.removeItem("firstThreeMissionControlUnlocked");
+      try { sessionStorage.removeItem("firstThreeMissionControlUnlocked"); } catch (error) {}
       dashboard.style.display = "none";
       gate.style.display = "block";
       input.value = "";
@@ -338,11 +338,11 @@
 
     document.getElementById("refresh-button").addEventListener("click", loadEdition);
     function refreshIfUnlocked() {
-      if (!document.hidden && sessionStorage.getItem("firstThreeMissionControlUnlocked") === "yes") loadEdition();
+      if (!document.hidden && localStorage.getItem("firstThreeStorageConsent") === "accepted" && sessionStorage.getItem("firstThreeMissionControlUnlocked") === "yes") loadEdition();
     }
     setInterval(refreshIfUnlocked, 60000);
     document.addEventListener("visibilitychange", refreshIfUnlocked);
-    if (sessionStorage.getItem("firstThreeMissionControlUnlocked") === "yes") unlock();
+    if (localStorage.getItem("firstThreeStorageConsent") === "accepted" && sessionStorage.getItem("firstThreeMissionControlUnlocked") === "yes") unlock();
   </script>
   <script src="site-motion.js?v=20261221b"></script>
   <script src="footer.js?v=20261226-footerfix"></script>
