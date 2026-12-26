@@ -18,8 +18,16 @@ def main():
     for story in stories:
         if not isinstance(story, dict) or not str(story.get("headline") or "").strip():
             raise ValueError("Current edition contains a missing headline")
-        if not str(story.get("source") or "").strip():
-            raise ValueError("Current edition contains a missing source")
+        source = str(story.get("source") or "").strip()
+        if not source.startswith("https://"):
+            raise ValueError("Current edition contains a missing or insecure source link")
+        if not str(story.get("description") or "").strip() or len(story["description"].strip()) < 35:
+            raise ValueError("Current edition contains a missing or unusable story description")
+        if not str(story.get("why_it_matters") or "").strip():
+            raise ValueError("Current edition contains a missing Why It Matters explanation")
+        image = str(story.get("image") or "").strip().lower()
+        if any(marker in image for marker in ("abc_news_default", "default_2000x2000", "placeholder", "no-image")):
+            raise ValueError("Current edition contains a generic placeholder image instead of a story image")
         headlines.append(story["headline"].strip().casefold())
     if len(set(headlines)) != 3:
         raise ValueError("Current edition contains duplicate headlines")
