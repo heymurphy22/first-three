@@ -38,6 +38,34 @@
     </div>`;
   if (!existing) document.body.appendChild(footer);
   footer.querySelector(".ft-current-year").textContent = new Date().getFullYear();
+
+  // Optional browser storage is used only after an explicit choice.
+  const consentKey = "firstThreeStorageConsent";
+  let storageChoice = null;
+  try { storageChoice = localStorage.getItem(consentKey); } catch (error) {}
+  if (!document.getElementById("ft-storage-notice") && !["accepted", "rejected"].includes(storageChoice)) {
+    const notice = document.createElement("section");
+    notice.id = "ft-storage-notice";
+    notice.setAttribute("aria-label", "Browser storage choices");
+    notice.innerHTML = `
+      <div class="ft-storage-copy">
+        <strong>YOUR PRIVACY CHOICES</strong>
+        <p>FIRST THREE does not use advertising or analytics trackers. With your permission, this site can remember that you dismissed the welcome message and keep Mission Control unlocked for the current browser session. Choose Reject to disable those optional saved preferences.</p>
+        <a href="/first-three/privacy/">Read the Privacy Policy</a>
+      </div>
+      <div class="ft-storage-actions">
+        <button type="button" data-storage-choice="rejected">Reject optional storage</button>
+        <button type="button" data-storage-choice="accepted">Accept optional storage</button>
+      </div>`;
+    document.body.appendChild(notice);
+    notice.querySelectorAll("[data-storage-choice]").forEach(button => {
+      button.addEventListener("click", () => {
+        const choice = button.getAttribute("data-storage-choice");
+        try { localStorage.setItem(consentKey, choice); } catch (error) {}
+        notice.remove();
+      });
+    });
+  }
   const main = document.querySelector("main");
   if (main && !document.querySelector(".ft-skip-link")) {
     if (!main.id) main.id = "main-content";
@@ -52,6 +80,7 @@
     const style = document.createElement("style");
     style.id = "first-three-footer-style";
     style.textContent = `
+      #ft-storage-notice{position:fixed;z-index:99990;left:18px;right:18px;bottom:18px;width:min(100% - 36px,900px);margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:#1b1d23;border:1px solid rgba(226,197,142,.55);border-radius:12px;box-shadow:0 18px 55px rgba(0,0,0,.5);color:#eee;font:12px/1.65 "DM Sans",Arial,sans-serif}#ft-storage-notice .ft-storage-copy{min-width:0;flex:1}#ft-storage-notice strong{color:#e2c58e;font-size:10px;letter-spacing:1.5px}#ft-storage-notice p{margin:5px 0;color:#c7c5bf;font-size:11px}#ft-storage-notice a{color:#e2c58e;text-decoration:underline;text-underline-offset:3px}#ft-storage-notice .ft-storage-actions{display:flex;gap:8px;flex-wrap:wrap}#ft-storage-notice button{min-height:40px;padding:9px 12px;border:1px solid #c7a66b;border-radius:6px;background:transparent;color:#e2c58e;font:700 10px "DM Sans",Arial,sans-serif;cursor:pointer}#ft-storage-notice button[data-storage-choice="accepted"]{background:#c7a66b;color:#101114}#ft-storage-notice button:focus-visible{outline:3px solid #fff;outline-offset:3px}@media(max-width:650px){#ft-storage-notice{left:10px;right:10px;bottom:10px;width:auto;display:block;padding:15px}#ft-storage-notice .ft-storage-actions{margin-top:12px}#ft-storage-notice button{flex:1}}
       .ft-skip-link{position:fixed;z-index:100000;top:10px;left:10px;padding:12px 16px;background:#e2c58e;color:#101114!important;border-radius:6px;font-weight:800;transform:translateY(-160%);transition:transform .15s ease}.ft-skip-link:focus{transform:translateY(0);outline:3px solid #fff;outline-offset:3px}
       :where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #e2c58e!important;outline-offset:3px!important}
       @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
