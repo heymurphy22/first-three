@@ -186,6 +186,7 @@ def main():
                 "category": story.get("category", ""),
                 "headline": story.get("headline", ""),
                 "description": story.get("description", ""),
+                "why_it_matters": story.get("why_it_matters", ""),
                 "source": story.get("source", ""),
                 "image": story.get("image", "")
             }
