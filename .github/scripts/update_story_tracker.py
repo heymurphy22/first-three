@@ -175,7 +175,36 @@ def topic_similarity(first, second):
     return len(shared) / len(union), len(shared)
 
 
+def story_series(story):
+    """Return a conservative editorial thread for recurring developing coverage."""
+    text = normalize(" ".join((
+        str(story.get("headline", "")),
+        str(story.get("description", ""))
+    )))
+    tokens = set(text.split())
+    if "cuba" in tokens and tokens.intersection({
+        "us", "military", "diplomat", "diplomats", "intervention",
+        "pentagon", "pressure", "troops", "embassy"
+    }):
+        return "cuba-us-relations"
+    if tokens.intersection({"storm", "snow", "ice", "blizzard"}) and tokens.intersection({"travel", "holiday", "flights", "airport"}):
+        return "holiday-weather"
+    if "ukraine" in tokens and tokens.intersection({"russia", "russian", "strike", "war", "military"}):
+        return "ukraine-war"
+    if tokens.intersection({"gaza", "palestine", "palestinian", "israel", "israeli"}) and tokens.intersection({"war", "ceasefire", "strike", "military", "hostage"}):
+        return "israel-gaza-conflict"
+    return ""
+
+
 def same_story_topic(first, second):
+    first_series = story_series(first)
+    second_series = story_series(second)
+    if first_series and first_series == second_series:
+        first_series_date = parse_date(first.get("last_seen_date") or first.get("last_seen") or first.get("date"))
+        second_series_date = parse_date(second.get("last_seen_date") or second.get("last_seen") or second.get("date"))
+        if not first_series_date or not second_series_date or abs((first_series_date - second_series_date).days) <= 14:
+            return True
+
     first_url = canonical_url(first.get("source", ""))
     second_url = canonical_url(second.get("source", ""))
 
@@ -442,6 +471,7 @@ def create_story(story, edition_date, edition_type):
         "last_seen": edition_date.isoformat(),
         "last_seen_date": edition_date.isoformat(),
         "status": "Developing",
+        "topic_group": story_series(story),
         "timeline": [entry]
     }
 
@@ -479,6 +509,11 @@ def update_existing_story(
     )
 
     changed = timeline_changed
+
+    if story_series(incoming):
+        existing["topic_group"] = story_series(incoming)
+        existing["status"] = "Developing"
+        changed = True
 
     if headline_changed:
         existing["headline"] = incoming_headline
