@@ -287,6 +287,9 @@
       text-decoration: underline;
       text-underline-offset: 3px;
     }
+    .feedback-form-wrap iframe[hidden] {
+      display: none !important;
+    }
     .feedback-form-wrap iframe {
       display: block;
       width: 100%;
@@ -688,8 +691,8 @@
         } catch (error) {
           return;
         }
-        if (!frame.src || frame.src === window.location.href || frame.getAttribute("src") === "about:blank") {
-          frame.src = frame.dataset.src;
+        if (frame.getAttribute("src") !== frame.dataset.src) {
+          frame.setAttribute("src", frame.dataset.src);
         }
         frame.hidden = false;
         placeholder.hidden = true;
