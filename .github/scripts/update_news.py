@@ -1452,7 +1452,7 @@ def build_why_it_matters(headline, description):
         return "The event draws attention to a prominent public figure and the institution or cultural legacy surrounding them. Its broader significance is primarily public and cultural rather than a change in government policy."
     if any(term in text for term in ("police", "shooting", "crime", "arrest", "charged", "investigation")):
         return "The case has implications for public safety and accountability. Investigators' findings, court proceedings and any official response will determine what is established and what happens next."
-    return ""
+    return "The broader impact will depend on what the reporting establishes and how the people and institutions involved respond. Follow-up reporting and confirmed developments will clarify the consequences."
 
 
 # ============================================
