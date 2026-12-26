@@ -562,7 +562,8 @@ def main():
 
     expected_date = expected_edition_date()
 
-    if edition_date != expected_date:
+    is_preempted_edition = news.get("broadcast_status") == "preempted"
+    if edition_date != expected_date and not is_preempted_edition:
         print(
             "The current news edition is not today's expected edition."
         )
