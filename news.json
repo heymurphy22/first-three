@@ -2,16 +2,19 @@
   "date": "2026-12-25",
   "display_date": "Friday, December 25, 2026",
   "edition_type": "estimate",
-  "edition_label": "ABC NEWS TOP STORIES",
-  "updated_at": "2026-12-25T23:53:37.341174+00:00",
+  "edition_label": "ABC NEWS TOP STORIES — BROADCAST PREEMPTED",
+  "updated_at": "2026-12-26T21:06:40.828005+00:00",
+  "broadcast_status": "preempted",
+  "broadcast_note": "No World News Tonight broadcast aired. Accuracy was not scored.",
+  "preemption_reason": "ABC World News Tonight was preempted on Christmas Day; no broadcast aired.",
   "stories": [
     {
       "category": "01 / LEAD STORY",
       "headline": "Stampede at Christmas charity event in Nigeria leaves at least 19 dead",
       "description": "A stampede in southern Nigeria has killed at least 19 people",
       "source": "https://abcnews.com/International/wireStory/crush-christmas-charity-event-southern-nigeria-leaves-19-139180452",
-      "image": "https://s.abcnews.com/images/US/abc_news_default_2000x2000_update_16x9_992.jpg",
-      "why_it_matters": "The incident raises immediate questions about crowd safety, event planning and the response to emergencies. Investigators' findings and any changes to safety practices will be important next steps."
+      "image": "https://i.abcnewsfe.com/a/634f275f-2353-49a4-8fb9-98d2ca638056/weekday_headlines_hpMain_16x9.jpg?w=992",
+      "why_it_matters": "The incident raises questions about public safety, emergency response and the conditions that led to the harm. Investigators' findings and any changes to safety practices will be important next steps."
     },
     {
       "category": "02 / SECOND STORY",
@@ -19,7 +22,7 @@
       "description": "Trinidad and Tobago is to withdraw diplomatic personnel from Havana amid concerns over a potential U.S. military intervention in Cuba",
       "source": "https://abcnews.com/International/wireStory/trinidad-tobago-pulls-diplomats-cuba-amid-fears-us-139181507",
       "image": "https://i.abcnewsfe.com/a/81f2e374-9b2d-46b2-b5cf-7a72d3293e7a/wirestory_eb5683c09e9a1ed46214485b076d087e_16x9.jpg?w=1600",
-      "why_it_matters": "The diplomatic move reflects concern about regional tensions and the future of relations involving Cuba and its neighboring countries. Any further government statements or policy changes will help clarify what happens next."
+      "why_it_matters": "The development could shape regional security and the decisions facing governments and civilians in the area."
     },
     {
       "category": "03 / THIRD STORY",
@@ -27,14 +30,482 @@
       "description": "Prince William and Kate, the Princess of Wales, and their three children joined King Charles III for the royal family's Christmas church service Friday.",
       "source": "https://abcnews.com/GMA/Culture/king-charles-prince-william-kate-middleton-kids-step/story?id=139146490",
       "image": "https://i.abcnewsfe.com/a/c867c90e-9bae-49c6-9667-587f100edd11/GettyImages-2310730710_1798205847658_hpMain_16x9.jpg?w=1600",
-      "why_it_matters": "The royal family's public appearance is a prominent moment during the holiday period, drawing attention to the monarchy's public role and the family's continuing visibility."
+      "why_it_matters": "The conditions could affect travel, public safety and daily plans. Forecasts and local advisories will matter as the system develops."
     }
   ],
+  "estimate": {
+    "date": "2026-12-25",
+    "estimated_at": "2026-12-25T18:53:36.374822-05:00",
+    "prediction_method": "Multi-feed ABC editorial signal scoring",
+    "selection_audit": [
+      {
+        "headline": "Stampede at Christmas charity event in Nigeria leaves at least 19 dead",
+        "score": 1.627,
+        "feeds": [
+          "ABC Top Stories",
+          "ABC International"
+        ],
+        "section": "international",
+        "published_at": "2026-12-25T11:11:06-05:00"
+      },
+      {
+        "headline": "Trinidad and Tobago pulls diplomats from Cuba amid fears of US military intervention",
+        "score": 1.58,
+        "feeds": [
+          "ABC Top Stories",
+          "ABC International"
+        ],
+        "section": "international",
+        "published_at": "2026-12-25T16:23:10-05:00"
+      },
+      {
+        "headline": "King Charles, William, Kate and kids step out for Christmas service",
+        "score": 1.35,
+        "feeds": [
+          "ABC Top Stories"
+        ],
+        "section": "gma",
+        "published_at": "2026-12-25T14:20:55-05:00"
+      }
+    ],
+    "candidate_pool": [
+      {
+        "headline": "Stampede at Christmas charity event in Nigeria leaves at least 19 dead",
+        "score": 1.627,
+        "feeds": [
+          "ABC Top Stories",
+          "ABC International"
+        ],
+        "section": "international",
+        "best_rank": 3,
+        "published_at": "2026-12-25T11:11:06-05:00"
+      },
+      {
+        "headline": "Trinidad and Tobago pulls diplomats from Cuba amid fears of US military intervention",
+        "score": 1.58,
+        "feeds": [
+          "ABC Top Stories",
+          "ABC International"
+        ],
+        "section": "international",
+        "best_rank": 2,
+        "published_at": "2026-12-25T16:23:10-05:00"
+      },
+      {
+        "headline": "King Charles, William, Kate and kids step out for Christmas service",
+        "score": 1.35,
+        "feeds": [
+          "ABC Top Stories"
+        ],
+        "section": "gma",
+        "best_rank": 0,
+        "published_at": "2026-12-25T14:20:55-05:00"
+      },
+      {
+        "headline": "Judge tosses lawsuit challenging Trump’s planned presidential library tower in Miami",
+        "score": 1.145,
+        "feeds": [
+          "ABC Top Stories",
+          "ABC Politics"
+        ],
+        "section": "politics",
+        "best_rank": 1,
+        "published_at": "2026-12-24T12:50:24-05:00"
+      },
+      {
+        "headline": "Wildlife officials were left in the dark when Trump upended an endangered species law",
+        "score": 1.071,
+        "feeds": [
+          "ABC Top Stories",
+          "ABC Politics"
+        ],
+        "section": "politics",
+        "best_rank": 2,
+        "published_at": "2026-12-24T16:08:30-05:00"
+      },
+      {
+        "headline": "Pakistan closes Al Jazeera’s Islamabad bureau over regulatory issues",
+        "score": 1.0,
+        "feeds": [
+          "ABC International"
+        ],
+        "section": "international",
+        "best_rank": 0,
+        "published_at": "2026-12-25T16:23:31-05:00"
+      },
+      {
+        "headline": "Police officer shot responding to an emergency at a home in Davidson, North Carolina",
+        "score": 0.818,
+        "feeds": [
+          "ABC U.S."
+        ],
+        "section": "us",
+        "best_rank": 1,
+        "published_at": "2026-12-24T16:01:11-05:00"
+      },
+      {
+        "headline": "US military will support immigration enforcement with planes and National Guard troops, memos say",
+        "score": 0.765,
+        "feeds": [
+          "ABC Politics"
+        ],
+        "section": "politics",
+        "best_rank": 0,
+        "published_at": "2026-12-24T15:41:07-05:00"
+      },
+      {
+        "headline": "Christmas Eve travelers can expect heavy rain and snow across the eastern US",
+        "score": 0.76,
+        "feeds": [
+          "ABC U.S."
+        ],
+        "section": "us",
+        "best_rank": 0,
+        "published_at": "2026-12-24T05:10:20-05:00"
+      },
+      {
+        "headline": "Executive working at FIFA World Cup says hotel won't pay for losing $100K in jewelry",
+        "score": 0.714,
+        "feeds": [
+          "ABC U.S."
+        ],
+        "section": "us",
+        "best_rank": 4,
+        "published_at": "2026-12-25T16:27:38-05:00"
+      },
+      {
+        "headline": "Judge rules man arrested by ICE at Seattle-Tacoma airport had rights violated when detained",
+        "score": 0.692,
+        "feeds": [
+          "ABC U.S."
+        ],
+        "section": "us",
+        "best_rank": 3,
+        "published_at": "2026-12-24T15:41:05-05:00"
+      },
+      {
+        "headline": "Cubans find little to celebrate this holiday season as hardships mount",
+        "score": 0.692,
+        "feeds": [
+          "ABC International"
+        ],
+        "section": "international",
+        "best_rank": 3,
+        "published_at": "2026-12-24T17:06:12-05:00"
+      },
+      {
+        "headline": "Bangladesh's ousted leader Hasina plans to end exile in India and return home Saturday, aide says",
+        "score": 0.691,
+        "feeds": [
+          "ABC International"
+        ],
+        "section": "international",
+        "best_rank": 1,
+        "published_at": "2026-12-24T04:52:17-05:00"
+      },
+      {
+        "headline": "Pope Leo XIV laments suffering of children in Ukraine, Gaza in Christmas message",
+        "score": 0.65,
+        "feeds": [
+          "ABC Business"
+        ],
+        "section": "business",
+        "best_rank": 0,
+        "published_at": "2026-12-25T14:14:56-05:00"
+      },
+      {
+        "headline": "The North Koreans risking all on the perilous journey to reach South Korea",
+        "score": 0.643,
+        "feeds": [
+          "ABC International"
+        ],
+        "section": "international",
+        "best_rank": 4,
+        "published_at": "2026-12-24T20:47:56-05:00"
+      },
+      {
+        "headline": "New York Liberty general manager arrested on charge of taking Amazon driver's phone",
+        "score": 0.633,
+        "feeds": [
+          "ABC U.S."
+        ],
+        "section": "us",
+        "best_rank": 2,
+        "published_at": "2026-12-23T21:50:13-05:00"
+      },
+      {
+        "headline": "Thai court sentences 3 activists to 2 years each for defaming the monarchy",
+        "score": 0.633,
+        "feeds": [
+          "ABC International"
+        ],
+        "section": "international",
+        "best_rank": 2,
+        "published_at": "2026-12-24T05:02:32-05:00"
+      },
+      {
+        "headline": "Trump questions suspected Russian sabotage behind Serbia blasts",
+        "score": 0.625,
+        "feeds": [
+          "ABC U.S."
+        ],
+        "section": "us",
+        "best_rank": 6,
+        "published_at": "2026-12-25T03:36:56-05:00"
+      },
+      {
+        "headline": "Japan defense minister admits communication failures as army death scandal widens",
+        "score": 0.625,
+        "feeds": [
+          "ABC International"
+        ],
+        "section": "international",
+        "best_rank": 6,
+        "published_at": "2026-12-25T10:48:26-05:00"
+      },
+      {
+        "headline": "Amish bishop charged with pressuring woman to drop protective order",
+        "score": 0.6,
+        "feeds": [
+          "ABC U.S."
+        ],
+        "section": "us",
+        "best_rank": 5,
+        "published_at": "2026-12-24T09:34:27-05:00"
+      },
+      {
+        "headline": "At least 115 people killed in Congo during days of flooding in the capital Kinshasa",
+        "score": 0.6,
+        "feeds": [
+          "ABC International"
+        ],
+        "section": "international",
+        "best_rank": 5,
+        "published_at": "2026-12-24T14:47:07-05:00"
+      },
+      {
+        "headline": "British copper mine in Chile behind toxic spill to remain closed for 3 more weeks",
+        "score": 0.532,
+        "feeds": [
+          "ABC Business"
+        ],
+        "section": "business",
+        "best_rank": 1,
+        "published_at": "2026-12-24T14:40:59-05:00"
+      },
+      {
+        "headline": "Trump says he likes John McEntee but questions his position on Iran",
+        "score": 0.526,
+        "feeds": [
+          "ABC U.S."
+        ],
+        "section": "us",
+        "best_rank": 9,
+        "published_at": "2026-12-25T04:08:58-05:00"
+      },
+      {
+        "headline": "Afghanistan says it struck a Pakistani intelligence facility. Pakistan denies it",
+        "score": 0.5,
+        "feeds": [
+          "ABC International"
+        ],
+        "section": "international",
+        "best_rank": 8,
+        "published_at": "2026-12-24T07:10:21-05:00"
+      },
+      {
+        "headline": "Average US 30-year mortgage rate inches up to 7.21% this week",
+        "score": 0.488,
+        "feeds": [
+          "ABC Business"
+        ],
+        "section": "business",
+        "best_rank": 2,
+        "published_at": "2026-12-24T12:16:14-05:00"
+      },
+      {
+        "headline": "Russian attack kills 2 as Moscow, Kyiv trade accusations of truce violations",
+        "score": 0.476,
+        "feeds": [
+          "ABC International"
+        ],
+        "section": "international",
+        "best_rank": 11,
+        "published_at": "2026-12-25T07:14:08-05:00"
+      },
+      {
+        "headline": "Thousands gather for Christmas in Bethlehem with cautious hope",
+        "score": 0.474,
+        "feeds": [
+          "ABC International"
+        ],
+        "section": "international",
+        "best_rank": 9,
+        "published_at": "2026-12-24T09:02:31-05:00"
+      },
+      {
+        "headline": "Administration must restore names of ICE detainees that 'disappeared' from database",
+        "score": 0.467,
+        "feeds": [
+          "ABC Top Stories"
+        ],
+        "section": "us",
+        "best_rank": 16,
+        "published_at": "2026-12-24T16:29:46-05:00"
+      },
+      {
+        "headline": "A lightning strike kills 6 and injures 11 at a soccer tournament in South Africa",
+        "score": 0.45,
+        "feeds": [
+          "ABC International"
+        ],
+        "section": "international",
+        "best_rank": 10,
+        "published_at": "2026-12-24T09:51:55-05:00"
+      },
+      {
+        "headline": "What stores will be open on Christmas and Christmas Eve?",
+        "score": 0.45,
+        "feeds": [
+          "ABC Business"
+        ],
+        "section": "business",
+        "best_rank": 3,
+        "published_at": "2026-12-24T12:07:22-05:00"
+      },
+      {
+        "headline": "Cop who shocked 70-year-old woman had Taser training, not fully certified: Records",
+        "score": 0.447,
+        "feeds": [
+          "ABC U.S."
+        ],
+        "section": "us",
+        "best_rank": 7,
+        "published_at": "2026-12-23T21:26:18-05:00"
+      },
+      {
+        "headline": "Finnish president says downed object was likely a Russian cruise missile",
+        "score": 0.435,
+        "feeds": [
+          "ABC International"
+        ],
+        "section": "international",
+        "best_rank": 13,
+        "published_at": "2026-12-25T07:12:56-05:00"
+      },
+      {
+        "headline": "‘Surfing Santa’ catches waves in Southern California",
+        "score": 0.422,
+        "feeds": [
+          "ABC U.S."
+        ],
+        "section": "us",
+        "best_rank": 8,
+        "published_at": "2026-12-24T04:53:14-05:00"
+      },
+      {
+        "headline": "Judge says man arrested by ICE on airport jetway can't be detained again",
+        "score": 0.419,
+        "feeds": [
+          "ABC Top Stories"
+        ],
+        "section": "politics",
+        "best_rank": 19,
+        "published_at": "2026-12-24T15:55:41-05:00"
+      },
+      {
+        "headline": "US stocks tick higher in their final, abbreviated day of trading for the week",
+        "score": 0.418,
+        "feeds": [
+          "ABC Business"
+        ],
+        "section": "business",
+        "best_rank": 4,
+        "published_at": "2026-12-24T09:35:09-05:00"
+      },
+      {
+        "headline": "Mykonos celebrates the enduring legacy of Petros the Pelican, its most famous resident",
+        "score": 0.406,
+        "feeds": [
+          "ABC Travel"
+        ],
+        "section": "travel",
+        "best_rank": 0,
+        "published_at": "2026-12-22T01:17:09-05:00"
+      },
+      {
+        "headline": "Death toll from suicide bombing at funeral in northwestern Pakistan rises to 27, official says",
+        "score": 0.38,
+        "feeds": [
+          "ABC U.S."
+        ],
+        "section": "us",
+        "best_rank": 10,
+        "published_at": "2026-12-24T06:36:49-05:00"
+      },
+      {
+        "headline": "Georgia judge overturns victory of state House candidate after eligibility challenge",
+        "score": 0.379,
+        "feeds": [
+          "ABC Politics"
+        ],
+        "section": "politics",
+        "best_rank": 3,
+        "published_at": "2026-12-22T13:58:48-05:00"
+      },
+      {
+        "headline": "Arizona to host a rapid-response sterile fly facility for fight flesh-eating screwworm",
+        "score": 0.362,
+        "feeds": [
+          "ABC U.S."
+        ],
+        "section": "us",
+        "best_rank": 11,
+        "published_at": "2026-12-23T16:03:31-05:00"
+      },
+      {
+        "headline": "Serbia's new leaders face the challenge of resolving Kosovo dispute",
+        "score": 0.36,
+        "feeds": [
+          "ABC International"
+        ],
+        "section": "international",
+        "best_rank": 15,
+        "published_at": "2026-12-24T07:02:32-05:00"
+      }
+    ],
+    "stories": [
+      {
+        "category": "01 / LEAD STORY",
+        "headline": "Stampede at Christmas charity event in Nigeria leaves at least 19 dead",
+        "description": "A stampede in southern Nigeria has killed at least 19 people",
+        "source": "https://abcnews.com/International/wireStory/crush-christmas-charity-event-southern-nigeria-leaves-19-139180452",
+        "image": "https://i.abcnewsfe.com/a/634f275f-2353-49a4-8fb9-98d2ca638056/weekday_headlines_hpMain_16x9.jpg?w=992",
+        "why_it_matters": "The incident raises questions about public safety, emergency response and the conditions that led to the harm. Investigators' findings and any changes to safety practices will be important next steps."
+      },
+      {
+        "category": "02 / SECOND STORY",
+        "headline": "Trinidad and Tobago pulls diplomats from Cuba amid fears of US military intervention",
+        "description": "Trinidad and Tobago is to withdraw diplomatic personnel from Havana amid concerns over a potential U.S. military intervention in Cuba",
+        "source": "https://abcnews.com/International/wireStory/trinidad-tobago-pulls-diplomats-cuba-amid-fears-us-139181507",
+        "image": "https://i.abcnewsfe.com/a/81f2e374-9b2d-46b2-b5cf-7a72d3293e7a/wirestory_eb5683c09e9a1ed46214485b076d087e_16x9.jpg?w=1600",
+        "why_it_matters": "The development could shape regional security and the decisions facing governments and civilians in the area."
+      },
+      {
+        "category": "03 / THIRD STORY",
+        "headline": "King Charles, William, Kate and kids step out for Christmas service",
+        "description": "Prince William and Kate, the Princess of Wales, and their three children joined King Charles III for the royal family's Christmas church service Friday.",
+        "source": "https://abcnews.com/GMA/Culture/king-charles-prince-william-kate-middleton-kids-step/story?id=139146490",
+        "image": "https://i.abcnewsfe.com/a/c867c90e-9bae-49c6-9667-587f100edd11/GettyImages-2310730710_1798205847658_hpMain_16x9.jpg?w=1600",
+        "why_it_matters": "The conditions could affect travel, public safety and daily plans. Forecasts and local advisories will matter as the system develops."
+      }
+    ]
+  },
   "accuracy": {
     "percentage": null,
     "matched": 0,
     "total": 3,
-    "label": "AWAITING BROADCAST",
+    "label": "NOT SCORED — BROADCAST PREEMPTED",
     "testing": false,
     "comparisons": []
   }

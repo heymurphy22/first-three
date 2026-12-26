@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-24T23:26:31.683985-05:00",
+  "updated_at": "2026-12-26T16:06:40.975973-05:00",
   "stories": [
     {
       "id": "859e6868e3a2",
@@ -50,31 +50,10 @@
       "description": "The Northeast slammed as a deadly holiday storm brought heavy wind, rain and dangerous flash flooding.",
       "source": "https://abcnews.com/video/139176513/",
       "image": "https://i.abcnewsfe.com/a/4ac01716-8264-4c27-8e06-eda9383796a1/261224_wn_lopez_hpMain_16x9.jpg?w=992",
-      "first_seen": "2026-12-24",
+      "first_seen": "2026-12-20",
       "last_seen": "2026-12-24",
       "last_seen_date": "2026-12-24",
       "status": "Developing",
-      "timeline": [
-        {
-          "date": "2026-12-24",
-          "headline": "Deadly holiday storm slams East Coast",
-          "description": "The Northeast slammed as a deadly holiday storm brought heavy wind, rain and dangerous flash flooding.",
-          "source": "https://abcnews.com/video/139176513/",
-          "image": "https://i.abcnewsfe.com/a/4ac01716-8264-4c27-8e06-eda9383796a1/261224_wn_lopez_hpMain_16x9.jpg?w=992",
-          "edition_type": "broadcast"
-        }
-      ]
-    },
-    {
-      "id": "dc59d7b3fe00",
-      "headline": "Snow, ice and damaging winds threaten holiday travel",
-      "description": "A major storm system threatens travel across much of the eastern United States ahead of Christmas, bringing possible snow, heavy rain and strong winds.",
-      "source": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide",
-      "image": "https://i.abcnewsfe.com/a/634f275f-2353-49a4-8fb9-98d2ca638056/weekday_headlines_hpMain_16x9.jpg?w=992",
-      "first_seen": "2026-12-20",
-      "last_seen": "2026-12-22",
-      "last_seen_date": "2026-12-22",
-      "status": "Updated",
       "timeline": [
         {
           "date": "2026-12-20",
@@ -90,6 +69,14 @@
           "description": "",
           "source": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide",
           "image": "",
+          "edition_type": "broadcast"
+        },
+        {
+          "date": "2026-12-24",
+          "headline": "Deadly holiday storm slams East Coast",
+          "description": "The Northeast slammed as a deadly holiday storm brought heavy wind, rain and dangerous flash flooding.",
+          "source": "https://abcnews.com/video/139176513/",
+          "image": "https://i.abcnewsfe.com/a/4ac01716-8264-4c27-8e06-eda9383796a1/261224_wn_lopez_hpMain_16x9.jpg?w=992",
           "edition_type": "broadcast"
         }
       ]
@@ -163,31 +150,10 @@
       "description": "The main force of several hundred troops heading soon to the U.S. base at Guantanamo Bay, Cuba, for training exercises will be Marines, according to two sources.",
       "source": "https://abcnews.com/Politics/marines-guantanamo-bay-training-exercises/story?id=139103652",
       "image": "https://i.abcnewsfe.com/a/42ceed84-6dce-4ba9-9ef4-a1b4aa23f2f4/Guantanamo-Bay-4-ht-gmh-261221_1797890142781_hpMain_16x9.jpg?w=1600",
-      "first_seen": "2026-12-21",
+      "first_seen": "2026-12-20",
       "last_seen": "2026-12-21",
       "last_seen_date": "2026-12-21",
-      "status": "Developing",
-      "timeline": [
-        {
-          "date": "2026-12-21",
-          "headline": "Tributes pour in for Frankie Valli",
-          "description": "The main force of several hundred troops heading soon to the U.S. base at Guantanamo Bay, Cuba, for training exercises will be Marines, according to two sources.",
-          "source": "https://abcnews.com/Politics/marines-guantanamo-bay-training-exercises/story?id=139103652",
-          "image": "https://i.abcnewsfe.com/a/42ceed84-6dce-4ba9-9ef4-a1b4aa23f2f4/Guantanamo-Bay-4-ht-gmh-261221_1797890142781_hpMain_16x9.jpg?w=1600",
-          "edition_type": "broadcast"
-        }
-      ]
-    },
-    {
-      "id": "5a0a497db00f",
-      "headline": "Mounting US pressure on Cuban government",
-      "description": "The Trump administration is increasing pressure on Cuba, while Pentagon officials review options related to a potential military operation.",
-      "source": "https://abcnews.com/amp/International/pentagon-ramps-military-planning-potential-operation-targeting-cuba/story?id=139050930",
-      "image": "https://s.abcnews.com/images/GMA/261219_gma_portnoy_cuba1_hpMain_16x9_992.jpg",
-      "first_seen": "2026-12-20",
-      "last_seen": "2026-12-20",
-      "last_seen_date": "2026-12-20",
-      "status": "Updated",
+      "status": "Preempted Estimate",
       "timeline": [
         {
           "date": "2026-12-19",
@@ -204,6 +170,22 @@
           "source": "https://abcnews.com/amp/International/pentagon-ramps-military-planning-potential-operation-targeting-cuba/story?id=139050930",
           "image": "https://s.abcnews.com/images/GMA/261219_gma_portnoy_cuba1_hpMain_16x9_992.jpg",
           "edition_type": "broadcast"
+        },
+        {
+          "date": "2026-12-21",
+          "headline": "Tributes pour in for Frankie Valli",
+          "description": "The main force of several hundred troops heading soon to the U.S. base at Guantanamo Bay, Cuba, for training exercises will be Marines, according to two sources.",
+          "source": "https://abcnews.com/Politics/marines-guantanamo-bay-training-exercises/story?id=139103652",
+          "image": "https://i.abcnewsfe.com/a/42ceed84-6dce-4ba9-9ef4-a1b4aa23f2f4/Guantanamo-Bay-4-ht-gmh-261221_1797890142781_hpMain_16x9.jpg?w=1600",
+          "edition_type": "broadcast"
+        },
+        {
+          "date": "2026-12-25",
+          "headline": "Trinidad and Tobago pulls diplomats from Cuba amid fears of US military intervention",
+          "description": "Trinidad and Tobago is to withdraw diplomatic personnel from Havana amid concerns over a potential U.S. military intervention in Cuba",
+          "source": "https://abcnews.com/International/wireStory/trinidad-tobago-pulls-diplomats-cuba-amid-fears-us-139181507",
+          "image": "https://i.abcnewsfe.com/a/81f2e374-9b2d-46b2-b5cf-7a72d3293e7a/wirestory_eb5683c09e9a1ed46214485b076d087e_16x9.jpg?w=1600",
+          "edition_type": "preempted"
         }
       ]
     },
@@ -266,6 +248,50 @@
           "description": "There were drone attacks on three commercial vessels in the Black Sea.",
           "source": "https://abcnews.com/International/wireStory/romanian-president-blames-russia-drone-attacks-3-ships-139059914",
           "image": "https://i.abcnewsfe.com/a/b13e830b-0e61-43f8-ad30-e4ca34571409/wirestory_1f1bd3bebc6cd421f1bbafe7d17d3b2b_16x9.jpg?w=1600",
+          "edition_type": "preempted"
+        }
+      ]
+    },
+    {
+      "id": "232bcc7fd984",
+      "headline": "Stampede at Christmas charity event in Nigeria leaves at least 19 dead",
+      "description": "A stampede in southern Nigeria has killed at least 19 people",
+      "source": "https://abcnews.com/International/wireStory/crush-christmas-charity-event-southern-nigeria-leaves-19-139180452",
+      "image": "https://i.abcnewsfe.com/a/634f275f-2353-49a4-8fb9-98d2ca638056/weekday_headlines_hpMain_16x9.jpg?w=992",
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "last_seen_date": "2026-12-25",
+      "status": "Preempted Estimate",
+      "topic_group": "",
+      "timeline": [
+        {
+          "date": "2026-12-25",
+          "headline": "Stampede at Christmas charity event in Nigeria leaves at least 19 dead",
+          "description": "A stampede in southern Nigeria has killed at least 19 people",
+          "source": "https://abcnews.com/International/wireStory/crush-christmas-charity-event-southern-nigeria-leaves-19-139180452",
+          "image": "https://i.abcnewsfe.com/a/634f275f-2353-49a4-8fb9-98d2ca638056/weekday_headlines_hpMain_16x9.jpg?w=992",
+          "edition_type": "preempted"
+        }
+      ]
+    },
+    {
+      "id": "bb1ebbae182c",
+      "headline": "King Charles, William, Kate and kids step out for Christmas service",
+      "description": "Prince William and Kate, the Princess of Wales, and their three children joined King Charles III for the royal family's Christmas church service Friday.",
+      "source": "https://abcnews.com/GMA/Culture/king-charles-prince-william-kate-middleton-kids-step/story?id=139146490",
+      "image": "https://i.abcnewsfe.com/a/c867c90e-9bae-49c6-9667-587f100edd11/GettyImages-2310730710_1798205847658_hpMain_16x9.jpg?w=1600",
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "last_seen_date": "2026-12-25",
+      "status": "Preempted Estimate",
+      "topic_group": "",
+      "timeline": [
+        {
+          "date": "2026-12-25",
+          "headline": "King Charles, William, Kate and kids step out for Christmas service",
+          "description": "Prince William and Kate, the Princess of Wales, and their three children joined King Charles III for the royal family's Christmas church service Friday.",
+          "source": "https://abcnews.com/GMA/Culture/king-charles-prince-william-kate-middleton-kids-step/story?id=139146490",
+          "image": "https://i.abcnewsfe.com/a/c867c90e-9bae-49c6-9667-587f100edd11/GettyImages-2310730710_1798205847658_hpMain_16x9.jpg?w=1600",
           "edition_type": "preempted"
         }
       ]

@@ -1,8 +1,54 @@
 {
   "version": 1,
-  "updated_at": "2026-12-24T23:26:31.741184-05:00",
-  "total_editions": 5,
+  "updated_at": "2026-12-26T16:06:41.020478-05:00",
+  "total_editions": 6,
   "editions": [
+    {
+      "date": "2026-12-25",
+      "display_date": "Friday, December 25, 2026",
+      "edition_type": "estimate",
+      "edition_label": "ABC NEWS TOP STORIES — BROADCAST PREEMPTED",
+      "broadcast_status": "preempted",
+      "broadcast_note": "No World News Tonight broadcast aired. Accuracy was not scored.",
+      "preemption_reason": "ABC World News Tonight was preempted on Christmas Day; no broadcast aired.",
+      "updated_at": "2026-12-26T21:06:40.828005+00:00",
+      "archived_at": "2026-12-26T16:06:41.020460-05:00",
+      "source_url": "",
+      "accuracy": {
+        "percentage": null,
+        "matched": 0,
+        "total": 3,
+        "label": "NOT SCORED — BROADCAST PREEMPTED",
+        "testing": false,
+        "comparisons": []
+      },
+      "stories": [
+        {
+          "category": "01 / LEAD STORY",
+          "headline": "Stampede at Christmas charity event in Nigeria leaves at least 19 dead",
+          "description": "A stampede in southern Nigeria has killed at least 19 people",
+          "why_it_matters": "The incident raises questions about public safety, emergency response and the conditions that led to the harm. Investigators' findings and any changes to safety practices will be important next steps.",
+          "source": "https://abcnews.com/International/wireStory/crush-christmas-charity-event-southern-nigeria-leaves-19-139180452",
+          "image": "https://i.abcnewsfe.com/a/634f275f-2353-49a4-8fb9-98d2ca638056/weekday_headlines_hpMain_16x9.jpg?w=992"
+        },
+        {
+          "category": "02 / SECOND STORY",
+          "headline": "Trinidad and Tobago pulls diplomats from Cuba amid fears of US military intervention",
+          "description": "Trinidad and Tobago is to withdraw diplomatic personnel from Havana amid concerns over a potential U.S. military intervention in Cuba",
+          "why_it_matters": "The development could shape regional security and the decisions facing governments and civilians in the area.",
+          "source": "https://abcnews.com/International/wireStory/trinidad-tobago-pulls-diplomats-cuba-amid-fears-us-139181507",
+          "image": "https://i.abcnewsfe.com/a/81f2e374-9b2d-46b2-b5cf-7a72d3293e7a/wirestory_eb5683c09e9a1ed46214485b076d087e_16x9.jpg?w=1600"
+        },
+        {
+          "category": "03 / THIRD STORY",
+          "headline": "King Charles, William, Kate and kids step out for Christmas service",
+          "description": "Prince William and Kate, the Princess of Wales, and their three children joined King Charles III for the royal family's Christmas church service Friday.",
+          "why_it_matters": "The conditions could affect travel, public safety and daily plans. Forecasts and local advisories will matter as the system develops.",
+          "source": "https://abcnews.com/GMA/Culture/king-charles-prince-william-kate-middleton-kids-step/story?id=139146490",
+          "image": "https://i.abcnewsfe.com/a/c867c90e-9bae-49c6-9667-587f100edd11/GettyImages-2310730710_1798205847658_hpMain_16x9.jpg?w=1600"
+        }
+      ]
+    },
     {
       "date": "2026-12-24",
       "display_date": "Thursday, December 24, 2026",
@@ -47,21 +93,24 @@
           "headline": "Celebrations on Christmas Eve globally",
           "description": "Sights and sounds of Christmas as global celebrations get underway.",
           "source": "https://abcnews.com/video/139175854/",
-          "image": "https://i.abcnewsfe.com/a/c26c037e-a67e-4cd1-b80d-df57bccb024d/261224_wn_hasan_hpMain_16x9.jpg?w=992"
+          "image": "https://i.abcnewsfe.com/a/c26c037e-a67e-4cd1-b80d-df57bccb024d/261224_wn_hasan_hpMain_16x9.jpg?w=992",
+          "why_it_matters": "The broader impact will depend on what the reporting establishes and how the people and institutions involved respond. Follow-up reporting and confirmed developments will clarify the consequences."
         },
         {
           "category": "02 / SECOND STORY",
           "headline": "Pres. Trump to sign sweeping Al chip bill",
           "description": "Pres. Trump saying he'll sign new regulations on the export of powerful Al chips, as OpenAI CEO Sam Altman calls for more government guardrails.",
           "source": "https://abcnews.com/video/139176183/",
-          "image": "https://i.abcnewsfe.com/a/7407ee9f-2806-4b64-a3d7-624f4975d8ae/261224_wn_portnoy_hpMain_16x9.jpg?w=992"
+          "image": "https://i.abcnewsfe.com/a/7407ee9f-2806-4b64-a3d7-624f4975d8ae/261224_wn_portnoy_hpMain_16x9.jpg?w=992",
+          "why_it_matters": "The broader impact will depend on what the reporting establishes and how the people and institutions involved respond. Follow-up reporting and confirmed developments will clarify the consequences."
         },
         {
           "category": "03 / THIRD STORY",
           "headline": "Deadly holiday storm slams East Coast",
           "description": "The Northeast slammed as a deadly holiday storm brought heavy wind, rain and dangerous flash flooding.",
           "source": "https://abcnews.com/video/139176513/",
-          "image": "https://i.abcnewsfe.com/a/4ac01716-8264-4c27-8e06-eda9383796a1/261224_wn_lopez_hpMain_16x9.jpg?w=992"
+          "image": "https://i.abcnewsfe.com/a/4ac01716-8264-4c27-8e06-eda9383796a1/261224_wn_lopez_hpMain_16x9.jpg?w=992",
+          "why_it_matters": "The conditions could affect travel, public safety and daily plans. Forecasts and local advisories will matter as the system develops."
         }
       ]
     },
@@ -109,21 +158,24 @@
           "headline": "Film icon and Oscar-winning director Clint Eastwood dies at 96",
           "description": "Clint Eastwood, the actor and Oscar-winning director whose career spanned eight decades, has died at 96. His representatives said he died peacefully at his ranch in Carmel, California.",
           "source": "https://abcnews.com/GMA/Culture/clint-eastwood-dead-96/story?id=17454733",
-          "image": "https://i.abcnewsfe.com/a/02276141-449d-44cd-8452-a63b67cb1f70/clint-eastwood-3-ap-gmh-261222_1797992132360_hpMain_16x9.jpg?w=992"
+          "image": "https://i.abcnewsfe.com/a/02276141-449d-44cd-8452-a63b67cb1f70/clint-eastwood-3-ap-gmh-261222_1797992132360_hpMain_16x9.jpg?w=992",
+          "why_it_matters": "The story marks the loss of a prominent figure and brings renewed attention to the person's work and lasting public legacy."
         },
         {
           "category": "02 / SECOND STORY",
           "headline": "Snow, ice and damaging winds threaten holiday travel",
           "description": "A powerful winter storm sweeping east is disrupting holiday travel as airports brace for one of the busiest travel days of the year.",
           "source": "https://abcnews.com/video/139132528/",
-          "image": "https://i.abcnewsfe.com/a/32d1f464-64d3-4ac5-bc6c-a80ab7acc564/261222_wn_rivers_hpMain_16x9.jpg?w=992"
+          "image": "https://i.abcnewsfe.com/a/32d1f464-64d3-4ac5-bc6c-a80ab7acc564/261222_wn_rivers_hpMain_16x9.jpg?w=992",
+          "why_it_matters": "The conditions could affect travel, public safety and daily plans. Forecasts and local advisories will matter as the system develops."
         },
         {
           "category": "03 / THIRD STORY",
           "headline": "Founder of 'SantaCon' in NYC pleads guilty to tax fraud",
           "description": "Prosecutors said Stefan Pildes used more than $1 million in charitable funds to pay for luxury vacations and renovations to his lakefront home.",
           "source": "https://abcnews.com/video/139132521/",
-          "image": "https://i.abcnewsfe.com/a/ca69d034-22c6-4144-9d82-d1b05eb91cc1/261222_wn_katersky_hpMain_16x9.jpg?w=992"
+          "image": "https://i.abcnewsfe.com/a/ca69d034-22c6-4144-9d82-d1b05eb91cc1/261222_wn_katersky_hpMain_16x9.jpg?w=992",
+          "why_it_matters": "The case raises questions about accountability and oversight, and about how the affected funds or institutions can be protected."
         }
       ]
     },
@@ -171,21 +223,24 @@
           "headline": "JonBenét Ramsey's family marks 30 years since daughter's murder",
           "description": "The Ramsey family is marking three decades since JonBenét's murder, saying advances in forensic science give them hope that the unsolved case can be resolved.",
           "source": "https://abcnews.com/GMA/News/jonbent-ramseys-family-30-years-after-murder-fight/story?id=139082660",
-          "image": "https://i.abcnewsfe.com/a/67335b69-b087-4aad-b95b-9a3a898b0964/jb-hula-hoop-main-ht-ay-210111_1610386936592_hpMain_2_16x9.jpg?w=1600"
+          "image": "https://i.abcnewsfe.com/a/67335b69-b087-4aad-b95b-9a3a898b0964/jb-hula-hoop-main-ht-ay-210111_1610386936592_hpMain_2_16x9.jpg?w=1600",
+          "why_it_matters": "The broader impact will depend on what the reporting establishes and how the people and institutions involved respond. Follow-up reporting and confirmed developments will clarify the consequences."
         },
         {
           "category": "02 / SECOND STORY",
           "headline": "US Marines to be sent to Guantanamo, sources say",
           "description": "The main force of several hundred troops heading soon to the U.S. base at Guantanamo Bay, Cuba, for training exercises will be Marines, according to two sources.",
           "source": "https://abcnews.com/Politics/marines-guantanamo-bay-training-exercises/story?id=139103652",
-          "image": "https://i.abcnewsfe.com/a/42ceed84-6dce-4ba9-9ef4-a1b4aa23f2f4/Guantanamo-Bay-4-ht-gmh-261221_1797890142781_hpMain_16x9.jpg?w=1600"
+          "image": "https://i.abcnewsfe.com/a/42ceed84-6dce-4ba9-9ef4-a1b4aa23f2f4/Guantanamo-Bay-4-ht-gmh-261221_1797890142781_hpMain_16x9.jpg?w=1600",
+          "why_it_matters": "The development could shape regional security and the decisions facing governments and civilians in the area."
         },
         {
           "category": "03 / THIRD STORY",
           "headline": "Tributes pour in for Frankie Valli",
           "description": "Tributes recognize Frankie Valli's musical legacy, including his distinctive voice and his work with the Four Seasons.",
           "source": "https://abcnews.com/video/139105610/",
-          "image": "https://i.abcnewsfe.com/a/32272e5f-d08f-4297-99ca-11d8d759dad2/261221_wn_muir_hpMain_16x9.jpg?w=992"
+          "image": "https://i.abcnewsfe.com/a/32272e5f-d08f-4297-99ca-11d8d759dad2/261221_wn_muir_hpMain_16x9.jpg?w=992",
+          "why_it_matters": "The conditions could affect travel, public safety and daily plans. Forecasts and local advisories will matter as the system develops."
         }
       ]
     },
@@ -214,21 +269,24 @@
           "headline": "Israeli anti-government protests turn violent",
           "description": "Anti-government protesters took to the streets of Israel for a second Saturday night, with some descending on a house where the country's parliament speaker was staying.",
           "source": "https://abcnews.com/amp/International/violent-protests-israel-anti-government-demonstrators-streets/story?id=139066760",
-          "image": "https://s.abcnews.com/images/GMA/261220_gma_moore_israel1_hpMain_16x9_992.jpg"
+          "image": "https://s.abcnews.com/images/GMA/261220_gma_moore_israel1_hpMain_16x9_992.jpg",
+          "why_it_matters": "The broader impact will depend on what the reporting establishes and how the people and institutions involved respond. Follow-up reporting and confirmed developments will clarify the consequences."
         },
         {
           "category": "02 / SECOND STORY",
           "headline": "Massive storm threatens holiday travel",
           "description": "Severe weather is expected to impact the Eastern U.S. in the days leading up to Christmas",
           "source": "https://abcnews.com/US/wireStory/massive-storm-threatens-travel-ahead-christmas-eastern-half-139063380",
-          "image": "https://i.abcnewsfe.com/a/634f275f-2353-49a4-8fb9-98d2ca638056/weekday_headlines_hpMain_16x9.jpg?w=992"
+          "image": "https://i.abcnewsfe.com/a/634f275f-2353-49a4-8fb9-98d2ca638056/weekday_headlines_hpMain_16x9.jpg?w=992",
+          "why_it_matters": "The conditions could affect travel, public safety and daily plans. Forecasts and local advisories will matter as the system develops."
         },
         {
           "category": "03 / THIRD STORY",
           "headline": "Mounting US pressure on Cuban government",
           "description": "High-level Pentagon officials held a meeting this week to review and update plans related to a potential military operation targeting Cuba, two U.S. officials said.",
           "source": "https://abcnews.com/amp/International/pentagon-ramps-military-planning-potential-operation-targeting-cuba/story?id=139050930",
-          "image": "https://s.abcnews.com/images/GMA/261219_gma_portnoy_cuba1_hpMain_16x9_992.jpg"
+          "image": "https://s.abcnews.com/images/GMA/261219_gma_portnoy_cuba1_hpMain_16x9_992.jpg",
+          "why_it_matters": "The development could shape regional security and the decisions facing governments and civilians in the area."
         }
       ]
     },
@@ -257,21 +315,24 @@
           "headline": "4 arrested in connection with fatal shooting of teen camping with friends",
           "description": "The victim, 19-year-old Carey Washington \"Wash\" Vinson, was camping with friends when he was struck by gunfire near the Blackwater River in Florida.",
           "source": "https://abcnews.com/US/3-arrested1-sought-connection-fatal-shooting-teen-camping/story?id=139054581",
-          "image": "https://i.abcnewsfe.com/a/c337004d-03f9-4f03-8060-2d732e3e2030/campground-shooting-ht-jt-261219_1797700512556_hpMain_16x9.jpg?w=1600"
+          "image": "https://i.abcnewsfe.com/a/c337004d-03f9-4f03-8060-2d732e3e2030/campground-shooting-ht-jt-261219_1797700512556_hpMain_16x9.jpg?w=1600",
+          "why_it_matters": "The case has implications for public safety and accountability. Investigators' findings, court proceedings and any official response will determine what is established and what happens next."
         },
         {
           "category": "02 / SECOND STORY",
           "headline": "Woman who went missing ahead of family cruise found dead in retention pond",
           "description": "Nancy Keck, 76, was found dead inside her vehicle in a retention pond near Lake Monroe on Friday, days after she was last seen, police said.",
           "source": "https://abcnews.com/US/woman-missing-ahead-family-cruise-found-dead-florida/story?id=139064944",
-          "image": "https://i.abcnewsfe.com/a/d3bafcc4-6a24-4d2c-96e9-64a83dd559af/nancy-keck-ht-jt-261219_1797710793451_hpMain_16x9.jpg?w=1600"
+          "image": "https://i.abcnewsfe.com/a/d3bafcc4-6a24-4d2c-96e9-64a83dd559af/nancy-keck-ht-jt-261219_1797710793451_hpMain_16x9.jpg?w=1600",
+          "why_it_matters": "The conditions could affect travel, public safety and daily plans. Forecasts and local advisories will matter as the system develops."
         },
         {
           "category": "03 / THIRD STORY",
           "headline": "Romanian president blames Russia for drone attacks on 3 ships in Black Sea",
           "description": "There were drone attacks on three commercial vessels in the Black Sea.",
           "source": "https://abcnews.com/International/wireStory/romanian-president-blames-russia-drone-attacks-3-ships-139059914",
-          "image": "https://i.abcnewsfe.com/a/b13e830b-0e61-43f8-ad30-e4ca34571409/wirestory_1f1bd3bebc6cd421f1bbafe7d17d3b2b_16x9.jpg?w=1600"
+          "image": "https://i.abcnewsfe.com/a/b13e830b-0e61-43f8-ad30-e4ca34571409/wirestory_1f1bd3bebc6cd421f1bbafe7d17d3b2b_16x9.jpg?w=1600",
+          "why_it_matters": "The decision could have consequences beyond the immediate announcement, affecting public policy and the people subject to it."
         }
       ]
     }
