@@ -1,0 +1,60 @@
+name: FIRST THREE Security Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '17 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: first-three-security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dependency-audit:
+    name: Dependency and regression audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
+
+      - name: Install pinned dependencies and auditor
+        run: python -m pip install -r requirements.txt pip-audit==2.9.0
+
+      - name: Audit installed Python dependencies
+        run: python -m pip_audit --strict
+
+      - name: Compile automation scripts
+        run: python -m compileall -q .github/scripts
+
+      - name: Validate public page accessibility structure
+        run: python .github/scripts/validate_site_accessibility.py
+
+      - name: Run broadcast and tracking regression tests
+        run: python -m unittest discover -s .github/tests -v
+
+  secret-scan:
+    name: Scan repository for exposed secrets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out full history
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Scan with Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
