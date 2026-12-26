@@ -129,7 +129,9 @@ def valid_image_url(url):
             "default_2000x2000",
             "placeholder",
             "default-image",
-            "no-image"
+            "no-image",
+            "weekday_headlines",
+            "headlines_hpmain"
         )
         return (
             parsed.scheme in ("http", "https")
@@ -336,16 +338,25 @@ def enrich_story_metadata():
                     if usable_description(description):
                         story["description"] = description
                         changed = True
-                if not valid_image_url(story.get("image", "")) and valid_article(headline, "", source):
-                    image = extract_article_image(source)
-                    if valid_image_url(image):
-                        story["image"] = image
+                current_image = story.get("image", "")
+                if not valid_image_url(current_image):
+                    # Never leave a site-wide headlines image in place of a
+                    # story photograph. Preempted estimates may display without
+                    # a photo; confirmed broadcasts are blocked by validation.
+                    if current_image:
+                        story["image"] = ""
                         changed = True
-                if not str(story.get("why_it_matters", "")).strip():
-                    why = build_why_it_matters(headline, story.get("description", ""))
-                    if why:
-                        story["why_it_matters"] = why
-                        changed = True
+                    if valid_article(headline, "", source):
+                        image = extract_article_image(source)
+                        if valid_image_url(image):
+                            story["image"] = image
+                            changed = True
+                # Rebuild impact notes from this story's own headline and
+                # description so a neighboring story's note cannot survive.
+                why = build_why_it_matters(headline, story.get("description", ""))
+                if why and story.get("why_it_matters") != why:
+                    story["why_it_matters"] = why
+                    changed = True
         if changed:
             save_json(path, data)
 
