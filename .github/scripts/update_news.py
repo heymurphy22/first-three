@@ -123,21 +123,23 @@ def valid_image_url(url):
 
     try:
         parsed = urlparse(url)
-
+        path = parsed.path.lower()
+        generic_markers = (
+            "abc_news_default",
+            "default_2000x2000",
+            "placeholder",
+            "default-image",
+            "no-image"
+        )
         return (
             parsed.scheme in ("http", "https")
             and bool(parsed.netloc)
             and not any(
-                blocked in parsed.path.lower()
-                for blocked in (
-                    ".svg",
-                    "logo",
-                    "avatar",
-                    "icon"
-                )
+                blocked in path
+                for blocked in (".svg", "logo", "avatar", "icon")
             )
+            and not any(marker in path for marker in generic_markers)
         )
-
     except Exception:
         return False
 
@@ -306,16 +308,46 @@ def enrich_descriptions():
 
 
 def get_story_image(article_url, rss_image=""):
-
+    # A generic ABC placeholder is not a story photograph. Prefer a
+    # story-specific article image, then a story-specific feed image.
     image = extract_article_image(article_url)
-
     if valid_image_url(image):
         return image
-
     if valid_image_url(rss_image):
         return rss_image
-
     return ""
+
+
+def enrich_story_metadata():
+    """Repair descriptions, images and impact notes without changing headlines or scores."""
+    paths = (OUTPUT, ESTIMATE_FILE, Path("edition-archive.json"))
+    for path in paths:
+        data = read_json(path)
+        if not data:
+            continue
+        editions = data.get("editions", []) if path.name == "edition-archive.json" else [data]
+        changed = False
+        for edition in editions:
+            for story in edition.get("stories", []):
+                source = story.get("source", "")
+                headline = story.get("headline", "")
+                if not usable_description(story.get("description", "")) and valid_article(headline, "", source):
+                    description = article_description(source)
+                    if usable_description(description):
+                        story["description"] = description
+                        changed = True
+                if not valid_image_url(story.get("image", "")) and valid_article(headline, "", source):
+                    image = extract_article_image(source)
+                    if valid_image_url(image):
+                        story["image"] = image
+                        changed = True
+                if not str(story.get("why_it_matters", "")).strip():
+                    why = build_why_it_matters(headline, story.get("description", ""))
+                    if why:
+                        story["why_it_matters"] = why
+                        changed = True
+        if changed:
+            save_json(path, data)
 
 
 # ============================================
@@ -730,10 +762,13 @@ def get_estimated_stories():
         used_sources.add(source)
         used_image_paths.add(image_path)
 
-        story_description = (
-            candidate["description"]
-            or "Read the latest reporting from ABC News."
-        )
+        story_description = candidate["description"]
+        if not usable_description(story_description):
+            story_description = article_description(source)
+        if not usable_description(story_description):
+            raise RuntimeError(
+                "ABC did not provide a usable story description for estimate: " + headline
+            )
         stories.append({
             "category": LABELS[index],
             "headline": candidate["headline"],
@@ -1409,7 +1444,15 @@ def build_why_it_matters(headline, description):
         return "The development could shape regional security and the decisions facing governments and civilians in the area."
     if any(term in text for term in ("president", "administration", "congress", "senate", "federal", "policy")):
         return "The decision could have consequences beyond the immediate announcement, affecting public policy and the people subject to it."
-    return "This development adds important context to the day's news. Its significance will depend on what happens next and how the people involved are affected."
+    if any(term in text for term in ("cuba", "diplomat", "diplomatic", "embassy", "regional tension")):
+        return "The development could reshape diplomatic relations and regional stability. Statements from the governments involved, any changes in diplomatic staffing and further policy decisions will help show whether tensions are easing or escalating."
+    if any(term in text for term in ("stampede", "crowd", "crush", "emergency", "disaster", "killed", "deadly")):
+        return "The incident raises questions about public safety, emergency response and the conditions that led to the harm. Investigators' findings and any changes to safety practices will be important next steps."
+    if any(term in text for term in ("king charles", "royal family", "prince", "princess", "celebrity", "actor", "artist", "music")):
+        return "The event draws attention to a prominent public figure and the institution or cultural legacy surrounding them. Its broader significance is primarily public and cultural rather than a change in government policy."
+    if any(term in text for term in ("police", "shooting", "crime", "arrest", "charged", "investigation")):
+        return "The case has implications for public safety and accountability. Investigators' findings, court proceedings and any official response will determine what is established and what happens next."
+    return ""
 
 
 # ============================================
@@ -1641,7 +1684,22 @@ def main():
         return
 
     enrich_descriptions()
+    enrich_story_metadata()
     now = now_eastern()
+
+    # Finalize a known previous-day preemption before the daytime guard.
+    # Push-triggered/manual runs have no cron-hour hint, so this recovery
+    # must not depend on a scheduled event.
+    if now.hour < 18:
+        previous_date = now.date() - timedelta(days=1)
+        previous_preemption = get_preemption(previous_date)
+        current = read_json(OUTPUT)
+        if (previous_preemption
+                and current.get("date") == previous_date.isoformat()
+                and current.get("broadcast_status") != "preempted"):
+            print("Finalizing confirmed preemption for previous edition.")
+            publish_preempted(previous_date, previous_preemption)
+            return
 
     target_date = now.date()
 
