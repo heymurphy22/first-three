@@ -72,6 +72,9 @@ jobs:
       - name: Validate automation scripts
         run: python -m compileall -q .github/scripts
 
+      - name: Validate public page accessibility structure
+        run: python .github/scripts/validate_site_accessibility.py
+
       - name: Install automation and test dependencies
         run: python -m pip install requests beautifulsoup4
 
