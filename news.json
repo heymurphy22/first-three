@@ -10,21 +10,24 @@
       "headline": "Stampede at Christmas charity event in Nigeria leaves at least 19 dead",
       "description": "A stampede in southern Nigeria has killed at least 19 people",
       "source": "https://abcnews.com/International/wireStory/crush-christmas-charity-event-southern-nigeria-leaves-19-139180452",
-      "image": "https://s.abcnews.com/images/US/abc_news_default_2000x2000_update_16x9_992.jpg"
+      "image": "https://s.abcnews.com/images/US/abc_news_default_2000x2000_update_16x9_992.jpg",
+      "why_it_matters": "The incident raises immediate questions about crowd safety, event planning and the response to emergencies. Investigators' findings and any changes to safety practices will be important next steps."
     },
     {
       "category": "02 / SECOND STORY",
       "headline": "Trinidad and Tobago pulls diplomats from Cuba amid fears of US military intervention",
       "description": "Trinidad and Tobago is to withdraw diplomatic personnel from Havana amid concerns over a potential U.S. military intervention in Cuba",
       "source": "https://abcnews.com/International/wireStory/trinidad-tobago-pulls-diplomats-cuba-amid-fears-us-139181507",
-      "image": "https://i.abcnewsfe.com/a/81f2e374-9b2d-46b2-b5cf-7a72d3293e7a/wirestory_eb5683c09e9a1ed46214485b076d087e_16x9.jpg?w=1600"
+      "image": "https://i.abcnewsfe.com/a/81f2e374-9b2d-46b2-b5cf-7a72d3293e7a/wirestory_eb5683c09e9a1ed46214485b076d087e_16x9.jpg?w=1600",
+      "why_it_matters": "The diplomatic move reflects concern about regional tensions and the future of relations involving Cuba and its neighboring countries. Any further government statements or policy changes will help clarify what happens next."
     },
     {
       "category": "03 / THIRD STORY",
       "headline": "King Charles, William, Kate and kids step out for Christmas service",
       "description": "Prince William and Kate, the Princess of Wales, and their three children joined King Charles III for the royal family's Christmas church service Friday.",
       "source": "https://abcnews.com/GMA/Culture/king-charles-prince-william-kate-middleton-kids-step/story?id=139146490",
-      "image": "https://i.abcnewsfe.com/a/c867c90e-9bae-49c6-9667-587f100edd11/GettyImages-2310730710_1798205847658_hpMain_16x9.jpg?w=1600"
+      "image": "https://i.abcnewsfe.com/a/c867c90e-9bae-49c6-9667-587f100edd11/GettyImages-2310730710_1798205847658_hpMain_16x9.jpg?w=1600",
+      "why_it_matters": "The royal family's public appearance is a prominent moment during the holiday period, drawing attention to the monarchy's public role and the family's continuing visibility."
     }
   ],
   "accuracy": {
