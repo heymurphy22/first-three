@@ -261,6 +261,32 @@
       box-shadow: 0 18px 55px rgba(0, 0, 0, 0.22);
     }
 
+    .feedback-form-consent {
+      min-height: 180px;
+      padding: 42px 24px;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 14px;
+      color: #343434;
+      background: #fff;
+      text-align: center;
+    }
+    .feedback-form-consent p {
+      max-width: 470px;
+      margin: 0;
+      color: #555;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .feedback-form-consent a {
+      color: #70521e;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
     .feedback-form-wrap iframe {
       display: block;
       width: 100%;
@@ -487,8 +513,12 @@
         <p>Tell us what is working, what could be better, and what you would like to see next. Your input helps us make FIRST THREE more useful, accurate, and accessible.</p>
       </div>
       <div class="feedback-form-wrap">
+        <div id="feedback-form-consent" class="feedback-form-consent">
+          <p>The feedback form is hosted by Google Forms. It loads here after you accept optional storage, or you can open it directly on Google Forms.</p>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSe38hK_Wk3-MLxQF5xf06eMcruqU0muK00_4lWbFjajEH-S-Q/viewform" target="_blank" rel="noopener noreferrer">OPEN FEEDBACK FORM ON GOOGLE FORMS ↗</a>
+        </div>
         <iframe
-          src="https://docs.google.com/forms/d/e/1FAIpQLSe38hK_Wk3-MLxQF5xf06eMcruqU0muK00_4lWbFjajEH-S-Q/viewform?embedded=true"
+          data-src="https://docs.google.com/forms/d/e/1FAIpQLSe38hK_Wk3-MLxQF5xf06eMcruqU0muK00_4lWbFjajEH-S-Q/viewform?embedded=true"
           title="FIRST THREE website feedback form"
           width="640"
           height="1834"
@@ -496,6 +526,7 @@
           marginheight="0"
           marginwidth="0"
           loading="lazy"
+          hidden
         >Loading…</iframe>
       </div>
     </section>
@@ -646,6 +677,27 @@
 <script src="site-effects.js"></script>
   <script src="loading-screen.js"></script>
   <script src="site-motion.js?v=20261221b"></script>
+  <script>
+    (function () {
+      const frame = document.querySelector(".feedback-form-wrap iframe[data-src]");
+      const placeholder = document.getElementById("feedback-form-consent");
+      if (!frame || !placeholder) return;
+      function loadFeedbackForm() {
+        try {
+          if (localStorage.getItem("firstThreeStorageConsent") !== "accepted") return;
+        } catch (error) {
+          return;
+        }
+        if (!frame.src || frame.src === window.location.href || frame.getAttribute("src") === "about:blank") {
+          frame.src = frame.dataset.src;
+        }
+        frame.hidden = false;
+        placeholder.hidden = true;
+      }
+      document.addEventListener("firstThreeStorageConsentChanged", loadFeedbackForm);
+      loadFeedbackForm();
+    })();
+  </script>
   <script src="footer.js?v=20261226-storage1"></script>
 </body>
 </html>
