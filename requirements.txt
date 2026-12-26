@@ -1,0 +1,4 @@
+# Runtime dependencies used by the GitHub Actions news updater.
+# Keep versions explicit; Dependabot checks these pins weekly.
+requests==2.32.5
+beautifulsoup4==4.14.3
