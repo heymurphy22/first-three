@@ -113,6 +113,18 @@ class StoryDeduplicationTests(unittest.TestCase):
 
 
 class BroadcastPipelineTests(unittest.TestCase):
+    def test_generic_abc_placeholder_is_not_a_valid_story_image(self):
+        self.assertFalse(updater.valid_image_url(
+            "https://s.abcnews.com/images/US/abc_news_default_2000x2000_update_16x9_992.jpg"
+        ))
+
+    def test_why_it_matters_has_topic_specific_cuba_context(self):
+        note = updater.build_why_it_matters(
+            "Trinidad and Tobago pulls diplomats from Cuba amid fears of US intervention",
+            "The country is withdrawing diplomatic personnel from Havana."
+        )
+        self.assertIn("diplomatic relations", note.lower())
+
     def test_parser_removes_repeated_headline_and_returns_three_unique(self):
         text = (
             "Sunday, Dec 20, 2026 "
