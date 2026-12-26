@@ -13,6 +13,7 @@
         <a href="/first-three/accessibility/">Accessibility</a>
         <a href="/first-three/editorial-standards/">Editorial Standards</a>
         <a href="/first-three/copyright/">Copyright &amp; Takedown</a>
+        <a href="/first-three/disclaimer/">Disclaimer</a>
         <a href="sources.html">Source Directory</a>
         <a href="index.html">Home</a>
       </nav>
