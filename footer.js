@@ -5,7 +5,7 @@
   footer.className = "first-three-footer";
   footer.innerHTML = `
     <div class="ft-footer-inner">
-      <a class="ft-footer-brand" href="index.html" aria-label="FIRST THREE home">FIRST THREE</a>
+      <a class="ft-footer-brand" href="/first-three/" aria-label="FIRST THREE home">FIRST THREE</a>
       <p class="ft-footer-tagline">THE DAILY EDITION · INDEPENDENT NEWS COMMENTARY</p>
       <nav class="ft-footer-links" aria-label="Legal and site links">
         <a href="/first-three/terms/">Terms of Use</a>
@@ -14,8 +14,8 @@
         <a href="/first-three/editorial-standards/">Editorial Standards</a>
         <a href="/first-three/copyright/">Copyright &amp; Takedown</a>
         <a href="/first-three/disclaimer/">Disclaimer</a>
-        <a href="sources.html">Source Directory</a>
-        <a href="index.html">Home</a>
+        <a href="/first-three/sources.html">Source Directory</a>
+        <a href="/first-three/">Home</a>
       </nav>
       <p class="ft-footer-disclaimer">FIRST THREE is an independent project and is not affiliated with, endorsed by, or sponsored by ABC, ABC News, or The Walt Disney Company. All trademarks and service marks belong to their respective owners.</p>
       <p class="ft-footer-copy">© <span class="ft-current-year"></span> FIRST THREE. All rights reserved.</p>
