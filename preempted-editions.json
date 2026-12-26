@@ -5,6 +5,11 @@
       "date": "2026-12-19",
       "confirmed": true,
       "reason": "ABC World News Tonight was preempted by football; no broadcast aired."
+    },
+    {
+      "date": "2026-12-25",
+      "confirmed": true,
+      "reason": "ABC World News Tonight was preempted on Christmas Day; no broadcast aired."
     }
   ]
 }
