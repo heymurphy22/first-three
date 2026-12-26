@@ -141,10 +141,20 @@
     const input = document.getElementById("passcode");
     const error = document.getElementById("error");
 
+    function optionalStorageAccepted() {
+      try { return localStorage.getItem("firstThreeStorageConsent") === "accepted"; }
+      catch (error) { return false; }
+    }
+    function missionControlWasUnlocked() {
+      try { return optionalStorageAccepted() && sessionStorage.getItem("firstThreeMissionControlUnlocked") === "yes"; }
+      catch (error) { return false; }
+    }
     function unlock() {
       gate.style.display = "none";
       dashboard.style.display = "block";
-      if (localStorage.getItem("firstThreeStorageConsent") === "accepted") sessionStorage.setItem("firstThreeMissionControlUnlocked", "yes");
+      if (optionalStorageAccepted()) {
+        try { sessionStorage.setItem("firstThreeMissionControlUnlocked", "yes"); } catch (error) {}
+      }
       loadEdition();
     }
     function lock() {
@@ -338,11 +348,11 @@
 
     document.getElementById("refresh-button").addEventListener("click", loadEdition);
     function refreshIfUnlocked() {
-      if (!document.hidden && localStorage.getItem("firstThreeStorageConsent") === "accepted" && sessionStorage.getItem("firstThreeMissionControlUnlocked") === "yes") loadEdition();
+      if (!document.hidden && missionControlWasUnlocked()) loadEdition();
     }
     setInterval(refreshIfUnlocked, 60000);
     document.addEventListener("visibilitychange", refreshIfUnlocked);
-    if (localStorage.getItem("firstThreeStorageConsent") === "accepted" && sessionStorage.getItem("firstThreeMissionControlUnlocked") === "yes") unlock();
+    if (missionControlWasUnlocked()) unlock();
   </script>
   <script src="site-motion.js?v=20261221b"></script>
   <script src="footer.js?v=20261226-footerfix"></script>
