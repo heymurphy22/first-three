@@ -730,15 +730,19 @@ def get_estimated_stories():
         used_sources.add(source)
         used_image_paths.add(image_path)
 
+        story_description = (
+            candidate["description"]
+            or "Read the latest reporting from ABC News."
+        )
         stories.append({
             "category": LABELS[index],
             "headline": candidate["headline"],
-            "description": (
-                candidate["description"]
-                or "Read the latest reporting from ABC News."
-            ),
+            "description": story_description,
             "source": candidate["source"],
-            "image": image
+            "image": image,
+            "why_it_matters": build_why_it_matters(
+                candidate["headline"], story_description
+            )
         })
 
         audit.append({
