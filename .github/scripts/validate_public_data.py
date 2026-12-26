@@ -26,8 +26,15 @@ def main():
         if not str(story.get("why_it_matters") or "").strip():
             raise ValueError("Current edition contains a missing Why It Matters explanation")
         image = str(story.get("image") or "").strip().lower()
-        if any(marker in image for marker in ("abc_news_default", "default_2000x2000", "placeholder", "no-image")):
+        generic_image_markers = (
+            "abc_news_default", "default_2000x2000", "placeholder",
+            "default-image", "no-image", "weekday_headlines",
+            "headlines_hpmain"
+        )
+        if image and any(marker in image for marker in generic_image_markers):
             raise ValueError("Current edition contains a generic placeholder image instead of a story image")
+        if news.get("broadcast_status") == "confirmed" and not image:
+            raise ValueError("Confirmed broadcast contains a story without an image")
         headlines.append(story["headline"].strip().casefold())
     if len(set(headlines)) != 3:
         raise ValueError("Current edition contains duplicate headlines")
