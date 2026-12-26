@@ -10,6 +10,7 @@ This is an implementation inventory, not a certification or legal opinion. Reche
 - Public static site hosted by GitHub Pages from the `main` branch.
 - Scheduled GitHub Actions workflow retrieves public news material and updates public JSON/HTML data.
 - No FIRST THREE visitor accounts, login, password reset, database, Supabase, Firebase, payments, subscriptions, user-upload feature, private messaging, health-data feature, AI chat/model integration, ad pixel, analytics SDK, session replay, or marketing-email sender was found in the current repository review.
+- Mission Control's passcode is a client-side convenience gate, not authentication or access control. Its HTML and data are public; no secret or private data may be placed there.
 - Consequently, database RLS, account authorization/IDOR testing, login rate limits, account deletion, subscription cancellation, payment disclosures, app-store privacy forms, COPPA account flows, health-data restrictions, AI chat disclosures, user-content DMCA agent registration, and email/SMS marketing controls are not current product features. Reassess before adding any of them.
 
 ## Third-party services and data flows
@@ -29,9 +30,10 @@ No dedicated advertising, analytics, chat, or session-replay provider was identi
 
 | Data / key | Location | Purpose | Retention |
 |---|---|---|---|
-| `firstThreeTheme` | Browser localStorage | Remembers the dark theme preference. The site is designed for dark mode. | Until the visitor clears browser storage or the code changes/removes it. |
-| `firstThreeWelcomeDismissed` | Browser localStorage | Remembers that the welcome message was dismissed. | Until the visitor clears browser storage or the code changes/removes it. |
-| Mission Control session state | Browser sessionStorage, if used by that page | Temporary page/session interface state. | Normally cleared when the browser tab/session ends. |
+| `firstThreeStorageConsent` | Browser localStorage | Stores the visitor's Accept/Reject choice for optional storage. | Until the visitor clears browser site data. |
+| `firstThreeWelcomeDismissed` | Browser localStorage, only after Accept | Remembers that the welcome message was dismissed. | Until the visitor clears browser site data. |
+| `firstThreeMissionControlUnlocked` | Browser sessionStorage, only after Accept | Remembers the convenience-gate state for the current session; it is not authentication. | Normally cleared when the browser tab/session ends. |
+| Legacy `firstThreeTheme` | No longer read or written by current code | Previously stored a theme preference; the site now forces dark mode. | An old value may remain on an existing visitor device until that visitor clears browser site data. |
 | Feedback text and optional contact details | Google Forms, not a FIRST THREE account database | Visitor-submitted feedback or correction reports. | Controlled by the Google Form owner and Google's service settings; FIRST THREE must confirm the form's retention/access settings. |
 | Public edition/story JSON | Public repository and GitHub Pages | Headlines, descriptions, source comparisons, accuracy/tracker/archive records and image/article references. | Publicly available until replaced or removed; repository history may retain prior committed versions. |
 
