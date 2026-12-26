@@ -50,7 +50,7 @@
     notice.innerHTML = `
       <div class="ft-storage-copy">
         <strong>YOUR PRIVACY CHOICES</strong>
-        <p>FIRST THREE does not use advertising or analytics trackers. With your permission, this site can remember that you dismissed the welcome message and keep Mission Control unlocked for the current browser session. Choose Reject to disable those optional saved preferences.</p>
+        <p>FIRST THREE does not use advertising or analytics trackers. With your permission, this site can remember that you dismissed the welcome message, keep Mission Control unlocked for the current browser session, and load the embedded Google feedback form. Choose Reject to disable optional saved preferences and keep the embedded form unloaded; you can still open Google Forms directly if you choose.</p>
         <a href="/first-three/privacy/">Read the Privacy Policy</a>
       </div>
       <div class="ft-storage-actions">
@@ -62,6 +62,7 @@
       button.addEventListener("click", () => {
         const choice = button.getAttribute("data-storage-choice");
         try { localStorage.setItem(consentKey, choice); } catch (error) {}
+        document.dispatchEvent(new CustomEvent("firstThreeStorageConsentChanged", { detail: { choice } }));
         notice.remove();
       });
     });
