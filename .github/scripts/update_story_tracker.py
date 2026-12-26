@@ -510,11 +510,6 @@ def update_existing_story(
 
     changed = timeline_changed
 
-    if story_series(incoming):
-        existing["topic_group"] = story_series(incoming)
-        existing["status"] = "Developing"
-        changed = True
-
     if headline_changed:
         existing["headline"] = incoming_headline
         # Same-day headline revisions are wording changes, not new developments.
@@ -544,6 +539,15 @@ def update_existing_story(
         existing["last_seen"] = edition_date.isoformat()
         existing["last_seen_date"] = edition_date.isoformat()
         changed = True
+
+    series = story_series(incoming)
+    if series:
+        if existing.get("topic_group") != series:
+            existing["topic_group"] = series
+            changed = True
+        if existing.get("status") != "Developing":
+            existing["status"] = "Developing"
+            changed = True
 
     return changed
 
