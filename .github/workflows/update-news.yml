@@ -82,7 +82,10 @@ jobs:
         run: python -m unittest discover -s .github/tests -v
 
       - name: Update First Three
-        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh images]')
+        if: >-
+          github.event_name != 'push' ||
+          contains(github.event.head_commit.message, '[refresh images]') ||
+          contains(github.event.head_commit.message, '[preemption]')
         shell: bash
         run: |
           set -e
@@ -96,7 +99,10 @@ jobs:
           exit 1
 
       - name: Update Source Comparison when edition changes
-        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh images]')
+        if: >-
+          github.event_name != 'push' ||
+          contains(github.event.head_commit.message, '[refresh images]') ||
+          contains(github.event.head_commit.message, '[preemption]')
         shell: bash
         run: |
           set -e
@@ -133,18 +139,27 @@ jobs:
           fi
 
       - name: Update Story Tracker
-        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh images]')
+        if: >-
+          github.event_name != 'push' ||
+          contains(github.event.head_commit.message, '[refresh images]') ||
+          contains(github.event.head_commit.message, '[preemption]')
         run: python .github/scripts/update_story_tracker.py
 
       - name: Update Edition Archive
-        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh images]')
+        if: >-
+          github.event_name != 'push' ||
+          contains(github.event.head_commit.message, '[refresh images]') ||
+          contains(github.event.head_commit.message, '[preemption]')
         run: python .github/scripts/update_edition_archive.py
 
       - name: Validate public data before deployment
         run: python .github/scripts/validate_public_data.py
 
       - name: Save generated website data safely
-        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh images]')
+        if: >-
+          github.event_name != 'push' ||
+          contains(github.event.head_commit.message, '[refresh images]') ||
+          contains(github.event.head_commit.message, '[preemption]')
         shell: bash
         run: |
           set -e
