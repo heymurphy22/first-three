@@ -10,6 +10,9 @@
       <nav class="ft-footer-links" aria-label="Legal and site links">
         <a href="/first-three/terms/">Terms of Use</a>
         <a href="/first-three/privacy/">Privacy Policy</a>
+        <a href="/first-three/accessibility/">Accessibility</a>
+        <a href="/first-three/editorial-standards/">Editorial Standards</a>
+        <a href="/first-three/copyright/">Copyright &amp; Takedown</a>
         <a href="sources.html">Source Directory</a>
         <a href="index.html">Home</a>
       </nav>
