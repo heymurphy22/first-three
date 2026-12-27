@@ -612,6 +612,25 @@ def apply_topic_momentum(candidates, target_date):
                   "| bonus:", round(bonus, 3))
 
 
+def freshness_weight(age_hours):
+    """Give still-featured developing stories a longer, gradual eligibility window."""
+    if age_hours is None:
+        return 0.72
+    if age_hours <= 18:
+        return 1.00
+    if age_hours <= 36:
+        return 0.90
+    if age_hours <= 60:
+        return 0.76
+    if age_hours <= 96:
+        return 0.58
+    if age_hours <= 168:
+        return 0.42
+    if age_hours <= 240:
+        return 0.30
+    return 0.0
+
+
 def get_estimated_stories(target_date=None):
     """
     Rank a broader pool of ABC stories using multiple ABC editorial signals.
@@ -675,21 +694,13 @@ def get_estimated_stories(target_date=None):
                     (now_eastern() - published_at).total_seconds() / 3600
                 )
 
-                if age_hours > 96:
+                # A story may remain editorially important beyond four days.
+                # Keep it eligible for up to ten days when ABC still features it,
+                # but progressively reduce its freshness contribution.
+                if age_hours > 240:
                     continue
 
-            if age_hours is None:
-                freshness = 0.72
-            elif age_hours <= 18:
-                freshness = 1.00
-            elif age_hours <= 36:
-                freshness = 0.90
-            elif age_hours <= 60:
-                freshness = 0.76
-            elif age_hours <= 96:
-                freshness = 0.58
-            else:
-                freshness = 0.40
+            freshness = freshness_weight(age_hours)
 
             # Feed position is a useful but imperfect prominence signal.
             position_score = 1 / (1 + (rank * 0.10))
