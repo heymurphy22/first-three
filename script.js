@@ -461,9 +461,8 @@ async function loadNews() {
   } catch (error) {
     console.error("First Three loading error:", error);
 
-    const timestamp = document.getElementById(
-      "publication-timestamp"
-    );
+    if (!document.getElementById("publication-timestamp")) updateTimestamp({});
+    const timestamp = document.getElementById("publication-timestamp");
 
     if (timestamp) {
       timestamp.textContent = currentEdition
