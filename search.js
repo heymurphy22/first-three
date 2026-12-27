@@ -8,6 +8,9 @@
 
   let allStories = [];
   let searchReady = false;
+  let searchFailed = false;
+  let searchLoading = false;
+  let loadedAt = 0;
 
   function addSearchStyles() {
     if (document.getElementById("ft-search-styles")) return;
@@ -245,6 +248,8 @@
   }
 
   async function loadSearchData() {
+    if (searchLoading) return;
+    searchLoading = true;
     const results = await Promise.allSettled([
       fetch("edition-archive.json?v=" + Date.now(), {
         cache: "no-store"
@@ -254,6 +259,7 @@
       })
     ]);
 
+    const anyOk = results.some(r => r.status === "fulfilled" && r.value.ok);
     // Archived editions are the primary search source.
     if (
       results[0].status === "fulfilled" &&
@@ -285,7 +291,10 @@
       }
     }
 
+    searchFailed = !anyOk && !allStories.length;
     searchReady = true;
+    searchLoading = false;
+    if (anyOk) loadedAt = Date.now();
   }
 
   function createSearchInterface() {
@@ -371,6 +380,14 @@
         return;
       }
 
+      if (searchFailed) {
+        const failed = document.createElement("div");
+        failed.className = "ft-search-empty";
+        failed.textContent = "Search is unavailable right now. Tap the search box to try again.";
+        panel.appendChild(failed);
+        return;
+      }
+
       const normalizedQuery = normalize(query);
       const terms = normalizedQuery.split(" ").filter(Boolean);
 
@@ -417,9 +434,10 @@
       matches.slice(0, 30).forEach(story => {
         const link = document.createElement("a");
         link.className = "ft-search-result";
-        link.href = story.source || "#";
+        const safeSource = /^https?:\/\//i.test(story.source);
+        link.href = safeSource ? story.source : "#";
 
-        if (story.source) {
+        if (safeSource) {
           link.target = "_blank";
           link.rel = "noopener noreferrer";
         }
@@ -466,6 +484,12 @@
     });
 
     input.addEventListener("focus", () => {
+      // Retry after a failure, and pick up new editions in long-open tabs.
+      if (Date.now() - loadedAt > 300000) {
+        loadSearchData().then(() => {
+          if (document.activeElement === input) renderResults(input.value);
+        });
+      }
       if (input.value.trim()) {
         renderResults(input.value);
       }
