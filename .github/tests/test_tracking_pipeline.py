@@ -118,6 +118,66 @@ class BroadcastPipelineTests(unittest.TestCase):
             "https://s.abcnews.com/images/US/abc_news_default_2000x2000_update_16x9_992.jpg"
         ))
 
+    def test_cuba_geopolitical_coverage_is_recognized_as_one_topic(self):
+        self.assertEqual(updater.editorial_topic_key(
+            "US Navy warship spotted near Cuba",
+            "The Pentagon said the US is conducting training events."
+        ), "cuba-us-relations")
+        self.assertEqual(updater.editorial_topic_key(
+            "Trinidad and Tobago pulls diplomats from Cuba",
+            "The country is withdrawing diplomatic personnel from Havana."
+        ), "cuba-us-relations")
+
+    def test_cuban_cultural_story_is_not_counted_as_geopolitical_momentum(self):
+        self.assertEqual(updater.editorial_topic_key(
+            "Cuban musicians celebrate holiday concert",
+            "Artists perform traditional music in Havana."
+        ), "")
+
+    def test_repeated_cuba_coverage_adds_a_capped_ranking_bonus(self):
+        from datetime import date
+        candidates = [{
+            "headline": "US Navy warship spotted near Cuba",
+            "description": "The Pentagon said the US is conducting training events.",
+            "source": "https://abcnews.com/International/warship-cuba/story?id=1",
+            "score": 2.0
+        }]
+        archive = {"editions": [
+            {"date": "2026-12-25", "stories": [{
+                "headline": "Trinidad and Tobago pulls diplomats from Cuba",
+                "description": "Diplomats withdrawn amid fears of US military intervention.",
+                "source": "https://abcnews.com/International/diplomats-cuba/story?id=2"
+            }]},
+            {"date": "2026-12-21", "stories": [{
+                "headline": "Mounting US pressure on Cuban government",
+                "description": "Pentagon officials review military options involving Cuba.",
+                "source": "https://abcnews.com/International/pressure-cuba/story?id=3"
+            }]}
+        ]}
+        with patch.object(updater, "read_json", return_value=archive):
+            updater.apply_topic_momentum(candidates, date(2026, 12, 26))
+        self.assertEqual(candidates[0]["topic_momentum_count"], 3)
+        self.assertEqual(candidates[0]["topic_bonus"], 1.6)
+        self.assertEqual(candidates[0]["score"], 3.6)
+
+    def test_cuba_topic_momentum_bonus_is_capped(self):
+        from datetime import date
+        candidates = [{
+            "headline": "US military pressure on Cuba",
+            "description": "Diplomats and military officials discuss intervention.",
+            "source": "https://abcnews.com/story?id=1",
+            "score": 1.0
+        }]
+        archive_stories = [{
+            "headline": f"US military developments involving Cuba {index}",
+            "description": "Diplomatic pressure and military intervention.",
+            "source": f"https://abcnews.com/story?id={index + 1}"
+        } for index in range(1, 10)]
+        archive = {"editions": [{"date": "2026-12-25", "stories": archive_stories}]}
+        with patch.object(updater, "read_json", return_value=archive):
+            updater.apply_topic_momentum(candidates, date(2026, 12, 26))
+        self.assertEqual(candidates[0]["topic_bonus"], 3.2)
+
     def test_why_it_matters_has_topic_specific_cuba_context(self):
         note = updater.build_why_it_matters(
             "Trinidad and Tobago pulls diplomats from Cuba amid fears of US intervention",
