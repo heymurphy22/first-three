@@ -176,22 +176,27 @@ def topic_similarity(first, second):
 
 
 def story_series(story):
-    """Return a conservative editorial thread for recurring developing coverage."""
-    text = normalize(" ".join((
-        str(story.get("headline", "")),
-        str(story.get("description", ""))
-    )))
-    tokens = set(text.split())
-    if tokens.intersection({"cuba", "cuban", "cubans"}) and tokens.intersection({
+    """Return a conservative editorial thread anchored to the headline's subject.
+
+    Descriptions can be contaminated by a previous merge or shared page.
+    They may confirm context, but must never introduce an unrelated subject.
+    """
+    headline = normalize(story.get("headline", ""))
+    description = normalize(story.get("description", ""))
+    headline_tokens = set(headline.split())
+    context_tokens = headline_tokens | set(description.split())
+
+    cuba_subject = headline_tokens.intersection({"cuba", "cuban", "cubans", "guantanamo"})
+    if cuba_subject and context_tokens.intersection({
         "us", "military", "diplomat", "diplomats", "intervention",
-        "pentagon", "pressure", "troops", "embassy"
+        "pentagon", "pressure", "troops", "embassy", "navy", "warship"
     }):
         return "cuba-us-relations"
-    if tokens.intersection({"storm", "snow", "ice", "blizzard"}) and tokens.intersection({"travel", "holiday", "flights", "airport"}):
+    if headline_tokens.intersection({"storm", "snow", "ice", "blizzard"}) and context_tokens.intersection({"travel", "holiday", "flights", "airport"}):
         return "holiday-weather"
-    if "ukraine" in tokens and tokens.intersection({"russia", "russian", "strike", "war", "military"}):
+    if headline_tokens.intersection({"ukraine", "kyiv", "zaporizhzhia"}) and context_tokens.intersection({"russia", "russian", "strike", "war", "military", "missile"}):
         return "ukraine-war"
-    if tokens.intersection({"gaza", "palestine", "palestinian", "israel", "israeli"}) and tokens.intersection({"war", "ceasefire", "strike", "military", "hostage"}):
+    if headline_tokens.intersection({"gaza", "palestine", "palestinian", "israel", "israeli"}) and context_tokens.intersection({"war", "ceasefire", "strike", "military", "hostage", "protest"}):
         return "israel-gaza-conflict"
     return ""
 
@@ -210,6 +215,20 @@ def same_story_topic(first, second):
 
     if first_url and second_url and first_url == second_url:
         return True
+
+    # A contaminated or overly broad description must not merge two
+    # unrelated headlines. Topic-series matches above are the explicit
+    # exception for genuinely developing coverage.
+    first_headline_tokens = topic_tokens({"headline": first.get("headline", ""), "description": ""})
+    second_headline_tokens = topic_tokens({"headline": second.get("headline", ""), "description": ""})
+    headline_shared = len(first_headline_tokens & second_headline_tokens)
+    headline_score = SequenceMatcher(
+        None,
+        normalize(first.get("headline", "")),
+        normalize(second.get("headline", ""))
+    ).ratio()
+    if first_headline_tokens and second_headline_tokens and headline_shared < 2 and headline_score < 0.55:
+        return False
 
     score, shared_count = topic_similarity(first, second)
 
