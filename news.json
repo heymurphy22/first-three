@@ -1,20 +1,12 @@
 {
-  "date": "2026-12-26",
-  "display_date": "Saturday, December 26, 2026",
+  "date": "2026-12-27",
+  "display_date": "Sunday, December 27, 2026",
   "edition_type": "estimate",
   "edition_label": "ABC NEWS TOP STORIES",
-  "updated_at": "2026-12-27T05:41:58.913194+00:00",
+  "updated_at": "2026-12-27T23:52:31.616658+00:00",
   "stories": [
     {
       "category": "01 / LEAD STORY",
-      "headline": "Four killed, including three children, in stabbing in Florida apartment",
-      "description": "Four people, including three children, were stabbed to death in a Florida apartment after a man attempted to kill his family and himself Saturday morning, police said",
-      "source": "https://abcnews.com/US/wireStory/killed-including-children-stabbing-florida-apartment-139188590",
-      "image": "https://i.abcnewsfe.com/a/35f3f17e-0896-4cb3-887a-bead177c0ac9/rain-6-abc-gmh-261224_1798136560358_hpMain_square.jpg?w=208",
-      "why_it_matters": "The story marks the loss of a prominent figure and brings renewed attention to the person's work and lasting public legacy."
-    },
-    {
-      "category": "02 / SECOND STORY",
       "headline": "US Navy warship spotted near Cuba",
       "description": "The Pentagon said the U.S. is conducting \"training events\" in the area.",
       "source": "https://abcnews.com/International/us-warship-spotted-headed-cuba/story?id=139182986",
@@ -22,12 +14,20 @@
       "why_it_matters": "The development could shape regional security and the decisions facing governments and civilians in the area."
     },
     {
+      "category": "02 / SECOND STORY",
+      "headline": "Dominican Republic seizes 70,000 gallons of diesel from ship headed to Cuba",
+      "description": "Authorities in the Dominican Republic have confiscated 70,000 gallons of diese from a ship headed to Cuba, as the Trump administration steps up a pressure campaign against the island’s communist government",
+      "source": "https://abcnews.com/International/wireStory/dominican-republic-seizes-70000-gallons-diesel-ship-headed-139190524",
+      "image": "https://i.abcnewsfe.com/a/8c51e77d-1be6-4953-9fbc-bdd45751c39a/Katie-Timmerman-ht-gmh-261223_1798060169607_hpMain_square.jpg?w=208",
+      "why_it_matters": "The story marks the loss of a prominent figure and brings renewed attention to the person's work and lasting public legacy."
+    },
+    {
       "category": "03 / THIRD STORY",
-      "headline": "Powerful storm heads towards the Northeast this weekend",
-      "description": "A new system is forecast to develop over the Southeast this weekend before moving up the East Coast and greatly impacting travel later Sunday into Monday.",
-      "source": "https://abcnews.com/US/powerful-northeast-storm-expected-impact-travel/story?id=139188676",
-      "image": "https://i.abcnewsfe.com/a/fa0df4f6-73fc-4e42-8a38-94dd0f1009b0/storm-new-york-ap-jt-261226_1798314208183_hpMain_16x9.jpg?w=1600",
-      "why_it_matters": "The conditions could affect travel, public safety and daily plans. Forecasts and local advisories will matter as the system develops."
+      "headline": "Trinidad and Tobago pulls diplomats from Cuba amid fears of US military intervention",
+      "description": "Trinidad and Tobago is to withdraw diplomatic personnel from Havana amid concerns over a potential U.S. military intervention in Cuba",
+      "source": "https://abcnews.com/International/wireStory/trinidad-tobago-pulls-diplomats-cuba-amid-fears-us-139181507",
+      "image": "https://i.abcnewsfe.com/a/81f2e374-9b2d-46b2-b5cf-7a72d3293e7a/wirestory_eb5683c09e9a1ed46214485b076d087e_16x9.jpg?w=1600",
+      "why_it_matters": "The development could shape regional security and the decisions facing governments and civilians in the area."
     }
   ],
   "accuracy": {
