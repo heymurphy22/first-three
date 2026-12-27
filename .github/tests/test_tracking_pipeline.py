@@ -233,6 +233,28 @@ class BroadcastPipelineTests(unittest.TestCase):
             "Trump signs massive farm bill; criticizes bipartisan bill to control AI chip exports"
         )
 
+    def test_accuracy_matching_recognizes_same_story_with_different_headline(self):
+        estimates = [
+            {"headline": "Hundreds of flights cancelled as Christmas Eve storm batters the East Coast"}
+        ]
+        actuals = ["Holiday storm disrupts Christmas Eve travel"]
+        result = updater.compare_headlines(estimates, actuals)
+        self.assertEqual(result["matched"], 1)
+        self.assertTrue(result["comparisons"][0]["matched"])
+
+    def test_tracker_does_not_merge_frankie_valli_with_cuba_due_to_description(self):
+        cuba = {
+            "headline": "Mounting US pressure on Cuban government",
+            "description": "Pentagon officials review options related to Cuba.",
+            "last_seen_date": "2026-12-20"
+        }
+        frankie = {
+            "headline": "Tributes pour in for Frankie Valli",
+            "description": "The main force of several hundred troops heading to Guantanamo Bay, Cuba, will be Marines.",
+            "last_seen_date": "2026-12-21"
+        }
+        self.assertFalse(tracker.same_story_topic(cuba, frankie))
+
     def test_accuracy_matching_never_reuses_an_actual_story(self):
         estimates = [
             {"headline": "Storm threatens holiday travel"},
