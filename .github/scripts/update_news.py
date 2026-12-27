@@ -1512,12 +1512,16 @@ def find_abc_story_page(headline, excluded_sources=None, excluded_images=None):
 def build_why_it_matters(headline, description):
     """Create a restrained impact note from the confirmed story topic."""
     text = (headline + " " + description).lower()
-    if any(term in text for term in ("storm", "snow", "ice", "weather", "wind", "travel")):
-        return "The conditions could affect travel, public safety and daily plans. Forecasts and local advisories will matter as the system develops."
+    # Handle the story's primary event before incidental words such as
+    # "travel" in a background sentence can select an unrelated template.
     if any(term in text for term in ("pleads guilty", "guilty", "fraud", "tax", "misused", "charitable funds")):
         return "The case raises questions about accountability and oversight, and about how the affected funds or institutions can be protected."
     if any(term in text for term in ("dies", "died", "death", "dead at")):
         return "The story marks the loss of a prominent figure and brings renewed attention to the person's work and lasting public legacy."
+    if any(term in text for term in ("stampede", "crowd", "crush", "emergency", "disaster", "killed", "deadly", "stabbing", "shooting", "collapse")):
+        return "The incident raises questions about public safety, emergency response and the conditions that led to the harm. Investigators' findings and any changes to safety practices will be important next steps."
+    if any(term in text for term in ("storm", "snow", "ice", "weather", "wind", "travel")):
+        return "The conditions could affect travel, public safety and daily plans. Forecasts and local advisories will matter as the system develops."
     if any(term in text for term in ("election", "judge", "court", "ruling", "lawsuit")):
         return "The outcome could affect the people and institutions involved, while setting up the next steps in the legal or political process."
     if any(term in text for term in ("war", "strike", "military", "troops", "iran", "ukraine")):
@@ -1577,11 +1581,10 @@ def publish_actual(estimate, actuals, episode_url):
                 "Refusing to publish incomplete broadcast metadata for: " + headline
             )
 
-        why = (
-            matching_story.get("why_it_matters", "")
-            if matching_story and story_similarity(headline, matching_story.get("headline", "")) >= 0.75
-            else ""
-        ) or build_why_it_matters(headline, description)
+        # Never copy an impact note from an estimate into a confirmed broadcast.
+        # A headline match does not guarantee the note was generated from the
+        # confirmed article's own reporting.
+        why = build_why_it_matters(headline, description)
 
         image_path = urlparse(image).path
         if source in used_sources or image_path in used_image_paths:
