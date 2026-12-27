@@ -237,7 +237,7 @@ class BroadcastPipelineTests(unittest.TestCase):
 
     def test_full_broadcast_parser_returns_no_partial_rundown(self):
         self.assertEqual(
-            updater.parse_broadcast_chapters("00:00 Intro\\n01:00 First story\\n02:00 Follow-up forecast"),
+            updater.parse_broadcast_chapters("00:00 Intro\n01:00 First story\n02:00 Follow-up forecast"),
             ["First story"]
         )
 
