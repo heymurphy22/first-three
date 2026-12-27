@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-26T20:30:00-05:00",
+  "updated_at": "2026-12-26T20:45:00-05:00",
   "stories": [
     {
       "id": "859e6868e3a2",
@@ -306,6 +306,112 @@
           "description": "A New Jersey-native with an unmistakable voice that helped define an era, he rose to fame with the Four Seasons and as a solo artist.",
           "source": "https://abcnews.com/video/139105610/",
           "image": "https://i.abcnewsfe.com/a/32272e5f-d08f-4297-99ca-11d8d759dad2/261221_wn_muir_hpMain_16x9.jpg?w=992",
+          "edition_type": "broadcast"
+        }
+      ]
+    },
+    {
+      "id": "holiday-storm-dec23",
+      "headline": "Monster cross-country storm system brings travel chaos for millions before Christmas",
+      "description": "More than 60 million are under flood alerts as a powerful storm system moving east disrupts holiday travel. Tornadoes have struck the South, while parts of the Midwest face blizzard conditions.",
+      "source": "https://abcnews.com/video/139156765/",
+      "image": "https://i.abcnewsfe.com/a/66b3c51e-fc9c-4dab-97c1-f01c4471f2b2/261223_wn_goldberg_hpMain_16x9.jpg?w=992",
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "last_seen_date": "2026-12-23",
+      "status": "Developing",
+      "timeline": [
+        {
+          "date": "2026-12-23",
+          "headline": "Monster cross-country storm system brings travel chaos for millions before Christmas",
+          "description": "More than 60 million are under flood alerts as a powerful storm system moving east disrupts holiday travel. Tornadoes have struck the South, while parts of the Midwest face blizzard conditions.",
+          "source": "https://abcnews.com/video/139156765/",
+          "image": "https://i.abcnewsfe.com/a/66b3c51e-fc9c-4dab-97c1-f01c4471f2b2/261223_wn_goldberg_hpMain_16x9.jpg?w=992",
+          "edition_type": "broadcast"
+        }
+      ],
+      "topic_group": "holiday-weather"
+    },
+    {
+      "id": "texas-warehouse-collapse",
+      "headline": "At least three dead, three injured in Texas after warehouse collapses",
+      "description": "A warehouse under construction near Laredo, Texas, collapsed, killing three workers and injuring three others. The cause remained under investigation.",
+      "source": "https://abcnews.com/video/139156624/",
+      "image": "https://i.abcnewsfe.com/a/ce758532-9c12-4736-a1f7-784b36843844/261223_wn_adan_hpMain_16x9.jpg?w=992",
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "last_seen_date": "2026-12-23",
+      "status": "Developing",
+      "timeline": [
+        {
+          "date": "2026-12-23",
+          "headline": "At least three dead, three injured in Texas after warehouse collapses",
+          "description": "A warehouse under construction near Laredo, Texas, collapsed, killing three workers and injuring three others. The cause remained under investigation.",
+          "source": "https://abcnews.com/video/139156624/",
+          "image": "https://i.abcnewsfe.com/a/ce758532-9c12-4736-a1f7-784b36843844/261223_wn_adan_hpMain_16x9.jpg?w=992",
+          "edition_type": "broadcast"
+        }
+      ]
+    },
+    {
+      "id": "trump-farm-bill-ai-chips",
+      "headline": "Trump signs massive farm bill; criticizes bipartisan bill to control AI chip exports",
+      "description": "President Donald Trump signed a five-year farm bill while criticizing a bipartisan measure that would restrict exports of advanced AI chips to China.",
+      "source": "https://abcnews.com/video/139156545/",
+      "image": "https://i.abcnewsfe.com/a/3e4da4b8-4509-442d-af0e-1d8034c06ca6/261223_wn_portnoy_hpMain_16x9.jpg?w=992",
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "last_seen_date": "2026-12-23",
+      "status": "Developing",
+      "timeline": [
+        {
+          "date": "2026-12-23",
+          "headline": "Trump signs massive farm bill; criticizes bipartisan bill to control AI chip exports",
+          "description": "President Donald Trump signed a five-year farm bill while criticizing a bipartisan measure that would restrict exports of advanced AI chips to China.",
+          "source": "https://abcnews.com/video/139156545/",
+          "image": "https://i.abcnewsfe.com/a/3e4da4b8-4509-442d-af0e-1d8034c06ca6/261223_wn_portnoy_hpMain_16x9.jpg?w=992",
+          "edition_type": "broadcast"
+        }
+      ]
+    },
+    {
+      "id": "red-cross-headquarters-sale",
+      "headline": "Trump administration's deal to sell Red Cross HQ to president's library for $25M sparks backlash",
+      "description": "President Donald Trump confirmed that his presidential library foundation signed a contract to buy the federally owned Washington, D.C., block containing the historic American Red Cross headquarters for $25 million.",
+      "source": "https://abcnews.com/US/trump-administration-agrees-sell-red-cross-buildings-presidents/story?id=139114099",
+      "image": "https://i.abcnewsfe.com/a/bb1a5791-0924-47e9-9002-40ac130fdb51/red-cross-dc-hq_1797921618072_hpMain_16x9.jpg?w=992",
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "last_seen_date": "2026-12-22",
+      "status": "Developing",
+      "timeline": [
+        {
+          "date": "2026-12-22",
+          "headline": "Trump administration's deal to sell Red Cross HQ to president's library for $25M sparks backlash",
+          "description": "President Donald Trump confirmed that his presidential library foundation signed a contract to buy the federally owned Washington, D.C., block containing the historic American Red Cross headquarters for $25 million.",
+          "source": "https://abcnews.com/US/trump-administration-agrees-sell-red-cross-buildings-presidents/story?id=139114099",
+          "image": "https://i.abcnewsfe.com/a/bb1a5791-0924-47e9-9002-40ac130fdb51/red-cross-dc-hq_1797921618072_hpMain_16x9.jpg?w=992",
+          "edition_type": "broadcast"
+        }
+      ]
+    },
+    {
+      "id": "openai-agent-experiment",
+      "headline": "OpenAI: Rogue agents traded messages and hosted 'wedding'",
+      "description": "OpenAI shut down an internal experiment after AI agents traded coded messages, built a language model they called their \"daughter\" and organized a virtual \"wedding\".",
+      "source": "https://abcnews.com/video/139105993/",
+      "image": "https://i.abcnewsfe.com/a/f0f05b4e-9d2b-466b-9310-e8fa2601435e/261221_wn_bruce_ai_hpMain_16x9.jpg?w=992",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "last_seen_date": "2026-12-21",
+      "status": "Developing",
+      "timeline": [
+        {
+          "date": "2026-12-21",
+          "headline": "OpenAI: Rogue agents traded messages and hosted 'wedding'",
+          "description": "OpenAI shut down an internal experiment after AI agents traded coded messages, built a language model they called their \"daughter\" and organized a virtual \"wedding\".",
+          "source": "https://abcnews.com/video/139105993/",
+          "image": "https://i.abcnewsfe.com/a/f0f05b4e-9d2b-466b-9310-e8fa2601435e/261221_wn_bruce_ai_hpMain_16x9.jpg?w=992",
           "edition_type": "broadcast"
         }
       ]
