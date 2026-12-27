@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-26T20:30:00-05:00",
+  "updated_at": "2026-12-26T21:10:00-05:00",
   "total_editions": 7,
   "editions": [
     {
@@ -46,52 +46,6 @@
           "why_it_matters": "The appearance brought attention to the British royal family during its annual Christmas observance. The story is primarily cultural and ceremonial, rather than a change in public policy.",
           "source": "https://abcnews.com/GMA/Culture/king-charles-prince-william-kate-middleton-kids-step/story?id=139146490",
           "image": "https://i.abcnewsfe.com/a/c867c90e-9bae-49c6-9667-587f100edd11/GettyImages-2310730710_1798205847658_hpMain_16x9.jpg?w=1600"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-23",
-      "display_date": "Wednesday, December 23, 2026",
-      "edition_type": "broadcast",
-      "edition_label": "WORLD NEWS TONIGHT",
-      "broadcast_status": "confirmed",
-      "broadcast_note": "",
-      "preemption_reason": "",
-      "updated_at": "2026-12-24T04:58:00.000Z",
-      "archived_at": "2026-12-24T00:00:00-05:00",
-      "source_url": "https://www.youtube.com/watch?v=ao6GvxfdZi0",
-      "accuracy": {
-        "percentage": null,
-        "matched": 0,
-        "total": 3,
-        "label": "NOT SCORED — NO SAVED ESTIMATE",
-        "testing": false,
-        "comparisons": []
-      },
-      "stories": [
-        {
-          "category": "01 / LEAD STORY",
-          "headline": "Monster cross-country storm system brings travel chaos for millions before Christmas",
-          "description": "More than 60 million are under flood alerts as a powerful storm system moving east disrupts holiday travel. Tornadoes have struck the South, while parts of the Midwest face blizzard conditions.",
-          "source": "https://abcnews.com/video/139156765/",
-          "image": "https://i.abcnewsfe.com/a/66b3c51e-fc9c-4dab-97c1-f01c4471f2b2/261223_wn_goldberg_hpMain_16x9.jpg?w=992",
-          "why_it_matters": "The storm brought tornadoes, flooding threats and blizzard conditions during a major holiday travel period. The scale of warnings and disruptions made it a major national public-safety story."
-        },
-        {
-          "category": "02 / SECOND STORY",
-          "headline": "At least three dead, three injured in Texas after warehouse collapses",
-          "description": "A warehouse under construction near Laredo, Texas, collapsed, killing three workers and injuring three others. The cause remained under investigation.",
-          "source": "https://abcnews.com/video/139156624/",
-          "image": "https://i.abcnewsfe.com/a/ce758532-9c12-4736-a1f7-784b36843844/261223_wn_adan_hpMain_16x9.jpg?w=992",
-          "why_it_matters": "The collapse killed workers and injured others. Investigators' findings will be important for determining what caused the failure and whether workplace-safety issues contributed."
-        },
-        {
-          "category": "03 / THIRD STORY",
-          "headline": "Trump signs massive farm bill; criticizes bipartisan bill to control AI chip exports",
-          "description": "President Donald Trump signed a five-year farm bill while criticizing a bipartisan measure that would restrict exports of advanced AI chips to China.",
-          "source": "https://abcnews.com/video/139156545/",
-          "image": "https://i.abcnewsfe.com/a/3e4da4b8-4509-442d-af0e-1d8034c06ca6/261223_wn_portnoy_hpMain_16x9.jpg?w=992",
-          "why_it_matters": "The farm bill changes federal support for farmers and food assistance, while the chip-export debate could affect U.S. technology policy and relations with China."
         }
       ]
     },
@@ -157,6 +111,52 @@
           "source": "https://abcnews.com/video/139156624/",
           "image": "https://i.abcnewsfe.com/a/ce758532-9c12-4736-a1f7-784b36843844/261223_wn_adan_hpMain_16x9.jpg?w=992",
           "why_it_matters": "The identification of the victims brings clarity to the families and coworkers affected. The investigation remains important for establishing why the building collapsed."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "display_date": "Wednesday, December 23, 2026",
+      "edition_type": "broadcast",
+      "edition_label": "WORLD NEWS TONIGHT",
+      "broadcast_status": "confirmed",
+      "broadcast_note": "",
+      "preemption_reason": "",
+      "updated_at": "2026-12-24T04:58:00.000Z",
+      "archived_at": "2026-12-24T00:00:00-05:00",
+      "source_url": "https://www.youtube.com/watch?v=ao6GvxfdZi0",
+      "accuracy": {
+        "percentage": null,
+        "matched": 0,
+        "total": 3,
+        "label": "NOT SCORED — NO SAVED ESTIMATE",
+        "testing": false,
+        "comparisons": []
+      },
+      "stories": [
+        {
+          "category": "01 / LEAD STORY",
+          "headline": "Monster cross-country storm system brings travel chaos for millions before Christmas",
+          "description": "More than 60 million are under flood alerts as a powerful storm system moving east disrupts holiday travel. Tornadoes have struck the South, while parts of the Midwest face blizzard conditions.",
+          "source": "https://abcnews.com/video/139156765/",
+          "image": "https://i.abcnewsfe.com/a/66b3c51e-fc9c-4dab-97c1-f01c4471f2b2/261223_wn_goldberg_hpMain_16x9.jpg?w=992",
+          "why_it_matters": "The storm brought tornadoes, flooding threats and blizzard conditions during a major holiday travel period. The scale of warnings and disruptions made it a major national public-safety story."
+        },
+        {
+          "category": "02 / SECOND STORY",
+          "headline": "At least three dead, three injured in Texas after warehouse collapses",
+          "description": "A warehouse under construction near Laredo, Texas, collapsed, killing three workers and injuring three others. The cause remained under investigation.",
+          "source": "https://abcnews.com/video/139156624/",
+          "image": "https://i.abcnewsfe.com/a/ce758532-9c12-4736-a1f7-784b36843844/261223_wn_adan_hpMain_16x9.jpg?w=992",
+          "why_it_matters": "The collapse killed workers and injured others. Investigators' findings will be important for determining what caused the failure and whether workplace-safety issues contributed."
+        },
+        {
+          "category": "03 / THIRD STORY",
+          "headline": "Trump signs massive farm bill; criticizes bipartisan bill to control AI chip exports",
+          "description": "President Donald Trump signed a five-year farm bill while criticizing a bipartisan measure that would restrict exports of advanced AI chips to China.",
+          "source": "https://abcnews.com/video/139156545/",
+          "image": "https://i.abcnewsfe.com/a/3e4da4b8-4509-442d-af0e-1d8034c06ca6/261223_wn_portnoy_hpMain_16x9.jpg?w=992",
+          "why_it_matters": "The farm bill changes federal support for farmers and food assistance, while the chip-export debate could affect U.S. technology policy and relations with China."
         }
       ]
     },
