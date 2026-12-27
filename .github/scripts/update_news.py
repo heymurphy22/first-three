@@ -564,7 +564,9 @@ def _story_identity(story):
     if source:
         parsed = urlparse(source)
         path = re.sub(r"^/amp(?=/)", "", parsed.path.rstrip("/").lower())
-        return parsed.netloc.lower().removeprefix("www.") + path
+        article_id = re.search(r"(?:^|&)id=([^&]+)", parsed.query)
+        identity = parsed.netloc.lower().removeprefix("www.") + path
+        return identity + ("#id=" + article_id.group(1) if article_id else "")
     return normalize(story.get("headline", ""))
 
 
