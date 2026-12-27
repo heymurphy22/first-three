@@ -902,11 +902,43 @@ html[data-theme="dark"] .welcome-label {
   line-height: 1.6;
 }
 
-.team-card h3 {
-  margin: 0 0 13px;
-  color: var(--green);
-  font-family: "Playfair Display", serif;
-  font-size: 29px;
+.team-card h3.team-signature {
+  display: inline-block;
+  position: relative;
+  margin: 2px 0 16px;
+  color: #f1ede5;
+  font-family: "Allura", "Brush Script MT", cursive;
+  font-size: clamp(42px, 5vw, 54px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: .2px;
+  text-shadow: 0 1px 18px rgba(215, 180, 112, .12);
+  transform-origin: left center;
+  animation: signature-write 1.35s cubic-bezier(.22,.7,.2,1) both;
+}
+
+.team-card:nth-child(2) h3.team-signature {
+  animation-delay: .22s;
+}
+
+@keyframes signature-write {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: .45;
+    transform: translateY(3px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-card h3.team-signature {
+    animation: none;
+    clip-path: none;
+  }
 }
 
 .team-bio {
