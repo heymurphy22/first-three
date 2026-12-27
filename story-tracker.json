@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-26T20:50:00-05:00",
+  "updated_at": "2026-12-26T20:55:00-05:00",
   "stories": [
     {
       "id": "859e6868e3a2",
@@ -65,10 +65,10 @@
         },
         {
           "date": "2026-12-22",
-          "headline": "Snow, ice and damaging winds threaten holiday travel",
-          "description": "",
-          "source": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide",
-          "image": "",
+          "headline": "Powerful holiday storm brings heavy rain, snow and winds",
+          "description": "A major winter storm was set to hit the Northeast with rain, snow and damaging winds as millions took to the roads and skies ahead of Christmas.",
+          "source": "https://abcnews.com/video/139132528/",
+          "image": "https://i.abcnewsfe.com/a/32d1f464-64d3-4ac5-bc6c-a80ab7acc564/261222_wn_rivers_hpMain_16x9.jpg?w=992",
           "edition_type": "broadcast"
         },
         {
@@ -284,6 +284,14 @@
           "description": "The Trump administration is increasing pressure on Cuba, while Pentagon officials review options related to a potential military operation.",
           "source": "https://abcnews.com/amp/International/pentagon-ramps-military-planning-potential-operation-targeting-cuba/story?id=139050930",
           "image": "https://s.abcnews.com/images/GMA/261219_gma_portnoy_cuba1_hpMain_16x9_992.jpg",
+          "edition_type": "broadcast"
+        },
+        {
+          "date": "2026-12-21",
+          "headline": "U.S. Marines to be sent to Guantanamo, sources say",
+          "description": "The main force of several hundred troops heading soon to the U.S. base at Guantanamo Bay, Cuba, for training exercises will be Marines, according to two sources.",
+          "source": "https://abcnews.com/Politics/marines-guantanamo-bay-training-exercises/story?id=139103652",
+          "image": "https://i.abcnewsfe.com/a/42ceed84-6dce-4ba9-9ef4-a1b4aa23f2f4/Guantanamo-Bay-4-ht-gmh-261221_1797890142781_hpMain_16x9.jpg?w=1600",
           "edition_type": "broadcast"
         },
         {
