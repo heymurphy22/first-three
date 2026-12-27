@@ -1069,7 +1069,7 @@ def youtube_broadcast_description(video_id):
     response = session.get(url, timeout=30)
     response.raise_for_status()
     match = re.search(
-        r'"shortDescription"\\s*:\\s*"((?:\\\\.|[^"\\\\])*)"',
+        r'"shortDescription"\s*:\s*"((?:\\.|[^"\\])*)"',
         response.text
     )
     if match:
@@ -1085,7 +1085,7 @@ def youtube_broadcast_description(video_id):
 def parse_broadcast_chapters(description):
     """Return the first three distinct story segments from the full broadcast."""
     chapters = []
-    pattern = re.compile(r"^\\s*(\\d{1,2}:\\d{2}(?::\\d{2})?)\\s+(.+?)\\s*$")
+    pattern = re.compile(r"^\s*(\d{1,2}:\d{2}(?::\d{2})?)\s+(.+?)\s*$")
     weather_terms = {
         "storm", "weather", "snow", "rain", "wind", "flood", "tornado",
         "blizzard", "travel", "forecast", "hurricane"
@@ -1149,7 +1149,7 @@ def get_actual_episode(target_date):
         if "world news tonight" not in title.lower() or "full broadcast" not in title.lower():
             continue
         date_match = re.search(
-            r"\\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\\.?\\s+(\\d{1,2}),\\s*(\\d{4})\\b",
+            r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?\s+(\d{1,2}),\s*(\d{4})\b",
             title,
             re.IGNORECASE
         )
