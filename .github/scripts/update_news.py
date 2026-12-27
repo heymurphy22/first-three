@@ -1063,34 +1063,119 @@ def merge_compound_headlines(headlines, video_titles):
     return merged
 
 
-def get_actual_episode(target_date):
-    print("Checking ABC episode guide...")
-    response = session.get(ABC_URL, timeout=35)
+def youtube_broadcast_description(video_id):
+    """Fetch the description and chapter list from an official ABC YouTube video."""
+    url = "https://www.youtube.com/watch?v=" + video_id
+    response = session.get(url, timeout=30)
     response.raise_for_status()
-    soup = BeautifulSoup(response.text, "html.parser")
-    page_text = soup.get_text(" ", strip=True)
-    headlines = parse_episode_headlines(page_text, target_date)
-
-    if headlines:
+    match = re.search(
+        r'"shortDescription"\\s*:\\s*"((?:\\\\.|[^"\\\\])*)"',
+        response.text
+    )
+    if match:
         try:
-            video_response = session.get("https://abcnews.com/video", timeout=25)
-            video_response.raise_for_status()
-            video_soup = BeautifulSoup(video_response.text, "html.parser")
-            video_titles = [
-                clean_text(link.get_text(" ", strip=True))
-                for link in video_soup.find_all("a", href=True)
-            ]
-            headlines = merge_compound_headlines(headlines, video_titles)
+            return json.loads('"' + match.group(1) + '"')
+        except json.JSONDecodeError:
+            pass
+    soup = BeautifulSoup(response.text, "html.parser")
+    tag = soup.find("meta", attrs={"name": "description"})
+    return clean_text(tag.get("content", "")) if tag else ""
+
+
+def parse_broadcast_chapters(description):
+    """Return the first three distinct story segments from the full broadcast."""
+    chapters = []
+    pattern = re.compile(r"^\\s*(\\d{1,2}:\\d{2}(?::\\d{2})?)\\s+(.+?)\\s*$")
+    weather_terms = {
+        "storm", "weather", "snow", "rain", "wind", "flood", "tornado",
+        "blizzard", "travel", "forecast", "hurricane"
+    }
+    for line in (description or "").splitlines():
+        match = pattern.match(line)
+        if not match:
+            continue
+        headline = clean_text(match.group(2)).strip(" .")
+        normalized = normalize(headline)
+        if not headline or normalized in {"intro", "outro", "closing"}:
+            continue
+        if normalized.startswith(("made in america", "tracking santa")):
+            continue
+
+        tokens = set(normalized.split())
+        duplicate = False
+        for previous in chapters:
+            previous_tokens = set(normalize(previous).split())
+            if len(tokens & previous_tokens) >= 3:
+                duplicate = True
+                break
+            # A forecast/update chapter can be a continuation of the same
+            # weather event even when ABC words the chapter differently.
+            if tokens & weather_terms and previous_tokens & weather_terms:
+                duplicate = True
+                break
+            if difflib.SequenceMatcher(None, normalized, normalize(previous)).ratio() >= 0.58:
+                duplicate = True
+                break
+        if duplicate:
+            continue
+        chapters.append(headline)
+        if len(chapters) == 3:
+            return chapters
+    return chapters
+
+
+def get_actual_episode(target_date):
+    """Use ABC's official full-broadcast chapters, not its episode-guide promo list.
+
+    The episode guide summarizes selected highlights and does not reliably list
+    the first three stories in broadcast order. If the official full-broadcast
+    upload or its chapter list is unavailable, keep the frozen estimate and retry.
+    """
+    print("Checking ABC's official full-broadcast upload...")
+    feed_url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCBi2mrWuNuyYy4gbM6fU18Q"
+    try:
+        response = session.get(feed_url, timeout=25)
+        response.raise_for_status()
+        root = ET.fromstring(response.content)
+    except Exception as error:
+        print("ABC full-broadcast feed unavailable:", error)
+        return None, None
+
+    atom = "{http://www.w3.org/2005/Atom}"
+    yt = "{http://www.youtube.com/xml/schemas/2015}"
+    for entry in root.findall(atom + "entry"):
+        title = clean_text(entry.findtext(atom + "title", ""))
+        video_id = clean_text(entry.findtext(yt + "videoId", ""))
+        if "world news tonight" not in title.lower() or "full broadcast" not in title.lower():
+            continue
+        date_match = re.search(
+            r"\\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\\.?\\s+(\\d{1,2}),\\s*(\\d{4})\\b",
+            title,
+            re.IGNORECASE
+        )
+        if not date_match or not video_id:
+            continue
+        date_text = date_match.group(1).title().replace("Sept", "Sep") + " " + date_match.group(2) + ", " + date_match.group(3)
+        try:
+            video_date = datetime.strptime(date_text, "%b %d, %Y").date()
+        except ValueError:
+            continue
+        if video_date != target_date:
+            continue
+
+        try:
+            description = youtube_broadcast_description(video_id)
         except Exception as error:
-            print("ABC video-title cross-check unavailable:", error)
+            print("Official broadcast description unavailable:", error)
+            return None, None
+        headlines = parse_broadcast_chapters(description)
+        if len(headlines) < 3:
+            print("Official broadcast did not provide three distinct story chapters; preserving estimate.")
+            return None, None
+        print("Found three distinct story segments in ABC's full broadcast.")
+        return headlines, "https://www.youtube.com/watch?v=" + video_id
 
-    if headlines and len(headlines) >= 3:
-        print("Found three distinct ABC broadcast headlines.")
-        return headlines[:3], ABC_URL
-    if headlines:
-        print("Episode guide fragments merged into fewer than three distinct stories; preserving estimate.")
-
-    print("Today's broadcast is not available with three distinct headlines.")
+    print("ABC has not published the official full broadcast for this edition yet.")
     return None, None
 
 # ============================================
