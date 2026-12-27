@@ -118,6 +118,11 @@ class BroadcastPipelineTests(unittest.TestCase):
             "https://s.abcnews.com/images/US/abc_news_default_2000x2000_update_16x9_992.jpg"
         ))
 
+    def test_still_featured_developing_stories_remain_eligible_for_ten_days(self):
+        self.assertEqual(updater.freshness_weight(120), 0.42)
+        self.assertEqual(updater.freshness_weight(200), 0.30)
+        self.assertEqual(updater.freshness_weight(241), 0.0)
+
     def test_cuba_geopolitical_coverage_is_recognized_as_one_topic(self):
         self.assertEqual(updater.editorial_topic_key(
             "US Navy warship spotted near Cuba",
