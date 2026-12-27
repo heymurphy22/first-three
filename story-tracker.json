@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-26T20:45:00-05:00",
+  "updated_at": "2026-12-26T20:50:00-05:00",
   "stories": [
     {
       "id": "859e6868e3a2",
@@ -72,6 +72,14 @@
           "edition_type": "broadcast"
         },
         {
+          "date": "2026-12-23",
+          "headline": "Monster cross-country storm system brings travel chaos for millions before Christmas",
+          "description": "More than 60 million are under flood alerts as a powerful storm system moving east disrupts holiday travel. Tornadoes have struck the South, while parts of the Midwest face blizzard conditions.",
+          "source": "https://abcnews.com/video/139156765/",
+          "image": "https://i.abcnewsfe.com/a/66b3c51e-fc9c-4dab-97c1-f01c4471f2b2/261223_wn_goldberg_hpMain_16x9.jpg?w=992",
+          "edition_type": "broadcast"
+        },
+        {
           "date": "2026-12-24",
           "headline": "Deadly holiday storm slams East Coast",
           "description": "The Northeast slammed as a deadly holiday storm brought heavy wind, rain and dangerous flash flooding.",
@@ -84,9 +92,9 @@
     {
       "id": "c241ef29da6f",
       "headline": "Film icon and Oscar-winning director Clint Eastwood dies at 96",
-      "description": "",
-      "source": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide",
-      "image": "",
+      "description": "Clint Eastwood, the actor and Oscar-winning director whose career spanned eight decades, has died at 96. His representatives said he died peacefully at his ranch in Carmel, California.",
+      "source": "https://abcnews.com/GMA/Culture/clint-eastwood-dead-96/story?id=17454733",
+      "image": "https://i.abcnewsfe.com/a/02276141-449d-44cd-8452-a63b67cb1f70/clint-eastwood-3-ap-gmh-261222_1797992132360_hpMain_16x9.jpg?w=992",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
       "last_seen_date": "2026-12-22",
@@ -95,9 +103,9 @@
         {
           "date": "2026-12-22",
           "headline": "Film icon and Oscar-winning director Clint Eastwood dies at 96",
-          "description": "",
-          "source": "https://abc.com/show/696ef72f-7489-4bee-8dbd-7d1a3076a875/episode-guide",
-          "image": "",
+          "description": "Clint Eastwood, the actor and Oscar-winning director whose career spanned eight decades, has died at 96. His representatives said he died peacefully at his ranch in Carmel, California.",
+          "source": "https://abcnews.com/GMA/Culture/clint-eastwood-dead-96/story?id=17454733",
+          "image": "https://i.abcnewsfe.com/a/02276141-449d-44cd-8452-a63b67cb1f70/clint-eastwood-3-ap-gmh-261222_1797992132360_hpMain_16x9.jpg?w=992",
           "edition_type": "broadcast"
         }
       ]
@@ -311,42 +319,28 @@
       ]
     },
     {
-      "id": "holiday-storm-dec23",
-      "headline": "Monster cross-country storm system brings travel chaos for millions before Christmas",
-      "description": "More than 60 million are under flood alerts as a powerful storm system moving east disrupts holiday travel. Tornadoes have struck the South, while parts of the Midwest face blizzard conditions.",
-      "source": "https://abcnews.com/video/139156765/",
-      "image": "https://i.abcnewsfe.com/a/66b3c51e-fc9c-4dab-97c1-f01c4471f2b2/261223_wn_goldberg_hpMain_16x9.jpg?w=992",
-      "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
-      "last_seen_date": "2026-12-23",
-      "status": "Developing",
-      "timeline": [
-        {
-          "date": "2026-12-23",
-          "headline": "Monster cross-country storm system brings travel chaos for millions before Christmas",
-          "description": "More than 60 million are under flood alerts as a powerful storm system moving east disrupts holiday travel. Tornadoes have struck the South, while parts of the Midwest face blizzard conditions.",
-          "source": "https://abcnews.com/video/139156765/",
-          "image": "https://i.abcnewsfe.com/a/66b3c51e-fc9c-4dab-97c1-f01c4471f2b2/261223_wn_goldberg_hpMain_16x9.jpg?w=992",
-          "edition_type": "broadcast"
-        }
-      ],
-      "topic_group": "holiday-weather"
-    },
-    {
       "id": "texas-warehouse-collapse",
       "headline": "At least three dead, three injured in Texas after warehouse collapses",
       "description": "A warehouse under construction near Laredo, Texas, collapsed, killing three workers and injuring three others. The cause remained under investigation.",
       "source": "https://abcnews.com/video/139156624/",
       "image": "https://i.abcnewsfe.com/a/ce758532-9c12-4736-a1f7-784b36843844/261223_wn_adan_hpMain_16x9.jpg?w=992",
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
-      "last_seen_date": "2026-12-23",
+      "last_seen": "2026-12-24",
+      "last_seen_date": "2026-12-24",
       "status": "Developing",
       "timeline": [
         {
           "date": "2026-12-23",
           "headline": "At least three dead, three injured in Texas after warehouse collapses",
           "description": "A warehouse under construction near Laredo, Texas, collapsed, killing three workers and injuring three others. The cause remained under investigation.",
+          "source": "https://abcnews.com/video/139156624/",
+          "image": "https://i.abcnewsfe.com/a/ce758532-9c12-4736-a1f7-784b36843844/261223_wn_adan_hpMain_16x9.jpg?w=992",
+          "edition_type": "broadcast"
+        },
+        {
+          "date": "2026-12-24",
+          "headline": "Victims in deadly warehouse collapse identified",
+          "description": "Authorities identified the three workers killed when a warehouse under construction near Laredo, Texas, collapsed. Three other workers were injured, and the cause remained under investigation.",
           "source": "https://abcnews.com/video/139156624/",
           "image": "https://i.abcnewsfe.com/a/ce758532-9c12-4736-a1f7-784b36843844/261223_wn_adan_hpMain_16x9.jpg?w=992",
           "edition_type": "broadcast"
