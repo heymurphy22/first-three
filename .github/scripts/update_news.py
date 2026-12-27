@@ -542,6 +542,74 @@ def learned_feed_adjustments(target_date):
         adjustments[feed_name] = max(0.75, min(1.25, ratio ** 0.35))
     return adjustments
 
+def editorial_topic_key(headline, description=""):
+    """Identify sustained geopolitical coverage without matching unrelated culture stories."""
+    text = normalize((headline or "") + " " + (description or ""))
+    cuba_places = (
+        "cuba", "cuban", "havana", "guantanamo", "trinidad and tobago"
+    )
+    cuba_context = (
+        "pentagon", "military", "intervention", "pressure", "diplomat",
+        "diplomatic", "embassy", "navy", "warship", "troops", "sanction",
+        "government", "base", "caribbean", "security", "withdraw"
+    )
+    if (any(term in text for term in cuba_places)
+            and any(term in text for term in cuba_context)):
+        return "cuba-us-relations"
+    return ""
+
+
+def _story_identity(story):
+    source = story.get("source", "") if isinstance(story, dict) else ""
+    if source:
+        parsed = urlparse(source)
+        path = re.sub(r"^/amp(?=/)", "", parsed.path.rstrip("/").lower())
+        return parsed.netloc.lower().removeprefix("www.") + path
+    return normalize(story.get("headline", ""))
+
+
+def apply_topic_momentum(candidates, target_date):
+    """Reward sustained coverage of a developing topic across distinct ABC articles."""
+    evidence = {}
+    candidate_topics = {}
+    for candidate in candidates:
+        topic = editorial_topic_key(candidate.get("headline", ""), candidate.get("description", ""))
+        candidate_topics[id(candidate)] = topic
+        if topic:
+            identity = _story_identity(candidate)
+            if identity:
+                evidence.setdefault(topic, set()).add(identity)
+
+    archive = read_json(Path("edition-archive.json"))
+    cutoff = target_date - timedelta(days=10)
+    for edition in archive.get("editions", []):
+        try:
+            edition_date = datetime.strptime(edition.get("date", ""), "%Y-%m-%d").date()
+        except (TypeError, ValueError):
+            continue
+        if edition_date < cutoff or edition_date >= target_date:
+            continue
+        for story in edition.get("stories", []):
+            topic = editorial_topic_key(story.get("headline", ""), story.get("description", ""))
+            if topic:
+                identity = _story_identity(story)
+                if identity:
+                    evidence.setdefault(topic, set()).add(identity)
+
+    for candidate in candidates:
+        topic = candidate_topics.get(id(candidate), "")
+        count = len(evidence.get(topic, set())) if topic else 0
+        bonus = min(3.2, max(0, count - 1) * 0.8) if topic else 0.0
+        candidate["topic_group"] = topic
+        candidate["topic_momentum_count"] = count
+        candidate["topic_bonus"] = round(bonus, 3)
+        candidate["score"] += bonus
+        if bonus:
+            print("Developing-topic boost:", candidate.get("headline", ""),
+                  "| topic:", topic, "| distinct recent stories:", count,
+                  "| bonus:", round(bonus, 3))
+
+
 def get_estimated_stories():
     """
     Rank a broader pool of ABC stories using multiple ABC editorial signals.
@@ -658,6 +726,8 @@ def get_estimated_stories():
             if not candidate["rss_image"]:
                 candidate["rss_image"] = extract_rss_image(item)
 
+    apply_topic_momentum(list(candidates.values()), now_eastern().date())
+
     if not candidates:
         raise RuntimeError(
             "No eligible stories were found in the ABC feeds. "
@@ -679,6 +749,7 @@ def get_estimated_stories():
     # ABC is also prominently featuring international or weather coverage.
     selected = []
     section_counts = {}
+    topic_counts = {}
 
     while ranked and len(selected) < 3:
         best_index = None
@@ -686,8 +757,10 @@ def get_estimated_stories():
 
         for index, candidate in enumerate(ranked):
             section = candidate["section"]
-            penalty = 0.18 * section_counts.get(section, 0)
-            adjusted = candidate["score"] - penalty
+            topic = candidate.get("topic_group", "")
+            section_penalty = 0.18 * section_counts.get(section, 0)
+            topic_penalty = 0.70 * topic_counts.get(topic, 0) if topic else 0.0
+            adjusted = candidate["score"] - section_penalty - topic_penalty
 
             if adjusted > best_adjusted:
                 best_adjusted = adjusted
@@ -698,6 +771,9 @@ def get_estimated_stories():
 
         section = candidate["section"]
         section_counts[section] = section_counts.get(section, 0) + 1
+        topic = candidate.get("topic_group", "")
+        if topic:
+            topic_counts[topic] = topic_counts.get(topic, 0) + 1
 
     if len(selected) != 3:
         raise RuntimeError(
@@ -711,6 +787,9 @@ def get_estimated_stories():
         {
             "headline": candidate["headline"],
             "score": round(candidate["score"], 3),
+            "topic_group": candidate.get("topic_group", ""),
+            "topic_momentum_count": candidate.get("topic_momentum_count", 0),
+            "topic_bonus": candidate.get("topic_bonus", 0.0),
             "feeds": candidate["feeds"],
             "section": candidate["section"],
             "best_rank": candidate["best_rank"],
