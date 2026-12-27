@@ -610,7 +610,7 @@ def apply_topic_momentum(candidates, target_date):
                   "| bonus:", round(bonus, 3))
 
 
-def get_estimated_stories():
+def get_estimated_stories(target_date=None):
     """
     Rank a broader pool of ABC stories using multiple ABC editorial signals.
 
@@ -622,6 +622,7 @@ def get_estimated_stories():
     """
 
     print("Building estimate from multiple ABC editorial feeds...")
+    target_date = target_date or now_eastern().date()
 
     candidates = {}
     learned = learned_feed_adjustments(now_eastern().date())
@@ -726,7 +727,7 @@ def get_estimated_stories():
             if not candidate["rss_image"]:
                 candidate["rss_image"] = extract_rss_image(item)
 
-    apply_topic_momentum(list(candidates.values()), now_eastern().date())
+    apply_topic_momentum(list(candidates.values()), target_date)
 
     if not candidates:
         raise RuntimeError(
@@ -971,7 +972,7 @@ def get_or_create_estimate(target_date):
 
     print("Creating a fresh estimate.")
 
-    stories, selection_audit, candidate_pool = get_estimated_stories()
+    stories, selection_audit, candidate_pool = get_estimated_stories(target_date)
 
     estimate = {
         "date": target_date.isoformat(),
