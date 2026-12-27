@@ -1003,6 +1003,10 @@ html[data-theme="dark"] .welcome-label {
 .about-section .team-card h3 {
   color: var(--ink);
 }
+
+.about-section .team-card h3.team-signature {
+  color: #f1ede5;
+}
 @media (max-width: 600px) {
   .about-section .about-copy {
     margin-top: 20px;
