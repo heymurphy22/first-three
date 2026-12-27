@@ -235,10 +235,12 @@ class BroadcastPipelineTests(unittest.TestCase):
             ]
         )
 
-    def test_full_broadcast_parser_returns_no_partial_rundown(self):
+    def test_full_broadcast_parser_does_not_count_weather_follow_up_as_new_story(self):
         self.assertEqual(
-            updater.parse_broadcast_chapters("00:00 Intro\n01:00 First story\n02:00 Follow-up forecast"),
-            ["First story"]
+            updater.parse_broadcast_chapters(
+                "00:00 Intro\n01:00 Major winter storm disrupts travel\n02:00 Follow-up forecast for the storm"
+            ),
+            ["Major winter storm disrupts travel"]
         )
 
     def test_parser_rejoins_semicolon_fragments_matching_one_abc_video_title(self):
