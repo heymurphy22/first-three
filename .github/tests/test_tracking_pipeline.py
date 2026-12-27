@@ -217,6 +217,30 @@ class BroadcastPipelineTests(unittest.TestCase):
         )
         self.assertIsNone(updater.parse_episode_headlines(text, date(2026, 12, 20)))
 
+    def test_full_broadcast_chapters_skip_follow_up_on_same_weather_story(self):
+        description = """
+00:00 Intro
+02:16 Coast-to-coast storm system snarls Christmas week travel
+04:46 Tracking the cross-country storm hitting the East Coast on Christmas Eve
+05:43 U.S. Marines to be sent to Guantanamo, sources say
+06:25 OpenAI: Rogue agents traded messages and hosted "wedding"
+08:30 Killer who fatally shot 10 Black people in Buffalo supermarket guilty of hate crimes
+"""
+        self.assertEqual(
+            updater.parse_broadcast_chapters(description),
+            [
+                "Coast-to-coast storm system snarls Christmas week travel",
+                "U.S. Marines to be sent to Guantanamo, sources say",
+                "OpenAI: Rogue agents traded messages and hosted \"wedding\""
+            ]
+        )
+
+    def test_full_broadcast_parser_returns_no_partial_rundown(self):
+        self.assertEqual(
+            updater.parse_broadcast_chapters("00:00 Intro\\n01:00 First story\\n02:00 Follow-up forecast"),
+            ["First story"]
+        )
+
     def test_parser_rejoins_semicolon_fragments_matching_one_abc_video_title(self):
         fragments = [
             "Trump signs massive farm bill",
