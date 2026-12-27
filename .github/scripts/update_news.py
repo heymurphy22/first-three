@@ -1126,7 +1126,7 @@ def compare_headlines(estimates, actuals):
                 best_index = index
 
         is_match = (
-            best_score >= 0.55
+            best_score >= 0.40
             and best_index is not None
         )
 
