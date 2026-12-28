@@ -1,92 +1,104 @@
 {
-  "date": "2026-12-27",
-  "estimated_at": "2026-12-27T18:52:31.536683-05:00",
+  "date": "2026-12-28",
+  "estimated_at": "2026-12-28T18:32:51.057684-05:00",
   "prediction_method": "Multi-feed ABC editorial signal scoring",
   "selection_audit": [
     {
-      "headline": "US Navy warship spotted near Cuba",
-      "score": 4.325,
+      "headline": "US strikes Cuba in a major escalation leading to a diplomatic rupture",
+      "score": 4.109,
+      "feeds": [
+        "ABC U.S."
+      ],
+      "section": "us",
+      "published_at": "2026-12-28T09:50:22-05:00"
+    },
+    {
+      "headline": "Flight disruptions ripple across the Americas after US attack on Cuba",
+      "score": 3.9,
+      "feeds": [
+        "ABC Travel"
+      ],
+      "section": "travel",
+      "published_at": "2026-12-28T13:32:11-05:00"
+    },
+    {
+      "headline": "Americans in Cuba advised to 'shelter in place' following US strike",
+      "score": 3.7,
       "feeds": [
         "ABC Top Stories"
       ],
       "section": "international",
-      "published_at": "2026-12-27T15:33:41-05:00"
-    },
-    {
-      "headline": "Dominican Republic seizes 70,000 gallons of diesel from ship headed to Cuba",
-      "score": 3.674,
-      "feeds": [
-        "ABC International"
-      ],
-      "section": "international",
-      "published_at": "2026-12-26T20:54:14-05:00"
-    },
-    {
-      "headline": "Trinidad and Tobago pulls diplomats from Cuba amid fears of US military intervention",
-      "score": 3.471,
-      "feeds": [
-        "ABC International"
-      ],
-      "section": "international",
-      "published_at": "2026-12-25T16:23:10-05:00"
+      "published_at": "2026-12-28T10:21:04-05:00"
     }
   ],
   "candidate_pool": [
     {
-      "headline": "US Navy warship spotted near Cuba",
-      "score": 4.325,
+      "headline": "US strikes Cuba in a major escalation leading to a diplomatic rupture",
+      "score": 4.109,
       "topic_group": "cuba-us-relations",
-      "topic_momentum_count": 5,
+      "topic_momentum_count": 8,
+      "topic_bonus": 3.2,
+      "feeds": [
+        "ABC U.S."
+      ],
+      "section": "us",
+      "best_rank": 1,
+      "published_at": "2026-12-28T09:50:22-05:00"
+    },
+    {
+      "headline": "Flight disruptions ripple across the Americas after US attack on Cuba",
+      "score": 3.9,
+      "topic_group": "cuba-us-relations",
+      "topic_momentum_count": 8,
+      "topic_bonus": 3.2,
+      "feeds": [
+        "ABC Travel"
+      ],
+      "section": "travel",
+      "best_rank": 0,
+      "published_at": "2026-12-28T13:32:11-05:00"
+    },
+    {
+      "headline": "Americans in Cuba advised to 'shelter in place' following US strike",
+      "score": 3.7,
+      "topic_group": "cuba-us-relations",
+      "topic_momentum_count": 8,
       "topic_bonus": 3.2,
       "feeds": [
         "ABC Top Stories"
       ],
       "section": "international",
-      "best_rank": 2,
-      "published_at": "2026-12-27T15:33:41-05:00"
+      "best_rank": 17,
+      "published_at": "2026-12-28T10:21:04-05:00"
+    },
+    {
+      "headline": "US strikes Cuba in a major escalation leading to a diplomatic rupture",
+      "score": 3.7,
+      "topic_group": "cuba-us-relations",
+      "topic_momentum_count": 8,
+      "topic_bonus": 3.2,
+      "feeds": [
+        "ABC International"
+      ],
+      "section": "international",
+      "best_rank": 10,
+      "published_at": "2026-12-28T13:18:16-05:00"
     },
     {
       "headline": "Dominican Republic seizes 70,000 gallons of diesel from ship headed to Cuba",
-      "score": 3.674,
+      "score": 3.424,
       "topic_group": "cuba-us-relations",
-      "topic_momentum_count": 5,
+      "topic_momentum_count": 8,
       "topic_bonus": 3.2,
       "feeds": [
         "ABC International"
       ],
       "section": "international",
-      "best_rank": 9,
+      "best_rank": 24,
       "published_at": "2026-12-26T20:54:14-05:00"
     },
     {
-      "headline": "Trinidad and Tobago pulls diplomats from Cuba amid fears of US military intervention",
-      "score": 3.471,
-      "topic_group": "cuba-us-relations",
-      "topic_momentum_count": 5,
-      "topic_bonus": 3.2,
-      "feeds": [
-        "ABC International"
-      ],
-      "section": "international",
-      "best_rank": 18,
-      "published_at": "2026-12-25T16:23:10-05:00"
-    },
-    {
-      "headline": "The number of confirmed Ebola cases in Congo tops 14,000, government says",
-      "score": 1.872,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC Top Stories",
-        "ABC International"
-      ],
-      "section": "international",
-      "best_rank": 2,
-      "published_at": "2026-12-27T13:42:18-05:00"
-    },
-    {
-      "headline": "Trump says he won't sign chip export control bill but will let it become law",
+      "headline": "Cuba's UN ambassador denounces US strikes: 'No justification'",
       "score": 1.35,
       "topic_group": "",
       "topic_momentum_count": 0,
@@ -94,12 +106,51 @@
       "feeds": [
         "ABC Top Stories"
       ],
-      "section": "politics",
+      "section": "international",
       "best_rank": 0,
-      "published_at": "2026-12-27T18:45:17-05:00"
+      "published_at": "2026-12-28T16:44:53-05:00"
     },
     {
-      "headline": "At least 6 killed as boat capsizes off Ecuador's coast as heavy rains linked to El Niño lash region",
+      "headline": "1 dead, 5 injured in shooting at Sikh temple in California: Sheriff",
+      "score": 1.125,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC Top Stories"
+      ],
+      "section": "us",
+      "best_rank": 2,
+      "published_at": "2026-12-28T17:13:00-05:00"
+    },
+    {
+      "headline": "Bebe Rexha previews 'Dick Clark's New Year's Rockin' Eve' performance",
+      "score": 1.038,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC Top Stories"
+      ],
+      "section": "gma",
+      "best_rank": 3,
+      "published_at": "2026-12-28T10:39:45-05:00"
+    },
+    {
+      "headline": "Trump signs a law upping compensation for medically retired veterans with combat-related injuries",
+      "score": 1.0,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC U.S."
+      ],
+      "section": "us",
+      "best_rank": 0,
+      "published_at": "2026-12-28T12:30:18-05:00"
+    },
+    {
+      "headline": "An attack by gunmen kills at least 18 people in northwestern Nigeria, a lawmaker and residents say",
       "score": 1.0,
       "topic_group": "",
       "topic_momentum_count": 0,
@@ -109,23 +160,10 @@
       ],
       "section": "international",
       "best_rank": 0,
-      "published_at": "2026-12-27T14:38:17-05:00"
+      "published_at": "2026-12-28T15:40:28-05:00"
     },
     {
-      "headline": "One of nation's largest malls gets a scare when gunfire sends visitors scurrying for cover",
-      "score": 0.909,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC U.S."
-      ],
-      "section": "us",
-      "best_rank": 1,
-      "published_at": "2026-12-27T11:02:29-05:00"
-    },
-    {
-      "headline": "A third stampede in Nigeria in 2 days kills 12 people",
+      "headline": "Putin confirms Russian missile crossed into Finland, calls it 'unintentional'",
       "score": 0.909,
       "topic_group": "",
       "topic_momentum_count": 0,
@@ -135,11 +173,50 @@
       ],
       "section": "international",
       "best_rank": 1,
-      "published_at": "2026-12-27T13:09:21-05:00"
+      "published_at": "2026-12-28T13:26:21-05:00"
     },
     {
-      "headline": "South Korean president says nuclear submarine plan is advancing, but US fuel deal unresolved",
-      "score": 0.9,
+      "headline": "The Chiefs were on a downward slide. Then they turned everything around with a win over the 49ers",
+      "score": 0.85,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC Politics"
+      ],
+      "section": "politics",
+      "best_rank": 0,
+      "published_at": "2026-12-28T11:58:17-05:00"
+    },
+    {
+      "headline": "Thailand’s Supreme Court suspends 25 senators over alleged vote-rigging in 2024 Senate election",
+      "score": 0.833,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC International"
+      ],
+      "section": "international",
+      "best_rank": 2,
+      "published_at": "2026-12-28T11:26:24-05:00"
+    },
+    {
+      "headline": "Strong defensive effort bodes well for Panthers, who have won six of their last seven",
+      "score": 0.773,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC Politics"
+      ],
+      "section": "politics",
+      "best_rank": 1,
+      "published_at": "2026-12-28T12:38:23-05:00"
+    },
+    {
+      "headline": "Man arrested in 1970 killing of teen in Colorado",
+      "score": 0.769,
       "topic_group": "",
       "topic_momentum_count": 0,
       "topic_bonus": 0.0,
@@ -147,11 +224,11 @@
         "ABC U.S."
       ],
       "section": "us",
-      "best_rank": 0,
-      "published_at": "2026-12-26T07:21:53-05:00"
+      "best_rank": 3,
+      "published_at": "2026-12-28T04:07:10-05:00"
     },
     {
-      "headline": "Snowfall brings life to a halt in Indian-controlled Kashmir",
+      "headline": "Gunmen kill at least 8 in Christmas Day attack on Mozambique market, police say",
       "score": 0.769,
       "topic_group": "",
       "topic_momentum_count": 0,
@@ -161,23 +238,10 @@
       ],
       "section": "international",
       "best_rank": 3,
-      "published_at": "2026-12-27T10:30:30-05:00"
+      "published_at": "2026-12-28T10:54:21-05:00"
     },
     {
-      "headline": "Zach Ertz surprisingly snubbed during Eagles' loss to Texans on Christmas Eve",
-      "score": 0.765,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC Politics"
-      ],
-      "section": "politics",
-      "best_rank": 0,
-      "published_at": "2026-12-26T12:02:33-05:00"
-    },
-    {
-      "headline": "Weekend pause in severe weather as new storms approach",
+      "headline": "One of nation's largest malls gets a scare when gunfire sends visitors scurrying for cover",
       "score": 0.75,
       "topic_group": "",
       "topic_momentum_count": 0,
@@ -187,10 +251,23 @@
       ],
       "section": "us",
       "best_rank": 2,
-      "published_at": "2026-12-26T13:11:26-05:00"
+      "published_at": "2026-12-27T11:02:29-05:00"
     },
     {
-      "headline": "Several killed in stampede ahead of French rapper Tiakola's concert in Cameroon",
+      "headline": "Shooting at northern California Sikh temple leaves 6 hospitalized",
+      "score": 0.714,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC U.S."
+      ],
+      "section": "us",
+      "best_rank": 4,
+      "published_at": "2026-12-28T08:06:16-05:00"
+    },
+    {
+      "headline": "Japan’s education minister resigns over fundraising scandal",
       "score": 0.714,
       "topic_group": "",
       "topic_momentum_count": 0,
@@ -200,37 +277,11 @@
       ],
       "section": "international",
       "best_rank": 4,
-      "published_at": "2026-12-27T13:02:30-05:00"
+      "published_at": "2026-12-28T09:50:30-05:00"
     },
     {
-      "headline": "Commanders stay alive in NFC East race with win against another playoff team",
-      "score": 0.708,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC Politics"
-      ],
-      "section": "politics",
-      "best_rank": 2,
-      "published_at": "2026-12-27T18:12:20-05:00"
-    },
-    {
-      "headline": "Josh Allen and the Buffalo Bills make a case for being the AFC's best team after beating the Broncos",
-      "score": 0.695,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC Politics"
-      ],
-      "section": "politics",
-      "best_rank": 1,
-      "published_at": "2026-12-26T15:23:12-05:00"
-    },
-    {
-      "headline": "Four killed, including three children, in stabbing in Florida apartment",
-      "score": 0.692,
+      "headline": "US stocks fall following US strikes on Cuba, pullback in big tech stocks",
+      "score": 0.667,
       "topic_group": "",
       "topic_momentum_count": 0,
       "topic_bonus": 0.0,
@@ -238,11 +289,11 @@
         "ABC U.S."
       ],
       "section": "us",
-      "best_rank": 3,
-      "published_at": "2026-12-26T17:10:19-05:00"
+      "best_rank": 5,
+      "published_at": "2026-12-28T13:26:15-05:00"
     },
     {
-      "headline": "Drone that crashed in southeastern Poland was likely Russian, Polish minister says",
+      "headline": "What to know about how new US chip export curbs would impact China and the world",
       "score": 0.667,
       "topic_group": "",
       "topic_momentum_count": 0,
@@ -252,11 +303,76 @@
       ],
       "section": "international",
       "best_rank": 5,
-      "published_at": "2026-12-27T10:38:25-05:00"
+      "published_at": "2026-12-28T11:18:27-05:00"
+    },
+    {
+      "headline": "You can get the fast-food burger you crave just about anywhere, largely thanks to 2 Kansas men",
+      "score": 0.65,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC Business"
+      ],
+      "section": "business",
+      "best_rank": 0,
+      "published_at": "2026-12-28T14:48:45-05:00"
+    },
+    {
+      "headline": "Commanders stay alive in NFC East race with win against another playoff team",
+      "score": 0.638,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC Politics"
+      ],
+      "section": "politics",
+      "best_rank": 2,
+      "published_at": "2026-12-27T18:22:20-05:00"
+    },
+    {
+      "headline": "Democrats vow to quickly restrain Trump on Cuba once they take power in Congress",
+      "score": 0.625,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC U.S."
+      ],
+      "section": "us",
+      "best_rank": 6,
+      "published_at": "2026-12-28T15:34:50-05:00"
+    },
+    {
+      "headline": "Putin hosts Slovakian prime minister Fico, a rare visit to Moscow by an EU leader",
+      "score": 0.625,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC International"
+      ],
+      "section": "international",
+      "best_rank": 6,
+      "published_at": "2026-12-28T06:46:23-05:00"
+    },
+    {
+      "headline": "Equifax credit score settlement deadline is here. Consumers may receive up to $280",
+      "score": 0.591,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC Business"
+      ],
+      "section": "business",
+      "best_rank": 1,
+      "published_at": "2026-12-28T15:42:14-05:00"
     },
     {
       "headline": "Running game begins to find its stride as Bengals continue drive toward a playoff berth",
-      "score": 0.654,
+      "score": 0.588,
       "topic_group": "",
       "topic_momentum_count": 0,
       "topic_bonus": 0.0,
@@ -268,21 +384,8 @@
       "published_at": "2026-12-27T15:58:22-05:00"
     },
     {
-      "headline": "UK telecommunications company Vodafone says digital business hit by a cyberattack",
-      "score": 0.65,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC Business"
-      ],
-      "section": "business",
-      "best_rank": 0,
-      "published_at": "2026-12-27T13:02:35-05:00"
-    },
-    {
-      "headline": "In the cold dark after Christmas, runners honor 38 Dakota men executed in 1862",
-      "score": 0.643,
+      "headline": "Surging healthcare costs are forcing schools to hike teachers' premiums and cut positions",
+      "score": 0.588,
       "topic_group": "",
       "topic_momentum_count": 0,
       "topic_bonus": 0.0,
@@ -290,12 +393,12 @@
         "ABC U.S."
       ],
       "section": "us",
-      "best_rank": 4,
-      "published_at": "2026-12-26T17:10:14-05:00"
+      "best_rank": 7,
+      "published_at": "2026-12-28T09:51:38-05:00"
     },
     {
-      "headline": "Helicopter crash on a Nepal mountain kills all 4 aboard",
-      "score": 0.625,
+      "headline": "Russian strikes on Ukraine kill 4 and bring new blackouts ahead of planned ceasefire",
+      "score": 0.588,
       "topic_group": "",
       "topic_momentum_count": 0,
       "topic_bonus": 0.0,
@@ -303,12 +406,38 @@
         "ABC International"
       ],
       "section": "international",
-      "best_rank": 6,
-      "published_at": "2026-12-27T10:38:19-05:00"
+      "best_rank": 7,
+      "published_at": "2026-12-28T13:33:36-05:00"
+    },
+    {
+      "headline": "Dolphins deciding whether to shut down quarterback Malik Willis, who needs surgery",
+      "score": 0.567,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC Politics"
+      ],
+      "section": "politics",
+      "best_rank": 5,
+      "published_at": "2026-12-28T15:40:59-05:00"
+    },
+    {
+      "headline": "Early official tally confirms Students List candidate Saicic won Serbia presidency",
+      "score": 0.556,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC International"
+      ],
+      "section": "international",
+      "best_rank": 8,
+      "published_at": "2026-12-28T13:33:49-05:00"
     },
     {
       "headline": "Colts coach not changing the plan for final 2 weeks, intends to stick with QB Anthony Richardson",
-      "score": 0.607,
+      "score": 0.546,
       "topic_group": "",
       "topic_momentum_count": 0,
       "topic_bonus": 0.0,
@@ -320,61 +449,8 @@
       "published_at": "2026-12-27T13:09:26-05:00"
     },
     {
-      "headline": "Polls close in Serbia's presidential election as students remove parts of Vucic's power structure",
-      "score": 0.588,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC International"
-      ],
-      "section": "international",
-      "best_rank": 7,
-      "published_at": "2026-12-27T14:14:14-05:00"
-    },
-    {
-      "headline": "Fire in a town in Japan's Hokkaido leaves at least two dead",
-      "score": 0.556,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC International"
-      ],
-      "section": "international",
-      "best_rank": 8,
-      "published_at": "2026-12-27T01:26:33-05:00"
-    },
-    {
-      "headline": "Trump says he likes John McEntee but questions his position on Iran",
-      "score": 0.513,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC Top Stories",
-        "ABC U.S."
-      ],
-      "section": "us",
-      "best_rank": 13,
-      "published_at": "2026-12-25T04:08:58-05:00"
-    },
-    {
-      "headline": "In a season of close losses, the Texans finally close one out against the Eagles",
-      "score": 0.51,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC Politics"
-      ],
-      "section": "politics",
-      "best_rank": 5,
-      "published_at": "2026-12-26T16:57:21-05:00"
-    },
-    {
-      "headline": "Federal Reserve minutes dominate a holiday-shortened week, providing insight into inflation fight",
-      "score": 0.488,
+      "headline": "Singapore charges Megaspeed over alleged illegal transfers of Nvidia AI chips",
+      "score": 0.542,
       "topic_group": "",
       "topic_momentum_count": 0,
       "topic_bonus": 0.0,
@@ -383,10 +459,89 @@
       ],
       "section": "business",
       "best_rank": 2,
-      "published_at": "2026-12-26T07:22:01-05:00"
+      "published_at": "2026-12-28T04:06:20-05:00"
     },
     {
-      "headline": "Jaxon Smith-Njigba's pursuit of history fuels Seahawks' push toward playoffs",
+      "headline": "A history of US-Cuba tensions from revolution to Trump's energy blockade",
+      "score": 0.526,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC International"
+      ],
+      "section": "international",
+      "best_rank": 9,
+      "published_at": "2026-12-28T13:17:48-05:00"
+    },
+    {
+      "headline": "US strikes Cuba and Trump suggests 'we may go all the way'",
+      "score": 0.519,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC Top Stories"
+      ],
+      "section": "international",
+      "best_rank": 16,
+      "published_at": "2026-12-28T14:39:10-05:00"
+    },
+    {
+      "headline": "Trump says he likes John McEntee but questions his position on Iran",
+      "score": 0.516,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC Top Stories",
+        "ABC U.S."
+      ],
+      "section": "us",
+      "best_rank": 12,
+      "published_at": "2026-12-25T04:08:58-05:00"
+    },
+    {
+      "headline": "US stocks fall following US strikes on Cuba, pullback in big tech stocks",
+      "score": 0.5,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC Business"
+      ],
+      "section": "business",
+      "best_rank": 3,
+      "published_at": "2026-12-28T13:26:16-05:00"
+    },
+    {
+      "headline": "Chargers' win over Dolphins could shift order at top of the 2027 draft",
+      "score": 0.5,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC Politics"
+      ],
+      "section": "politics",
+      "best_rank": 7,
+      "published_at": "2026-12-28T16:10:41-05:00"
+    },
+    {
+      "headline": "Trump says he won't sign chip export control bill but will let it become law",
+      "score": 0.482,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC Top Stories"
+      ],
+      "section": "politics",
+      "best_rank": 18,
+      "published_at": "2026-12-28T08:41:26-05:00"
+    },
+    {
+      "headline": "Vikings offense stays stuck, as the pressure mounts on O'Connell after a late abandonment of the run",
       "score": 0.478,
       "topic_group": "",
       "topic_momentum_count": 0,
@@ -396,189 +551,32 @@
       ],
       "section": "politics",
       "best_rank": 6,
-      "published_at": "2026-12-26T13:31:04-05:00"
-    },
-    {
-      "headline": "Wildlife officials were left in the dark when Trump upended an endangered species law",
-      "score": 0.461,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC Top Stories",
-        "ABC Politics"
-      ],
-      "section": "politics",
-      "best_rank": 12,
-      "published_at": "2026-12-24T16:08:30-05:00"
-    },
-    {
-      "headline": "Fox hunts are a contentious post-Christmas tradition in Britain",
-      "score": 0.45,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC International"
-      ],
-      "section": "international",
-      "best_rank": 10,
-      "published_at": "2026-12-26T11:50:29-05:00"
-    },
-    {
-      "headline": "Bears think Logan Jones will improve after making a couple of errant snaps in his 1st NFL start",
-      "score": 0.45,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC Politics"
-      ],
-      "section": "politics",
-      "best_rank": 7,
-      "published_at": "2026-12-26T16:31:59-05:00"
-    },
-    {
-      "headline": "Pope Leo XIV laments suffering of children in Ukraine, Gaza in Christmas message",
-      "score": 0.449,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC Business"
-      ],
-      "section": "business",
-      "best_rank": 1,
-      "published_at": "2026-12-25T14:14:56-05:00"
-    },
-    {
-      "headline": "Fire in a Brazilian retirement home kills 14 people",
-      "score": 0.429,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC International"
-      ],
-      "section": "international",
-      "best_rank": 11,
-      "published_at": "2026-12-26T12:02:36-05:00"
-    },
-    {
-      "headline": "Packers are barely alive in the playoff race after struggles continue against winning teams",
-      "score": 0.425,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC Politics"
-      ],
-      "section": "politics",
-      "best_rank": 8,
-      "published_at": "2026-12-26T16:32:07-05:00"
-    },
-    {
-      "headline": "20 women killed in second Nigeria stampede during Christmas food distribution",
-      "score": 0.409,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC International"
-      ],
-      "section": "international",
-      "best_rank": 12,
-      "published_at": "2026-12-26T12:03:51-05:00"
-    },
-    {
-      "headline": "Broncos stay upbeat after 24-20 Christmas loss to Buffalo, but 2 streaks quietly vanish at home",
-      "score": 0.403,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC Politics"
-      ],
-      "section": "politics",
-      "best_rank": 9,
-      "published_at": "2026-12-26T12:02:29-05:00"
-    },
-    {
-      "headline": "Executive working at FIFA World Cup says hotel won't pay for losing $100K in jewelry",
-      "score": 0.4,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC U.S."
-      ],
-      "section": "us",
-      "best_rank": 9,
-      "published_at": "2026-12-25T16:27:38-05:00"
-    },
-    {
-      "headline": "Death toll in Congo's Ebola outbreak surpasses 7,000 people",
-      "score": 0.391,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC International"
-      ],
-      "section": "international",
-      "best_rank": 13,
-      "published_at": "2026-12-26T07:10:38-05:00"
-    },
-    {
-      "headline": "Christmas Eve travelers can expect heavy rain and snow across the eastern US",
-      "score": 0.387,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC U.S."
-      ],
-      "section": "us",
-      "best_rank": 5,
-      "published_at": "2026-12-24T05:10:20-05:00"
-    },
-    {
-      "headline": "Congress' outgoing budget scorekeeper expects US will solve fiscal impasse. It's just unclear when",
-      "score": 0.375,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC U.S."
-      ],
-      "section": "us",
-      "best_rank": 14,
-      "published_at": "2026-12-26T07:21:51-05:00"
+      "published_at": "2026-12-27T19:35:00-05:00"
     }
   ],
   "stories": [
     {
       "category": "01 / LEAD STORY",
-      "headline": "US Navy warship spotted near Cuba",
-      "description": "The Pentagon said the U.S. is conducting \"training events\" in the area.",
-      "source": "https://abcnews.com/International/us-warship-spotted-headed-cuba/story?id=139182986",
-      "image": "https://i.abcnewsfe.com/a/68ffa1f3-6dbf-4d62-addb-ebc5c77129a2/guantanamo_aerial_gty_cw_20261225_1798248907632_hpMain_16x9.jpg?w=1600",
+      "headline": "US strikes Cuba in a major escalation leading to a diplomatic rupture",
+      "description": "The U.S. attacked a Cuban naval shipyard in a dramatic escalation by President Donald Trump",
+      "source": "https://abcnews.com/US/wireStory/trump-us-launched-strikes-cubas-drone-missile-program-139204916",
+      "image": "https://i.abcnewsfe.com/a/ce4d5779-607d-4d27-8026-0eb895d5aebf/wirestory_31f06da8fbbb543007301cf1b18bf8d1_16x9.jpg?w=1600",
       "why_it_matters": "The development could shape regional security and the decisions facing governments and civilians in the area."
     },
     {
       "category": "02 / SECOND STORY",
-      "headline": "Dominican Republic seizes 70,000 gallons of diesel from ship headed to Cuba",
-      "description": "Authorities in the Dominican Republic have confiscated 70,000 gallons of diese from a ship headed to Cuba, as the Trump administration steps up a pressure campaign against the island’s communist government",
-      "source": "https://abcnews.com/International/wireStory/dominican-republic-seizes-70000-gallons-diesel-ship-headed-139190524",
-      "image": "https://i.abcnewsfe.com/a/8c51e77d-1be6-4953-9fbc-bdd45751c39a/Katie-Timmerman-ht-gmh-261223_1798060169607_hpMain_square.jpg?w=208",
-      "why_it_matters": "The story marks the loss of a prominent figure and brings renewed attention to the person's work and lasting public legacy."
+      "headline": "Flight disruptions ripple across the Americas after US attack on Cuba",
+      "description": "The U.S. attack on Cuba is deepening flight disruptions across the Americas and the Caribbean as travelers navigated airspace closures and uncertainty over further military escalation",
+      "source": "https://abcnews.com/Travel/wireStory/travel-disruptions-deepen-caribbean-after-us-attacks-cuba-139213969",
+      "image": "https://i.abcnewsfe.com/a/7db32e9e-43cf-4a63-aa36-4378e139a1b9/wirestory_4c4259b516d26109e056a2fd74ce3217_16x9.jpg?w=1600",
+      "why_it_matters": "The conditions could affect travel, public safety and daily plans. Forecasts and local advisories will matter as the system develops."
     },
     {
       "category": "03 / THIRD STORY",
-      "headline": "Trinidad and Tobago pulls diplomats from Cuba amid fears of US military intervention",
-      "description": "Trinidad and Tobago is to withdraw diplomatic personnel from Havana amid concerns over a potential U.S. military intervention in Cuba",
-      "source": "https://abcnews.com/International/wireStory/trinidad-tobago-pulls-diplomats-cuba-amid-fears-us-139181507",
-      "image": "https://i.abcnewsfe.com/a/81f2e374-9b2d-46b2-b5cf-7a72d3293e7a/wirestory_eb5683c09e9a1ed46214485b076d087e_16x9.jpg?w=1600",
+      "headline": "Americans in Cuba advised to 'shelter in place' following US strike",
+      "description": "The U.S. Embassy in Havana, Cuba, is advising all Americans on the island to \"shelter in place and remain out of visibility\" following a U.S. strike on Cuba early Monday.",
+      "source": "https://abcnews.com/International/americans-cuba-advised-shelter-place-us-strike/story?id=139210882",
+      "image": "https://i.abcnewsfe.com/a/bfbaeaec-7970-4a03-8f5d-5ea4cbace162/cuba-18-gty-gmh-261228_1798462303604_hpMain_16x9.jpg?w=1600",
       "why_it_matters": "The development could shape regional security and the decisions facing governments and civilians in the area."
     }
   ]

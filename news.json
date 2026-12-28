@@ -1,32 +1,32 @@
 {
-  "date": "2026-12-27",
-  "display_date": "Sunday, December 27, 2026",
+  "date": "2026-12-28",
+  "display_date": "Monday, December 28, 2026",
   "edition_type": "estimate",
   "edition_label": "ABC NEWS TOP STORIES",
-  "updated_at": "2026-12-27T23:52:31.616658+00:00",
+  "updated_at": "2026-12-28T23:32:52.098216+00:00",
   "stories": [
     {
       "category": "01 / LEAD STORY",
-      "headline": "US Navy warship spotted near Cuba",
-      "description": "The Pentagon said the U.S. is conducting \"training events\" in the area.",
-      "source": "https://abcnews.com/International/us-warship-spotted-headed-cuba/story?id=139182986",
-      "image": "https://i.abcnewsfe.com/a/68ffa1f3-6dbf-4d62-addb-ebc5c77129a2/guantanamo_aerial_gty_cw_20261225_1798248907632_hpMain_16x9.jpg?w=1600",
+      "headline": "US strikes Cuba in a major escalation leading to a diplomatic rupture",
+      "description": "The U.S. attacked a Cuban naval shipyard in a dramatic escalation by President Donald Trump",
+      "source": "https://abcnews.com/US/wireStory/trump-us-launched-strikes-cubas-drone-missile-program-139204916",
+      "image": "https://i.abcnewsfe.com/a/ce4d5779-607d-4d27-8026-0eb895d5aebf/wirestory_31f06da8fbbb543007301cf1b18bf8d1_16x9.jpg?w=1600",
       "why_it_matters": "The development could shape regional security and the decisions facing governments and civilians in the area."
     },
     {
       "category": "02 / SECOND STORY",
-      "headline": "Dominican Republic seizes 70,000 gallons of diesel from ship headed to Cuba",
-      "description": "Authorities in the Dominican Republic have confiscated 70,000 gallons of diese from a ship headed to Cuba, as the Trump administration steps up a pressure campaign against the island’s communist government",
-      "source": "https://abcnews.com/International/wireStory/dominican-republic-seizes-70000-gallons-diesel-ship-headed-139190524",
-      "image": "https://i.abcnewsfe.com/a/8c51e77d-1be6-4953-9fbc-bdd45751c39a/Katie-Timmerman-ht-gmh-261223_1798060169607_hpMain_square.jpg?w=208",
-      "why_it_matters": "The story marks the loss of a prominent figure and brings renewed attention to the person's work and lasting public legacy."
+      "headline": "Flight disruptions ripple across the Americas after US attack on Cuba",
+      "description": "The U.S. attack on Cuba is deepening flight disruptions across the Americas and the Caribbean as travelers navigated airspace closures and uncertainty over further military escalation",
+      "source": "https://abcnews.com/Travel/wireStory/travel-disruptions-deepen-caribbean-after-us-attacks-cuba-139213969",
+      "image": "https://i.abcnewsfe.com/a/7db32e9e-43cf-4a63-aa36-4378e139a1b9/wirestory_4c4259b516d26109e056a2fd74ce3217_16x9.jpg?w=1600",
+      "why_it_matters": "The conditions could affect travel, public safety and daily plans. Forecasts and local advisories will matter as the system develops."
     },
     {
       "category": "03 / THIRD STORY",
-      "headline": "Trinidad and Tobago pulls diplomats from Cuba amid fears of US military intervention",
-      "description": "Trinidad and Tobago is to withdraw diplomatic personnel from Havana amid concerns over a potential U.S. military intervention in Cuba",
-      "source": "https://abcnews.com/International/wireStory/trinidad-tobago-pulls-diplomats-cuba-amid-fears-us-139181507",
-      "image": "https://i.abcnewsfe.com/a/81f2e374-9b2d-46b2-b5cf-7a72d3293e7a/wirestory_eb5683c09e9a1ed46214485b076d087e_16x9.jpg?w=1600",
+      "headline": "Americans in Cuba advised to 'shelter in place' following US strike",
+      "description": "The U.S. Embassy in Havana, Cuba, is advising all Americans on the island to \"shelter in place and remain out of visibility\" following a U.S. strike on Cuba early Monday.",
+      "source": "https://abcnews.com/International/americans-cuba-advised-shelter-place-us-strike/story?id=139210882",
+      "image": "https://i.abcnewsfe.com/a/bfbaeaec-7970-4a03-8f5d-5ea4cbace162/cuba-18-gty-gmh-261228_1798462303604_hpMain_16x9.jpg?w=1600",
       "why_it_matters": "The development could shape regional security and the decisions facing governments and civilians in the area."
     }
   ],
