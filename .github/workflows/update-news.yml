@@ -1,4 +1,4 @@
-name: Update First Three
+name: Update First Three # Runs validation before publishing generated news data
 
 on:
   push:
