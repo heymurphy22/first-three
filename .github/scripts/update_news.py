@@ -764,7 +764,12 @@ def get_estimated_stories(target_date=None):
     selected = []
     section_counts = {}
     topic_counts = {}
+    selected_sources = set()
+    selected_image_paths = set()
 
+    # Verify each candidate's image before committing it to the estimate.
+    # A missing or reused image should disqualify that candidate, not abort
+    # the entire update when other eligible ABC stories remain.
     while ranked and len(selected) < 3:
         best_index = None
         best_adjusted = float("-inf")
@@ -781,7 +786,23 @@ def get_estimated_stories(target_date=None):
                 best_index = index
 
         candidate = ranked.pop(best_index)
+        source = candidate["source"]
+        image = get_story_image(source, candidate.get("rss_image", ""))
+        image_path = urlparse(image).path if valid_image_url(image) else ""
+
+        if (not valid_image_url(image)
+                or source in selected_sources
+                or image_path in selected_image_paths):
+            print(
+                "Skipping estimate candidate without a distinct verified image:",
+                candidate.get("headline", "")
+            )
+            continue
+
+        candidate["verified_image"] = image
         selected.append(candidate)
+        selected_sources.add(source)
+        selected_image_paths.add(image_path)
 
         section = candidate["section"]
         section_counts[section] = section_counts.get(section, 0) + 1
@@ -818,29 +839,10 @@ def get_estimated_stories(target_date=None):
 
     stories = []
     audit = []
-    used_sources = set()
-    used_image_paths = set()
-
     for index, candidate in enumerate(selected):
         source = candidate["source"]
         headline = candidate["headline"]
-        image = get_story_image(
-            source,
-            candidate["rss_image"]
-        )
-
-        if not valid_image_url(image):
-            raise RuntimeError(
-                "ABC did not provide a verified image for estimate story: " + headline
-            )
-
-        image_path = urlparse(image).path
-        if source in used_sources or image_path in used_image_paths:
-            raise RuntimeError(
-                "ABC returned no distinct verified image for estimate story: " + headline
-            )
-        used_sources.add(source)
-        used_image_paths.add(image_path)
+        image = candidate["verified_image"]
 
         story_description = candidate["description"]
         if not usable_description(story_description):
