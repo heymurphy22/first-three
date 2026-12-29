@@ -1,33 +1,33 @@
 {
-  "date": "2026-12-28",
-  "display_date": "Monday, December 28, 2026",
+  "date": "2026-12-29",
+  "display_date": "Tuesday, December 29, 2026",
   "edition_type": "estimate",
   "edition_label": "ABC NEWS TOP STORIES",
-  "updated_at": "2026-12-28T23:32:52.098216+00:00",
+  "updated_at": "2026-12-29T23:26:29.725783+00:00",
   "stories": [
     {
       "category": "01 / LEAD STORY",
-      "headline": "US strikes Cuba in a major escalation leading to a diplomatic rupture",
-      "description": "The U.S. attacked a Cuban naval shipyard in a dramatic escalation by President Donald Trump",
-      "source": "https://abcnews.com/US/wireStory/trump-us-launched-strikes-cubas-drone-missile-program-139204916",
-      "image": "https://i.abcnewsfe.com/a/ce4d5779-607d-4d27-8026-0eb895d5aebf/wirestory_31f06da8fbbb543007301cf1b18bf8d1_16x9.jpg?w=1600",
+      "headline": "How Cuban Americans are reacting to US military strike on Cuba",
+      "description": "Cuban Americans are speaking out following a U.S. military strike on Cuba early Monday.",
+      "source": "https://abcnews.com/GMA/News/cuban-americans-speak-us-military-strike-cuba/story?id=139234639",
+      "image": "https://i.abcnewsfe.com/a/7288a8f0-e1e3-452f-83f7-e28293e3bb12/cuba-4-epa-gmh-261228_1798458185426_hpMain_16x9.jpg?w=1600",
       "why_it_matters": "The development could shape regional security and the decisions facing governments and civilians in the area."
     },
     {
       "category": "02 / SECOND STORY",
-      "headline": "Flight disruptions ripple across the Americas after US attack on Cuba",
-      "description": "The U.S. attack on Cuba is deepening flight disruptions across the Americas and the Caribbean as travelers navigated airspace closures and uncertainty over further military escalation",
-      "source": "https://abcnews.com/Travel/wireStory/travel-disruptions-deepen-caribbean-after-us-attacks-cuba-139213969",
-      "image": "https://i.abcnewsfe.com/a/7db32e9e-43cf-4a63-aa36-4378e139a1b9/wirestory_4c4259b516d26109e056a2fd74ce3217_16x9.jpg?w=1600",
-      "why_it_matters": "The conditions could affect travel, public safety and daily plans. Forecasts and local advisories will matter as the system develops."
+      "headline": "A military menace or a ‘garage experiment’? Experts question US claims about Cuban drones",
+      "description": "While Cuba struggles under a U.S. oil blockade, doubts have emerged about whether it is developing drones capable of striking the U.S. Many experts doubt the claim from the Trump administration following an attack on Havana, citing scant evidence and d...",
+      "source": "https://abcnews.com/US/wireStory/military-menace-garage-experiment-experts-question-us-claims-139222920",
+      "image": "https://i.abcnewsfe.com/a/47e63564-1232-491d-b8ca-cf3ef4762a64/wirestory_73cf69a21ae3bad1cfb95375d74a3c40_16x9.jpg?w=1600",
+      "why_it_matters": "The development could shape regional security and the decisions facing governments and civilians in the area."
     },
     {
       "category": "03 / THIRD STORY",
-      "headline": "Americans in Cuba advised to 'shelter in place' following US strike",
-      "description": "The U.S. Embassy in Havana, Cuba, is advising all Americans on the island to \"shelter in place and remain out of visibility\" following a U.S. strike on Cuba early Monday.",
-      "source": "https://abcnews.com/International/americans-cuba-advised-shelter-place-us-strike/story?id=139210882",
-      "image": "https://i.abcnewsfe.com/a/bfbaeaec-7970-4a03-8f5d-5ea4cbace162/cuba-18-gty-gmh-261228_1798462303604_hpMain_16x9.jpg?w=1600",
-      "why_it_matters": "The development could shape regional security and the decisions facing governments and civilians in the area."
+      "headline": "Flight disruptions ripple across the Americas after US attack on Cuba",
+      "description": "The U.S. attack on Cuba is deepening flight disruptions across the Americas and the Caribbean as travelers navigate airspace closures and uncertainty over further military escalation",
+      "source": "https://abcnews.com/Travel/wireStory/travel-disruptions-deepen-caribbean-after-us-attacks-cuba-139213969",
+      "image": "https://i.abcnewsfe.com/a/7db32e9e-43cf-4a63-aa36-4378e139a1b9/wirestory_4c4259b516d26109e056a2fd74ce3217_16x9.jpg?w=1600",
+      "why_it_matters": "The conditions could affect travel, public safety and daily plans. Forecasts and local advisories will matter as the system develops."
     }
   ],
   "accuracy": {
