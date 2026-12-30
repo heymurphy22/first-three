@@ -1,32 +1,32 @@
 {
-  "date": "2026-12-29",
-  "display_date": "Tuesday, December 29, 2026",
+  "date": "2026-12-30",
+  "display_date": "Wednesday, December 30, 2026",
   "edition_type": "estimate",
   "edition_label": "ABC NEWS TOP STORIES",
-  "updated_at": "2026-12-29T23:26:29.725783+00:00",
+  "updated_at": "2026-12-30T23:55:05.002584+00:00",
   "stories": [
     {
       "category": "01 / LEAD STORY",
-      "headline": "How Cuban Americans are reacting to US military strike on Cuba",
-      "description": "Cuban Americans are speaking out following a U.S. military strike on Cuba early Monday.",
-      "source": "https://abcnews.com/GMA/News/cuban-americans-speak-us-military-strike-cuba/story?id=139234639",
-      "image": "https://i.abcnewsfe.com/a/7288a8f0-e1e3-452f-83f7-e28293e3bb12/cuba-4-epa-gmh-261228_1798458185426_hpMain_16x9.jpg?w=1600",
+      "headline": "Trump has formally notified Congress of Cuba strikes, calls attack 'limited, measured, planned'",
+      "description": "President Donald Trump has formally notified Congress of his military action in Cuba, calling airstrikes on a naval shipyard in Havana “consistent with my responsibility to protect Americans and the United States’ interests both at home and abroad and ...",
+      "source": "https://abcnews.com/US/wireStory/trump-formally-notified-congress-cuba-strikes-calls-attack-139270358",
+      "image": "https://i.abcnewsfe.com/a/d229529a-4e1a-4855-9551-fccb09d28388/wirestory_b782ff947a267a61e2a59167f03ff15a_16x9.jpg?w=1600",
       "why_it_matters": "The development could shape regional security and the decisions facing governments and civilians in the area."
     },
     {
       "category": "02 / SECOND STORY",
-      "headline": "A military menace or a ‘garage experiment’? Experts question US claims about Cuban drones",
-      "description": "While Cuba struggles under a U.S. oil blockade, doubts have emerged about whether it is developing drones capable of striking the U.S. Many experts doubt the claim from the Trump administration following an attack on Havana, citing scant evidence and d...",
-      "source": "https://abcnews.com/US/wireStory/military-menace-garage-experiment-experts-question-us-claims-139222920",
-      "image": "https://i.abcnewsfe.com/a/47e63564-1232-491d-b8ca-cf3ef4762a64/wirestory_73cf69a21ae3bad1cfb95375d74a3c40_16x9.jpg?w=1600",
-      "why_it_matters": "The development could shape regional security and the decisions facing governments and civilians in the area."
-    },
-    {
-      "category": "03 / THIRD STORY",
       "headline": "Flight disruptions ripple across the Americas after US attack on Cuba",
       "description": "The U.S. attack on Cuba is deepening flight disruptions across the Americas and the Caribbean as travelers navigate airspace closures and uncertainty over further military escalation",
       "source": "https://abcnews.com/Travel/wireStory/travel-disruptions-deepen-caribbean-after-us-attacks-cuba-139213969",
       "image": "https://i.abcnewsfe.com/a/7db32e9e-43cf-4a63-aa36-4378e139a1b9/wirestory_4c4259b516d26109e056a2fd74ce3217_16x9.jpg?w=1600",
+      "why_it_matters": "The conditions could affect travel, public safety and daily plans. Forecasts and local advisories will matter as the system develops."
+    },
+    {
+      "category": "03 / THIRD STORY",
+      "headline": "Cuba seeks to intimidate dissenters in wake of US strike, fueling fear of a wider crackdown",
+      "description": "In the aftermath of the U.S. strike against Havana, rights groups say the Cuban government has sought to intimidate activists, journalists and other dissenting voices, including detaining and surveilling them and encircling their homes",
+      "source": "https://abcnews.com/US/wireStory/cuba-seeks-intimidate-dissenters-wake-us-strike-fueling-139266929",
+      "image": "https://i.abcnewsfe.com/a/2347cf8c-536c-4203-9ff6-2004b6852b3d/wirestory_ec3bb2a75d9b41fbde1f9fb3eb6c10f6_16x9.jpg?w=1600",
       "why_it_matters": "The conditions could affect travel, public safety and daily plans. Forecasts and local advisories will matter as the system develops."
     }
   ],
