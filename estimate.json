@@ -1,68 +1,109 @@
 {
-  "date": "2026-12-30",
-  "estimated_at": "2026-12-30T18:55:04.942568-05:00",
+  "date": "2026-12-31",
+  "estimated_at": "2026-12-31T18:54:03.515266-05:00",
   "prediction_method": "Multi-feed ABC editorial signal scoring",
   "selection_audit": [
     {
-      "headline": "Trump has formally notified Congress of Cuba strikes, calls attack 'limited, measured, planned'",
+      "headline": "US State Department issues rare regional warning for Caribbean after Cuba attack",
+      "score": 4.325,
+      "feeds": [
+        "ABC Top Stories"
+      ],
+      "section": "us",
+      "published_at": "2026-12-31T11:38:16-05:00"
+    },
+    {
+      "headline": "Home security footage captures US strike on Cuba",
+      "score": 4.045,
+      "feeds": [
+        "ABC Top Stories",
+        "ABC International"
+      ],
+      "section": "international",
+      "published_at": "2026-12-31T13:46:23-05:00"
+    },
+    {
+      "headline": "Cuban military increases Havana presence days after Trump ordered strikes",
       "score": 4.109,
       "feeds": [
         "ABC U.S."
       ],
       "section": "us",
-      "published_at": "2026-12-30T18:24:35-05:00"
-    },
-    {
-      "headline": "Flight disruptions ripple across the Americas after US attack on Cuba",
-      "score": 3.732,
-      "feeds": [
-        "ABC Travel"
-      ],
-      "section": "travel",
-      "published_at": "2026-12-28T19:26:32-05:00"
-    },
-    {
-      "headline": "Cuba seeks to intimidate dissenters in wake of US strike, fueling fear of a wider crackdown",
-      "score": 3.867,
-      "feeds": [
-        "ABC U.S."
-      ],
-      "section": "us",
-      "published_at": "2026-12-30T14:47:56-05:00"
+      "published_at": "2026-12-31T16:41:32-05:00"
     }
   ],
   "candidate_pool": [
     {
-      "headline": "Trump has formally notified Congress of Cuba strikes, calls attack 'limited, measured, planned'",
+      "headline": "US State Department issues rare regional warning for Caribbean after Cuba attack",
+      "score": 4.325,
+      "topic_group": "cuba-us-relations",
+      "topic_momentum_count": 10,
+      "topic_bonus": 3.2,
+      "feeds": [
+        "ABC Top Stories"
+      ],
+      "section": "us",
+      "best_rank": 2,
+      "published_at": "2026-12-31T11:38:16-05:00"
+    },
+    {
+      "headline": "Cuban military increases Havana presence days after Trump ordered strikes",
       "score": 4.109,
       "topic_group": "cuba-us-relations",
-      "topic_momentum_count": 9,
+      "topic_momentum_count": 10,
       "topic_bonus": 3.2,
       "feeds": [
         "ABC U.S."
       ],
       "section": "us",
       "best_rank": 1,
-      "published_at": "2026-12-30T18:24:35-05:00"
+      "published_at": "2026-12-31T16:41:32-05:00"
     },
     {
-      "headline": "Cuba seeks to intimidate dissenters in wake of US strike, fueling fear of a wider crackdown",
-      "score": 3.867,
+      "headline": "Home security footage captures US strike on Cuba",
+      "score": 4.045,
       "topic_group": "cuba-us-relations",
-      "topic_momentum_count": 9,
+      "topic_momentum_count": 10,
+      "topic_bonus": 3.2,
+      "feeds": [
+        "ABC Top Stories",
+        "ABC International"
+      ],
+      "section": "international",
+      "best_rank": 17,
+      "published_at": "2026-12-31T13:46:23-05:00"
+    },
+    {
+      "headline": "Trump has formally notified Congress of Cuba strikes, calls attack 'limited, measured, planned'",
+      "score": 3.65,
+      "topic_group": "cuba-us-relations",
+      "topic_momentum_count": 10,
       "topic_bonus": 3.2,
       "feeds": [
         "ABC U.S."
       ],
       "section": "us",
-      "best_rank": 5,
-      "published_at": "2026-12-30T14:47:56-05:00"
+      "best_rank": 10,
+      "published_at": "2026-12-30T23:58:14-05:00"
+    },
+    {
+      "headline": "Pope urges urgent talks between US and Cuba and affirms respect of Cuban sovereignty",
+      "score": 3.65,
+      "topic_group": "cuba-us-relations",
+      "topic_momentum_count": 10,
+      "topic_bonus": 3.2,
+      "feeds": [
+        "ABC International"
+      ],
+      "section": "international",
+      "best_rank": 10,
+      "published_at": "2026-12-30T08:30:29-05:00"
     },
     {
       "headline": "Flight disruptions ripple across the Americas after US attack on Cuba",
-      "score": 3.732,
+      "score": 3.606,
       "topic_group": "cuba-us-relations",
-      "topic_momentum_count": 9,
+      "topic_momentum_count": 10,
       "topic_bonus": 3.2,
       "feeds": [
         "ABC Travel"
@@ -72,46 +113,47 @@
       "published_at": "2026-12-28T19:26:32-05:00"
     },
     {
-      "headline": "Pope urges urgent talks between US and Cuba and affirms respect of Cuban sovereignty",
-      "score": 3.655,
+      "headline": "Trump’s Cuba strike threatens to stretch an already strained US military even thinner",
+      "score": 3.592,
       "topic_group": "cuba-us-relations",
-      "topic_momentum_count": 9,
+      "topic_momentum_count": 10,
       "topic_bonus": 3.2,
       "feeds": [
-        "ABC International"
+        "ABC Top Stories"
       ],
-      "section": "international",
-      "best_rank": 12,
-      "published_at": "2026-12-30T08:30:29-05:00"
-    },
-    {
-      "headline": "US and Cuban diplomats spar at United Nations over airstrikes",
-      "score": 3.523,
-      "topic_group": "cuba-us-relations",
-      "topic_momentum_count": 9,
-      "topic_bonus": 3.2,
-      "feeds": [
-        "ABC International"
-      ],
-      "section": "international",
+      "section": "politics",
       "best_rank": 21,
-      "published_at": "2026-12-30T01:54:31-05:00"
+      "published_at": "2026-12-30T12:44:39-05:00"
     },
     {
-      "headline": "A military menace or a ‘garage experiment’? Experts question US claims about Cuban drones",
-      "score": 3.438,
+      "headline": "Cuba seeks to intimidate dissenters in wake of US strike, fueling fear of a wider crackdown",
+      "score": 3.575,
       "topic_group": "cuba-us-relations",
-      "topic_momentum_count": 9,
+      "topic_momentum_count": 10,
       "topic_bonus": 3.2,
       "feeds": [
         "ABC U.S."
       ],
       "section": "us",
-      "best_rank": 22,
-      "published_at": "2026-12-29T02:35:16-05:00"
+      "best_rank": 14,
+      "published_at": "2026-12-30T14:47:56-05:00"
     },
     {
-      "headline": "White House sends war powers notification on Cuba to Congress",
+      "headline": "Average US 30-year mortgage rate rises to 7.25%, the highest in six weeks",
+      "score": 1.421,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC Top Stories",
+        "ABC Business"
+      ],
+      "section": "business",
+      "best_rank": 3,
+      "published_at": "2026-12-31T12:25:41-05:00"
+    },
+    {
+      "headline": "Trump raises tariffs on Canadian cars and auto parts to 35%",
       "score": 1.35,
       "topic_group": "",
       "topic_momentum_count": 0,
@@ -121,11 +163,11 @@
       ],
       "section": "politics",
       "best_rank": 0,
-      "published_at": "2026-12-30T14:18:28-05:00"
+      "published_at": "2026-12-31T17:45:42-05:00"
     },
     {
-      "headline": "South Asians to take elected offices across the US, a first in some states",
-      "score": 1.208,
+      "headline": "Planning commission approves Trump's DC golf course project despite public opposition",
+      "score": 1.255,
       "topic_group": "",
       "topic_momentum_count": 0,
       "topic_bonus": 0.0,
@@ -135,36 +177,24 @@
       ],
       "section": "politics",
       "best_rank": 1,
-      "published_at": "2026-12-30T06:14:21-05:00"
+      "published_at": "2026-12-31T18:49:44-05:00"
     },
     {
-      "headline": "California braces for torrential rain, life-threatening flooding and mountain snow",
-      "score": 1.125,
+      "headline": "Macron says in farewell NYE address that 'history will judge' his 10 years in power",
+      "score": 1.23,
       "topic_group": "",
       "topic_momentum_count": 0,
       "topic_bonus": 0.0,
       "feeds": [
-        "ABC Top Stories"
+        "ABC Top Stories",
+        "ABC International"
       ],
-      "section": "us",
+      "section": "international",
       "best_rank": 2,
-      "published_at": "2026-12-30T18:24:50-05:00"
+      "published_at": "2026-12-31T16:09:20-05:00"
     },
     {
-      "headline": "Family reunites with heroes who pulled them from rubble of Brooklyn building collapse",
-      "score": 1.038,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC Top Stories"
-      ],
-      "section": "us",
-      "best_rank": 3,
-      "published_at": "2026-12-30T15:46:13-05:00"
-    },
-    {
-      "headline": "Judge allows planning commission meeting to move forward to approve Trump-supported projects",
+      "headline": "John Connolly Jr., the ex-FBI agent convicted of tipping off 'Whitey' Bulger, dies",
       "score": 1.0,
       "topic_group": "",
       "topic_momentum_count": 0,
@@ -174,23 +204,10 @@
       ],
       "section": "us",
       "best_rank": 0,
-      "published_at": "2026-12-30T18:24:32-05:00"
+      "published_at": "2026-12-31T17:24:33-05:00"
     },
     {
-      "headline": "Man fatally shoots 9-year-old Roma girl in Hungary after alleged racist threats",
-      "score": 1.0,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC International"
-      ],
-      "section": "international",
-      "best_rank": 0,
-      "published_at": "2026-12-30T18:24:36-05:00"
-    },
-    {
-      "headline": "Rio de Janeiro residents face scorching heat and power cuts in lead up to New Year's Eve festivities",
+      "headline": "Death toll from Serbia's factory blasts climbs to 21",
       "score": 0.909,
       "topic_group": "",
       "topic_momentum_count": 0,
@@ -200,24 +217,23 @@
       ],
       "section": "international",
       "best_rank": 1,
-      "published_at": "2026-12-30T18:24:39-05:00"
+      "published_at": "2026-12-31T06:20:38-05:00"
     },
     {
-      "headline": "Pentagon says China has advanced its military capabilities as Taiwan concerns grow",
-      "score": 0.873,
+      "headline": "Russia hits Ukrainian military and energy sites ahead of POW swap and brief ceasefire",
+      "score": 0.9,
       "topic_group": "",
       "topic_momentum_count": 0,
       "topic_bonus": 0.0,
       "feeds": [
-        "ABC Top Stories",
         "ABC International"
       ],
       "section": "international",
-      "best_rank": 11,
-      "published_at": "2026-12-30T08:30:30-05:00"
+      "best_rank": 0,
+      "published_at": "2026-12-30T08:30:27-05:00"
     },
     {
-      "headline": "At Miami’s Our Lady of Charity shrine, cheers for US strikes mix with fears for relatives in Cuba",
+      "headline": "From Pop-Tarts to Mayo, the ACC fed a tough diet of postseason losses",
       "score": 0.85,
       "topic_group": "",
       "topic_momentum_count": 0,
@@ -227,10 +243,10 @@
       ],
       "section": "politics",
       "best_rank": 0,
-      "published_at": "2026-12-30T01:53:00-05:00"
+      "published_at": "2026-12-31T16:39:10-05:00"
     },
     {
-      "headline": "Staff at Epstein’s New Mexico ranch saw young women but no red flags, report says",
+      "headline": "Wisconsin governor reaches deals with 5 of 11 tribes to launch online sports gambling",
       "score": 0.833,
       "topic_group": "",
       "topic_momentum_count": 0,
@@ -240,23 +256,24 @@
       ],
       "section": "us",
       "best_rank": 2,
-      "published_at": "2026-12-30T18:24:42-05:00"
+      "published_at": "2026-12-31T16:39:14-05:00"
     },
     {
-      "headline": "Brazil's Lula taps Jorge Viana as environment minister, snubbing calls to bring back Marina Silva",
-      "score": 0.833,
+      "headline": "Trump hits copper with 15% tariff, potentially adding to inflationary pressure",
+      "score": 0.791,
       "topic_group": "",
       "topic_momentum_count": 0,
       "topic_bonus": 0.0,
       "feeds": [
-        "ABC International"
+        "ABC Top Stories",
+        "ABC Business"
       ],
-      "section": "international",
-      "best_rank": 2,
-      "published_at": "2026-12-30T18:24:38-05:00"
+      "section": "business",
+      "best_rank": 10,
+      "published_at": "2026-12-31T13:05:07-05:00"
     },
     {
-      "headline": "Fabled Route 66 inspired songs and road trips. Now it's won designation as a national historic trail",
+      "headline": "Cuba releases opposition activist detained after US strike but places him under house arrest",
       "score": 0.769,
       "topic_group": "",
       "topic_momentum_count": 0,
@@ -266,23 +283,10 @@
       ],
       "section": "us",
       "best_rank": 3,
-      "published_at": "2026-12-30T18:24:51-05:00"
+      "published_at": "2026-12-31T14:43:01-05:00"
     },
     {
-      "headline": "Uganda to begin pumping crude oil exports in January, president says",
-      "score": 0.769,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC International"
-      ],
-      "section": "international",
-      "best_rank": 3,
-      "published_at": "2026-12-30T15:57:16-05:00"
-    },
-    {
-      "headline": "Massachusetts voters said they want more government transparency. Lawmakers say not for them.",
+      "headline": "Ocmulgee Mounds, ancestral land of Muscogee tribe, becomes Georgia's first national park",
       "score": 0.714,
       "topic_group": "",
       "topic_momentum_count": 0,
@@ -292,24 +296,11 @@
       ],
       "section": "us",
       "best_rank": 4,
-      "published_at": "2026-12-30T14:47:55-05:00"
+      "published_at": "2026-12-31T12:07:32-05:00"
     },
     {
-      "headline": "Somali pirates hijack a fishing vessel as piracy resurges",
-      "score": 0.714,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC International"
-      ],
-      "section": "international",
-      "best_rank": 4,
-      "published_at": "2026-12-30T14:57:22-05:00"
-    },
-    {
-      "headline": "Trump will sign the college sports bill into law at the White House on Monday",
-      "score": 0.713,
+      "headline": "Trump signs bill designating 1921 Tulsa Race Massacre site as a national monument",
+      "score": 0.701,
       "topic_group": "",
       "topic_momentum_count": 0,
       "topic_bonus": 0.0,
@@ -318,25 +309,64 @@
         "ABC U.S."
       ],
       "section": "us",
-      "best_rank": 17,
-      "published_at": "2026-12-29T15:42:58-05:00"
+      "best_rank": 18,
+      "published_at": "2026-12-30T12:54:27-05:00"
     },
     {
-      "headline": "With Cuba strikes, Trump again seeks to assert dominance over the Western Hemisphere",
-      "score": 0.708,
+      "headline": "Anglo American establishes $100M fund for those affected by Chile toxic spills",
+      "score": 0.692,
       "topic_group": "",
       "topic_momentum_count": 0,
       "topic_bonus": 0.0,
       "feeds": [
-        "ABC Politics"
+        "ABC International"
       ],
-      "section": "politics",
-      "best_rank": 2,
-      "published_at": "2026-12-30T01:42:29-05:00"
+      "section": "international",
+      "best_rank": 3,
+      "published_at": "2026-12-30T14:14:29-05:00"
     },
     {
-      "headline": "Cholera outbreak kills at least 9, infects over 700 in northern Mozambique",
+      "headline": "Trump signs bill banning Chinese autos from US for at least 15 years, handing a win to US automakers",
       "score": 0.667,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC U.S."
+      ],
+      "section": "us",
+      "best_rank": 5,
+      "published_at": "2026-12-31T08:25:47-05:00"
+    },
+    {
+      "headline": "A Rio de Janeiro school turns trauma into hope, winning a World’s Best School award",
+      "score": 0.643,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC International"
+      ],
+      "section": "international",
+      "best_rank": 4,
+      "published_at": "2026-12-30T09:53:00-05:00"
+    },
+    {
+      "headline": "Ex-girlfriend of rapper Future files lawsuit accusing him of rape and assault",
+      "score": 0.625,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC U.S."
+      ],
+      "section": "us",
+      "best_rank": 6,
+      "published_at": "2026-12-31T03:50:20-05:00"
+    },
+    {
+      "headline": "Somali pirates hijack a fishing vessel as piracy resurges",
+      "score": 0.6,
       "topic_group": "",
       "topic_momentum_count": 0,
       "topic_bonus": 0.0,
@@ -345,114 +375,49 @@
       ],
       "section": "international",
       "best_rank": 5,
-      "published_at": "2026-12-30T14:22:27-05:00"
+      "published_at": "2026-12-30T14:57:22-05:00"
     },
     {
-      "headline": "How major US stock indexes fared Wednesday 12/30/2026",
-      "score": 0.65,
+      "headline": "Massive winter storm slams Southern California after bringing blizzards to mountains",
+      "score": 0.588,
       "topic_group": "",
       "topic_momentum_count": 0,
       "topic_bonus": 0.0,
       "feeds": [
-        "ABC Business"
+        "ABC U.S."
       ],
-      "section": "business",
+      "section": "us",
+      "best_rank": 7,
+      "published_at": "2026-12-31T03:18:42-05:00"
+    },
+    {
+      "headline": "Bus crash on highway in Turkey kills 23 people, injures 26, state media reports",
+      "score": 0.556,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC International"
+      ],
+      "section": "international",
+      "best_rank": 8,
+      "published_at": "2026-12-31T07:58:21-05:00"
+    },
+    {
+      "headline": "New York steps up oversight of Queens hospital after CEO resigns during investigation",
+      "score": 0.55,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC Health"
+      ],
+      "section": "health",
       "best_rank": 0,
-      "published_at": "2026-12-30T18:24:45-05:00"
+      "published_at": "2026-12-31T18:41:04-05:00"
     },
     {
-      "headline": "Democrats' promises to get tough on data centers face a big test in booming Texas",
-      "score": 0.625,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC U.S."
-      ],
-      "section": "us",
-      "best_rank": 6,
-      "published_at": "2026-12-30T14:47:59-05:00"
-    },
-    {
-      "headline": "Anglo American establishes $100M fund for those affected by Chile toxic spills",
-      "score": 0.625,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC International"
-      ],
-      "section": "international",
-      "best_rank": 6,
-      "published_at": "2026-12-30T14:14:29-05:00"
-    },
-    {
-      "headline": "Kering CEO apologizes for saying Gucci's biggest spenders were milked 'like cows'",
-      "score": 0.591,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC Business"
-      ],
-      "section": "business",
-      "best_rank": 1,
-      "published_at": "2026-12-30T15:00:25-05:00"
-    },
-    {
-      "headline": "Suspicious Polymarket bets hit big just before the US strike on Cuba",
-      "score": 0.588,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC U.S."
-      ],
-      "section": "us",
-      "best_rank": 7,
-      "published_at": "2026-12-30T13:26:34-05:00"
-    },
-    {
-      "headline": "A Rio de Janeiro school turns trauma into hope, winning a World’s Best School award",
-      "score": 0.588,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC International"
-      ],
-      "section": "international",
-      "best_rank": 7,
-      "published_at": "2026-12-30T09:53:00-05:00"
-    },
-    {
-      "headline": "From post roads to mail ballots: USPS' quiet presence and power in American life",
-      "score": 0.556,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC U.S."
-      ],
-      "section": "us",
-      "best_rank": 8,
-      "published_at": "2026-12-30T12:00:45-05:00"
-    },
-    {
-      "headline": "K-pop star Rain faces calls to cancel planned New Year performance in Myanmar",
-      "score": 0.556,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC International"
-      ],
-      "section": "international",
-      "best_rank": 8,
-      "published_at": "2026-12-30T09:54:00-05:00"
-    },
-    {
-      "headline": "Fears of a wider war grow as fighting escalates along Sudan-Ethiopia border",
+      "headline": "Unemployment benefit applications rise slightly, yet remain near historic lows",
       "score": 0.542,
       "topic_group": "",
       "topic_momentum_count": 0,
@@ -462,76 +427,24 @@
       ],
       "section": "business",
       "best_rank": 2,
-      "published_at": "2026-12-30T13:28:00-05:00"
+      "published_at": "2026-12-31T09:21:45-05:00"
     },
     {
-      "headline": "Trump signs bill designating 1921 Tulsa Race Massacre site as a national monument",
-      "score": 0.526,
+      "headline": "At Miami’s Our Lady of Charity shrine, cheers for US strikes mix with fears for relatives in Cuba",
+      "score": 0.538,
       "topic_group": "",
       "topic_momentum_count": 0,
       "topic_bonus": 0.0,
       "feeds": [
-        "ABC U.S."
-      ],
-      "section": "us",
-      "best_rank": 9,
-      "published_at": "2026-12-30T12:54:27-05:00"
-    },
-    {
-      "headline": "Nigeria police launch manhunt for Afrobeats star after 3 die in concert unrest",
-      "score": 0.526,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC International"
-      ],
-      "section": "international",
-      "best_rank": 9,
-      "published_at": "2026-12-30T08:06:29-05:00"
-    },
-    {
-      "headline": "Trump says he has 'strong feeling' Putin wants peace as Russia and Ukraine swap POWs",
-      "score": 0.519,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC Top Stories"
+        "ABC Politics"
       ],
       "section": "politics",
-      "best_rank": 16,
-      "published_at": "2026-12-30T16:40:27-05:00"
+      "best_rank": 2,
+      "published_at": "2026-12-30T01:53:00-05:00"
     },
     {
-      "headline": "A proposal for an undersea data center came to a tiny Maine city. Its residents are saying no",
-      "score": 0.5,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC U.S."
-      ],
-      "section": "us",
-      "best_rank": 10,
-      "published_at": "2026-12-30T09:53:17-05:00"
-    },
-    {
-      "headline": "German police seek man over explosion at building collapse that killed 8",
-      "score": 0.5,
-      "topic_group": "",
-      "topic_momentum_count": 0,
-      "topic_bonus": 0.0,
-      "feeds": [
-        "ABC International"
-      ],
-      "section": "international",
-      "best_rank": 10,
-      "published_at": "2026-12-30T06:49:47-05:00"
-    },
-    {
-      "headline": "Asian shares are mixed after a pullback in major tech stocks drags Wall St lower",
-      "score": 0.5,
+      "headline": "Panama’s ex-President Martinelli sentenced to 10 years in prison in Odebrecht bribery scandal",
+      "score": 0.532,
       "topic_group": "",
       "topic_momentum_count": 0,
       "topic_bonus": 0.0,
@@ -539,11 +452,63 @@
         "ABC Business"
       ],
       "section": "business",
-      "best_rank": 3,
-      "published_at": "2026-12-30T05:50:14-05:00"
+      "best_rank": 1,
+      "published_at": "2026-12-30T23:04:06-05:00"
     },
     {
-      "headline": "Saints' Rattler getting at least one more start to build on the best football of his young career",
+      "headline": "Australian supermarket chain expects to resume online services",
+      "score": 0.529,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC International"
+      ],
+      "section": "international",
+      "best_rank": 7,
+      "published_at": "2026-12-30T23:05:55-05:00"
+    },
+    {
+      "headline": "Judge allows planning commission meeting to move forward to approve Trump-supported projects",
+      "score": 0.526,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC U.S."
+      ],
+      "section": "us",
+      "best_rank": 9,
+      "published_at": "2026-12-31T04:06:20-05:00"
+    },
+    {
+      "headline": "DOJ probing whether former lawyer at WilmerHale used position to compromise diplomats",
+      "score": 0.519,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC Top Stories"
+      ],
+      "section": "international",
+      "best_rank": 16,
+      "published_at": "2026-12-31T17:00:00-05:00"
+    },
+    {
+      "headline": "Powerful storm forces unprecedented postponement of California’s Rose Parade",
+      "score": 0.5,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC U.S."
+      ],
+      "section": "us",
+      "best_rank": 8,
+      "published_at": "2026-12-30T23:10:20-05:00"
+    },
+    {
+      "headline": "South Asians to take elected offices across the US, a first in some states",
       "score": 0.497,
       "topic_group": "",
       "topic_momentum_count": 0,
@@ -553,33 +518,72 @@
       ],
       "section": "politics",
       "best_rank": 3,
-      "published_at": "2026-12-29T02:33:15-05:00"
+      "published_at": "2026-12-30T06:14:21-05:00"
+    },
+    {
+      "headline": "Asian shares are mixed after a pullback in major tech stocks drags Wall St lower",
+      "score": 0.494,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC Business"
+      ],
+      "section": "business",
+      "best_rank": 0,
+      "published_at": "2026-12-30T05:50:14-05:00"
+    },
+    {
+      "headline": "New Mexico report faults 'societal failures' for not investigating abuse at Epstein’s Zorro Ranch",
+      "score": 0.476,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC U.S."
+      ],
+      "section": "us",
+      "best_rank": 11,
+      "published_at": "2026-12-31T03:26:13-05:00"
+    },
+    {
+      "headline": "German police seek man over explosion at building collapse that killed 8",
+      "score": 0.475,
+      "topic_group": "",
+      "topic_momentum_count": 0,
+      "topic_bonus": 0.0,
+      "feeds": [
+        "ABC International"
+      ],
+      "section": "international",
+      "best_rank": 6,
+      "published_at": "2026-12-30T06:49:47-05:00"
     }
   ],
   "stories": [
     {
       "category": "01 / LEAD STORY",
-      "headline": "Trump has formally notified Congress of Cuba strikes, calls attack 'limited, measured, planned'",
-      "description": "President Donald Trump has formally notified Congress of his military action in Cuba, calling airstrikes on a naval shipyard in Havana “consistent with my responsibility to protect Americans and the United States’ interests both at home and abroad and ...",
-      "source": "https://abcnews.com/US/wireStory/trump-formally-notified-congress-cuba-strikes-calls-attack-139270358",
-      "image": "https://i.abcnewsfe.com/a/d229529a-4e1a-4855-9551-fccb09d28388/wirestory_b782ff947a267a61e2a59167f03ff15a_16x9.jpg?w=1600",
-      "why_it_matters": "The development could shape regional security and the decisions facing governments and civilians in the area."
+      "headline": "US State Department issues rare regional warning for Caribbean after Cuba attack",
+      "description": "The U.S. State Department issued a warning to Americans traveling to the Caribbean days after U.S. military action in Cuba.",
+      "source": "https://abcnews.com/US/us-state-department-issues-rare-regional-warning-caribbean/story?id=139281803",
+      "image": "https://i.abcnewsfe.com/a/c78cc903-c63d-41c1-b97b-c36bf5359890/havana-1-gty-gmh-261231_1798729259741_hpMain_16x9.jpg?w=1600",
+      "why_it_matters": "The conditions could affect travel, public safety and daily plans. Forecasts and local advisories will matter as the system develops."
     },
     {
       "category": "02 / SECOND STORY",
-      "headline": "Flight disruptions ripple across the Americas after US attack on Cuba",
-      "description": "The U.S. attack on Cuba is deepening flight disruptions across the Americas and the Caribbean as travelers navigate airspace closures and uncertainty over further military escalation",
-      "source": "https://abcnews.com/Travel/wireStory/travel-disruptions-deepen-caribbean-after-us-attacks-cuba-139213969",
-      "image": "https://i.abcnewsfe.com/a/7db32e9e-43cf-4a63-aa36-4378e139a1b9/wirestory_4c4259b516d26109e056a2fd74ce3217_16x9.jpg?w=1600",
-      "why_it_matters": "The conditions could affect travel, public safety and daily plans. Forecasts and local advisories will matter as the system develops."
+      "headline": "Home security footage captures US strike on Cuba",
+      "description": "Security cameras at a gym captured the explosions in Havana Bay",
+      "source": "https://abcnews.com/International/wireStory/home-security-footage-captures-us-strike-cuba-139284825",
+      "image": "https://i.abcnewsfe.com/a/2882dc2e-1af7-45fb-a04f-1cad96c7dc3e/wirestory_59aaebb9d685e8430e868fcea552f87e_16x9.jpg?w=1600",
+      "why_it_matters": "The development could shape regional security and the decisions facing governments and civilians in the area."
     },
     {
       "category": "03 / THIRD STORY",
-      "headline": "Cuba seeks to intimidate dissenters in wake of US strike, fueling fear of a wider crackdown",
-      "description": "In the aftermath of the U.S. strike against Havana, rights groups say the Cuban government has sought to intimidate activists, journalists and other dissenting voices, including detaining and surveilling them and encircling their homes",
-      "source": "https://abcnews.com/US/wireStory/cuba-seeks-intimidate-dissenters-wake-us-strike-fueling-139266929",
-      "image": "https://i.abcnewsfe.com/a/2347cf8c-536c-4203-9ff6-2004b6852b3d/wirestory_ec3bb2a75d9b41fbde1f9fb3eb6c10f6_16x9.jpg?w=1600",
-      "why_it_matters": "The conditions could affect travel, public safety and daily plans. Forecasts and local advisories will matter as the system develops."
+      "headline": "Cuban military increases Havana presence days after Trump ordered strikes",
+      "description": "The Cuban military has increased its presence in Havana following U.S. airstrikes on a naval shipyard Monday",
+      "source": "https://abcnews.com/US/wireStory/cuban-military-increases-havana-presence-days-after-trump-139288274",
+      "image": "https://i.abcnewsfe.com/a/a227905f-a10e-436d-ac9b-b032a9477d17/wirestory_16aac6eb07ca531a96da00db1421c91e_16x9.jpg?w=1600",
+      "why_it_matters": "The development could shape regional security and the decisions facing governments and civilians in the area."
     }
   ]
 }
