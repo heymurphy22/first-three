@@ -1,20 +1,12 @@
 {
-  "date": "2026-12-31",
-  "display_date": "Thursday, December 31, 2026",
+  "date": "2027-01-01",
+  "display_date": "Friday, January 01, 2027",
   "edition_type": "estimate",
   "edition_label": "ABC NEWS TOP STORIES",
-  "updated_at": "2026-12-31T23:54:03.607444+00:00",
+  "updated_at": "2027-01-01T23:54:00.866619+00:00",
   "stories": [
     {
       "category": "01 / LEAD STORY",
-      "headline": "US State Department issues rare regional warning for Caribbean after Cuba attack",
-      "description": "The U.S. State Department issued a warning to Americans traveling to the Caribbean days after U.S. military action in Cuba.",
-      "source": "https://abcnews.com/US/us-state-department-issues-rare-regional-warning-caribbean/story?id=139281803",
-      "image": "https://i.abcnewsfe.com/a/c78cc903-c63d-41c1-b97b-c36bf5359890/havana-1-gty-gmh-261231_1798729259741_hpMain_16x9.jpg?w=1600",
-      "why_it_matters": "The conditions could affect travel, public safety and daily plans. Forecasts and local advisories will matter as the system develops."
-    },
-    {
-      "category": "02 / SECOND STORY",
       "headline": "Home security footage captures US strike on Cuba",
       "description": "Security cameras at a gym captured the explosions in Havana Bay",
       "source": "https://abcnews.com/International/wireStory/home-security-footage-captures-us-strike-cuba-139284825",
@@ -22,11 +14,19 @@
       "why_it_matters": "The development could shape regional security and the decisions facing governments and civilians in the area."
     },
     {
-      "category": "03 / THIRD STORY",
+      "category": "02 / SECOND STORY",
       "headline": "Cuban military increases Havana presence days after Trump ordered strikes",
       "description": "The Cuban military has increased its presence in Havana following U.S. airstrikes on a naval shipyard Monday",
       "source": "https://abcnews.com/US/wireStory/cuban-military-increases-havana-presence-days-after-trump-139288274",
       "image": "https://i.abcnewsfe.com/a/a227905f-a10e-436d-ac9b-b032a9477d17/wirestory_16aac6eb07ca531a96da00db1421c91e_16x9.jpg?w=1600",
+      "why_it_matters": "The development could shape regional security and the decisions facing governments and civilians in the area."
+    },
+    {
+      "category": "03 / THIRD STORY",
+      "headline": "Mike Waltz becomes White House press secretary as Trump weighs escalation in Cuba, Iran",
+      "description": "Mike Waltz formally takes over as White House press secretary on Friday, but he was thrust into the spotlight early by Trump’s military strike in Cuba",
+      "source": "https://abcnews.com/Politics/wireStory/mike-waltz-white-house-press-secretary-trump-weighs-139300177",
+      "image": "https://i.abcnewsfe.com/a/1eea9f02-720a-4813-bf0d-c6050b163750/wirestory_bb419277ce0d0f672a066bcf955e087f_16x9.jpg?w=1600",
       "why_it_matters": "The development could shape regional security and the decisions facing governments and civilians in the area."
     }
   ],
